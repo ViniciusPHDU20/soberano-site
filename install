@@ -10,7 +10,11 @@
 # ==============================================================================
 set -euo pipefail
 
-TAG="${SOBERANO_TAG:-v1.0.0}"
+TAG_PADRAO="v1.0.0"
+# Commit publicado de TAG_PADRAO. Se a tag for movida no servidor, o bootstrap
+# recusa rodar: o que executa tem que ser exatamente o que foi auditado.
+COMMIT_PIN="6f7cbe1a1f16c17e03b83bdb029e61b0c2f8bc4e"
+TAG="${SOBERANO_TAG:-$TAG_PADRAO}"
 REPO="ViniciusPHDU20/soberano-dotfiles"
 BRANCH="main"
 DEST="${SOBERANO_DIR:-$HOME/dotfiles}"
@@ -74,8 +78,16 @@ if [ "${FREE_GB:-0}" -lt "$MIN_FREE_GB" ]; then
     warn "Apenas ${FREE_GB:-0} GB livres em $HOME. A compilação das ferramentas Rust pode precisar de ~5 GB."
 fi
 
-info "Verificando sudo..."
-sudo -v || die "sudo recusado."
+if [ -d "$DEST/.git" ]; then
+    # O destino pode já ser outro repositório qualquer. Nesse caso o fetch
+    # abaixo traria a tag de um origin desconhecido e executaria o install.sh
+    # de lá — então confere a origem antes de pedir senha ou tocar em nada.
+    ORIGIN_URL=$(git -C "$DEST" remote get-url origin 2>/dev/null || true)
+    case "$ORIGIN_URL" in
+        *ViniciusPHDU20/soberano-dotfiles*|*ViniciusPHDU20/dotfiles*) : ;;
+        *) die "$DEST é um repositório git de outra origem (${ORIGIN_URL:-sem origin}). Use SOBERANO_DIR para escolher outro destino." ;;
+    esac
+fi
 
 if [ ! -d "$DEST/.git" ]; then
     info "Conferindo a versão $TAG..."
@@ -85,6 +97,10 @@ if [ ! -d "$DEST/.git" ]; then
         die "A tag $TAG não existe em $REPO. Últimas publicadas: ${AVAIL:-nenhuma}."
     fi
 fi
+
+# Só depois de recusar destino errado e tag inexistente é que a senha é pedida.
+info "Verificando sudo..."
+sudo -v || die "sudo recusado."
 
 if [ -d "$DEST/.git" ]; then
     info "Repositório existente em $DEST — movendo para $TAG..."
@@ -118,6 +134,13 @@ else
 fi
 
 [ -x "$DEST/install.sh" ] || die "install.sh não encontrado em $DEST."
+
+# Confere o commit depois de qualquer caminho de checkout.
+if [ "$TAG" = "$TAG_PADRAO" ]; then
+    HEAD_SHA=$(git -C "$DEST" rev-parse HEAD 2>/dev/null || true)
+    [ "$HEAD_SHA" = "$COMMIT_PIN" ] \
+        || die "O conteúdo em $DEST (${HEAD_SHA:-nada}) não é o commit publicado de $TAG ($COMMIT_PIN). A tag foi movida no servidor? Não execute."
+fi
 
 info "Entregando para o instalador..."
 exec bash "$DEST/install.sh" "$@"

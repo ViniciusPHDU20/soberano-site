@@ -9,41 +9,52 @@ sem fonte remota, sem CDN, sem backend. Custo de hospedagem: zero.
 
 ```
 .
-├── CNAME          # domínio do GitHub Pages (gerado pelo configure.sh)
+├── CNAME          # domínio do GitHub Pages
 ├── .nojekyll      # desliga o Jekyll; serve tudo verbatim, inclusive o arquivo "install"
-├── install        # bootstrap bash servido em https://SEU-DOMINIO/install
+├── install        # bootstrap bash servido em https://ia-soberano-games.com.br/install
 ├── index.html
 ├── 404.html
 ├── robots.txt
-├── configure.sh
 └── assets/
     ├── app.css
     └── shots/*.webp
 ```
 
-## Configurar
+## O arquivo `install`
+
+É o único arquivo que merece cuidado. Ele **não contém lógica de instalação** —
+só confere o terreno, baixa a tag e entrega para o `install.sh` do repositório.
+
+O topo do arquivo tem dois pinos:
+
+- `TAG_PADRAO` — a versão publicada.
+- `COMMIT_PIN` — o commit exato daquela tag. Depois do checkout, o bootstrap
+  compara `git rev-parse HEAD` com esse hash e recusa rodar se a tag tiver sido
+  movida no servidor.
+
+Antes de pedir sudo, ele também recusa um `SOBERANO_DIR` que seja repositório de
+outra origem. Sem isso, um `~/dotfiles` antigo poderia entregar um `install.sh`
+estranho.
+
+O `index.html` publica o sha256 do próprio `install` ao lado do comando. Para
+conferir depois de baixar:
 
 ```bash
-./configure.sh soberano.space seu-usuario-github
+curl -fsSL https://ia-soberano-games.com.br/install | sha256sum
 ```
 
-Isso substitui os dois marcadores de exemplo em `index.html`, `install` e neste
-README, e cria o `CNAME`. O script imprime os registros de DNS no final.
+Para publicar uma versão nova: mova a tag no repositório de dotfiles, atualize
+`TAG_PADRAO` e `COMMIT_PIN`, rode `sha256sum install`, atualize o hash no
+`index.html` e faça commit dos dois arquivos juntos.
 
-## Publicar
+## Segurança
 
-```bash
-git init -b main
-git add -A
-git commit -m "site: versão inicial"
-git remote add origin https://github.com/SEU-USUARIO/soberano-site.git
-git push -u origin main
-```
-
-No GitHub: **Settings → Pages → Deploy from a branch → main / (root)**.
-
-Depois de o DNS propagar, **Settings → Pages → Custom domain** e marque
-**Enforce HTTPS**. O certificado é emitido sozinho em até 24 h.
+- Nenhum segredo, token, chave ou caminho pessoal entra neste repositório.
+- O site não faz requisição externa, não usa cookie, `localStorage` ou formulário.
+- O único JavaScript é inline e local: copiar comando, lightbox e reveal.
+- O GitHub Pages não permite cabeçalhos HTTP próprios (HSTS, `X-Frame-Options`);
+  o que dá para fixar no HTML está fixado (CSP e `referrer`).
+- Push usa deploy key por repositório, não token de conta.
 
 ## DNS
 
@@ -53,36 +64,17 @@ Depois de o DNS propagar, **Settings → Pages → Custom domain** e marque
 | A | `@` | `185.199.109.153` |
 | A | `@` | `185.199.110.153` |
 | A | `@` | `185.199.111.153` |
-| CNAME | `www` | `SEU-USUARIO.github.io` |
+| CNAME | `www` | `viniciusphdu20.github.io` |
 
-## O arquivo `install`
-
-É o único arquivo que merece cuidado. Ele **não contém lógica de instalação** —
-só confere o terreno, baixa a tag e entrega para o `install.sh` do repositório.
-
-Se um dia precisar de um `if` novo ali, ele provavelmente pertence ao `install.sh`.
-Dois instaladores divergem, e um deles passa a mentir.
-
-Para publicar uma versão nova, troque `TAG="v1.0.0"` no topo do arquivo `install`
-e faça commit. Nada mais.
-
-## Regra deste repositório
-
-Aqui só entra coisa pública: HTML, CSS, imagens, scripts que qualquer um pode ler.
-
-**Nunca** entra: chave SSH, token de API, `.env`, credencial de serviço, configuração
-pessoal de máquina, caminho absoluto de `/home/<usuário>`, e-mail privado.
-
-Se um arquivo precisa de um segredo para funcionar, ele não pertence a este site.
+No GitHub: **Settings → Pages → Deploy from a branch → main / (root)** e
+**Enforce HTTPS** ligado.
 
 ## Licença
 
-Ainda não definida. Enquanto não houver um `LICENSE`, o conteúdo é tecnicamente
-"todos os direitos reservados" — o que impede fork, empacotamento e uso por
-terceiros. Para um projeto público, escolha uma antes de divulgar:
+O instalador e o texto da página seguem a licença MIT do repositório principal:
+<https://github.com/ViniciusPHDU20/soberano-dotfiles/blob/main/LICENSE>
 
-- **GPL-3.0** — igual ao ML4W; quem distribuir derivado precisa abrir o código.
-- **MIT** — máxima liberdade, sem exigência de reciprocidade.
+As capturas de tela mostram wallpapers de terceiros; eles não estão cobertos pela MIT.
 
 ## Custo
 

@@ -440,6 +440,8 @@ a:hover { color: var(--accent); }
   color: var(--dim);
 }
 
+.steps .verify code { overflow-wrap: anywhere; }
+
 .steps .links { font-size: .86rem; color: var(--dim); }
 .steps .links a {
   color: var(--muted);
