@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Soberano — Hyprland completo em um comando</title>
 <meta name="description" content="Desktop Hyprland para Arch Linux e CachyOS: barra Wayle em Rust, 15 temas, overview nativo de workspaces e ferramentas próprias. Instalação em um comando, sem telemetria e sem custo.">
-<meta name="theme-color" content="#0a0b0d">
+<meta name="theme-color" content="#090a0d">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -23,9 +23,9 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./" aria-label="Soberano, início">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-        <circle cx="12" cy="10.5" r="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
-        <path d="M12 13.4v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <circle cx="12" cy="10.5" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 13.4v5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
       </svg>
       <span>Soberano</span>
     </a>
@@ -34,7 +34,9 @@
       <a href="#galeria">Galeria</a>
       <a href="#recursos">Recursos</a>
       <a href="#atalhos">Atalhos</a>
-      <a class="ext" href="https://github.com/ViniciusPHDU20/soberano-dotfiles" rel="noopener">GitHub</a>
+      <a class="ext" href="https://github.com/ViniciusPHDU20/soberano-dotfiles" rel="noopener">
+        GitHub <span aria-hidden="true">↗</span>
+      </a>
     </nav>
   </div>
 </header>
@@ -44,7 +46,10 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Arch Linux · Hyprland · Wayle</p>
+        <p class="pill-badge">
+          <span class="dot" aria-hidden="true"></span>
+          v1.0.0 · Arch Linux &amp; CachyOS
+        </p>
         <h1>Soberano</h1>
         <p class="lead">Um desktop Hyprland completo, instalado com um comando.</p>
         <p class="body">
@@ -58,27 +63,85 @@
           <button class="copy" type="button" aria-label="Copiar comando">Copiar</button>
         </div>
 
-        <p class="hint">
-          Arch Linux e CachyOS · ~15 min · <a href="#instalar">como funciona</a>
+        <p class="hero-actions">
+          <span>~15 min</span>
+          <span aria-hidden="true">·</span>
+          <span>MIT</span>
+          <span aria-hidden="true">·</span>
+          <a href="#instalar">como funciona</a>
+          <span aria-hidden="true">·</span>
+          <a href="#galeria">ver temas</a>
         </p>
       </div>
 
-      <figure class="hero-shot">
-        <img src="assets/shots/soberano-desktop.webp" width="1600" height="900"
-             alt="Desktop Soberano: barra Wayle no topo e terminal Kitty com fastfetch mostrando hardware e software."
-             fetchpriority="high" decoding="async">
-        <figcaption>CachyOS · Hyprland 0.57 · Wayle</figcaption>
-      </figure>
+      <div class="hero-stage">
+        <figure class="hero-shot">
+          <button class="hero-shot-btn" type="button" id="hero-zoom" data-full="assets/shots/soberano-desktop.webp" aria-label="Ampliar captura principal">
+            <img id="hero-img" src="assets/shots/soberano-desktop.webp" width="1600" height="900"
+                 alt="Desktop Soberano: barra Wayle no topo e terminal Kitty com fastfetch mostrando hardware e software."
+                 fetchpriority="high" decoding="async">
+          </button>
+          <figcaption>
+            <span class="cap-left" id="hero-cap">CachyOS · Hyprland 0.57 · Wayle</span>
+            <span class="cap-hint">clique p/ ampliar</span>
+          </figcaption>
+        </figure>
+
+        <div class="theme-bar" role="group" aria-label="Pré-visualizar temas ao vivo">
+          <button class="theme-pill active" type="button" style="--sw:#e0a458"
+                  data-img="assets/shots/soberano-desktop.webp"
+                  data-cap="CachyOS · Hyprland 0.57 · Wayle"
+                  data-accent="#e0a458" data-rgb="224, 164, 88">
+            <span class="swatch" aria-hidden="true"></span>Desktop
+          </button>
+          <button class="theme-pill" type="button" style="--sw:#88c0d0"
+                  data-img="assets/shots/tema-nordic-slate.webp"
+                  data-cap="Nordic Slate · Chips · Neutral"
+                  data-accent="#88c0d0" data-rgb="136, 192, 208">
+            <span class="swatch" aria-hidden="true"></span>Nordic
+          </button>
+          <button class="theme-pill" type="button" style="--sw:#cba6f7"
+                  data-img="assets/shots/tema-catppuccin-velvet.webp"
+                  data-cap="Catppuccin Velvet · Pílula · Tonal-Spot"
+                  data-accent="#cba6f7" data-rgb="203, 166, 247">
+            <span class="swatch" aria-hidden="true"></span>Catppuccin
+          </button>
+          <button class="theme-pill" type="button" style="--sw:#7dcfff"
+                  data-img="assets/shots/tema-glassmorphism-frost.webp"
+                  data-cap="Glassmorphism Frost · Vidro Fosco 50%"
+                  data-accent="#7dcfff" data-rgb="125, 207, 255">
+            <span class="swatch" aria-hidden="true"></span>Frost
+          </button>
+          <button class="theme-pill" type="button" style="--sw:#f7768e"
+                  data-img="assets/shots/tema-rog-cyber-hud.webp"
+                  data-cap="ROG Cyber-HUD · Telemetria · 0px Sharp"
+                  data-accent="#f7768e" data-rgb="247, 118, 142">
+            <span class="swatch" aria-hidden="true"></span>ROG HUD
+          </button>
+          <button class="theme-pill" type="button" style="--sw:#9ece6a"
+                  data-img="assets/shots/tema-archipelago-float.webp"
+                  data-cap="Archipelago Float · Trio de Ilhas"
+                  data-accent="#9ece6a" data-rgb="158, 206, 106">
+            <span class="swatch" aria-hidden="true"></span>Archipelago
+          </button>
+          <button class="theme-pill" type="button" style="--sw:#f5a97f"
+                  data-img="assets/shots/tema-macos-dock.webp"
+                  data-cap="macOS Dock · Dock Inferior Flutuante"
+                  data-accent="#f5a97f" data-rgb="245, 169, 127">
+            <span class="swatch" aria-hidden="true"></span>Dock
+          </button>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="stats" aria-label="Números do projeto">
     <div class="wrap">
       <dl>
-        <div><dt>Temas</dt><dd>15</dd></div>
-        <div><dt>Wallpapers</dt><dd>193</dd></div>
-        <div><dt>Ferramentas nativas</dt><dd>4</dd></div>
-        <div><dt>Comandos</dt><dd>1</dd></div>
+        <div><dt>Temas completos</dt><dd>15<span>bundles</span></dd></div>
+        <div><dt>Wallpapers WebP</dt><dd>193<span>itens</span></dd></div>
+        <div><dt>Ferramentas Rust</dt><dd>4<span>GTK4</span></dd></div>
+        <div><dt>Instalação</dt><dd>1<span>comando</span></dd></div>
       </dl>
     </div>
   </section>
@@ -159,79 +222,89 @@
 
   <section id="galeria" class="section">
     <div class="wrap">
-      <p class="eyebrow">Galeria</p>
-      <h2>O mesmo sistema, seis caras</h2>
-      <p class="section-lead">
-        Capturas reais da sessão. Os temas mudam barra, terminal, launcher, btop e o
-        esquema de cores inteiro — não é só papel de parede.
-      </p>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Galeria</p>
+          <h2>O mesmo sistema, seis caras</h2>
+          <p class="section-lead">
+            Capturas reais da sessão. Os temas mudam barra, terminal, launcher, ícones,
+            btop e o esquema de cores inteiro — não é só papel de parede.
+          </p>
+        </div>
+
+        <div class="filter-tabs" role="tablist" aria-label="Filtrar galeria">
+          <button class="filter-tab active" type="button" role="tab" aria-selected="true" data-filter="all">Todos (10)</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="temas">Temas (6)</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="ferramentas">Ferramentas (4)</button>
+        </div>
+      </div>
 
       <div class="gallery">
-        <figure class="shot">
-          <button type="button" data-full="assets/shots/tema-nordic-slate.webp" aria-label="Ampliar: Nordic Slate">
+        <figure class="shot" data-cat="temas">
+          <button type="button" data-full="assets/shots/tema-nordic-slate.webp" data-title="Nordic Slate — Barra superior fina, paleta fria" aria-label="Ampliar: Nordic Slate">
             <img src="assets/shots/tema-nordic-slate.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Nordic Slate: vila ribeirinha em tons frios com barra superior discreta.">
           </button>
           <figcaption><strong>Nordic Slate</strong><span>Barra superior fina, paleta fria</span></figcaption>
         </figure>
 
-        <figure class="shot">
-          <button type="button" data-full="assets/shots/tema-catppuccin-velvet.webp" aria-label="Ampliar: Catppuccin Velvet">
+        <figure class="shot" data-cat="temas">
+          <button type="button" data-full="assets/shots/tema-catppuccin-velvet.webp" data-title="Catppuccin Velvet — Pastel suave, cantos arredondados" aria-label="Ampliar: Catppuccin Velvet">
             <img src="assets/shots/tema-catppuccin-velvet.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Catppuccin Velvet com paleta suave e barra arredondada.">
           </button>
           <figcaption><strong>Catppuccin Velvet</strong><span>Pastel suave, cantos arredondados</span></figcaption>
         </figure>
 
-        <figure class="shot">
-          <button type="button" data-full="assets/shots/tema-glassmorphism-frost.webp" aria-label="Ampliar: Glassmorphism Frost">
+        <figure class="shot" data-cat="temas">
+          <button type="button" data-full="assets/shots/tema-glassmorphism-frost.webp" data-title="Glassmorphism Frost — Vidro fosco translúcido" aria-label="Ampliar: Glassmorphism Frost">
             <img src="assets/shots/tema-glassmorphism-frost.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Glassmorphism Frost com vidro fosco translúcido.">
           </button>
           <figcaption><strong>Glassmorphism Frost</strong><span>Vidro fosco translúcido</span></figcaption>
         </figure>
 
-        <figure class="shot">
-          <button type="button" data-full="assets/shots/tema-rog-cyber-hud.webp" aria-label="Ampliar: ROG Cyber-HUD">
+        <figure class="shot" data-cat="temas">
+          <button type="button" data-full="assets/shots/tema-rog-cyber-hud.webp" data-title="ROG Cyber-HUD — Telemetria, cantos retos" aria-label="Ampliar: ROG Cyber-HUD">
             <img src="assets/shots/tema-rog-cyber-hud.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema ROG Cyber-HUD com telemetria em estilo cyber-militar.">
           </button>
           <figcaption><strong>ROG Cyber-HUD</strong><span>Telemetria, cantos retos</span></figcaption>
         </figure>
 
-        <figure class="shot">
-          <button type="button" data-full="assets/shots/tema-archipelago-float.webp" aria-label="Ampliar: Archipelago Float">
+        <figure class="shot" data-cat="temas">
+          <button type="button" data-full="assets/shots/tema-archipelago-float.webp" data-title="Archipelago Float — Três ilhas flutuantes" aria-label="Ampliar: Archipelago Float">
             <img src="assets/shots/tema-archipelago-float.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Archipelago Float com três ilhas flutuantes de barra.">
           </button>
           <figcaption><strong>Archipelago Float</strong><span>Três ilhas flutuantes</span></figcaption>
         </figure>
 
-        <figure class="shot">
-          <button type="button" data-full="assets/shots/tema-macos-dock.webp" aria-label="Ampliar: macOS Dock">
+        <figure class="shot" data-cat="temas">
+          <button type="button" data-full="assets/shots/tema-macos-dock.webp" data-title="macOS Dock — Dock inferior flutuante" aria-label="Ampliar: macOS Dock">
             <img src="assets/shots/tema-macos-dock.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema macOS Dock com dock inferior flutuante.">
           </button>
           <figcaption><strong>macOS Dock</strong><span>Dock inferior flutuante</span></figcaption>
         </figure>
 
-        <figure class="shot">
-          <button type="button" data-full="assets/shots/soberano-overview.webp" aria-label="Ampliar: overview de workspaces">
+        <figure class="shot" data-cat="ferramentas">
+          <button type="button" data-full="assets/shots/soberano-overview.webp" data-title="Overview — Super + A · captura nativa das janelas" aria-label="Ampliar: overview de workspaces">
             <img src="assets/shots/soberano-overview.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Overview nativo de workspaces mostrando miniaturas das janelas abertas.">
           </button>
-          <figcaption><strong>Overview</strong><span><kbd>Super</kbd> + <kbd>A</kbd> — captura nativa das janelas</span></figcaption>
+          <figcaption><strong>Overview</strong><span><kbd>Super</kbd> + <kbd>A</kbd> — captura nativa</span></figcaption>
         </figure>
 
-        <figure class="shot">
-          <button type="button" data-full="assets/shots/ferramenta-wallpapers.webp" aria-label="Ampliar: seletor de wallpapers">
+        <figure class="shot" data-cat="ferramentas">
+          <button type="button" data-full="assets/shots/ferramenta-wallpapers.webp" data-title="Wallpapers — Super + W · 193 itens em WebP" aria-label="Ampliar: seletor de wallpapers">
             <img src="assets/shots/ferramenta-wallpapers.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Seletor de wallpapers com grade de miniaturas.">
           </button>
           <figcaption><strong>Wallpapers</strong><span><kbd>Super</kbd> + <kbd>W</kbd> — 193 itens</span></figcaption>
         </figure>
 
-        <figure class="shot">
-          <button type="button" data-full="assets/shots/ferramenta-temas.webp" aria-label="Ampliar: seletor de temas">
+        <figure class="shot" data-cat="ferramentas">
+          <button type="button" data-full="assets/shots/ferramenta-temas.webp" data-title="Temas — Super + Ctrl + B · troca o sistema inteiro" aria-label="Ampliar: seletor de temas">
             <img src="assets/shots/ferramenta-temas.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Seletor de temas com lista de bundles disponíveis.">
           </button>
           <figcaption><strong>Temas</strong><span><kbd>Super</kbd> + <kbd>Ctrl</kbd> + <kbd>B</kbd> — troca tudo</span></figcaption>
         </figure>
 
-        <figure class="shot">
-          <button type="button" data-full="assets/shots/ferramenta-atalhos.webp" aria-label="Ampliar: cheat-sheet de atalhos">
+        <figure class="shot" data-cat="ferramentas">
+          <button type="button" data-full="assets/shots/ferramenta-atalhos.webp" data-title="Atalhos — Super + K · na tela, sem PDF" aria-label="Ampliar: cheat-sheet de atalhos">
             <img src="assets/shots/ferramenta-atalhos.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Cheat-sheet de atalhos exibido na tela.">
           </button>
           <figcaption><strong>Atalhos</strong><span><kbd>Super</kbd> + <kbd>K</kbd> — na tela, sem PDF</span></figcaption>
@@ -247,6 +320,9 @@
 
       <div class="cards">
         <article>
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1.5"/><rect x="3" y="11" width="18" height="9" rx="2"/></svg>
+          </span>
           <h3>Barra Wayle, em Rust</h3>
           <p>
             Não é Quickshell nem Electron. Um binário nativo com configuração em TOML,
@@ -255,14 +331,20 @@
         </article>
 
         <article>
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18 2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 0 2.5-2.5H16a5 5 0 0 0 5-5"/></svg>
+          </span>
           <h3>15 temas completos</h3>
           <p>
             O Matugen gera a paleta a partir do wallpaper e ela desce para barra, terminal,
-            launcher, btop e notificações. Um comando troca o sistema inteiro.
+            launcher, ícones, btop e notificações. Um comando troca o sistema inteiro.
           </p>
         </article>
 
         <article>
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          </span>
           <h3>Overview nativo</h3>
           <p>
             Captura de janelas via <code>ext-image-copy-capture</code>, sem plugin de
@@ -271,6 +353,9 @@
         </article>
 
         <article>
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.5-2.5 1.8-2.8z"/></svg>
+          </span>
           <h3>Ferramentas próprias</h3>
           <p>
             Seletor de wallpapers, gerenciador de monitores com taxa de atualização,
@@ -279,6 +364,9 @@
         </article>
 
         <article>
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8z"/></svg>
+          </span>
           <h3>Memória sob controle</h3>
           <p>
             O seletor carrega miniaturas sob demanda e fica em 78 MB privados, contra
@@ -287,6 +375,9 @@
         </article>
 
         <article>
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+          </span>
           <h3>Atualização sem drama</h3>
           <p>
             Um timer do systemd puxa o repositório, roda as migrações e faz backup do que
@@ -306,24 +397,19 @@
         configuração atual.
       </p>
 
-      <div class="table-wrap">
-        <table>
-          <caption class="sr-only">Atalhos principais do Soberano</caption>
-          <tbody>
-            <tr><th scope="row"><kbd>Super</kbd> + <kbd>Return</kbd></th><td>Terminal</td></tr>
-            <tr><th scope="row"><kbd>Super</kbd> + <kbd>D</kbd></th><td>Lançador de aplicativos</td></tr>
-            <tr><th scope="row"><kbd>Super</kbd> + <kbd>A</kbd></th><td>Overview de workspaces</td></tr>
-            <tr><th scope="row"><kbd>Super</kbd> + <kbd>W</kbd></th><td>Seletor de wallpapers</td></tr>
-            <tr><th scope="row"><kbd>Super</kbd> + <kbd>Ctrl</kbd> + <kbd>B</kbd></th><td>Seletor de temas</td></tr>
-            <tr><th scope="row"><kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>B</kbd></th><td>Esquema de cores do Matugen</td></tr>
-            <tr><th scope="row"><kbd>Super</kbd> + <kbd>M</kbd></th><td>Monitores, resolução e taxa</td></tr>
-            <tr><th scope="row"><kbd>Super</kbd> + <kbd>Tab</kbd></th><td>Próximo workspace ocupado</td></tr>
-            <tr><th scope="row"><kbd>Super</kbd> + <kbd>S</kbd></th><td>Workspace especial</td></tr>
-            <tr><th scope="row"><kbd>Super</kbd> + <kbd>V</kbd></th><td>Histórico de clipboard</td></tr>
-            <tr><th scope="row"><kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>S</kbd></th><td>Shaders de tela</td></tr>
-            <tr><th scope="row"><kbd>Super</kbd> + <kbd>L</kbd></th><td>Bloquear sessão</td></tr>
-          </tbody>
-        </table>
+      <div class="shortcut-grid" role="list">
+        <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>Return</kbd></span><span class="desc">Terminal</span></div>
+        <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>D</kbd></span><span class="desc">Lançador de aplicativos</span></div>
+        <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>A</kbd></span><span class="desc">Overview de workspaces</span></div>
+        <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>W</kbd></span><span class="desc">Seletor de wallpapers</span></div>
+        <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>Ctrl</kbd><span class="plus">+</span><kbd>B</kbd></span><span class="desc">Seletor de temas</span></div>
+        <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>Alt</kbd><span class="plus">+</span><kbd>B</kbd></span><span class="desc">Esquema de cores Matugen</span></div>
+        <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>M</kbd></span><span class="desc">Monitores, resolução e Hz</span></div>
+        <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>Tab</kbd></span><span class="desc">Próximo workspace ocupado</span></div>
+        <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>S</kbd></span><span class="desc">Workspace especial</span></div>
+        <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>V</kbd></span><span class="desc">Histórico de clipboard</span></div>
+        <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>Alt</kbd><span class="plus">+</span><kbd>S</kbd></span><span class="desc">Shaders de tela</span></div>
+        <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>L</kbd></span><span class="desc">Bloquear sessão</span></div>
       </div>
     </div>
   </section>
@@ -349,8 +435,16 @@
 </footer>
 
 <dialog id="lightbox" aria-label="Imagem ampliada">
-  <button class="close" type="button" aria-label="Fechar">×</button>
-  <img alt="">
+  <button class="lb-btn close" type="button" aria-label="Fechar">×</button>
+  <button class="lb-btn prev" type="button" aria-label="Imagem anterior">‹</button>
+  <button class="lb-btn next" type="button" aria-label="Próxima imagem">›</button>
+  <div class="lb-frame">
+    <img alt="">
+    <div class="lb-bar">
+      <span class="lb-caption"></span>
+      <span class="lb-count"></span>
+    </div>
+  </div>
 </dialog>
 
 <script>
@@ -365,7 +459,7 @@
       var text = box.getAttribute('data-copy') || '';
       var done = function () {
         var old = btn.textContent;
-        btn.textContent = 'Copiado';
+        btn.textContent = 'Copiado ✓';
         btn.classList.add('ok');
         setTimeout(function () { btn.textContent = old; btn.classList.remove('ok'); }, 1600);
       };
@@ -385,21 +479,126 @@
     });
   });
 
-  // Lightbox
+  // Pré-visualização interativa de temas no Hero (troca screenshot + accent ao vivo)
+  var heroImg = document.getElementById('hero-img');
+  var heroCap = document.getElementById('hero-cap');
+  var heroZoom = document.getElementById('hero-zoom');
+  var pills = document.querySelectorAll('.theme-pill');
+  pills.forEach(function (pill) {
+    pill.addEventListener('click', function () {
+      pills.forEach(function (p) { p.classList.remove('active'); });
+      pill.classList.add('active');
+
+      var src = pill.getAttribute('data-img');
+      var cap = pill.getAttribute('data-cap');
+      var accent = pill.getAttribute('data-accent');
+      var rgb = pill.getAttribute('data-rgb');
+
+      if (accent && rgb) {
+        document.documentElement.style.setProperty('--accent', accent);
+        document.documentElement.style.setProperty('--accent-rgb', rgb);
+      }
+      if (heroImg && src) {
+        heroImg.classList.add('switching');
+        var next = new Image();
+        next.onload = function () {
+          heroImg.src = src;
+          heroImg.alt = cap || heroImg.alt;
+          heroImg.classList.remove('switching');
+        };
+        next.src = src;
+      }
+      if (heroCap && cap) heroCap.textContent = cap;
+      if (heroZoom && src) {
+        heroZoom.setAttribute('data-full', src);
+        heroZoom.setAttribute('data-title', cap || '');
+      }
+    });
+  });
+
+  // Filtro da Galeria (Todos / Temas / Ferramentas)
+  var tabs = document.querySelectorAll('.filter-tab');
+  var shots = document.querySelectorAll('.gallery .shot');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var filter = tab.getAttribute('data-filter');
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      shots.forEach(function (s) {
+        var match = filter === 'all' || s.getAttribute('data-cat') === filter;
+        s.classList.toggle('hidden', !match);
+      });
+    });
+  });
+
+  // Lightbox com navegação (anterior/próximo + teclado)
   var dlg = document.getElementById('lightbox');
   var big = dlg ? dlg.querySelector('img') : null;
+  var lbCap = dlg ? dlg.querySelector('.lb-caption') : null;
+  var lbCount = dlg ? dlg.querySelector('.lb-count') : null;
+  var lbPrev = dlg ? dlg.querySelector('.prev') : null;
+  var lbNext = dlg ? dlg.querySelector('.next') : null;
+  var currentList = [];
+  var currentIdx = 0;
+
+  function showSlide(idx) {
+    if (!currentList.length) return;
+    currentIdx = (idx + currentList.length) % currentList.length;
+    var item = currentList[currentIdx];
+    big.src = item.src;
+    big.alt = item.alt;
+    if (lbCap) lbCap.textContent = item.title;
+    if (lbCount) lbCount.textContent = (currentIdx + 1) + ' / ' + currentList.length;
+    var single = currentList.length <= 1;
+    if (lbPrev) lbPrev.style.display = single ? 'none' : '';
+    if (lbNext) lbNext.style.display = single ? 'none' : '';
+  }
+
   if (dlg && big && typeof dlg.showModal === 'function') {
     document.querySelectorAll('.shot button[data-full]').forEach(function (b) {
       b.addEventListener('click', function () {
-        big.src = b.getAttribute('data-full');
-        big.alt = b.querySelector('img').alt;
+        var visibleBtns = Array.prototype.slice.call(
+          document.querySelectorAll('.gallery .shot:not(.hidden) button[data-full]')
+        );
+        currentList = visibleBtns.map(function (el) {
+          return {
+            src: el.getAttribute('data-full'),
+            title: el.getAttribute('data-title') || el.querySelector('img').alt,
+            alt: el.querySelector('img').alt
+          };
+        });
+        showSlide(Math.max(0, visibleBtns.indexOf(b)));
         dlg.showModal();
       });
     });
+
+    if (heroZoom) {
+      heroZoom.addEventListener('click', function () {
+        currentList = [{
+          src: heroZoom.getAttribute('data-full'),
+          title: heroCap ? heroCap.textContent : 'Soberano Desktop',
+          alt: heroImg ? heroImg.alt : 'Soberano Desktop'
+        }];
+        showSlide(0);
+        dlg.showModal();
+      });
+    }
+
+    if (lbPrev) lbPrev.addEventListener('click', function () { showSlide(currentIdx - 1); });
+    if (lbNext) lbNext.addEventListener('click', function () { showSlide(currentIdx + 1); });
+
     dlg.addEventListener('click', function (e) {
       if (e.target === dlg) dlg.close();
     });
     dlg.querySelector('.close').addEventListener('click', function () { dlg.close(); });
+    document.addEventListener('keydown', function (e) {
+      if (!dlg.open) return;
+      if (e.key === 'ArrowLeft') showSlide(currentIdx - 1);
+      else if (e.key === 'ArrowRight') showSlide(currentIdx + 1);
+    });
   }
 
   // Revelar ao rolar
@@ -413,7 +612,7 @@
         }
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    document.querySelectorAll('.shot, .cards article, .steps li').forEach(function (el) {
+    document.querySelectorAll('.shot, .cards article, .steps li, .shortcut-item').forEach(function (el) {
       el.classList.add('reveal');
       io.observe(el);
     });
