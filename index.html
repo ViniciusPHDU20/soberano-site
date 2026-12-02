@@ -230,9 +230,9 @@
         </div>
 
         <div class="filter-tabs" role="tablist" aria-label="Filtrar galeria">
-          <button class="filter-tab active" type="button" role="tab" aria-selected="true" data-filter="all">Todos (10)</button>
+          <button class="filter-tab active" type="button" role="tab" aria-selected="true" data-filter="all">Todos (11)</button>
           <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="temas">Temas (6)</button>
-          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="ferramentas">Ferramentas (4)</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="ferramentas">Ferramentas (5)</button>
         </div>
       </div>
 
@@ -301,6 +301,13 @@
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
+          <button type="button" data-full="assets/shots/ferramenta-monitores.webp" data-title="Monitores (display-picker-rs) — Super + M · resolução, Hz, VRR, rotação e escala" aria-label="Ampliar: gerenciador de monitores display-picker-rs">
+            <img src="assets/shots/ferramenta-monitores.webp" width="1600" height="900" loading="lazy" decoding="async" alt="display-picker-rs: gerenciador nativo de monitores mostrando resoluções, 165 Hz, VRR, orientação e escala.">
+          </button>
+          <figcaption><strong>Monitores (display-picker-rs)</strong><span><kbd>Super</kbd> + <kbd>M</kbd> — Hz, VRR, rotação e escala</span></figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="ferramentas">
           <button type="button" data-full="assets/shots/ferramenta-atalhos.webp" data-title="Atalhos — Super + K · na tela, sem PDF" aria-label="Ampliar: cheat-sheet de atalhos">
             <img src="assets/shots/ferramenta-atalhos.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Cheat-sheet de atalhos exibido na tela.">
           </button>
@@ -353,10 +360,11 @@
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.5-2.5 1.8-2.8z"/></svg>
           </span>
-          <h3>Ferramentas próprias</h3>
+          <h3>Ferramentas próprias em Rust</h3>
           <p>
-            Seletor de wallpapers, gerenciador de monitores com taxa de atualização,
-            barra de cockpit e o cheat-sheet. Todas em Rust com GTK4.
+            <code>display-picker-rs</code> (monitores, Hz, VRR, rotação e escala sem daemon),
+            <code>wallpaper-picker-rs</code>, <code>soberano-overview-rs</code> e
+            <code>soberano-cockpit-bar-rs</code>. Todas nativas em Rust + GTK4.
           </p>
         </article>
 
