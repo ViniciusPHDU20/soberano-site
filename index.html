@@ -45,7 +45,7 @@
       <div class="hero-copy">
         <p class="pill-badge">
           <span class="dot" aria-hidden="true"></span>
-          v1.1.1 · Arch Linux &amp; CachyOS
+          v1.1.2 · Arch Linux &amp; CachyOS
         </p>
         <h1>Soberano</h1>
         <p class="lead">Um desktop Hyprland completo, instalado com um comando.</p>
@@ -137,7 +137,7 @@
       <dl>
         <div><dt>Temas completos</dt><dd>15<span>bundles</span></dd></div>
         <div><dt>Wallpapers WebP</dt><dd>193<span>itens</span></dd></div>
-        <div><dt>Ferramentas Rust</dt><dd>5<span>nativas</span></dd></div>
+        <div><dt>Ferramentas Rust</dt><dd>8<span>nativas</span></dd></div>
         <div><dt>Instalação</dt><dd>1<span>comando</span></dd></div>
       </dl>
     </div>
@@ -184,9 +184,9 @@
             Nada é baixado nem alterado.
           </p>
           <p class="note verify">
-            <strong>Versão fixada</strong> (<code>v1.1.1</code>) no commit
-            <a href="https://github.com/ViniciusPHDU20/soberano-dotfiles/commit/bd2cb9fe2b4b71f0d3803f9d53c80f4b1110bb2e" rel="noopener">bd2cb9f</a>
-            · sha256 do instalador <code>e47e4e0a8ce63bf1483cc1a616da1138d5cf9f0a74257b88ade21a9c641d46c8</code>.
+            <strong>Versão fixada</strong> (<code>v1.1.2</code>) no commit
+            <a href="https://github.com/ViniciusPHDU20/soberano-dotfiles/commit/ad76bfa8036e4de1a8a682f7a664da1639b7134d" rel="noopener">ad76bfa</a>
+            · sha256 do instalador <code>8158164eed7cc6da3b7b413c3817453aa15c9d5b41c5af46d90ff117e086b68a</code>.
             Se a tag no GitHub não apontar para esse commit, o bootstrap recusa rodar.
           </p>
         </li>
@@ -308,10 +308,10 @@
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
-          <button type="button" data-full="assets/shots/ferramenta-atalhos.webp" data-title="Atalhos — Super + K · na tela, sem PDF" aria-label="Ampliar: cheat-sheet de atalhos">
-            <img src="assets/shots/ferramenta-atalhos.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Cheat-sheet de atalhos exibido na tela.">
+          <button type="button" data-full="assets/shots/ferramenta-atalhos.webp" data-title="Atalhos (soberano-keybinds-rs) — Super + K · HUD GTK4 nativo" aria-label="Ampliar: HUD de atalhos soberano-keybinds-rs">
+            <img src="assets/shots/ferramenta-atalhos.webp" width="1600" height="900" loading="lazy" decoding="async" alt="soberano-keybinds-rs: HUD nativo de atalhos do sistema em GTK4.">
           </button>
-          <figcaption><strong>Atalhos</strong><span><kbd>Super</kbd> + <kbd>K</kbd> — na tela, sem PDF</span></figcaption>
+          <figcaption><strong>Atalhos (soberano-keybinds-rs)</strong><span><kbd>Super</kbd> + <kbd>K</kbd> — HUD GTK4 nativo</span></figcaption>
         </figure>
       </div>
     </div>
@@ -362,9 +362,10 @@
           </span>
           <h3>Ferramentas próprias em Rust</h3>
           <p>
-            <code>display-picker-rs</code> (monitores, Hz, VRR, rotação e escala),
-            <code>wallpaper-picker-rs</code>, <code>soberano-overview-rs</code>,
-            <code>soberano-cockpit-bar-rs</code> e o daemon <code>soberano-soundd-rs</code> (0,6 MB).
+            <code>display-picker-rs</code>, <code>wallpaper-picker-rs</code>, <code>soberano-overview-rs</code>,
+            <code>soberano-cockpit-bar-rs</code>, <code>soberano-keybinds-rs</code>,
+            <code>soberano-hardware-menu-rs</code>, <code>soberano-wallpaper-watcher-rs</code> e
+            <code>soberano-soundd-rs</code> — zero Qt/WebEngine ou Python residente.
           </p>
         </article>
 
