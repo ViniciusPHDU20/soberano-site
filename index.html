@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soberano — Hyprland completo em um comando</title>
+<meta name="description" content="Desktop Hyprland para Arch Linux e CachyOS: barra Wayle em Rust, 15 temas, overview nativo de workspaces e ferramentas próprias. Instalação em um comando, sem telemetria e sem custo.">
+<meta name="theme-color" content="#0a0b0d">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Soberano — Hyprland completo em um comando">
+<meta property="og:description" content="Barra Wayle em Rust, 15 temas, overview nativo de workspaces. Arch Linux e CachyOS.">
+<meta property="og:image" content="assets/shots/soberano-desktop.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230a0b0d'/%3E%3Ccircle cx='12' cy='10.5' r='3.4' fill='none' stroke='%23e0a458' stroke-width='1.7'/%3E%3Cpath d='M12 13.4v5' stroke='%23e0a458' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Soberano, início">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <circle cx="12" cy="10.5" r="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M12 13.4v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+      <span>Soberano</span>
+    </a>
+    <nav aria-label="Seções">
+      <a href="#instalar">Instalar</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#atalhos">Atalhos</a>
+      <a class="ext" href="https://github.com/ViniciusPHDU20/dotfiles" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Arch Linux · Hyprland · Wayle</p>
+        <h1>Soberano</h1>
+        <p class="lead">Um desktop Hyprland completo, instalado com um comando.</p>
+        <p class="body">
+          Barra Wayle escrita em Rust, 15 temas que trocam o sistema inteiro de uma vez,
+          overview de workspaces nativo e seletor de monitores. Sem telemetria, sem conta,
+          sem custo.
+        </p>
+
+        <div class="cmd" data-copy="bash &lt;(curl -fsSL https://ia-soberano-games.com.br/install)">
+          <code><span class="prompt">$</span> bash &lt;(curl -fsSL https://ia-soberano-games.com.br/install)</code>
+          <button class="copy" type="button" aria-label="Copiar comando">Copiar</button>
+        </div>
+
+        <p class="hint">
+          Arch Linux e CachyOS · ~15 min · <a href="#instalar">como funciona</a>
+        </p>
+      </div>
+
+      <figure class="hero-shot">
+        <img src="assets/shots/soberano-desktop.webp" width="1600" height="900"
+             alt="Desktop Soberano: barra Wayle no topo e terminal Kitty com fastfetch mostrando hardware e software."
+             fetchpriority="high" decoding="async">
+        <figcaption>CachyOS · Hyprland 0.57 · Wayle</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Números do projeto">
+    <div class="wrap">
+      <dl>
+        <div><dt>Temas</dt><dd>15</dd></div>
+        <div><dt>Wallpapers</dt><dd>193</dd></div>
+        <div><dt>Ferramentas nativas</dt><dd>4</dd></div>
+        <div><dt>Comandos</dt><dd>1</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="instalar" class="section">
+    <div class="wrap">
+      <p class="eyebrow">Instalação</p>
+      <h2>Três passos, nenhum arquivo para editar</h2>
+      <p class="section-lead">
+        O instalador só roda em Arch Linux e derivados. Ele detecta CPU, GPU e chassi,
+        monta o perfil de hardware e liga os serviços do usuário.
+      </p>
+
+      <ol class="steps">
+        <li>
+          <span class="num">01</span>
+          <h3>Tenha uma base Arch</h3>
+          <p>
+            Instale o Arch do jeito que você já sabe, ou use a ISO do CachyOS.
+            Você precisa de rede, <code>sudo</code> e um usuário no grupo <code>wheel</code>.
+            Não é preciso ter desktop — o instalador funciona direto no TTY.
+          </p>
+          <p class="links">
+            <a href="https://archlinux.org/download/" rel="noopener">Arch Linux</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://cachyos.org/download/" rel="noopener">CachyOS</a>
+          </p>
+        </li>
+
+        <li>
+          <span class="num">02</span>
+          <h3>Rode o comando</h3>
+          <p>
+            Ele baixa a versão marcada, confere o terreno e entrega tudo para o instalador
+            do repositório. Nenhuma lógica de instalação mora no comando.
+          </p>
+          <div class="cmd" data-copy="bash &lt;(curl -fsSL https://ia-soberano-games.com.br/install)">
+            <code><span class="prompt">$</span> bash &lt;(curl -fsSL https://ia-soberano-games.com.br/install)</code>
+            <button class="copy" type="button" aria-label="Copiar comando">Copiar</button>
+          </div>
+          <p class="note">
+            Quer só ver o que ele faria? Acrescente <code>--dry-run</code>.
+            Nada é baixado nem alterado.
+          </p>
+        </li>
+
+        <li>
+          <span class="num">03</span>
+          <h3>Entre no desktop</h3>
+          <p>
+            Se você já está numa sessão gráfica, o instalador recarrega tudo ao vivo:
+            wallpaper, barra e configuração do compositor.
+          </p>
+          <div class="cmd" data-copy="Hyprland">
+            <code><span class="prompt">$</span> Hyprland</code>
+            <button class="copy" type="button" aria-label="Copiar comando">Copiar</button>
+          </div>
+        </li>
+      </ol>
+
+      <div class="callout">
+        <h3>O que acontece no meio</h3>
+        <p>
+          O instalador abre uma interface no terminal: mostra o hardware detectado, deixa
+          escolher o perfil de GPU, os componentes opcionais e o layout inicial da barra.
+          Antes de substituir qualquer configuração existente, ele move a antiga para
+          <code>*.bak.&lt;timestamp&gt;</code>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria" class="section">
+    <div class="wrap">
+      <p class="eyebrow">Galeria</p>
+      <h2>O mesmo sistema, seis caras</h2>
+      <p class="section-lead">
+        Capturas reais da sessão. Os temas mudam barra, terminal, launcher, btop e o
+        esquema de cores inteiro — não é só papel de parede.
+      </p>
+
+      <div class="gallery">
+        <figure class="shot">
+          <button type="button" data-full="assets/shots/tema-nordic-slate.webp" aria-label="Ampliar: Nordic Slate">
+            <img src="assets/shots/tema-nordic-slate.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Nordic Slate: vila ribeirinha em tons frios com barra superior discreta.">
+          </button>
+          <figcaption><strong>Nordic Slate</strong><span>Barra superior fina, paleta fria</span></figcaption>
+        </figure>
+
+        <figure class="shot">
+          <button type="button" data-full="assets/shots/tema-catppuccin-velvet.webp" aria-label="Ampliar: Catppuccin Velvet">
+            <img src="assets/shots/tema-catppuccin-velvet.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Catppuccin Velvet com paleta suave e barra arredondada.">
+          </button>
+          <figcaption><strong>Catppuccin Velvet</strong><span>Pastel suave, cantos arredondados</span></figcaption>
+        </figure>
+
+        <figure class="shot">
+          <button type="button" data-full="assets/shots/tema-glassmorphism-frost.webp" aria-label="Ampliar: Glassmorphism Frost">
+            <img src="assets/shots/tema-glassmorphism-frost.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Glassmorphism Frost com vidro fosco translúcido.">
+          </button>
+          <figcaption><strong>Glassmorphism Frost</strong><span>Vidro fosco translúcido</span></figcaption>
+        </figure>
+
+        <figure class="shot">
+          <button type="button" data-full="assets/shots/tema-rog-cyber-hud.webp" aria-label="Ampliar: ROG Cyber-HUD">
+            <img src="assets/shots/tema-rog-cyber-hud.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema ROG Cyber-HUD com telemetria em estilo cyber-militar.">
+          </button>
+          <figcaption><strong>ROG Cyber-HUD</strong><span>Telemetria, cantos retos</span></figcaption>
+        </figure>
+
+        <figure class="shot">
+          <button type="button" data-full="assets/shots/tema-archipelago-float.webp" aria-label="Ampliar: Archipelago Float">
+            <img src="assets/shots/tema-archipelago-float.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Archipelago Float com três ilhas flutuantes de barra.">
+          </button>
+          <figcaption><strong>Archipelago Float</strong><span>Três ilhas flutuantes</span></figcaption>
+        </figure>
+
+        <figure class="shot">
+          <button type="button" data-full="assets/shots/tema-macos-dock.webp" aria-label="Ampliar: macOS Dock">
+            <img src="assets/shots/tema-macos-dock.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema macOS Dock com dock inferior flutuante.">
+          </button>
+          <figcaption><strong>macOS Dock</strong><span>Dock inferior flutuante</span></figcaption>
+        </figure>
+
+        <figure class="shot">
+          <button type="button" data-full="assets/shots/soberano-overview.webp" aria-label="Ampliar: overview de workspaces">
+            <img src="assets/shots/soberano-overview.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Overview nativo de workspaces mostrando miniaturas das janelas abertas.">
+          </button>
+          <figcaption><strong>Overview</strong><span><kbd>Super</kbd> + <kbd>A</kbd> — captura nativa das janelas</span></figcaption>
+        </figure>
+
+        <figure class="shot">
+          <button type="button" data-full="assets/shots/ferramenta-wallpapers.webp" aria-label="Ampliar: seletor de wallpapers">
+            <img src="assets/shots/ferramenta-wallpapers.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Seletor de wallpapers com grade de miniaturas.">
+          </button>
+          <figcaption><strong>Wallpapers</strong><span><kbd>Super</kbd> + <kbd>W</kbd> — 193 itens</span></figcaption>
+        </figure>
+
+        <figure class="shot">
+          <button type="button" data-full="assets/shots/ferramenta-temas.webp" aria-label="Ampliar: seletor de temas">
+            <img src="assets/shots/ferramenta-temas.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Seletor de temas com lista de bundles disponíveis.">
+          </button>
+          <figcaption><strong>Temas</strong><span><kbd>Super</kbd> + <kbd>Ctrl</kbd> + <kbd>B</kbd> — troca tudo</span></figcaption>
+        </figure>
+
+        <figure class="shot">
+          <button type="button" data-full="assets/shots/ferramenta-atalhos.webp" aria-label="Ampliar: cheat-sheet de atalhos">
+            <img src="assets/shots/ferramenta-atalhos.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Cheat-sheet de atalhos exibido na tela.">
+          </button>
+          <figcaption><strong>Atalhos</strong><span><kbd>Super</kbd> + <kbd>K</kbd> — na tela, sem PDF</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="recursos" class="section">
+    <div class="wrap">
+      <p class="eyebrow">Recursos</p>
+      <h2>O que está embaixo</h2>
+
+      <div class="cards">
+        <article>
+          <h3>Barra Wayle, em Rust</h3>
+          <p>
+            Não é Quickshell nem Electron. Um binário nativo com configuração em TOML,
+            dezoito layouts prontos e troca de geometria sem reiniciar a sessão.
+          </p>
+        </article>
+
+        <article>
+          <h3>15 temas completos</h3>
+          <p>
+            O Matugen gera a paleta a partir do wallpaper e ela desce para barra, terminal,
+            launcher, btop e notificações. Um comando troca o sistema inteiro.
+          </p>
+        </article>
+
+        <article>
+          <h3>Overview nativo</h3>
+          <p>
+            Captura de janelas via <code>ext-image-copy-capture</code>, sem plugin de
+            terceiros. Fechado, ele devolve os 79 MB que ocupava.
+          </p>
+        </article>
+
+        <article>
+          <h3>Ferramentas próprias</h3>
+          <p>
+            Seletor de wallpapers, gerenciador de monitores com taxa de atualização,
+            barra de cockpit e o cheat-sheet. Todas em Rust com GTK4.
+          </p>
+        </article>
+
+        <article>
+          <h3>Memória sob controle</h3>
+          <p>
+            O seletor carrega miniaturas sob demanda e fica em 78 MB privados, contra
+            175 MB da versão anterior. O overview encerra sozinho quando fica ocioso.
+          </p>
+        </article>
+
+        <article>
+          <h3>Atualização sem drama</h3>
+          <p>
+            Um timer do systemd puxa o repositório, roda as migrações e faz backup do que
+            vai substituir. Se o Hyprland quebrar uma opção, a migração acompanha.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="atalhos" class="section">
+    <div class="wrap">
+      <p class="eyebrow">Atalhos</p>
+      <h2>O essencial</h2>
+      <p class="section-lead">
+        <kbd>Super</kbd> + <kbd>K</kbd> abre a lista completa na tela, gerada a partir da
+        configuração atual.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">Atalhos principais do Soberano</caption>
+          <tbody>
+            <tr><th scope="row"><kbd>Super</kbd> + <kbd>Return</kbd></th><td>Terminal</td></tr>
+            <tr><th scope="row"><kbd>Super</kbd> + <kbd>D</kbd></th><td>Lançador de aplicativos</td></tr>
+            <tr><th scope="row"><kbd>Super</kbd> + <kbd>A</kbd></th><td>Overview de workspaces</td></tr>
+            <tr><th scope="row"><kbd>Super</kbd> + <kbd>W</kbd></th><td>Seletor de wallpapers</td></tr>
+            <tr><th scope="row"><kbd>Super</kbd> + <kbd>Ctrl</kbd> + <kbd>B</kbd></th><td>Seletor de temas</td></tr>
+            <tr><th scope="row"><kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>B</kbd></th><td>Esquema de cores do Matugen</td></tr>
+            <tr><th scope="row"><kbd>Super</kbd> + <kbd>M</kbd></th><td>Monitores, resolução e taxa</td></tr>
+            <tr><th scope="row"><kbd>Super</kbd> + <kbd>Tab</kbd></th><td>Próximo workspace ocupado</td></tr>
+            <tr><th scope="row"><kbd>Super</kbd> + <kbd>S</kbd></th><td>Workspace especial</td></tr>
+            <tr><th scope="row"><kbd>Super</kbd> + <kbd>V</kbd></th><td>Histórico de clipboard</td></tr>
+            <tr><th scope="row"><kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>S</kbd></th><td>Shaders de tela</td></tr>
+            <tr><th scope="row"><kbd>Super</kbd> + <kbd>L</kbd></th><td>Bloquear sessão</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <p class="foot-brand">Soberano</p>
+    <p class="foot-note">
+      Sem telemetria. Sem conta. Sem custo.
+    </p>
+    <p class="foot-links">
+      <a href="https://github.com/ViniciusPHDU20/dotfiles" rel="noopener">Repositório</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/ViniciusPHDU20/dotfiles/issues" rel="noopener">Problemas</a>
+      <span aria-hidden="true">·</span>
+      <a href="#instalar">Instalar</a>
+    </p>
+  </div>
+</footer>
+
+<dialog id="lightbox" aria-label="Imagem ampliada">
+  <button class="close" type="button" aria-label="Fechar">×</button>
+  <img alt="">
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+
+  // Copiar comandos
+  document.querySelectorAll('.cmd').forEach(function (box) {
+    var btn = box.querySelector('.copy');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var text = box.getAttribute('data-copy') || '';
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = 'Copiado';
+        btn.classList.add('ok');
+        setTimeout(function () { btn.textContent = old; btn.classList.remove('ok'); }, 1600);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, function () {});
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  // Lightbox
+  var dlg = document.getElementById('lightbox');
+  var big = dlg ? dlg.querySelector('img') : null;
+  if (dlg && big && typeof dlg.showModal === 'function') {
+    document.querySelectorAll('.shot button[data-full]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        big.src = b.getAttribute('data-full');
+        big.alt = b.querySelector('img').alt;
+        dlg.showModal();
+      });
+    });
+    dlg.addEventListener('click', function (e) {
+      if (e.target === dlg) dlg.close();
+    });
+    dlg.querySelector('.close').addEventListener('click', function () { dlg.close(); });
+  }
+
+  // Revelar ao rolar
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduced && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    document.querySelectorAll('.shot, .cards article, .steps li').forEach(function (el) {
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+  }
+})();
+</script>
+</body>
+</html>

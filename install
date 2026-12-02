@@ -1,0 +1,97 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# Soberano — Bootstrap de instalação
+#
+#   bash <(curl -fsSL https://ia-soberano-games.com.br/install)
+#   bash <(curl -fsSL https://ia-soberano-games.com.br/install) --dry-run
+#
+# Este arquivo NÃO contém lógica de instalação. Ele confere o terreno, baixa a
+# versão marcada e entrega tudo para o install.sh do repositório.
+# ==============================================================================
+set -euo pipefail
+
+TAG="${SOBERANO_TAG:-v1.0.0}"
+REPO="ViniciusPHDU20/dotfiles"
+DEST="${SOBERANO_DIR:-$HOME/dotfiles}"
+MIN_FREE_GB=8
+
+C_RESET=$'\033[0m'; C_B=$'\033[1m'; C_G=$'\033[1;32m'
+C_Y=$'\033[1;33m'; C_R=$'\033[1;31m'; C_C=$'\033[1;36m'
+
+info() { printf '%s::%s %s%s\n' "$C_C" "$C_RESET" "$C_B" "$*"; }
+ok()   { printf '%s✓%s %s\n' "$C_G" "$C_RESET" "$*"; }
+warn() { printf '%s⚠%s %s\n' "$C_Y" "$C_RESET" "$*"; }
+die()  { printf '%s✗%s %s\n' "$C_R" "$C_RESET" "$*" >&2; exit 1; }
+
+for arg in "$@"; do
+    case "$arg" in
+        -h|--help)
+            cat <<EOF
+Soberano — instalador
+
+  bash <(curl -fsSL https://ia-soberano-games.com.br/install) [opções]
+
+Opções repassadas ao instalador:
+  --dry-run        Mostra o relatório e sai sem alterar nada
+  --auto, -y       Instala sem interface, com os padrões detectados
+  --no-live        Não instala o Wallpaper Engine
+  --live           Instala o Wallpaper Engine
+
+Variáveis de ambiente:
+  SOBERANO_TAG     Versão a instalar (padrão: $TAG)
+  SOBERANO_DIR     Destino do repositório (padrão: ~/dotfiles)
+EOF
+            exit 0
+            ;;
+    esac
+done
+
+if [ "$EUID" -eq 0 ]; then
+    die "Não rode como root. Use seu usuário normal — o script pede sudo quando precisa."
+fi
+
+if ! command -v pacman >/dev/null 2>&1; then
+    die "Soberano exige Arch Linux ou derivado (pacman não encontrado)."
+fi
+
+for bin in curl git; do
+    if ! command -v "$bin" >/dev/null 2>&1; then
+        die "Falta '$bin'. Rode: sudo pacman -S --needed curl git"
+    fi
+done
+
+if ! command -v sudo >/dev/null 2>&1; then
+    die "sudo não encontrado. Adicione seu usuário ao grupo wheel."
+fi
+
+if ! curl -fsI --max-time 10 https://github.com >/dev/null 2>&1; then
+    die "Sem rede (github.com inacessível)."
+fi
+
+FREE_GB=$(df -BG --output=avail "$HOME" 2>/dev/null | tail -1 | tr -dc '0-9')
+if [ "${FREE_GB:-0}" -lt "$MIN_FREE_GB" ]; then
+    warn "Apenas ${FREE_GB:-0} GB livres em $HOME. A compilação das ferramentas Rust pode precisar de ~5 GB."
+fi
+
+info "Verificando sudo..."
+sudo -v || die "sudo recusado."
+
+if [ -d "$DEST/.git" ]; then
+    info "Repositório existente em $DEST — movendo para $TAG..."
+    git -C "$DEST" fetch --depth 1 origin "refs/tags/$TAG:refs/tags/$TAG" 2>/dev/null || true
+    if ! git -C "$DEST" checkout -q "$TAG" 2>/dev/null; then
+        warn "Tag $TAG indisponível localmente; tentando atualizar a branch atual."
+        git -C "$DEST" pull --ff-only || die "Não foi possível atualizar $DEST."
+    fi
+    ok "Atualizado para $TAG."
+else
+    info "Baixando $TAG em $DEST..."
+    git clone --depth 1 --branch "$TAG" "https://github.com/$REPO.git" "$DEST" \
+        || die "Falha ao baixar a tag $TAG de $REPO."
+    ok "Baixado."
+fi
+
+[ -x "$DEST/install.sh" ] || die "install.sh não encontrado em $DEST."
+
+info "Entregando para o instalador..."
+exec bash "$DEST/install.sh" "$@"
