@@ -44,6 +44,7 @@ Opções repassadas ao instalador:
 
 Variáveis de ambiente:
   SOBERANO_TAG     Versão a instalar (padrão: $TAG)
+                   Trocar a tag desativa a checagem de commit publicado.
   SOBERANO_DIR     Destino do repositório (padrão: ~/dotfiles)
 EOF
             exit 0
