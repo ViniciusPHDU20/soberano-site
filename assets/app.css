@@ -116,10 +116,14 @@ a:hover { color: var(--accent); }
   letter-spacing: -.015em;
   font-size: 1.04rem;
 }
-.brand svg {
-  color: var(--accent);
-  filter: drop-shadow(0 0 8px rgba(var(--accent-rgb), .4));
-  transition: color .3s ease, filter .3s ease;
+.brand .beastie-nav {
+  width: 28px;
+  height: auto;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .55));
+  transition: transform .2s ease;
+}
+.brand:hover .beastie-nav {
+  transform: scale(1.08) rotate(-4deg);
 }
 
 .top nav {
@@ -188,20 +192,6 @@ a:hover { color: var(--accent); }
   mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 20%, transparent 80%);
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 20%, transparent 80%);
   pointer-events: none;
-}
-
-.hero-daemon-bg {
-  position: absolute;
-  right: clamp(-3rem, -1vw, 2rem);
-  top: 50%;
-  transform: translateY(-50%) rotate(-8deg);
-  width: clamp(280px, 38vw, 520px);
-  height: auto;
-  color: var(--accent);
-  opacity: .045;
-  pointer-events: none;
-  z-index: 0;
-  transition: color .4s ease;
 }
 
 .hero-grid {
@@ -930,13 +920,14 @@ code {
   margin: 0;
   display: inline-flex;
   align-items: center;
-  gap: .45rem;
+  gap: .55rem;
   font-weight: 700;
   letter-spacing: -.015em;
 }
-.foot-brand .daemon-mark {
-  color: var(--accent);
-  transition: color .3s ease;
+.foot-brand .beastie-foot {
+  width: 34px;
+  height: auto;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .6));
 }
 
 .foot-note {
