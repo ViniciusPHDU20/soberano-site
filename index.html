@@ -544,6 +544,37 @@
             Git, e o comando <code>soberano-update</code> cria backup local antes de aplicar migrações.
           </p>
         </details>
+        <details class="faq-item">
+          <summary>Funciona tanto em Arch limpo (TTY) quanto em quem já tem Hyprland?</summary>
+          <p>
+            Sim. Em uma instalação limpa sem interface gráfica, o instalador configura os drivers de
+            vídeo (NVIDIA <code>nvidia-open-dkms</code> + headers do kernel, AMD <code>mesa</code>/<code>vulkan-radeon</code>,
+            Intel ou VM), Hyprland, Wayle, PipeWire e serviços do usuário. Se você já tiver Hyprland ou
+            outros dotfiles, ele detecta automaticamente e cria backups com timestamp (<code>*.bak</code>)
+            antes de aplicar o Soberano.
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>Qual a diferença entre os perfis --minimal e --full?</summary>
+          <p>
+            O perfil <code>--minimal</code> instala apenas o núcleo funcional do desktop (Hyprland,
+            <code>hyprlock</code>, barra Wayle, terminal Kitty, Fish, Fuzzel, áudio, print e clipboard),
+            sem nenhum app de usuário para você escolher os seus. O perfil <code>--full</code> entrega o
+            desktop pronto com explorador (<code>nemo</code>), navegador (<code>firefox</code>), editor,
+            calculadora, <code>btop</code>, <code>fastfetch</code> e extras multimídia. Nos dois perfis,
+            a flag <code>--source</code> compila os pacotes-chave e as 10 ferramentas Rust para a sua CPU.
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>Quem já usa uma versão antiga recebe todas as novidades?</summary>
+          <p>
+            Sim. O <code>soberano-update</code> (ou o timer automático) atualiza configs, scripts,
+            symlinks, migrações e recompila automaticamente as ferramentas Rust alteradas. Para puxar
+            também novos pacotes de sistema adicionados em versões mais recentes (como <code>hyprlock</code>
+            ou <code>expac</code>), basta rodar novamente o comando de instalação — ele reconhece o
+            Soberano já instalado e adiciona apenas o que faltar com <code>--needed</code>.
+          </p>
+        </details>
       </div>
     </div>
   </section>
