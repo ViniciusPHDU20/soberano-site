@@ -10,10 +10,10 @@
 # ==============================================================================
 set -euo pipefail
 
-TAG_PADRAO="v1.2.3"
+TAG_PADRAO="v1.2.4"
 # Commit publicado de TAG_PADRAO. Se a tag for movida no servidor, o bootstrap
 # recusa rodar: o que executa tem que ser exatamente o que foi auditado.
-COMMIT_PIN="c7fbf823738a803fc18f65235a0867acae0b8413"
+COMMIT_PIN="d6b100ab617a89a528585838cb8a7c30efe6de76"
 TAG="${SOBERANO_TAG:-$TAG_PADRAO}"
 REPO="ViniciusPHDU20/soberano-dotfiles"
 BRANCH="main"
@@ -45,6 +45,7 @@ Opções repassadas ao instalador:
   --binary         Usa pacotes binários padrão do repositório (mais rápido)
   --no-live        Não instala o Wallpaper Engine
   --live           Instala o Wallpaper Engine
+  --clean-cachyos  Remove apps GUI redundantes do CachyOS (mantém base/kernel)
 
 Variáveis de ambiente:
   SOBERANO_TAG     Versão a instalar (padrão: $TAG)
