@@ -123,7 +123,7 @@
       <div class="hero-copy">
         <p class="pill-badge">
           <span class="dot" aria-hidden="true"></span>
-          v1.1.3 · Arch Linux &amp; CachyOS
+          v1.2.0 · Arch, CachyOS &amp; Manjaro
         </p>
         <h1>Soberano</h1>
         <p class="lead">Um desktop Hyprland completo, instalado com um comando.</p>
@@ -215,7 +215,7 @@
       <dl>
         <div><dt>Temas completos</dt><dd>15<span>bundles</span></dd></div>
         <div><dt>Wallpapers WebP</dt><dd>193<span>itens</span></dd></div>
-        <div><dt>Ferramentas Rust</dt><dd>9<span>nativas</span></dd></div>
+        <div><dt>Ferramentas Rust</dt><dd>10<span>nativas</span></dd></div>
         <div><dt>Instalação</dt><dd>1<span>comando</span></dd></div>
       </dl>
     </div>
@@ -262,9 +262,9 @@
             Nada é baixado nem alterado.
           </p>
           <p class="note verify">
-            <strong>Versão fixada</strong> (<code>v1.1.3</code>) no commit
-            <a href="https://github.com/ViniciusPHDU20/soberano-dotfiles/commit/9cfbc641a601fdf2c7b5faa521cd0fdad5756b24" rel="noopener">9cfbc64</a>
-            · sha256 do instalador <code>64588b2f4d37eaac551fb6339c8bb93415a57c3563f2c8ba26bc32d2d43429f5</code>.
+            <strong>Versão fixada</strong> (<code>v1.2.0</code>) no commit
+            <a href="https://github.com/ViniciusPHDU20/soberano-dotfiles/commit/b9c41918483884b6ca54664f64d33dd49f73404e" rel="noopener">b9c4191</a>
+            · sha256 do instalador <code>9ad81a18fbf6aacb14514e9eafb50dc51aaca10e7cd4b5e46a554506827f8c44</code>.
             Se a tag no GitHub não apontar para esse commit, o bootstrap recusa rodar.
           </p>
         </li>
@@ -286,10 +286,11 @@
       <div class="callout">
         <h3>O que acontece no meio</h3>
         <p>
-          O instalador abre uma interface no terminal: mostra o hardware detectado, deixa
-          escolher o perfil de GPU, os componentes opcionais e o layout inicial da barra.
-          Antes de substituir qualquer configuração existente, ele move a antiga para
-          <code>*.bak.&lt;timestamp&gt;</code>.
+          O instalador abre uma interface no terminal: detecta a CPU e a GPU, deixa
+          escolher entre perfil <strong>Full</strong> ou <strong>Minimal</strong> e entre
+          pacotes binários ou <strong>compilação nativa</strong> para a arquitetura da máquina,
+          além do layout inicial da barra. Antes de substituir qualquer configuração existente,
+          ele move a antiga para <code>*.bak.&lt;timestamp&gt;</code>.
         </p>
       </div>
     </div>
@@ -446,12 +447,12 @@
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.5-2.5 1.8-2.8z"/></svg>
           </span>
-          <h3>Ferramentas próprias em Rust</h3>
+          <h3>10 ferramentas próprias em Rust</h3>
           <p>
             <code>display-picker-rs</code>, <code>wallpaper-picker-rs</code>, <code>soberano-overview-rs</code>,
             <code>soberano-cockpit-bar-rs</code>, <code>soberano-dashboard-rs</code>, <code>soberano-keybinds-rs</code>,
-            <code>soberano-hardware-menu-rs</code>, <code>soberano-wallpaper-watcher-rs</code> e
-            <code>soberano-soundd-rs</code> — zero Qt/WebEngine ou Python residente.
+            <code>soberano-hardware-menu-rs</code>, <code>soberano-wallpaper-watcher-rs</code>,
+            <code>soberano-soundd-rs</code> e <code>soberano-sysup-rs</code> — zero Qt/WebEngine ou Python residente.
           </p>
         </article>
 
@@ -520,11 +521,11 @@
           </p>
         </details>
         <details class="faq-item">
-          <summary>Funciona em Arch Linux puro e no CachyOS?</summary>
+          <summary>Funciona em Arch Linux puro, CachyOS e Manjaro?</summary>
           <p>
-            Sim. O instalador detecta Arch Linux e derivados (como CachyOS e EndeavourOS),
-            calibra as flags de microarquitetura da CPU, configura GPU NVIDIA, AMD ou Intel
-            e pode ser simulado antes com <code>--dry-run</code>.
+            Sim. O instalador detecta Arch Linux e derivados (como CachyOS, Manjaro e EndeavourOS),
+            oferece perfil Full ou Minimal com compilação nativa opcional por CPU (x86_64/ARM64),
+            configura GPU NVIDIA, AMD ou Intel e pode ser simulado antes com <code>--dry-run</code>.
           </p>
         </details>
         <details class="faq-item">
