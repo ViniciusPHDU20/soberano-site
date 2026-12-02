@@ -11,7 +11,8 @@
 set -euo pipefail
 
 TAG="${SOBERANO_TAG:-v1.0.0}"
-REPO="ViniciusPHDU20/dotfiles"
+REPO="ViniciusPHDU20/soberano-dotfiles"
+BRANCH="main"
 DEST="${SOBERANO_DIR:-$HOME/dotfiles}"
 MIN_FREE_GB=8
 
@@ -76,19 +77,44 @@ fi
 info "Verificando sudo..."
 sudo -v || die "sudo recusado."
 
+if [ ! -d "$DEST/.git" ]; then
+    info "Conferindo a versão $TAG..."
+    if ! git ls-remote --tags --exit-code "https://github.com/$REPO.git" "refs/tags/$TAG" >/dev/null 2>&1; then
+        AVAIL=$(git ls-remote --tags --refs "https://github.com/$REPO.git" 2>/dev/null \
+            | sed 's|.*refs/tags/||' | sort -V | tail -5 | tr '\n' ' ')
+        die "A tag $TAG não existe em $REPO. Últimas publicadas: ${AVAIL:-nenhuma}."
+    fi
+fi
+
 if [ -d "$DEST/.git" ]; then
     info "Repositório existente em $DEST — movendo para $TAG..."
-    git -C "$DEST" fetch --depth 1 origin "refs/tags/$TAG:refs/tags/$TAG" 2>/dev/null || true
-    if ! git -C "$DEST" checkout -q "$TAG" 2>/dev/null; then
-        warn "Tag $TAG indisponível localmente; tentando atualizar a branch atual."
+    git -C "$DEST" fetch --tags --force origin 2>/dev/null || true
+    git -C "$DEST" fetch origin "$BRANCH" 2>/dev/null || true
+    if git -C "$DEST" rev-parse -q --verify "refs/tags/$TAG" >/dev/null 2>&1; then
+        if ! git -C "$DEST" checkout -q -B "$BRANCH" "$TAG" 2>/dev/null; then
+            warn "Árvore com edições locais; guardando em git stash antes de trocar de versão."
+            git -C "$DEST" stash push --include-untracked -m "bootstrap $(date +%Y%m%d-%H%M%S)" >/dev/null 2>&1 || true
+            git -C "$DEST" checkout -q -B "$BRANCH" "$TAG" || die "Não foi possível posicionar $DEST em $TAG."
+        fi
+        git -C "$DEST" branch -q --set-upstream-to="origin/$BRANCH" "$BRANCH" 2>/dev/null || true
+        ok "Em $TAG (branch $BRANCH)."
+    else
+        warn "Tag $TAG não encontrada no remoto; usando o topo de $BRANCH."
+        git -C "$DEST" checkout -q "$BRANCH" 2>/dev/null || true
         git -C "$DEST" pull --ff-only || die "Não foi possível atualizar $DEST."
+        ok "Atualizado para o topo de $BRANCH."
     fi
-    ok "Atualizado para $TAG."
 else
     info "Baixando $TAG em $DEST..."
-    git clone --depth 1 --branch "$TAG" "https://github.com/$REPO.git" "$DEST" \
-        || die "Falha ao baixar a tag $TAG de $REPO."
-    ok "Baixado."
+    # --filter=blob:none baixa o histórico inteiro (commits + árvores, ~330 KB)
+    # e só busca o conteúdo dos arquivos no checkout. Diferente de --depth 1,
+    # preserva a ancestralidade — sem isso o soberano-update compara duas
+    # raízes soltas e o pull --rebase se perde.
+    git clone --filter=blob:none --branch "$BRANCH" "https://github.com/$REPO.git" "$DEST" \
+        || die "Falha ao clonar $REPO. Confira a rede e se o repositório é público."
+    git -C "$DEST" checkout -q -B "$BRANCH" "$TAG" || die "Não foi possível aplicar a tag $TAG."
+    git -C "$DEST" branch -q --set-upstream-to="origin/$BRANCH" "$BRANCH" 2>/dev/null || true
+    ok "Baixado em $TAG."
 fi
 
 [ -x "$DEST/install.sh" ] || die "install.sh não encontrado em $DEST."
