@@ -190,6 +190,20 @@ a:hover { color: var(--accent); }
   pointer-events: none;
 }
 
+.hero-daemon-bg {
+  position: absolute;
+  right: clamp(-3rem, -1vw, 2rem);
+  top: 50%;
+  transform: translateY(-50%) rotate(-8deg);
+  width: clamp(280px, 38vw, 520px);
+  height: auto;
+  color: var(--accent);
+  opacity: .045;
+  pointer-events: none;
+  z-index: 0;
+  transition: color .4s ease;
+}
+
 .hero-grid {
   position: relative;
   z-index: 1;
@@ -914,8 +928,15 @@ code {
 
 .foot-brand {
   margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
   font-weight: 700;
   letter-spacing: -.015em;
+}
+.foot-brand .daemon-mark {
+  color: var(--accent);
+  transition: color .3s ease;
 }
 
 .foot-note {
