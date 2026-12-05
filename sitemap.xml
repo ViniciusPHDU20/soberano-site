@@ -3,12 +3,16 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ia-soberano-games.com.br/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp</image:loc>
       <image:title>Desktop Soberano Hyprland com barra Wayle e Matugen</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/tema-blueprint-cyanotype.webp</image:loc>
+      <image:title>Tema Blueprint Cyanotype com régua CAD e carimbo técnico</image:title>
     </image:image>
     <image:image>
       <image:loc>https://ia-soberano-games.com.br/assets/shots/soberano-overview.webp</image:loc>
@@ -25,7 +29,7 @@
   </url>
   <url>
     <loc>https://ia-soberano-games.com.br/engenharia.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

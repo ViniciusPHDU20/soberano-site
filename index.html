@@ -6,7 +6,7 @@
 <title>Soberano — Dotfiles Hyprland em Rust para Arch Linux e CachyOS</title>
 <link rel="canonical" href="https://ia-soberano-games.com.br/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="description" content="Dotfiles Hyprland completos para Arch Linux e CachyOS: barra Wayle em Rust, 15 temas com Material You (Matugen), overview nativo de workspaces e ferramentas próprias. Instalação em um comando, sem telemetria e sem custo.">
+<meta name="description" content="Dotfiles Hyprland completos para Arch Linux e CachyOS: barra Wayle em Rust, 16 temas completos com Material You (Matugen), cursores duais e 13 ferramentas próprias. Instalação em um comando, sem telemetria e sem custo.">
 <meta name="theme-color" content="#090a0d">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://ia-soberano-games.com.br/">
 <meta property="og:title" content="Soberano — Dotfiles Hyprland em Rust para Arch Linux e CachyOS">
-<meta property="og:description" content="Barra Wayle em Rust, 15 temas com Material You, overview nativo de workspaces e ferramentas em Rust/GTK4. Instalação em um comando.">
+<meta property="og:description" content="Barra Wayle em Rust, 16 temas com Material You, cursores duais por tema, overview nativo de workspaces e 13 ferramentas em Rust/GTK4. Instalação em um comando.">
 <meta property="og:image" content="https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="900">
@@ -38,14 +38,14 @@
       "name": "Soberano Dotfiles",
       "applicationCategory": "DesktopEnvironment",
       "operatingSystem": "Arch Linux, CachyOS, Linux (Wayland / Hyprland)",
-      "softwareVersion": "1.2.4",
+      "softwareVersion": "1.3.0",
       "license": "https://opensource.org/licenses/MIT",
       "url": "https://ia-soberano-games.com.br/",
       "downloadUrl": "https://ia-soberano-games.com.br/install",
       "codeRepository": "https://github.com/ViniciusPHDU20/soberano-dotfiles",
       "image": "https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp",
       "screenshot": "https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp",
-      "description": "Ambiente desktop Hyprland em Lua nativo com barra Wayle em Rust, 15 temas completos com Material You (Matugen), overview ao vivo e ferramentas próprias em Rust + GTK4.",
+      "description": "Ambiente desktop Hyprland em Lua nativo com barra Wayle em Rust, 16 temas completos com Material You (Matugen), cursores duais por tema, overview ao vivo e 13 ferramentas próprias em Rust + GTK4.",
       "inLanguage": "pt-BR",
       "offers": {
         "@type": "Offer",
@@ -61,7 +61,7 @@
           "name": "O que é o Soberano Dotfiles?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "É uma arquitetura completa de desktop para Hyprland escrita sobre Wayland, usando barra Wayle em Rust, 15 temas com Material You (Matugen) e utilitários nativos em Rust e GTK4, sem camadas pesadas de Electron ou JavaScript."
+            "text": "É uma arquitetura completa de desktop para Hyprland escrita sobre Wayland, usando barra Wayle em Rust, 16 temas com Material You (Matugen), cursores duais dedicados e 13 utilitários nativos em Rust e GTK4, sem camadas pesadas de Electron ou JavaScript."
           }
         },
         {
@@ -125,13 +125,13 @@
       <div class="hero-copy">
         <p class="pill-badge">
           <span class="dot" aria-hidden="true"></span>
-          v1.2.4 · Arch, CachyOS &amp; Manjaro
+          v1.3.0 · Arch, CachyOS &amp; Manjaro
         </p>
         <h1>Soberano</h1>
         <p class="lead">Um desktop Hyprland completo, instalado com um comando.</p>
         <p class="body">
-          Barra Wayle (wayle-rs) em Rust, 15 temas que trocam o sistema inteiro de uma vez,
-          overview de workspaces nativo e seletor de monitores. Sem telemetria, sem conta,
+          Barra Wayle (wayle-rs) em Rust, 16 temas que trocam barra, dashboard, cursores e sons de uma vez,
+          overview de workspaces nativo e 13 ferramentas em Rust. Sem telemetria, sem conta,
           sem custo.
         </p>
 
@@ -159,55 +159,136 @@
                  fetchpriority="high" decoding="async">
           </button>
           <figcaption>
-            <span class="cap-left" id="hero-cap">CachyOS · Hyprland 0.57 · Wayle</span>
+            <span class="cap-left" id="hero-cap">CachyOS · Hyprland 0.57.2 · Wayle 0.7.1</span>
             <span class="cap-hint">clique p/ ampliar</span>
           </figcaption>
         </figure>
 
-        <div class="theme-bar" role="group" aria-label="Pré-visualizar temas ao vivo">
-          <button class="theme-pill active" type="button" style="--sw:#e0a458"
+        <div class="theme-bar" role="group" aria-label="Experimentar todos os 16 temas ao vivo no site">
+          <button class="theme-pill active" type="button" style="--sw:#e0a458" aria-pressed="true"
+                  data-theme="default"
                   data-img="assets/shots/soberano-desktop.webp"
-                  data-cap="CachyOS · Hyprland 0.57 · Wayle"
-                  data-accent="#e0a458" data-rgb="224, 164, 88">
+                  data-cap="CachyOS · Hyprland 0.57.2 · Wayle 0.7.1"
+                  data-meta="<strong>Desktop padrão</strong> · clique nos 16 temas para mudar cores, bordas e estilo direto no site">
             <span class="swatch" aria-hidden="true"></span>Desktop
           </button>
-          <button class="theme-pill" type="button" style="--sw:#88c0d0"
+          <button class="theme-pill" type="button" style="--sw:#88c0d0" aria-pressed="false"
+                  data-theme="nordic"
                   data-img="assets/shots/tema-nordic-slate.webp"
-                  data-cap="Nordic Slate · Chips Sóbrios · Neblina"
-                  data-accent="#88c0d0" data-rgb="136, 192, 208">
+                  data-cap="01 · Nordic Slate · Chips Sóbrios"
+                  data-meta="<strong>#01 Nordic Slate</strong> · Wayle #2 · Matugen Neutral · Cursor Soberano-Nordic · Som nordic-slate">
             <span class="swatch" aria-hidden="true"></span>Nordic
           </button>
-          <button class="theme-pill" type="button" style="--sw:#cba6f7"
+          <button class="theme-pill" type="button" style="--sw:#00f0ff" aria-pressed="false"
+                  data-theme="cyberpunk"
                   data-img="assets/shots/tema-cyberpunk-glow.webp"
-                  data-cap="Cyberpunk Glow · Lâmina 0px · Dashboard HUD"
-                  data-accent="#cba6f7" data-rgb="203, 166, 247">
+                  data-cap="02 · Cyberpunk Glow · Lâmina 0px · HUD Cyber"
+                  data-meta="<strong>#02 Cyberpunk Glow</strong> · Wayle #3 · Shader cyberpunk · Bordas 0px · Cursor Soberano-Cyberpunk">
             <span class="swatch" aria-hidden="true"></span>Cyberpunk
           </button>
-          <button class="theme-pill" type="button" style="--sw:#a3be8c"
+          <button class="theme-pill" type="button" style="--sw:#cba6f7" aria-pressed="false"
+                  data-theme="velvet"
+                  data-img="assets/shots/tema-catppuccin-velvet.webp"
+                  data-cap="03 · Catppuccin Velvet · Pílula Aveludada"
+                  data-meta="<strong>#03 Catppuccin Velvet</strong> · Wayle #1 · Tonal-Spot · Shader soft-bloom · Cursor Soberano-Velvet">
+            <span class="swatch" aria-hidden="true"></span>Velvet
+          </button>
+          <button class="theme-pill" type="button" style="--sw:#c94a38" aria-pressed="false"
+                  data-theme="zen"
                   data-img="assets/shots/tema-japanese-minimalist.webp"
-                  data-cap="Japanese Minimalist · Barra Vertical · Zen"
-                  data-accent="#a3be8c" data-rgb="163, 190, 140">
+                  data-cap="04 · Japanese Minimalist · Shoji Vertical + Hanko HUD"
+                  data-meta="<strong>#04 Japanese Minimalist</strong> · Wayle #11 · Shader washi-zen · Cursor Soberano-Zen">
             <span class="swatch" aria-hidden="true"></span>Zen
           </button>
-          <button class="theme-pill" type="button" style="--sw:#7dcfff"
+          <button class="theme-pill" type="button" style="--sw:#a7c080" aria-pressed="false"
+                  data-theme="everforest"
+                  data-img="assets/shots/tema-everforest-mist.webp"
+                  data-cap="05 · Everforest Mist · Ilhas Orgânicas"
+                  data-meta="<strong>#05 Everforest Mist</strong> · Wayle #7 · Content · Cursor Soberano-Everforest · Som everforest-mist">
+            <span class="swatch" aria-hidden="true"></span>Everforest
+          </button>
+          <button class="theme-pill" type="button" style="--sw:#ff3b5c" aria-pressed="false"
+                  data-theme="eclipse"
+                  data-img="assets/shots/tema-crimson-eclipse.webp"
+                  data-cap="06 · Crimson Eclipse · Corona HUD 0px"
+                  data-meta="<strong>#06 Crimson Eclipse</strong> · Wayle #17 · Shader eclipse-corona · Bordas 0px · Cursor Soberano-Eclipse">
+            <span class="swatch" aria-hidden="true"></span>Eclipse
+          </button>
+          <button class="theme-pill" type="button" style="--sw:#22e6b8" aria-pressed="false"
+                  data-theme="aurora"
+                  data-img="assets/shots/tema-aurora-soundstage.webp"
+                  data-cap="07 · Aurora Soundstage · CAVA &amp; Espectro"
+                  data-meta="<strong>#07 Aurora Soundstage</strong> · Wayle #8 · Matugen Rainbow · Shader vibrance · Cursor Soberano-Aurora">
+            <span class="swatch" aria-hidden="true"></span>Aurora
+          </button>
+          <button class="theme-pill" type="button" style="--sw:#ff8ec4" aria-pressed="false"
+                  data-theme="sakura"
+                  data-img="assets/shots/tema-tokyo-sakura.webp"
+                  data-cap="08 · Tokyo Sakura · Top-Notch Flush"
+                  data-meta="<strong>#08 Tokyo Sakura</strong> · Wayle #13 · Shader soft-bloom · Cursor Soberano-Sakura · Som tokyo-sakura">
+            <span class="swatch" aria-hidden="true"></span>Sakura
+          </button>
+          <button class="theme-pill" type="button" style="--sw:#7dcfff" aria-pressed="false"
+                  data-theme="frost"
                   data-img="assets/shots/tema-glassmorphism-frost.webp"
-                  data-cap="Glassmorphism Frost · Vidro Fosco 38% · Cristal"
-                  data-accent="#7dcfff" data-rgb="125, 207, 255">
+                  data-cap="09 · Glassmorphism Frost · Cristal Glacial"
+                  data-meta="<strong>#09 Glassmorphism Frost</strong> · Wayle #9 · Shader frost-lens · Blur glacial · Cursor Soberano-Frost">
             <span class="swatch" aria-hidden="true"></span>Frost
           </button>
-          <button class="theme-pill" type="button" style="--sw:#f7768e"
+          <button class="theme-pill" type="button" style="--sw:#ff1744" aria-pressed="false"
+                  data-theme="rog"
                   data-img="assets/shots/tema-rog-cyber-hud.webp"
-                  data-cap="ROG Cyber-HUD · Cockpit Dual-Surface"
-                  data-accent="#f7768e" data-rgb="247, 118, 142">
+                  data-cap="10 · ROG Cyber-HUD · Cockpit Dual-Surface"
+                  data-meta="<strong>#10 ROG Cyber-HUD</strong> · Wayle #18 · cockpit-bar-rs · Bordas 0px · Cursor Soberano-ROG">
             <span class="swatch" aria-hidden="true"></span>ROG HUD
           </button>
-          <button class="theme-pill" type="button" style="--sw:#f5a97f"
+          <button class="theme-pill" type="button" style="--sw:#e11d48" aria-pressed="false"
+                  data-theme="swiss"
+                  data-img="assets/shots/tema-swiss-editorial.webp"
+                  data-cap="11 · Swiss Editorial · Grade Tipográfica"
+                  data-meta="<strong>#11 Swiss Editorial</strong> · Wayle #14 · Shader swiss-grid · Cursor Soberano-Swiss">
+            <span class="swatch" aria-hidden="true"></span>Swiss
+          </button>
+          <button class="theme-pill" type="button" style="--sw:#39ff14" aria-pressed="false"
+                  data-theme="retro"
+                  data-img="assets/shots/tema-retro-terminal.webp"
+                  data-cap="12 · Retro Terminal · Mainframe CRT"
+                  data-meta="<strong>#12 Retro Terminal</strong> · Wayle #15 · Shader crt-retro · Scanlines · Cursor Soberano-Retro">
+            <span class="swatch" aria-hidden="true"></span>Retro
+          </button>
+          <button class="theme-pill" type="button" style="--sw:#2dd4bf" aria-pressed="false"
+                  data-theme="archipelago"
+                  data-img="assets/shots/tema-archipelago-float.webp"
+                  data-cap="13 · Archipelago Float · Trio de Ilhas"
+                  data-meta="<strong>#13 Archipelago Float</strong> · Wayle #16 · Tonal-Spot · Cursor Soberano-Archipelago">
+            <span class="swatch" aria-hidden="true"></span>Archipelago
+          </button>
+          <button class="theme-pill" type="button" style="--sw:#7ab8ff" aria-pressed="false"
+                  data-theme="macos"
                   data-img="assets/shots/tema-macos-dock.webp"
-                  data-cap="macOS Dock · Dock Cápsula · Central de Controle"
-                  data-accent="#f5a97f" data-rgb="245, 169, 127">
+                  data-cap="14 · macOS Dock · Cápsula Inferior"
+                  data-meta="<strong>#14 macOS Dock</strong> · Wayle #4 · Central de Controle · Cursor Soberano-macOS">
             <span class="swatch" aria-hidden="true"></span>macOS
           </button>
+          <button class="theme-pill" type="button" style="--sw:#e4e4e7" aria-pressed="false"
+                  data-theme="stealth"
+                  data-img="assets/shots/tema-stealth-dark.webp"
+                  data-cap="15 · Stealth Dark · Wings P&amp;B"
+                  data-meta="<strong>#15 Stealth Dark</strong> · Wayle #5 · Shader stealth-noir · Cursor Soberano-Stealth">
+            <span class="swatch" aria-hidden="true"></span>Stealth
+          </button>
+          <button class="theme-pill" type="button" style="--sw:#88c8ff" aria-pressed="false"
+                  data-theme="blueprint"
+                  data-img="assets/shots/tema-blueprint-cyanotype.webp"
+                  data-cap="16 · Blueprint Cyanotype · Prancha CAD SOB-016"
+                  data-meta="<strong>#16 Blueprint Cyanotype</strong> · Wayle #19 · draft-ruler-rs · Shader blueprint · Cursor Soberano-Blueprint">
+            <span class="swatch" aria-hidden="true"></span>Blueprint
+          </button>
         </div>
+        <p class="theme-meta">
+          <span id="theme-meta"><strong>Desktop padrão</strong> · clique nos 16 temas para mudar cores, bordas e estilo direto no site</span>
+          <a href="#galeria">abrir galeria completa ↓</a>
+        </p>
       </div>
     </div>
   </section>
@@ -215,9 +296,9 @@
   <section class="stats" aria-label="Números do projeto">
     <div class="wrap">
       <dl>
-        <div><dt>Temas completos</dt><dd>15<span>bundles</span></dd></div>
-        <div><dt>Wallpapers WebP</dt><dd>193<span>itens</span></dd></div>
-        <div><dt>Ferramentas Rust</dt><dd>10<span>nativas</span></dd></div>
+        <div><dt>Temas completos</dt><dd>16<span>bundles</span></dd></div>
+        <div><dt>Wallpapers WebP</dt><dd>194<span>itens</span></dd></div>
+        <div><dt>Ferramentas Rust</dt><dd>13<span>nativas</span></dd></div>
         <div><dt>Instalação</dt><dd>1<span>comando</span></dd></div>
       </dl>
     </div>
@@ -264,9 +345,9 @@
             Nada é baixado nem alterado.
           </p>
           <p class="note verify">
-            <strong>Versão fixada</strong> (<code>v1.2.4</code>) no commit
-            <a href="https://github.com/ViniciusPHDU20/soberano-dotfiles/commit/d6b100ab617a89a528585838cb8a7c30efe6de76" rel="noopener">d6b100a</a>
-            · sha256 do instalador <code>3e151e1a3d3646ed36f81a0435730f44078c8db16b0f3fe33a85347b04a28d08</code>.
+            <strong>Versão fixada</strong> (<code>v1.3.0</code>) no commit
+            <a href="https://github.com/ViniciusPHDU20/soberano-dotfiles/commit/6cdeff876ce60166324732bd83a65078c6a42204" rel="noopener">6cdeff8</a>
+            · sha256 do instalador <code>d560672b6e3f51d4e88aac07e332dca79d50a10f422912062bbea31b0d1d13e1</code>.
             Se a tag no GitHub não apontar para esse commit, o bootstrap recusa rodar.
           </p>
         </li>
@@ -303,104 +384,223 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">Galeria</p>
-          <h2>6 amostras dos 15 temas do projeto</h2>
+          <h2>Todos os 16 temas e as ferramentas</h2>
           <p class="section-lead">
-            Capturas reais da sessão. Cada bundle muda barra, terminal, launcher, ícones,
-            btop, sons e o esquema de cores inteiro — as fotos abaixo são só uma amostra,
-            e o restante dos 15 temas você explora direto no projeto instalado.
+            Capturas reais da sessão, sem mockup. Cada bundle muda barra Wayle, dashboard
+            adaptativo, terminal, launcher, ícones, cursor dual (<code>Hyprcursor</code> + <code>Xcursor</code>),
+            shader GLSL, btop, sons DSP e o esquema de cores inteiro — clique em <strong>Testar no site</strong>
+            ou amplie qualquer captura.
           </p>
         </div>
 
         <div class="filter-tabs" role="tablist" aria-label="Filtrar galeria">
-          <button class="filter-tab active" type="button" role="tab" aria-selected="true" data-filter="all">Todos (12)</button>
-          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="temas">Temas (6 de 15)</button>
+          <button class="filter-tab active" type="button" role="tab" aria-selected="true" data-filter="all">Todos (22)</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="temas">Temas (16)</button>
           <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="ferramentas">Ferramentas (6)</button>
         </div>
       </div>
 
       <div class="gallery">
         <figure class="shot" data-cat="temas">
-          <button type="button" data-full="assets/shots/tema-nordic-slate.webp" data-title="Nordic Slate — Montanhas ardósia, barra chips sóbria" aria-label="Ampliar: Nordic Slate">
-            <img src="assets/shots/tema-nordic-slate.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Nordic Slate: montanhas na neblina com barra chips sóbria e emblema nórdico.">
+          <button type="button" data-full="assets/shots/tema-nordic-slate.webp" data-title="01 · Nordic Slate — Chips sóbrios, montanha ardósia e cursor Soberano-Nordic" aria-label="Ampliar: Nordic Slate">
+            <img src="assets/shots/tema-nordic-slate.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Nordic Slate: montanhas na neblina com barra chips sóbria e dashboard nórdico.">
           </button>
-          <figcaption><strong>Nordic Slate</strong><span>Chips sóbrios, montanha na neblina</span></figcaption>
+          <figcaption>
+            <div class="shot-title"><strong>01 · Nordic Slate</strong><span>Chips sóbrios · Foco &amp; Código</span></div>
+            <button class="shot-apply" type="button" data-apply-theme="nordic" aria-pressed="false">Testar no site</button>
+          </figcaption>
         </figure>
 
         <figure class="shot" data-cat="temas">
-          <button type="button" data-full="assets/shots/tema-cyberpunk-glow.webp" data-title="Cyberpunk Glow — Lâmina 0px, chuva neon e dashboard Cyber HUD" aria-label="Ampliar: Cyberpunk Glow">
+          <button type="button" data-full="assets/shots/tema-cyberpunk-glow.webp" data-title="02 · Cyberpunk Glow — Lâmina 0px, shader cyberpunk, HUD lateral e cursor Soberano-Cyberpunk" aria-label="Ampliar: Cyberpunk Glow">
             <img src="assets/shots/tema-cyberpunk-glow.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Cyberpunk Glow com lâmina superior 0px, chuva neon e dashboard Cyber HUD.">
           </button>
-          <figcaption><strong>Cyberpunk Glow</strong><span>Lâmina 0px, chuva neon e HUD Cyber</span></figcaption>
+          <figcaption>
+            <div class="shot-title"><strong>02 · Cyberpunk Glow</strong><span>Lâmina 0px · Chuva neon &amp; Cyber HUD</span></div>
+            <button class="shot-apply" type="button" data-apply-theme="cyberpunk" aria-pressed="false">Testar no site</button>
+          </figcaption>
         </figure>
 
         <figure class="shot" data-cat="temas">
-          <button type="button" data-full="assets/shots/tema-japanese-minimalist.webp" data-title="Japanese Minimalist — Barra vertical esquerda, bonsai zen" aria-label="Ampliar: Japanese Minimalist">
-            <img src="assets/shots/tema-japanese-minimalist.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Japanese Minimalist com barra vertical na esquerda e bonsai zen.">
+          <button type="button" data-full="assets/shots/tema-catppuccin-velvet.webp" data-title="03 · Catppuccin Velvet — Pílula aveludada, soft-bloom e cursor Soberano-Velvet" aria-label="Ampliar: Catppuccin Velvet">
+            <img src="assets/shots/tema-catppuccin-velvet.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Catppuccin Velvet com pílula aveludada pastel e dashboard suave.">
           </button>
-          <figcaption><strong>Japanese Minimalist</strong><span>Barra vertical na esquerda, wabi-sabi zen</span></figcaption>
+          <figcaption>
+            <div class="shot-title"><strong>03 · Catppuccin Velvet</strong><span>Pílula aveludada · Tonal-Spot pastel</span></div>
+            <button class="shot-apply" type="button" data-apply-theme="velvet" aria-pressed="false">Testar no site</button>
+          </figcaption>
         </figure>
 
         <figure class="shot" data-cat="temas">
-          <button type="button" data-full="assets/shots/tema-glassmorphism-frost.webp" data-title="Glassmorphism Frost — Vidro fosco 38%, blur glacial e dashboard cristal" aria-label="Ampliar: Glassmorphism Frost">
+          <button type="button" data-full="assets/shots/tema-japanese-minimalist.webp" data-title="04 · Japanese Minimalist — Barra vertical Shoji + Hanko HUD e cursor Soberano-Zen" aria-label="Ampliar: Japanese Minimalist">
+            <img src="assets/shots/tema-japanese-minimalist.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Japanese Minimalist com barra vertical na esquerda, washi-zen e bonsai.">
+          </button>
+          <figcaption>
+            <div class="shot-title"><strong>04 · Japanese Minimalist</strong><span>Shoji vertical · Wabi-sabi &amp; Hanko HUD</span></div>
+            <button class="shot-apply" type="button" data-apply-theme="zen" aria-pressed="false">Testar no site</button>
+          </figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="temas">
+          <button type="button" data-full="assets/shots/tema-everforest-mist.webp" data-title="05 · Everforest Mist — Ilhas orgânicas na neblina e cursor Soberano-Everforest" aria-label="Ampliar: Everforest Mist">
+            <img src="assets/shots/tema-everforest-mist.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Everforest Mist com ilhas orgânicas na floresta com névoa.">
+          </button>
+          <figcaption>
+            <div class="shot-title"><strong>05 · Everforest Mist</strong><span>Ilhas orgânicas · Névoa &amp; repouso</span></div>
+            <button class="shot-apply" type="button" data-apply-theme="everforest" aria-pressed="false">Testar no site</button>
+          </figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="temas">
+          <button type="button" data-full="assets/shots/tema-crimson-eclipse.webp" data-title="06 · Crimson Eclipse — Corona HUD 0px, shader eclipse-corona e cursor Soberano-Eclipse" aria-label="Ampliar: Crimson Eclipse">
+            <img src="assets/shots/tema-crimson-eclipse.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Crimson Eclipse com Corona HUD carmesim, bordas 0px e telemetria.">
+          </button>
+          <figcaption>
+            <div class="shot-title"><strong>06 · Crimson Eclipse</strong><span>Corona HUD 0px · Eclipse tático</span></div>
+            <button class="shot-apply" type="button" data-apply-theme="eclipse" aria-pressed="false">Testar no site</button>
+          </figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="temas">
+          <button type="button" data-full="assets/shots/tema-aurora-soundstage.webp" data-title="07 · Aurora Soundstage — CAVA espectral no painel superior e cursor Soberano-Aurora" aria-label="Ampliar: Aurora Soundstage">
+            <img src="assets/shots/tema-aurora-soundstage.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Aurora Soundstage com espectro boreal CAVA, áudio integrado e aurora verde.">
+          </button>
+          <figcaption>
+            <div class="shot-title"><strong>07 · Aurora Soundstage</strong><span>Estúdio CAVA · Espectro boreal &amp; áudio</span></div>
+            <button class="shot-apply" type="button" data-apply-theme="aurora" aria-pressed="false">Testar no site</button>
+          </figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="temas">
+          <button type="button" data-full="assets/shots/tema-tokyo-sakura.webp" data-title="08 · Tokyo Sakura — Top-Notch Flush centralizado e cursor Soberano-Sakura" aria-label="Ampliar: Tokyo Sakura">
+            <img src="assets/shots/tema-tokyo-sakura.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Tokyo Sakura com notch superior integrado, primavera japonesa e dashboard expressivo.">
+          </button>
+          <figcaption>
+            <div class="shot-title"><strong>08 · Tokyo Sakura</strong><span>Top-Notch Flush · Bouncy-Spring</span></div>
+            <button class="shot-apply" type="button" data-apply-theme="sakura" aria-pressed="false">Testar no site</button>
+          </figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="temas">
+          <button type="button" data-full="assets/shots/tema-glassmorphism-frost.webp" data-title="09 · Glassmorphism Frost — Vidro fosco 38%, shader frost-lens e cursor Soberano-Frost" aria-label="Ampliar: Glassmorphism Frost">
             <img src="assets/shots/tema-glassmorphism-frost.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Glassmorphism Frost com barra translúcida, vale glacial e dashboard cristalino.">
           </button>
-          <figcaption><strong>Glassmorphism Frost</strong><span>Vidro fosco 38%, dashboard cristal</span></figcaption>
+          <figcaption>
+            <div class="shot-title"><strong>09 · Glassmorphism Frost</strong><span>Vidro fosco · Blur &amp; shader frost-lens</span></div>
+            <button class="shot-apply" type="button" data-apply-theme="frost" aria-pressed="false">Testar no site</button>
+          </figcaption>
         </figure>
 
         <figure class="shot" data-cat="temas">
-          <button type="button" data-full="assets/shots/tema-rog-cyber-hud.webp" data-title="ROG Cyber-HUD — Cockpit Dual-Surface (barra no topo + base nativa Rust)" aria-label="Ampliar: ROG Cyber-HUD">
+          <button type="button" data-full="assets/shots/tema-rog-cyber-hud.webp" data-title="10 · ROG Cyber-HUD — Cockpit Dual-Surface (barra topo + cockpit Rust base) e cursor Soberano-ROG" aria-label="Ampliar: ROG Cyber-HUD">
             <img src="assets/shots/tema-rog-cyber-hud.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema ROG Cyber-HUD com cockpit dual-surface em cima e embaixo.">
           </button>
-          <figcaption><strong>ROG Cyber-HUD</strong><span>Cockpit Dual-Surface topo + base</span></figcaption>
+          <figcaption>
+            <div class="shot-title"><strong>10 · ROG Cyber-HUD</strong><span>Cockpit Dual-Surface · Armory 0px</span></div>
+            <button class="shot-apply" type="button" data-apply-theme="rog" aria-pressed="false">Testar no site</button>
+          </figcaption>
         </figure>
 
         <figure class="shot" data-cat="temas">
-          <button type="button" data-full="assets/shots/tema-macos-dock.webp" data-title="macOS Dock — Dock cápsula inferior, ícone ⌘ e Central de Controle" aria-label="Ampliar: macOS Dock">
+          <button type="button" data-full="assets/shots/tema-swiss-editorial.webp" data-title="11 · Swiss Editorial — Grade tipográfica 1:1, rodapé editorial e cursor Soberano-Swiss" aria-label="Ampliar: Swiss Editorial">
+            <img src="assets/shots/tema-swiss-editorial.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Swiss Editorial com régua editorial, grade suíça inferior e folha numérica 09.">
+          </button>
+          <figcaption>
+            <div class="shot-title"><strong>11 · Swiss Editorial</strong><span>Grade tipográfica · Rodapé editorial</span></div>
+            <button class="shot-apply" type="button" data-apply-theme="swiss" aria-pressed="false">Testar no site</button>
+          </figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="temas">
+          <button type="button" data-full="assets/shots/tema-retro-terminal.webp" data-title="12 · Retro Terminal — Mainframe CRT, scanlines GLSL e cursor pixelado Soberano-Retro" aria-label="Ampliar: Retro Terminal">
+            <img src="assets/shots/tema-retro-terminal.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Retro Terminal estilo Mainframe TTY com HUD monospace inferior e pixel art.">
+          </button>
+          <figcaption>
+            <div class="shot-title"><strong>12 · Retro Terminal</strong><span>Mainframe TTY · Shader crt-retro</span></div>
+            <button class="shot-apply" type="button" data-apply-theme="retro" aria-pressed="false">Testar no site</button>
+          </figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="temas">
+          <button type="button" data-full="assets/shots/tema-archipelago-float.webp" data-title="13 · Archipelago Float — Trio de ilhas flutuantes independentes e cursor Soberano-Archipelago" aria-label="Ampliar: Archipelago Float">
+            <img src="assets/shots/tema-archipelago-float.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Archipelago Float com 3 ilhas flutuantes independentes no topo.">
+          </button>
+          <figcaption>
+            <div class="shot-title"><strong>13 · Archipelago Float</strong><span>Trio de ilhas · Espaço livre &amp; suave</span></div>
+            <button class="shot-apply" type="button" data-apply-theme="archipelago" aria-pressed="false">Testar no site</button>
+          </figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="temas">
+          <button type="button" data-full="assets/shots/tema-macos-dock.webp" data-title="14 · macOS Dock — Dock cápsula inferior, ícone ⌘ e Central de Controle" aria-label="Ampliar: macOS Dock">
             <img src="assets/shots/tema-macos-dock.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema macOS Dock com dock inferior em cápsula compacta, ícone Command e Central de Controle.">
           </button>
-          <figcaption><strong>macOS Dock</strong><span>Dock cápsula inferior + Central de Controle</span></figcaption>
+          <figcaption>
+            <div class="shot-title"><strong>14 · macOS Dock</strong><span>Dock cápsula inferior + Central de Controle</span></div>
+            <button class="shot-apply" type="button" data-apply-theme="macos" aria-pressed="false">Testar no site</button>
+          </figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="temas">
+          <button type="button" data-full="assets/shots/tema-stealth-dark.webp" data-title="15 · Stealth Dark — Wings P&amp;B HUD, zero blur e cursor Soberano-Stealth" aria-label="Ampliar: Stealth Dark">
+            <img src="assets/shots/tema-stealth-dark.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Stealth Dark monocromático com asas nos cantos e contraste Noir.">
+          </button>
+          <figcaption>
+            <div class="shot-title"><strong>15 · Stealth Dark</strong><span>Wings P&amp;B · Instant-Zero sem distrações</span></div>
+            <button class="shot-apply" type="button" data-apply-theme="stealth" aria-pressed="false">Testar no site</button>
+          </figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="temas">
+          <button type="button" data-full="assets/shots/tema-blueprint-cyanotype.webp" data-title="16 · Blueprint Cyanotype — Régua CAD no topo, carimbo split e cursor Soberano-Blueprint" aria-label="Ampliar: Blueprint Cyanotype">
+            <img src="assets/shots/tema-blueprint-cyanotype.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Blueprint Cyanotype com prancha técnica SOB-016, régua CAD e carimbo inferior.">
+          </button>
+          <figcaption>
+            <div class="shot-title"><strong>16 · Blueprint Cyanotype</strong><span>Prancha CAD · Régua + carimbo técnico</span></div>
+            <button class="shot-apply" type="button" data-apply-theme="blueprint" aria-pressed="false">Testar no site</button>
+          </figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
           <button type="button" data-full="assets/shots/soberano-overview.webp" data-title="Overview — Super + A · captura nativa das janelas" aria-label="Ampliar: overview de workspaces">
             <img src="assets/shots/soberano-overview.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Overview nativo de workspaces mostrando miniaturas das janelas abertas.">
           </button>
-          <figcaption><strong>Overview</strong><span><kbd>Super</kbd> + <kbd>A</kbd> — captura nativa</span></figcaption>
+          <figcaption><div class="shot-title"><strong>Overview</strong><span><kbd>Super</kbd> + <kbd>A</kbd> — captura nativa</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
-          <button type="button" data-full="assets/shots/ferramenta-wallpapers.webp" data-title="Wallpapers — Super + W · 193 itens em WebP" aria-label="Ampliar: seletor de wallpapers">
+          <button type="button" data-full="assets/shots/ferramenta-wallpapers.webp" data-title="Wallpapers — Super + W · 194 itens em WebP" aria-label="Ampliar: seletor de wallpapers">
             <img src="assets/shots/ferramenta-wallpapers.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Seletor de wallpapers com grade de miniaturas.">
           </button>
-          <figcaption><strong>Wallpapers</strong><span><kbd>Super</kbd> + <kbd>W</kbd> — 193 itens</span></figcaption>
+          <figcaption><div class="shot-title"><strong>Wallpapers</strong><span><kbd>Super</kbd> + <kbd>W</kbd> — 194 itens</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
-          <button type="button" data-full="assets/shots/ferramenta-temas.webp" data-title="Temas — Super + Ctrl + B · troca o sistema inteiro" aria-label="Ampliar: seletor de temas">
-            <img src="assets/shots/ferramenta-temas.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Seletor de temas com lista de bundles disponíveis.">
+          <button type="button" data-full="assets/shots/ferramenta-temas.webp" data-title="Temas — Super + Ctrl + B · 16 bundles completos" aria-label="Ampliar: seletor de temas">
+            <img src="assets/shots/ferramenta-temas.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Seletor de temas com todos os 16 bundles disponíveis no menu.">
           </button>
-          <figcaption><strong>Temas</strong><span><kbd>Super</kbd> + <kbd>Ctrl</kbd> + <kbd>B</kbd> — troca tudo</span></figcaption>
+          <figcaption><div class="shot-title"><strong>Temas</strong><span><kbd>Super</kbd> + <kbd>Ctrl</kbd> + <kbd>B</kbd> — 16 bundles</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
           <button type="button" data-full="assets/shots/ferramenta-monitores.webp" data-title="Monitores (display-picker-rs) — Super + M · resolução, Hz, VRR, rotação e escala" aria-label="Ampliar: gerenciador de monitores display-picker-rs">
             <img src="assets/shots/ferramenta-monitores.webp" width="1600" height="900" loading="lazy" decoding="async" alt="display-picker-rs: gerenciador nativo de monitores mostrando resoluções, 165 Hz, VRR, orientação e escala.">
           </button>
-          <figcaption><strong>Monitores (display-picker-rs)</strong><span><kbd>Super</kbd> + <kbd>M</kbd> — Hz, VRR, rotação e escala</span></figcaption>
+          <figcaption><div class="shot-title"><strong>Monitores (display-picker-rs)</strong><span><kbd>Super</kbd> + <kbd>M</kbd> — Hz, VRR, rotação e escala</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
           <button type="button" data-full="assets/shots/ferramenta-atalhos.webp" data-title="Atalhos (soberano-keybinds-rs) — Super + K · HUD GTK4 nativo" aria-label="Ampliar: HUD de atalhos soberano-keybinds-rs">
             <img src="assets/shots/ferramenta-atalhos.webp" width="1600" height="900" loading="lazy" decoding="async" alt="soberano-keybinds-rs: HUD nativo de atalhos do sistema em GTK4.">
           </button>
-          <figcaption><strong>Atalhos (soberano-keybinds-rs)</strong><span><kbd>Super</kbd> + <kbd>K</kbd> — HUD GTK4 nativo</span></figcaption>
+          <figcaption><div class="shot-title"><strong>Atalhos (soberano-keybinds-rs)</strong><span><kbd>Super</kbd> + <kbd>K</kbd> — HUD GTK4 nativo</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
           <button type="button" data-full="assets/shots/ferramenta-hardware.webp" data-title="Telemetria (soberano-hardware-menu-rs) — CPU, RAM, disco e processos via /proc" aria-label="Ampliar: monitor de hardware soberano-hardware-menu-rs">
             <img src="assets/shots/ferramenta-hardware.webp" width="1600" height="900" loading="lazy" decoding="async" alt="soberano-hardware-menu-rs: popover GTK4 de telemetria mostrando CPU, RAM, disco e processos em tempo real.">
           </button>
-          <figcaption><strong>Telemetria (soberano-hardware-menu-rs)</strong><span>Barra Wayle — leitura direta via /proc</span></figcaption>
+          <figcaption><div class="shot-title"><strong>Telemetria (soberano-hardware-menu-rs)</strong><span>Barra Wayle — leitura direta via /proc</span></div></figcaption>
         </figure>
       </div>
     </div>
@@ -419,7 +619,7 @@
           <h3>Barra Wayle, em Rust</h3>
           <p>
             Não é Quickshell nem Electron. Um binário nativo com configuração em TOML,
-            dezoito layouts prontos e troca de geometria sem reiniciar a sessão.
+            dezenove layouts prontos e troca de geometria sem reiniciar a sessão.
           </p>
         </article>
 
@@ -427,10 +627,10 @@
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18 2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 0 2.5-2.5H16a5 5 0 0 0 5-5"/></svg>
           </span>
-          <h3>15 temas completos</h3>
+          <h3>16 temas completos</h3>
           <p>
-            O Matugen gera a paleta a partir do wallpaper e ela desce para barra, terminal,
-            launcher, ícones, btop e notificações. Um comando troca o sistema inteiro.
+            O Matugen gera a paleta a partir do wallpaper e ela desce para barra, dashboard,
+            terminal, launcher, ícones, cursor dual (<code>Hyprcursor</code> + <code>Xcursor</code>) e sons DSP. Um comando troca o sistema inteiro.
           </p>
         </article>
 
@@ -449,10 +649,11 @@
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.5-2.5 1.8-2.8z"/></svg>
           </span>
-          <h3>10 ferramentas próprias em Rust</h3>
+          <h3>13 ferramentas próprias em Rust</h3>
           <p>
             <code>display-picker-rs</code>, <code>wallpaper-picker-rs</code>, <code>soberano-overview-rs</code>,
-            <code>soberano-cockpit-bar-rs</code>, <code>soberano-dashboard-rs</code>, <code>soberano-keybinds-rs</code>,
+            <code>soberano-cockpit-bar-rs</code>, <code>soberano-draft-ruler-rs</code>, <code>soberano-theme-hud-rs</code>,
+            <code>soberano-cursors-gen-rs</code>, <code>soberano-dashboard-rs</code>, <code>soberano-keybinds-rs</code>,
             <code>soberano-hardware-menu-rs</code>, <code>soberano-wallpaper-watcher-rs</code>,
             <code>soberano-soundd-rs</code> e <code>soberano-sysup-rs</code> — zero Qt/WebEngine ou Python residente.
           </p>
@@ -518,8 +719,8 @@
           <summary>O que é o Soberano Dotfiles?</summary>
           <p>
             É uma arquitetura completa de desktop para Hyprland em Lua nativo sobre Wayland,
-            usando barra Wayle em Rust, 15 temas com Material You (Matugen) e utilitários
-            próprios em Rust e GTK4, sem Electron nem runtime JavaScript residente.
+            usando barra Wayle em Rust, 16 temas com Material You (Matugen), cursores duais
+            por tema e 13 utilitários próprios em Rust e GTK4, sem Electron nem runtime JavaScript residente.
           </p>
         </details>
         <details class="faq-item">
@@ -563,7 +764,8 @@
             sem nenhum app de usuário para você escolher os seus. O perfil <code>--full</code> entrega o
             desktop pronto com explorador (<code>nemo</code>), navegador (<code>firefox</code>), editor,
             calculadora, <code>btop</code>, <code>fastfetch</code> e extras multimídia. Nos dois perfis,
-            a flag <code>--source</code> compila os pacotes-chave e as 10 ferramentas Rust para a sua CPU.
+            a flag <code>--source</code> compila os pacotes-chave e as 13 ferramentas Rust para a sua CPU,
+            enquanto <code>--binary</code> usa os executáveis portáveis sem AVX-512/AVX2.
           </p>
         </details>
         <details class="faq-item">
@@ -671,40 +873,74 @@
     });
   });
 
-  // Pré-visualização interativa de temas no Hero (troca screenshot + accent ao vivo)
+  // Pré-visualização interativa de temas no Hero e Galeria (aplica o tema inteiro na página)
   var heroImg = document.getElementById('hero-img');
   var heroCap = document.getElementById('hero-cap');
   var heroZoom = document.getElementById('hero-zoom');
-  var pills = document.querySelectorAll('.theme-pill');
+  var themeMeta = document.getElementById('theme-meta');
+  var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  var pills = document.querySelectorAll('.theme-pill[data-theme]');
+  var applyBtns = document.querySelectorAll('.shot-apply[data-apply-theme]');
+
+  function applySiteTheme(themeKey) {
+    var pill = document.querySelector('.theme-pill[data-theme="' + themeKey + '"]');
+    if (!pill) return;
+
+    if (themeKey === 'default') {
+      document.documentElement.removeAttribute('data-theme');
+    } else {
+      document.documentElement.setAttribute('data-theme', themeKey);
+    }
+
+    pills.forEach(function (p) {
+      var on = p === pill;
+      p.classList.toggle('active', on);
+      p.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    applyBtns.forEach(function (b) {
+      var on = b.getAttribute('data-apply-theme') === themeKey;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.textContent = on ? 'Ativo no site ✓' : 'Testar no site';
+    });
+
+    if (themeColorMeta) {
+      var bgVal = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+      if (bgVal) themeColorMeta.setAttribute('content', bgVal);
+    }
+
+    var src = pill.getAttribute('data-img');
+    var cap = pill.getAttribute('data-cap');
+    var metaHtml = pill.getAttribute('data-meta');
+
+    if (heroImg && src) {
+      heroImg.classList.add('switching');
+      var next = new Image();
+      next.onload = function () {
+        heroImg.src = src;
+        heroImg.alt = cap || heroImg.alt;
+        heroImg.classList.remove('switching');
+      };
+      next.src = src;
+    }
+    if (heroCap && cap) heroCap.textContent = cap;
+    if (themeMeta && metaHtml) themeMeta.innerHTML = metaHtml;
+    if (heroZoom && src) {
+      heroZoom.setAttribute('data-full', src);
+      heroZoom.setAttribute('data-title', cap || '');
+    }
+  }
+
   pills.forEach(function (pill) {
     pill.addEventListener('click', function () {
-      pills.forEach(function (p) { p.classList.remove('active'); });
-      pill.classList.add('active');
+      applySiteTheme(pill.getAttribute('data-theme'));
+    });
+  });
 
-      var src = pill.getAttribute('data-img');
-      var cap = pill.getAttribute('data-cap');
-      var accent = pill.getAttribute('data-accent');
-      var rgb = pill.getAttribute('data-rgb');
-
-      if (accent && rgb) {
-        document.documentElement.style.setProperty('--accent', accent);
-        document.documentElement.style.setProperty('--accent-rgb', rgb);
-      }
-      if (heroImg && src) {
-        heroImg.classList.add('switching');
-        var next = new Image();
-        next.onload = function () {
-          heroImg.src = src;
-          heroImg.alt = cap || heroImg.alt;
-          heroImg.classList.remove('switching');
-        };
-        next.src = src;
-      }
-      if (heroCap && cap) heroCap.textContent = cap;
-      if (heroZoom && src) {
-        heroZoom.setAttribute('data-full', src);
-        heroZoom.setAttribute('data-title', cap || '');
-      }
+  applyBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applySiteTheme(btn.getAttribute('data-apply-theme'));
     });
   });
 

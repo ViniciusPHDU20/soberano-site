@@ -6,7 +6,7 @@
 <title>Engenharia &amp; Benchmarks — Soberano Dotfiles</title>
 <link rel="canonical" href="https://ia-soberano-games.com.br/engenharia.html">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="description" content="Arquitetura técnica, benchmarks reais reproduzíveis (PSS/RSS, latência IPC do Hyprland, tamanho dos 10 binários Rust), motor de compilação nativa e cadeia de confiança do Soberano Dotfiles.">
+<meta name="description" content="Arquitetura técnica, benchmarks reais reproduzíveis (PSS/RSS, latência IPC do Hyprland, tamanho dos 13 binários Rust), motor de compilação nativa e cadeia de confiança do Soberano Dotfiles.">
 <meta name="theme-color" content="#090a0d">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://ia-soberano-games.com.br/engenharia.html">
 <meta property="og:title" content="Engenharia &amp; Benchmarks — Soberano Dotfiles">
-<meta property="og:description" content="Métricas reais de memória (PSS/RSS), latência IPC de 0.01 ms, 10 binários nativos em Rust/GTK4 (5,29 MB no total) e pipeline de compilação multi-distro.">
+<meta property="og:description" content="Métricas reais de memória (320.3 MB PSS), latência IPC de 0.01 ms, 13 binários nativos em Rust (6.85 MiB no total) e pipeline de compilação portável/nativa.">
 <meta property="og:image" content="https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp">
 <link rel="icon" type="image/webp" href="assets/beastie.webp">
 <link rel="apple-touch-icon" href="assets/beastie.webp">
@@ -235,7 +235,7 @@
     <div class="wrap">
       <p class="pill-badge">
         <span class="dot" aria-hidden="true"></span>
-        Arquitetura &amp; Benchmarks Reais · v1.2.4
+        Arquitetura &amp; Benchmarks Reais · v1.3.0
       </p>
       <h1>Engenharia do Soberano</h1>
       <p class="lead">
@@ -247,22 +247,22 @@
         <div class="kpi-card">
           <div class="kpi-val">0.01 ms</div>
           <div class="kpi-lbl">Latência IPC (mediana)</div>
-          <div class="kpi-sub">Unix socket Hyprland · 20 amostras (min 0.01 / max 0.06 ms)</div>
+          <div class="kpi-sub">Unix socket Hyprland · 20 amostras (min 0.01 / max 0.50 ms)</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-val">331.7 MB</div>
+          <div class="kpi-val">320.3 MB</div>
           <div class="kpi-lbl">Stack residente total (PSS)</div>
           <div class="kpi-sub">Hyprland + Wayle + awww-daemon + soundd-rs</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-val">5.29 MB</div>
-          <div class="kpi-lbl">10 binários Rust somados</div>
-          <div class="kpi-sub">Release LTO + strip · entre 412 KB e 744 KB cada</div>
+          <div class="kpi-val">6.85 MiB</div>
+          <div class="kpi-lbl">13 binários Rust somados</div>
+          <div class="kpi-sub">Release LTO + strip · entre 408 KB e 740 KB cada</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-val">0 MB idle</div>
-          <div class="kpi-lbl">7 utilitários GTK4 sob demanda</div>
-          <div class="kpi-sub">Sobem ao abrir, liberam 100% da RAM ao fechar</div>
+          <div class="kpi-lbl">Utilitários GTK4 sob demanda</div>
+          <div class="kpi-sub">Sobem ao abrir e liberam 100% da RAM ao fechar</div>
         </div>
       </div>
     </div>
@@ -282,12 +282,12 @@
 
       <div class="env-strip" aria-label="Ambiente da medição">
         <span class="env-chip"><span>CPU</span>AMD Ryzen 9 9950X (znver5)</span>
-        <span class="env-chip"><span>GPU</span>RTX 4090 · 620.85.02</span>
-        <span class="env-chip"><span>RAM</span>32 GB</span>
+        <span class="env-chip"><span>GPU</span>RTX 3060 Ti · 620.85.02</span>
+        <span class="env-chip"><span>RAM</span>16 GB</span>
         <span class="env-chip"><span>Kernel</span>7.3.7-2-cachyos</span>
         <span class="env-chip"><span>Hyprland</span>0.57.2</span>
         <span class="env-chip"><span>Wayle</span>0.7.1</span>
-        <span class="env-chip"><span>Coleta</span>2026-12-02 17:48</span>
+        <span class="env-chip"><span>Coleta</span>2026-12-05 17:46</span>
       </div>
 
       <div class="tbl-wrap">
@@ -305,23 +305,23 @@
             <tr>
               <td><code>Hyprland</code></td>
               <td>Compositor Wayland (C++ / Lua)</td>
-              <td class="num">85.8 MB</td>
-              <td class="num">94.1 MB</td>
-              <td class="num">149.0 MB</td>
+              <td class="num">135.7 MB</td>
+              <td class="num">147.9 MB</td>
+              <td class="num">209.5 MB</td>
             </tr>
             <tr>
               <td><code>wayle</code></td>
               <td>Shell / Barra nativa (Rust / GTK4)</td>
-              <td class="num">214.8 MB</td>
-              <td class="num">236.6 MB</td>
-              <td class="num">389.9 MB</td>
+              <td class="num">147.9 MB</td>
+              <td class="num">171.5 MB</td>
+              <td class="num">350.9 MB</td>
             </tr>
             <tr>
               <td><code>awww-daemon</code></td>
               <td>Daemon de wallpaper Wayland (Rust)</td>
+              <td class="num">0.2 MB</td>
               <td class="num">0.3 MB</td>
-              <td class="num">0.4 MB</td>
-              <td class="num">2.4 MB</td>
+              <td class="num">2.3 MB</td>
             </tr>
             <tr>
               <td><code>soberano-soundd-rs</code></td>
@@ -331,8 +331,8 @@
               <td class="num">2.8 MB</td>
             </tr>
             <tr>
-              <td><code>soberano-overview-rs</code> · <code>dashboard</code> · <code>hardware-menu</code> · <code>keybinds</code> · <code>sysup</code> · <code>display-picker</code> · <code>wallpaper-picker</code></td>
-              <td><span class="tag-ondemand">efêmero sob demanda</span></td>
+              <td><code>overview</code> · <code>dashboard</code> · <code>hardware-menu</code> · <code>keybinds</code> · <code>sysup</code> · <code>display-picker</code> · <code>wallpaper-picker</code> · <code>cursors-gen</code> · HUDs</td>
+              <td><span class="tag-ondemand">efêmero / sob demanda</span></td>
               <td class="num">0.0 MB</td>
               <td class="num">0.0 MB</td>
               <td class="num">0.0 MB</td>
@@ -340,9 +340,9 @@
             <tr class="total">
               <td>Total residente em sessão ativa</td>
               <td>4 processos permanentes</td>
-              <td class="num">301.5 MB</td>
-              <td class="num">331.7 MB</td>
-              <td class="num">544.1 MB</td>
+              <td class="num">284.4 MB</td>
+              <td class="num">320.3 MB</td>
+              <td class="num">565.5 MB</td>
             </tr>
           </tbody>
         </table>
@@ -354,15 +354,17 @@
             <thead>
               <tr>
                 <th>Binário Rust (<code>scripts/*-rs</code>)</th>
-                <th class="num">Tamanho (stripped + LTO)</th>
+                <th class="num">Tamanho (du -h · LTO + strip)</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td><code>soberano-keybinds-rs</code></td><td class="num">412 KB</td></tr>
-              <tr><td><code>soberano-cockpit-bar-rs</code></td><td class="num">416 KB</td></tr>
-              <tr><td><code>soberano-wallpaper-watcher-rs</code></td><td class="num">420 KB</td></tr>
+              <tr><td><code>soberano-keybinds-rs</code></td><td class="num">408 KB</td></tr>
+              <tr><td><code>soberano-wallpaper-watcher-rs</code></td><td class="num">424 KB</td></tr>
+              <tr><td><code>soberano-cockpit-bar-rs</code></td><td class="num">464 KB</td></tr>
+              <tr><td><code>soberano-draft-ruler-rs</code></td><td class="num">480 KB</td></tr>
               <tr><td><code>soberano-sysup-rs</code></td><td class="num">480 KB</td></tr>
-              <tr><td><code>soberano-soundd-rs</code></td><td class="num">488 KB</td></tr>
+              <tr><td><code>soberano-soundd-rs</code></td><td class="num">484 KB</td></tr>
+              <tr><td><code>soberano-hardware-menu-rs</code></td><td class="num">512 KB</td></tr>
             </tbody>
           </table>
         </div>
@@ -371,15 +373,16 @@
             <thead>
               <tr>
                 <th>Binário Rust (<code>scripts/*-rs</code>)</th>
-                <th class="num">Tamanho (stripped + LTO)</th>
+                <th class="num">Tamanho (du -h · LTO + strip)</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td><code>soberano-dashboard-rs</code></td><td class="num">508 KB</td></tr>
-              <tr><td><code>soberano-hardware-menu-rs</code></td><td class="num">516 KB</td></tr>
-              <tr><td><code>display-picker-rs</code></td><td class="num">624 KB</td></tr>
-              <tr><td><code>wallpaper-picker-rs</code></td><td class="num">680 KB</td></tr>
-              <tr><td><code>soberano-overview-rs</code></td><td class="num">744 KB</td></tr>
+              <tr><td><code>soberano-cursors-gen-rs</code></td><td class="num">564 KB</td></tr>
+              <tr><td><code>soberano-theme-hud-rs</code></td><td class="num">572 KB</td></tr>
+              <tr><td><code>display-picker-rs</code></td><td class="num">616 KB</td></tr>
+              <tr><td><code>soberano-dashboard-rs</code></td><td class="num">628 KB</td></tr>
+              <tr><td><code>wallpaper-picker-rs</code></td><td class="num">672 KB</td></tr>
+              <tr><td><code>soberano-overview-rs</code></td><td class="num">740 KB</td></tr>
             </tbody>
           </table>
         </div>
@@ -418,7 +421,7 @@
           </p>
           <ul>
             <li>Sem VM JavaScript/V8 nem GC pauses durante jogos ou trabalho pesado.</li>
-            <li>Arquitetura sob demanda: abrir um menu carrega ~500 KB de código nativo e devolve toda a memória ao fechar.</li>
+            <li>Arquitetura sob demanda: abrir um menu carrega ~400–740 KB de código nativo e devolve toda a memória ao fechar; <code>soberano-cursors-gen-rs</code> compila todos os 16 packs duais via <code>librsvg</code> + Cairo em ~24 ms.</li>
           </ul>
         </div>
         <div class="tech-card">
@@ -443,8 +446,9 @@
       <h2>Compilação nativa segura em Arch, CachyOS e Manjaro</h2>
       <p class="sec-intro">
         Quem escolhe o modo <code>--source</code> (ou usa o <code>soberano-sysup</code>) compila os
-        pacotes críticos do desktop e as 10 ferramentas Rust para a microarquitetura exata da CPU, com
-        proteções contra OOM, prompts travados e quebra de ABI.
+        pacotes críticos do desktop e as 13 ferramentas Rust para a microarquitetura exata da CPU, com
+        proteções contra OOM, prompts travados e quebra de ABI; no modo <code>--binary</code>, os binários
+        pré-compilados usam baseline portável (<code>x86-64</code> sem AVX2/AVX-512).
       </p>
 
       <div class="two-col">
