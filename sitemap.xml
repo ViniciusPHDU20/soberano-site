@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ia-soberano-games.com.br/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -13,6 +13,14 @@
     <image:image>
       <image:loc>https://ia-soberano-games.com.br/assets/shots/tema-blueprint-cyanotype.webp</image:loc>
       <image:title>Tema Blueprint Cyanotype com régua CAD e carimbo técnico</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/tema-portal-c137.webp</image:loc>
+      <image:title>Tema Portal C-137 com cápsulas C1..C9 e vórtice interdimensional</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/tema-baphomet-sigil.webp</image:loc>
+      <image:title>Tema Baphomet Sigil com altar hermético I..IX e ouro alquímico</image:title>
     </image:image>
     <image:image>
       <image:loc>https://ia-soberano-games.com.br/assets/shots/soberano-overview.webp</image:loc>
@@ -29,7 +37,7 @@
   </url>
   <url>
     <loc>https://ia-soberano-games.com.br/engenharia.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

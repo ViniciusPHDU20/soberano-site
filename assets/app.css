@@ -199,6 +199,28 @@
   --h1-from: #f2f9ff; --h1-to: rgba(186, 224, 255, .78);
   --radius: 2px; --shot-radius: 2px; --btn-radius: 2px;
 }
+:root[data-theme="portal"] {
+  --bg: #050f07; --bg-soft: #08180c; --panel: #0c2212; --panel-hi: #12301a;
+  --line: #1d5729; --line-soft: #113318; --text: #ebffe8; --muted: #9ad19c; --dim: #5d9462;
+  --accent: #39ff14; --accent-rgb: 57, 255, 20; --accent-dim: #c8ff3d; --accent-on: #041006; --glow-2-rgb: 0, 245, 212;
+  --header-bg: rgba(5, 15, 7, .88); --cmd-bg: rgba(8, 24, 12, .94); --cap-bg: rgba(8, 24, 12, .95);
+  --stats-bg: linear-gradient(180deg, #08180c, #061209);
+  --card-bg: linear-gradient(180deg, #0c2212, #07150b); --card-bg-hi: linear-gradient(180deg, #112e18, #0a1d0f);
+  --hero-grid-line: rgba(57, 255, 20, .055); --hero-grid-size: 36px;
+  --h1-from: #f2ffeb; --h1-to: rgba(200, 255, 61, .78);
+  --radius: 10px; --shot-radius: 10px; --btn-radius: 7px;
+}
+:root[data-theme="baphomet"] {
+  --bg: #080405; --bg-soft: #100709; --panel: #170a0d; --panel-hi: #220f13;
+  --line: #4a2a18; --line-soft: #291412; --text: #f3eadc; --muted: #bfa994; --dim: #85705e;
+  --accent: #d4af37; --accent-rgb: 212, 175, 55; --accent-dim: #e11d38; --accent-on: #090405; --glow-2-rgb: 201, 24, 43;
+  --header-bg: rgba(8, 4, 5, .90); --cmd-bg: rgba(16, 7, 9, .95); --cap-bg: rgba(16, 7, 9, .96);
+  --stats-bg: linear-gradient(180deg, #100709, #0a0506);
+  --card-bg: linear-gradient(180deg, #170a0d, #0d0507); --card-bg-hi: linear-gradient(180deg, #210e12, #13080a);
+  --hero-grid-line: rgba(212, 175, 55, .05); --hero-grid-size: 40px;
+  --h1-from: #faeed7; --h1-to: rgba(212, 175, 55, .80);
+  --radius: 2px; --shot-radius: 2px; --btn-radius: 2px;
+}
 
 *,
 *::before,
@@ -385,6 +407,28 @@ a:hover { color: var(--accent); }
     linear-gradient(var(--hero-grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--hero-grid-line) 1px, transparent 1px);
   background-size: 100% 4px, var(--hero-grid-size) var(--hero-grid-size), var(--hero-grid-size) var(--hero-grid-size);
+}
+
+:root[data-theme="portal"] .hero::before {
+  background:
+    radial-gradient(46% 54% at 72% 38%, rgba(57, 255, 20, .22), rgba(0, 245, 212, .08) 48%, transparent 74%),
+    radial-gradient(52% 55% at 22% 20%, rgba(200, 255, 61, .14), transparent 68%);
+}
+:root[data-theme="portal"] .hero-shot,
+:root[data-theme="portal"] .cmd {
+  outline: 1px solid rgba(0, 245, 212, .22);
+  outline-offset: 2px;
+}
+
+:root[data-theme="baphomet"] .hero::before {
+  background:
+    radial-gradient(48% 54% at 72% 38%, rgba(201, 24, 43, .20), rgba(212, 175, 55, .09) 50%, transparent 75%),
+    radial-gradient(50% 52% at 22% 20%, rgba(212, 175, 55, .13), transparent 68%);
+}
+:root[data-theme="baphomet"] .hero-shot,
+:root[data-theme="baphomet"] .cmd {
+  outline: 1px solid rgba(201, 24, 43, .30);
+  outline-offset: 2px;
 }
 
 .hero-grid {

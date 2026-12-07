@@ -2,7 +2,7 @@
 
 Página pública e endpoint de instalação do Soberano.
 
-Estático puro: HTML, um CSS, vinte e três WebP e um script bash. Sem framework, sem build,
+Estático puro: HTML, um CSS, vinte e cinco WebP e um script bash. Sem framework, sem build,
 sem fonte remota, sem CDN, sem backend. Custo de hospedagem: zero.
 
 ## Estrutura
