@@ -10,10 +10,10 @@
 # ==============================================================================
 set -euo pipefail
 
-TAG_PADRAO="v1.4.8"
+TAG_PADRAO="v1.4.9"
 # Commit publicado de TAG_PADRAO. Se a tag for movida no servidor, o bootstrap
 # recusa rodar: o que executa tem que ser exatamente o que foi auditado.
-COMMIT_PIN="e8ecc419201209f67dfa41562ad66f5e549e1470"
+COMMIT_PIN="99f227afefc022f9bcda9fd99aaa3b6ad3aeb378"
 TAG="${SOBERANO_TAG:-$TAG_PADRAO}"
 REPO="ViniciusPHDU20/soberano-dotfiles"
 BRANCH="main"
