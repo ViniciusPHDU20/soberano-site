@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ia-soberano-games.com.br/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -23,6 +23,26 @@
       <image:title>Tema Baphomet Sigil com altar hermético I..IX e ouro alquímico</image:title>
     </image:image>
     <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/tema-chronos-astrolabe.webp</image:loc>
+      <image:title>Tema Chronos Astrolabe com observatório horológico, romanos I..IX e meridiano GMST</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/tema-radar-sonar.webp</image:loc>
+      <image:title>Tema Radar Sonar com escopo PPI abissal, azimute e osciloscópio dual</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/tema-origami-paper.webp</image:loc>
+      <image:title>Tema Origami Paper com trilho vertical dobrado, fita direita e espiral áurea</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/tema-synthwave-tape.webp</image:loc>
+      <image:title>Tema Synthwave Tape com deck Hi-Fi analógico e VU-meters PipeWire ao vivo</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/tema-biolum-reef.webp</image:loc>
+      <image:title>Tema Biolum Reef com bolhas abissais e filamentos bioluminescentes em Cairo</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://ia-soberano-games.com.br/assets/shots/soberano-overview.webp</image:loc>
       <image:title>Overview nativo de workspaces em Rust e GTK4</image:title>
     </image:image>
@@ -37,7 +57,7 @@
   </url>
   <url>
     <loc>https://ia-soberano-games.com.br/engenharia.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
