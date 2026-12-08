@@ -235,7 +235,7 @@
     <div class="wrap">
       <p class="pill-badge">
         <span class="dot" aria-hidden="true"></span>
-        Arquitetura &amp; Benchmarks Reais · v1.5.0
+        Arquitetura &amp; Benchmarks Reais · v1.6.0
       </p>
       <h1>Engenharia do Soberano</h1>
       <p class="lead">
@@ -360,7 +360,7 @@
             <tbody>
               <tr><td><code>soberano-keybinds-rs</code></td><td class="num">408 KB</td></tr>
               <tr><td><code>soberano-wallpaper-watcher-rs</code></td><td class="num">424 KB</td></tr>
-              <tr><td><code>soberano-cockpit-bar-rs</code></td><td class="num">464 KB</td></tr>
+              <tr><td><code>soberano-cockpit-bar-rs</code></td><td class="num">468 KB</td></tr>
               <tr><td><code>soberano-draft-ruler-rs</code></td><td class="num">480 KB</td></tr>
               <tr><td><code>soberano-sysup-rs</code></td><td class="num">480 KB</td></tr>
               <tr><td><code>soberano-soundd-rs</code></td><td class="num">484 KB</td></tr>
@@ -377,11 +377,12 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td><code>soberano-cursors-gen-rs</code></td><td class="num">564 KB</td></tr>
-              <tr><td><code>soberano-theme-hud-rs</code></td><td class="num">596 KB</td></tr>
+              <tr><td><code>soberano-cursors-gen-rs</code></td><td class="num">572 KB</td></tr>
               <tr><td><code>display-picker-rs</code></td><td class="num">616 KB</td></tr>
-              <tr><td><code>soberano-dashboard-rs</code></td><td class="num">664 KB</td></tr>
+              <tr><td><code>soberano-theme-hud-rs</code></td><td class="num">636 KB</td></tr>
+              <tr><td><code>soberano-theme-rs</code></td><td class="num">668 KB</td></tr>
               <tr><td><code>wallpaper-picker-rs</code></td><td class="num">672 KB</td></tr>
+              <tr><td><code>soberano-dashboard-rs</code></td><td class="num">704 KB</td></tr>
               <tr><td><code>soberano-overview-rs</code></td><td class="num">740 KB</td></tr>
             </tbody>
           </table>
@@ -414,10 +415,10 @@
         <div class="tech-card">
           <h3>Zero Electron, zero QML residente</h3>
           <p>
-            Ferramentas visuais (overview, dashboard, telemetria de hardware, seletor de monitores,
-            galeria de wallpapers, HUD de atalhos e gerenciador de updates) são compiladas em
-            <strong>Rust</strong> linkado diretamente ao <code>gtk4</code> e
-            <code>gtk4-layer-shell</code>.
+            Ferramentas visuais (estúdio adaptativo de temas <code>soberano-theme-rs</code>, overview,
+            dashboard, telemetria de hardware, seletor de monitores, galeria de wallpapers, HUD de
+            atalhos e gerenciador de updates) são compiladas em <strong>Rust</strong> linkado
+            diretamente ao <code>gtk4</code> e <code>gtk4-layer-shell</code>.
           </p>
           <ul>
             <li>Sem VM JavaScript/V8 nem GC pauses durante jogos ou trabalho pesado.</li>
@@ -446,7 +447,7 @@
       <h2>Compilação nativa segura em Arch, CachyOS e Manjaro</h2>
       <p class="sec-intro">
         Quem escolhe o modo <code>--source</code> (ou usa o <code>soberano-sysup</code>) compila os
-        pacotes críticos do desktop e as 13 ferramentas Rust para a microarquitetura exata da CPU, com
+        pacotes críticos do desktop e as 14 ferramentas Rust para a microarquitetura exata da CPU, com
         proteções contra OOM, prompts travados e quebra de ABI; no modo <code>--binary</code>, os binários
         pré-compilados usam baseline portável (<code>x86-64</code> sem AVX2/AVX-512).
       </p>

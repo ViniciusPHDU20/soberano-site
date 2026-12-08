@@ -43,6 +43,14 @@
       <image:title>Tema Biolum Reef com bolhas abissais e filamentos bioluminescentes em Cairo</image:title>
     </image:image>
     <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/ferramenta-temas.webp</image:loc>
+      <image:title>Soberano Studio (soberano-theme-rs) adaptado ao tema Biolum Reef em Rust e GTK4</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/ferramenta-temas-origami.webp</image:loc>
+      <image:title>Soberano Studio (soberano-theme-rs) adaptado ao tema Origami Paper com geometria dobrada 0px</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://ia-soberano-games.com.br/assets/shots/soberano-overview.webp</image:loc>
       <image:title>Overview nativo de workspaces em Rust e GTK4</image:title>
     </image:image>
