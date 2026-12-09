@@ -235,7 +235,7 @@
     <div class="wrap">
       <p class="pill-badge">
         <span class="dot" aria-hidden="true"></span>
-        Arquitetura &amp; Benchmarks Reais · v1.6.1
+        Arquitetura &amp; Benchmarks Reais · v1.7.0
       </p>
       <h1>Engenharia do Soberano</h1>
       <p class="lead">
@@ -358,13 +358,13 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td><code>soberano-keybinds-rs</code></td><td class="num">408 KB</td></tr>
               <tr><td><code>soberano-wallpaper-watcher-rs</code></td><td class="num">424 KB</td></tr>
+              <tr><td><code>soberano-keybinds-rs</code></td><td class="num">444 KB</td></tr>
               <tr><td><code>soberano-cockpit-bar-rs</code></td><td class="num">468 KB</td></tr>
               <tr><td><code>soberano-draft-ruler-rs</code></td><td class="num">480 KB</td></tr>
-              <tr><td><code>soberano-sysup-rs</code></td><td class="num">480 KB</td></tr>
               <tr><td><code>soberano-soundd-rs</code></td><td class="num">484 KB</td></tr>
-              <tr><td><code>soberano-hardware-menu-rs</code></td><td class="num">512 KB</td></tr>
+              <tr><td><code>soberano-sysup-rs</code></td><td class="num">516 KB</td></tr>
+              <tr><td><code>soberano-hardware-menu-rs</code></td><td class="num">532 KB</td></tr>
             </tbody>
           </table>
         </div>
@@ -378,12 +378,12 @@
             </thead>
             <tbody>
               <tr><td><code>soberano-cursors-gen-rs</code></td><td class="num">572 KB</td></tr>
-              <tr><td><code>display-picker-rs</code></td><td class="num">616 KB</td></tr>
+              <tr><td><code>display-picker-rs</code></td><td class="num">632 KB</td></tr>
               <tr><td><code>soberano-theme-hud-rs</code></td><td class="num">636 KB</td></tr>
               <tr><td><code>soberano-theme-rs</code></td><td class="num">668 KB</td></tr>
-              <tr><td><code>wallpaper-picker-rs</code></td><td class="num">672 KB</td></tr>
+              <tr><td><code>wallpaper-picker-rs</code></td><td class="num">688 KB</td></tr>
               <tr><td><code>soberano-dashboard-rs</code></td><td class="num">704 KB</td></tr>
-              <tr><td><code>soberano-overview-rs</code></td><td class="num">740 KB</td></tr>
+              <tr><td><code>soberano-overview-rs</code></td><td class="num">756 KB</td></tr>
             </tbody>
           </table>
         </div>
@@ -422,7 +422,7 @@
           </p>
           <ul>
             <li>Sem VM JavaScript/V8 nem GC pauses durante jogos ou trabalho pesado.</li>
-            <li>Arquitetura sob demanda: abrir um menu carrega ~408–740 KB de código nativo e devolve toda a memória ao fechar; <code>soberano-cursors-gen-rs</code> compila todos os 23 packs duais via <code>librsvg</code> + Cairo em ~32 ms.</li>
+            <li>Arquitetura sob demanda: abrir um menu carrega ~424–756 KB de código nativo (todas as janelas GTK4 compartilham a gramática visual dos 23 temas via <code>soberano-theme-style</code>) e devolve toda a memória ao fechar; <code>soberano-cursors-gen-rs</code> compila todos os 23 packs duais via <code>librsvg</code> + Cairo em ~32 ms.</li>
           </ul>
         </div>
         <div class="tech-card">
