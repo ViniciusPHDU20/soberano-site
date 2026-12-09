@@ -10,12 +10,12 @@
 # ==============================================================================
 set -euo pipefail
 
-TAG_PADRAO="v1.9.1"
+TAG_PADRAO="v1.9.2"
 # Commit publicado de TAG_PADRAO. Se a tag for movida no servidor, o bootstrap
 # recusa rodar: o que executa tem que ser exatamente o que foi auditado.
-COMMIT_PIN="3f17649bb46ae11baa3a6de38fa3be8e54fd0424"
+COMMIT_PIN="4693c8bad0b1393d37b705d60497ab0776ed4de1"
 TAG="${SOBERANO_TAG:-$TAG_PADRAO}"
-REPO="ViniciusPHDU20/soberano-dotfiles"
+REPO="ViniciusPHDU20/soberano"
 BRANCH="main"
 DEST="${SOBERANO_DIR:-$HOME/dotfiles}"
 MIN_FREE_GB=8
@@ -90,7 +90,7 @@ if [ -d "$DEST/.git" ]; then
     # de lá — então confere a origem antes de pedir senha ou tocar em nada.
     ORIGIN_URL=$(git -C "$DEST" remote get-url origin 2>/dev/null || true)
     case "$ORIGIN_URL" in
-        *ViniciusPHDU20/soberano-dotfiles*|*ViniciusPHDU20/dotfiles*) : ;;
+        *ViniciusPHDU20/soberano*|*ViniciusPHDU20/dotfiles*) : ;;
         *) die "$DEST é um repositório git de outra origem (${ORIGIN_URL:-sem origin}). Use SOBERANO_DIR para escolher outro destino." ;;
     esac
 fi

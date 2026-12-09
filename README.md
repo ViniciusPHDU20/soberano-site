@@ -72,7 +72,7 @@ No GitHub: **Settings → Pages → Deploy from a branch → main / (root)** e
 ## Licença
 
 O instalador e o texto da página seguem a licença MIT do repositório principal:
-<https://github.com/ViniciusPHDU20/soberano-dotfiles/blob/main/LICENSE>
+<https://github.com/ViniciusPHDU20/soberano/blob/main/LICENSE>
 
 As capturas de tela mostram wallpapers de terceiros; eles não estão cobertos pela MIT.
 
