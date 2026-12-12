@@ -235,7 +235,7 @@
     <div class="wrap">
       <p class="pill-badge">
         <span class="dot" aria-hidden="true"></span>
-        Arquitetura &amp; Benchmarks Reais · v1.9.2
+        Arquitetura &amp; Benchmarks Reais · v2.0.0
       </p>
       <h1>Engenharia do Soberano</h1>
       <p class="lead">
@@ -423,6 +423,7 @@
           <ul>
             <li>Sem VM JavaScript/V8 nem GC pauses durante jogos ou trabalho pesado.</li>
             <li>Arquitetura sob demanda: abrir um menu carrega ~424–928 KB de código nativo (todas as janelas GTK4 compartilham a gramática visual dos 23 temas + temas externos da Loja GitHub via <code>soberano-theme-style</code>) e devolve toda a memória ao fechar; <code>soberano-cursors-gen-rs</code> compila todos os 23 packs duais via <code>librsvg</code> + Cairo em ~32 ms.</li>
+            <li>Tipografia por tema: os 28 temas (23 nativos + 5 da Loja) usam 28 famílias distintas de pacotes oficiais <code>extra</code> do Arch; <code>soberano-theme-rs</code> sincroniza a fonte ativa em Wayle (<code>_theme_font.scss</code>), GTK4, HUDs Cairo, Fuzzel e Kitty (só monoespaçadas), validado com <code>fc-match</code> 28/28 em VM Arch limpa.</li>
           </ul>
         </div>
         <div class="tech-card">
