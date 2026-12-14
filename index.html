@@ -107,6 +107,7 @@
       <a href="#instalar">Instalar</a>
       <a href="#galeria">Galeria</a>
       <a href="#recursos">Recursos</a>
+      <a href="#fluxo">Fluxo</a>
       <a href="#atalhos">Atalhos</a>
       <a href="#faq">Dúvidas</a>
       <a href="#apoiar">Apoiar</a>
@@ -831,7 +832,9 @@
             <code>display-picker-rs</code>, <code>soberano-overview-rs</code>, <code>soberano-dashboard-rs</code>,
             <code>soberano-keybinds-rs</code>, <code>soberano-hardware-menu-rs</code>, <code>soberano-soundd-rs</code>,
             <code>soberano-cursors-gen-rs</code>, <code>soberano-sysup-rs</code>, <code>soberano-wallpaper-watcher-rs</code>
-            e HUDs Cairo — zero Electron, zero Qt/WebEngine e zero Python.
+            e os 3 HUDs Cairo 2D (<code>soberano-theme-hud-rs</code>, <code>soberano-draft-ruler-rs</code> e
+            <code>soberano-cockpit-bar-rs</code>), unidos pela crate <code>soberano-theme-style</code> — zero
+            Electron, zero Qt/WebEngine e zero Python.
           </p>
         </article>
 
@@ -859,6 +862,146 @@
           </p>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section id="fluxo" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Fluxo do projeto</p>
+          <h2>Como tudo se conecta</h2>
+        </div>
+        <a class="flow-link" href="engenharia.html#arquitetura">Ver arquitetura completa <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="section-lead">
+        Apenas quatro processos ficam residentes mantendo a sessão no ar (<strong>293,5 MB PSS</strong>).
+        Temas, energia, overview, menus e atualizações disparam binários nativos em Rust sob demanda e
+        devolvem 100% da memória assim que fecham.
+      </p>
+
+      <ol class="flow-grid">
+        <li class="flow-stage">
+          <div class="flow-head">
+            <span class="flow-num">01 · Boot &amp; Sessão</span>
+            <span class="flow-metric">4 processos · 293,5 MB PSS</span>
+          </div>
+          <h3>Sessão enxuta e orientada a eventos</h3>
+          <div class="flow-chain" aria-label="Pipeline de inicialização da sessão">
+            <span>greetd + tuigreet</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span>Hyprland (Lua + hardware.lua)</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span>wayle + awww + soundd-rs</span>
+          </div>
+          <p>
+            O login entrega direto para o Hyprland em Lua modular com <code>hardware.lua</code> ajustado para
+            NVIDIA, AMD, Intel ou VM e overrides pessoais isolados em <code>user_*.lua</code>. Ficam residentes
+            apenas <code>Hyprland</code>, barra <code>wayle</code>, <code>awww-daemon</code> e
+            <code>soberano-soundd-rs</code> ouvindo <code>.socket2.sock</code> por event-push (0 wakeups em idle).
+          </p>
+          <div class="flow-chips" aria-label="Componentes da etapa 1">
+            <span>Hyprland Lua</span>
+            <span>wayle</span>
+            <span>awww-daemon</span>
+            <span>soberano-soundd-rs</span>
+          </div>
+        </li>
+
+        <li class="flow-stage">
+          <div class="flow-head">
+            <span class="flow-num">02 · Identidade &amp; Temas</span>
+            <span class="flow-metric">1 clique · 28 fontes · -73% PSS HUDs</span>
+          </div>
+          <h3>Motor visual unificado pelo wallpaper</h3>
+          <div class="flow-chain" aria-label="Pipeline de temas e wallpaper">
+            <span>Super+Ctrl+B / Super+W</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span>soberano-theme-rs + Matugen</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span>Wayle · GTK4 · HUDs · GLSL · Áudio</span>
+          </div>
+          <p>
+            Trocar tema ou wallpaper (<code>wallpaper-picker-rs</code> em modo estático ou live, monitorado por
+            <code>soberano-wallpaper-watcher-rs</code>) recalcula a paleta no Matugen e atualiza em bloco:
+            26 layouts Wayle, 28 fontes oficiais do Arch, 7 janelas GTK4 via <code>soberano-theme-style</code>,
+            os 3 HUDs Cairo 2D sem driver GPU (<code>soberano-theme-hud-rs</code>,
+            <code>soberano-draft-ruler-rs</code>, <code>soberano-cockpit-bar-rs</code>), shaders
+            <code>GLSL 300 es</code>, 28 cursores duais (<code>soberano-cursors-gen-rs</code>), 230 sons Opus
+            (<code>soberano-sounds-gen-rs</code>) e pacotes <code>.tar.zst</code> SHA-256 da Loja GitHub.
+          </p>
+          <div class="flow-chips" aria-label="Componentes da etapa 2">
+            <span>soberano-theme-rs</span>
+            <span>wallpaper-picker-rs</span>
+            <span>soberano-wallpaper-watcher-rs</span>
+            <span>soberano-theme-style</span>
+            <span>soberano-theme-hud-rs</span>
+            <span>soberano-draft-ruler-rs</span>
+            <span>soberano-cockpit-bar-rs</span>
+            <span>soberano-cursors-gen-rs</span>
+            <span>soberano-sounds-gen-rs</span>
+          </div>
+        </li>
+
+        <li class="flow-stage">
+          <div class="flow-head">
+            <span class="flow-num">03 · Jogos, Energia &amp; Controle</span>
+            <span class="flow-metric">0 MB idle · resposta &lt; 1 ms</span>
+          </div>
+          <h3>Utilitários sob demanda e tuning isolado</h3>
+          <div class="flow-chain" aria-label="Pipeline de energia e utilitários">
+            <span>Super+G / F2 / A / M / K</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span>Binário GTK4 / CLI Rust</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span>IPC Hyprland / helper visudo</span>
+          </div>
+          <p>
+            <code>soberano-power-rs</code> aplica GameMode e perfis de energia sem travar atalhos, delegando
+            escritas de CPU/GPU/kernel ao <code>/usr/local/libexec/soberano-power-helper</code> validado por
+            <code>visudo</code>. No dia a dia, <code>soberano-overview-rs</code> (captura nativa
+            <code>ext-image-copy-capture</code>), <code>soberano-dashboard-rs</code>,
+            <code>soberano-hardware-menu-rs</code>, <code>display-picker-rs</code> e
+            <code>soberano-keybinds-rs</code> abrem na hora e liberam toda a RAM ao sair.
+          </p>
+          <div class="flow-chips" aria-label="Componentes da etapa 3">
+            <span>soberano-power-rs</span>
+            <span>soberano-overview-rs</span>
+            <span>soberano-dashboard-rs</span>
+            <span>soberano-hardware-menu-rs</span>
+            <span>display-picker-rs</span>
+            <span>soberano-keybinds-rs</span>
+          </div>
+        </li>
+
+        <li class="flow-stage">
+          <div class="flow-head">
+            <span class="flow-num">04 · Build &amp; Manutenção</span>
+            <span class="flow-metric">Arch &amp; CachyOS · QA em VM</span>
+          </div>
+          <h3>Instalação auditável e updates sem quebra</h3>
+          <div class="flow-chain" aria-label="Pipeline de instalação e atualização">
+            <span>/install (COMMIT_PIN)</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span>--binary ou --source</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span>soberano-update + sysup-rs</span>
+          </div>
+          <p>
+            O instalador valida o commit fixado antes de configurar <code>--full</code> ou <code>--minimal</code>,
+            mantendo binários portáveis sem AVX-512 ou compilação otimizada para a CPU com limite anti-OOM.
+            Depois, <code>soberano-update</code> puxa migrações com backup e merge em <code>awk</code> puro
+            (0% Python), enquanto <code>soberano-sysup-rs</code> gerencia updates em modo <code>fast</code>,
+            <code>aur</code> ou <code>source</code> com guarda de ABI — tudo testado em VMs limpas Arch e CachyOS.
+          </p>
+          <div class="flow-chips" aria-label="Componentes da etapa 4">
+            <span>soberano-sysup-rs</span>
+            <span>soberano-update</span>
+            <span>install.sh</span>
+            <span>bench/run.sh</span>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -1218,7 +1361,7 @@
         }
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    document.querySelectorAll('.shot, .cards article, .steps li, .shortcut-item').forEach(function (el) {
+    document.querySelectorAll('.shot, .cards article, .steps li, .shortcut-item, .flow-stage').forEach(function (el) {
       el.classList.add('reveal');
       io.observe(el);
     });
