@@ -6,7 +6,7 @@
 <title>Soberano — Desktop Wayland em Rust para Arch Linux e CachyOS</title>
 <link rel="canonical" href="https://ia-soberano-games.com.br/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="description" content="Soberano: Desktop Wayland em Rust para Arch Linux e CachyOS — Hyprland em Lua nativo, barra Wayle, 23 temas com Material You (Matugen), 28 fontes exclusivas por tema, Loja GitHub verificada por SHA-256, cursores duais e 14 ferramentas próprias em Rust/GTK4. Instalação em um comando, sem telemetria e sem custo.">
+<meta name="description" content="Soberano: Desktop Wayland em Rust para Arch Linux e CachyOS — Hyprland em Lua nativo, barra Wayle, 23 temas com Material You (Matugen), 28 fontes exclusivas por tema, Loja GitHub verificada por SHA-256, cursores duais e 16 ferramentas próprias em Rust (0% Python, 293,5 MB PSS). Instalação em um comando, sem telemetria e sem custo.">
 <meta name="theme-color" content="#090a0d">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://ia-soberano-games.com.br/">
 <meta property="og:title" content="Soberano — Desktop Wayland em Rust para Arch Linux e CachyOS">
-<meta property="og:description" content="Barra Wayle em Rust, 23 temas com Material You, cursores duais por tema, overview nativo de workspaces e 14 ferramentas em Rust/GTK4. Instalação em um comando.">
+<meta property="og:description" content="Barra Wayle em Rust, 23 temas com Material You, cursores duais por tema, 16 ferramentas nativas em Rust (0% Python) e stack residente abaixo de 300 MB PSS. Instalação em um comando.">
 <meta property="og:image" content="https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="900">
@@ -38,14 +38,14 @@
       "name": "Soberano",
       "applicationCategory": "DesktopEnvironment",
       "operatingSystem": "Arch Linux, CachyOS, Linux (Wayland / Hyprland)",
-      "softwareVersion": "2.0.1",
+      "softwareVersion": "2.1.0",
       "license": "https://opensource.org/licenses/MIT",
       "url": "https://ia-soberano-games.com.br/",
       "downloadUrl": "https://ia-soberano-games.com.br/install",
       "codeRepository": "https://github.com/ViniciusPHDU20/soberano",
       "image": "https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp",
       "screenshot": "https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp",
-      "description": "Desktop Wayland em Rust para Arch Linux e CachyOS: Hyprland em Lua nativo, barra Wayle em Rust, 23 temas completos com Material You (Matugen), Loja GitHub verificada por SHA-256, cursores duais por tema, overview ao vivo e 14 ferramentas próprias em Rust + GTK4.",
+      "description": "Desktop Wayland em Rust para Arch Linux e CachyOS: Hyprland em Lua nativo, barra Wayle em Rust, 23 temas completos com Material You (Matugen), Loja GitHub verificada por SHA-256, cursores duais por tema, overview ao vivo e 16 ferramentas próprias em Rust + GTK4 (0% Python, 293,5 MB PSS).",
       "inLanguage": "pt-BR",
       "offers": {
         "@type": "Offer",
@@ -61,7 +61,7 @@
           "name": "O que é o Soberano?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "É uma arquitetura completa de desktop para Hyprland escrita sobre Wayland, usando barra Wayle em Rust, 23 temas com Material You (Matugen), cursores duais dedicados e 14 utilitários nativos em Rust e GTK4, sem camadas pesadas de Electron ou JavaScript."
+            "text": "É uma arquitetura completa de desktop para Hyprland escrita sobre Wayland, usando barra Wayle em Rust, 23 temas com Material You (Matugen), cursores duais dedicados e 16 utilitários nativos em Rust e GTK4, com 0% Python em runtime e sem camadas pesadas de Electron ou JavaScript."
           }
         },
         {
@@ -125,14 +125,14 @@
       <div class="hero-copy">
         <p class="pill-badge">
           <span class="dot" aria-hidden="true"></span>
-          v2.0.2 · Arch, CachyOS &amp; Manjaro
+          v2.1.0 · Arch, CachyOS &amp; Manjaro · 100% Rust
         </p>
         <h1>Soberano</h1>
         <p class="lead">Desktop Wayland em Rust, instalado com um comando.</p>
         <p class="body">
           Barra Wayle (wayle-rs) em Rust, 23 temas que trocam barra, dashboard, cursores e sons de uma vez,
-          overview de workspaces nativo e 14 ferramentas em Rust. Sem telemetria, sem conta,
-          sem custo.
+          16 ferramentas próprias em Rust (0% Python) e stack residente abaixo de 300 MB PSS. Sem telemetria,
+          sem conta, sem custo.
         </p>
 
         <div class="cmd" data-copy="curl -fsSL https://ia-soberano-games.com.br/install | bash">
@@ -395,9 +395,9 @@
             Nada é baixado nem alterado.
           </p>
           <p class="note verify">
-            <strong>Versão fixada</strong> (<code>v2.0.2</code>) no commit
-            <a href="https://github.com/ViniciusPHDU20/soberano/commit/835cc4023cbc26c377a456ab66d078ac98ef5579" rel="noopener">835cc40</a>
-            · sha256 do instalador <code>7507da1ebbce48ace5f2be0df053005bb36260fb8b3a246ccbdefc471458c640</code>.
+            <strong>Versão fixada</strong> (<code>v2.1.0</code>) no commit
+            <a href="https://github.com/ViniciusPHDU20/soberano/commit/e5f4a35fe2001d54041b92200f175e0c6f5ce1a0" rel="noopener">e5f4a35</a>
+            · sha256 do instalador <code>4cf0360f174e5d8588915a420839ebe920b49c87b9b90e40243b941f976044e7</code>.
             Se a tag no GitHub não apontar para esse commit, o bootstrap recusa rodar.
           </p>
         </li>
@@ -823,13 +823,15 @@
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.5-2.5 1.8-2.8z"/></svg>
           </span>
-          <h3>14 ferramentas próprias em Rust</h3>
+          <h3>16 ferramentas em Rust · 0% Python</h3>
           <p>
-            <code>soberano-theme-rs</code>, <code>display-picker-rs</code>, <code>wallpaper-picker-rs</code>,
-            <code>soberano-overview-rs</code>, <code>soberano-cockpit-bar-rs</code>, <code>soberano-draft-ruler-rs</code>,
-            <code>soberano-theme-hud-rs</code>, <code>soberano-cursors-gen-rs</code>, <code>soberano-dashboard-rs</code>,
-            <code>soberano-keybinds-rs</code>, <code>soberano-hardware-menu-rs</code>, <code>soberano-wallpaper-watcher-rs</code>,
-            <code>soberano-soundd-rs</code> e <code>soberano-sysup-rs</code> — zero Qt/WebEngine ou Python residente.
+            <code>soberano-theme-rs</code> (temas, barras e shaders GLSL), <code>wallpaper-picker-rs</code>
+            (galeria GTK4 + motores estático e live), <code>soberano-power-rs</code> (GameMode e perfis de
+            energia com helper root isolado), <code>soberano-sounds-gen-rs</code> (230 sons DSP em 0,51 s),
+            <code>display-picker-rs</code>, <code>soberano-overview-rs</code>, <code>soberano-dashboard-rs</code>,
+            <code>soberano-keybinds-rs</code>, <code>soberano-hardware-menu-rs</code>, <code>soberano-soundd-rs</code>,
+            <code>soberano-cursors-gen-rs</code>, <code>soberano-sysup-rs</code>, <code>soberano-wallpaper-watcher-rs</code>
+            e HUDs Cairo — zero Electron, zero Qt/WebEngine e zero Python.
           </p>
         </article>
 
@@ -837,10 +839,12 @@
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8z"/></svg>
           </span>
-          <h3>Memória sob controle</h3>
+          <h3>Consumo ainda menor, sem cortes</h3>
           <p>
-            O seletor carrega miniaturas sob demanda e fica em 78 MB privados, contra
-            175 MB da versão anterior. O overview encerra sozinho quando fica ocioso.
+            Na v2.1.0, o stack residente base caiu para <strong>293,5 MB PSS</strong> (com o daemon de áudio
+            em 0,5 MB e 0,0% CPU) e todos os 12 utilitários sob demanda ficam em <strong>0 MB em idle</strong>.
+            Energia (0,24 ms), wallpapers, shaders e síntese DSP rodam sem forks de <code>jq</code>/<code>awk</code>/Python —
+            <a href="engenharia.html#benchmarks">ver benchmarks reais</a>.
           </p>
         </article>
 
@@ -894,7 +898,7 @@
           <p>
             É uma arquitetura completa de desktop para Hyprland em Lua nativo sobre Wayland,
             usando barra Wayle em Rust, 23 temas com Material You (Matugen), cursores duais
-            por tema e 14 utilitários próprios em Rust e GTK4, sem Electron nem runtime JavaScript residente.
+            por tema e 16 utilitários próprios em Rust e GTK4 (0% Python), sem Electron nem runtime JavaScript residente.
           </p>
         </details>
         <details class="faq-item">
@@ -938,7 +942,7 @@
             sem nenhum app de usuário para você escolher os seus. O perfil <code>--full</code> entrega o
             desktop pronto com explorador (<code>nemo</code>), navegador (<code>firefox</code>), editor,
             calculadora, <code>btop</code>, <code>fastfetch</code> e extras multimídia. Nos dois perfis,
-            a flag <code>--source</code> compila os pacotes-chave e as 14 ferramentas Rust para a sua CPU,
+            a flag <code>--source</code> compila os pacotes-chave e as 16 ferramentas Rust para a sua CPU,
             enquanto <code>--binary</code> usa os executáveis portáveis sem AVX-512/AVX2.
           </p>
         </details>
