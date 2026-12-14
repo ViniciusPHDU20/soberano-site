@@ -235,7 +235,7 @@
     <div class="wrap">
       <p class="pill-badge">
         <span class="dot" aria-hidden="true"></span>
-        Arquitetura &amp; Benchmarks Reais · v2.0.0
+        Arquitetura &amp; Benchmarks Reais · v2.0.1
       </p>
       <h1>Engenharia do Soberano</h1>
       <p class="lead">
@@ -255,9 +255,9 @@
           <div class="kpi-sub">Hyprland + Wayle + awww-daemon + soundd-rs</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-val">6.87 MiB</div>
-          <div class="kpi-lbl">13 binários Rust somados</div>
-          <div class="kpi-sub">Release LTO + strip · entre 408 KB e 740 KB cada</div>
+          <div class="kpi-val">8.27 MiB</div>
+          <div class="kpi-lbl">14 binários Rust somados</div>
+          <div class="kpi-sub">Release LTO + strip · entre 424 KB e 956 KB cada</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-val">0 MB idle</div>
@@ -360,11 +360,11 @@
             <tbody>
               <tr><td><code>soberano-wallpaper-watcher-rs</code></td><td class="num">424 KB</td></tr>
               <tr><td><code>soberano-cockpit-bar-rs</code></td><td class="num">468 KB</td></tr>
-              <tr><td><code>soberano-keybinds-rs</code></td><td class="num">472 KB</td></tr>
+              <tr><td><code>soberano-keybinds-rs</code></td><td class="num">476 KB</td></tr>
               <tr><td><code>soberano-draft-ruler-rs</code></td><td class="num">480 KB</td></tr>
-              <tr><td><code>soberano-soundd-rs</code></td><td class="num">484 KB</td></tr>
-              <tr><td><code>soberano-hardware-menu-rs</code></td><td class="num">544 KB</td></tr>
+              <tr><td><code>soberano-soundd-rs</code></td><td class="num">488 KB</td></tr>
               <tr><td><code>soberano-sysup-rs</code></td><td class="num">544 KB</td></tr>
+              <tr><td><code>soberano-hardware-menu-rs</code></td><td class="num">548 KB</td></tr>
             </tbody>
           </table>
         </div>
@@ -377,13 +377,13 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td><code>soberano-cursors-gen-rs</code></td><td class="num">572 KB</td></tr>
-              <tr><td><code>soberano-theme-hud-rs</code></td><td class="num">636 KB</td></tr>
+              <tr><td><code>soberano-cursors-gen-rs</code></td><td class="num">576 KB</td></tr>
               <tr><td><code>display-picker-rs</code></td><td class="num">644 KB</td></tr>
+              <tr><td><code>soberano-theme-hud-rs</code></td><td class="num">664 KB</td></tr>
               <tr><td><code>soberano-dashboard-rs</code></td><td class="num">704 KB</td></tr>
-              <tr><td><code>wallpaper-picker-rs</code></td><td class="num">740 KB</td></tr>
+              <tr><td><code>wallpaper-picker-rs</code></td><td class="num">744 KB</td></tr>
               <tr><td><code>soberano-overview-rs</code></td><td class="num">784 KB</td></tr>
-              <tr><td><code>soberano-theme-rs</code></td><td class="num">928 KB</td></tr>
+              <tr><td><code>soberano-theme-rs</code></td><td class="num">956 KB</td></tr>
             </tbody>
           </table>
         </div>
@@ -422,7 +422,7 @@
           </p>
           <ul>
             <li>Sem VM JavaScript/V8 nem GC pauses durante jogos ou trabalho pesado.</li>
-            <li>Arquitetura sob demanda: abrir um menu carrega ~424–928 KB de código nativo (todas as janelas GTK4 compartilham a gramática visual dos 23 temas + temas externos da Loja GitHub via <code>soberano-theme-style</code>) e devolve toda a memória ao fechar; <code>soberano-cursors-gen-rs</code> compila todos os 23 packs duais via <code>librsvg</code> + Cairo em ~32 ms.</li>
+            <li>Arquitetura sob demanda: abrir um menu carrega ~424–956 KB de código nativo (todas as janelas GTK4 compartilham a gramática visual dos 23 temas + temas externos da Loja GitHub via <code>soberano-theme-style</code>) e devolve toda a memória ao fechar; <code>soberano-cursors-gen-rs</code> compila todos os 28 packs duais (23 nativos + 5 da Loja) via <code>librsvg</code> + Cairo em ~32 ms.</li>
             <li>Tipografia por tema: os 28 temas (23 nativos + 5 da Loja) usam 28 famílias distintas de pacotes oficiais <code>extra</code> do Arch; <code>soberano-theme-rs</code> sincroniza a fonte ativa em Wayle (<code>_theme_font.scss</code>), GTK4, HUDs Cairo, Fuzzel e Kitty (só monoespaçadas), validado com <code>fc-match</code> 28/28 em VM Arch limpa.</li>
           </ul>
         </div>
