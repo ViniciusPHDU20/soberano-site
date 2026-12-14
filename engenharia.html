@@ -489,7 +489,7 @@
           <ul>
             <li><code>soberano-cpu-env.sh</code> identifica a microarquitetura (ex.: <code>znver5</code>, <code>x86-64-v3</code>, <code>aarch64</code>) e escreve flags otimizadas em <code>/etc/makepkg.conf.d/10-soberano-native.conf</code>.</li>
             <li>O paralelismo é limitado automaticamente por <code>SAFE_JOBS = RAM_MB / 1536</code>, evitando que compilações Rust/C++ estourem a memória em máquinas com 8 GB ou 16 GB.</li>
-            <li>No modo <code>--binary</code>, o <code>tools/build.sh --if-stale</code> reaproveita os binários pré-compilados e só recompila se detectar incompatibilidade de instrução na CPU.</li>
+            <li>No modo <code>--binary</code>, o <code>tools/build.sh --if-broken</code> reaproveita os binários pré-compilados e só recompila se detectar incompatibilidade de instrução na CPU.</li>
           </ul>
         </div>
         <div class="tech-card">
