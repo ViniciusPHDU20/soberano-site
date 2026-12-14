@@ -38,7 +38,7 @@
       "name": "Soberano",
       "applicationCategory": "DesktopEnvironment",
       "operatingSystem": "Arch Linux, CachyOS, Linux (Wayland / Hyprland)",
-      "softwareVersion": "2.1.0",
+      "softwareVersion": "2.1.1",
       "license": "https://opensource.org/licenses/MIT",
       "url": "https://ia-soberano-games.com.br/",
       "downloadUrl": "https://ia-soberano-games.com.br/install",
@@ -125,7 +125,7 @@
       <div class="hero-copy">
         <p class="pill-badge">
           <span class="dot" aria-hidden="true"></span>
-          v2.1.0 · Arch, CachyOS &amp; Manjaro · 100% Rust
+          v2.1.1 · Arch, CachyOS &amp; Manjaro · 100% Rust
         </p>
         <h1>Soberano</h1>
         <p class="lead">Desktop Wayland em Rust, instalado com um comando.</p>
@@ -395,9 +395,9 @@
             Nada é baixado nem alterado.
           </p>
           <p class="note verify">
-            <strong>Versão fixada</strong> (<code>v2.1.0</code>) no commit
-            <a href="https://github.com/ViniciusPHDU20/soberano/commit/e5f4a35fe2001d54041b92200f175e0c6f5ce1a0" rel="noopener">e5f4a35</a>
-            · sha256 do instalador <code>4cf0360f174e5d8588915a420839ebe920b49c87b9b90e40243b941f976044e7</code>.
+            <strong>Versão fixada</strong> (<code>v2.1.1</code>) no commit
+            <a href="https://github.com/ViniciusPHDU20/soberano/commit/3922acebbe4be11ca05f1c4708eedeac54efa5bd" rel="noopener">3922ace</a>
+            · sha256 do instalador <code>c2a09aa497aa2cdde76407eb7d5b3cc416a76e5502959d0ff3efe4d575d2b10c</code>.
             Se a tag no GitHub não apontar para esse commit, o bootstrap recusa rodar.
           </p>
         </li>
@@ -841,10 +841,10 @@
           </span>
           <h3>Consumo ainda menor, sem cortes</h3>
           <p>
-            Na v2.1.0, o stack residente base caiu para <strong>293,5 MB PSS</strong> (com o daemon de áudio
-            em 0,5 MB e 0,0% CPU) e todos os 12 utilitários sob demanda ficam em <strong>0 MB em idle</strong>.
-            Energia (0,24 ms), wallpapers, shaders e síntese DSP rodam sem forks de <code>jq</code>/<code>awk</code>/Python —
-            <a href="engenharia.html#benchmarks">ver benchmarks reais</a>.
+            Stack residente base em <strong>293,5 MB PSS</strong>, daemon de áudio event-push no
+            <code>.socket2.sock</code> (0 wakeups em idle), HUDs Cairo com <strong>-73% de PSS</strong>
+            e <strong>0 FDs de GPU</strong> em NVIDIA, AMD, Intel e VMs, e os 12 utilitários sob demanda
+            devolvendo 100% da RAM ao fechar — <a href="engenharia.html#benchmarks">ver benchmarks reais</a>.
           </p>
         </article>
 
