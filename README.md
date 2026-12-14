@@ -13,6 +13,7 @@ sem fonte remota, sem CDN, sem backend. Custo de hospedagem: zero.
 ├── .nojekyll      # desliga o Jekyll; serve tudo verbatim, inclusive o arquivo "install"
 ├── install        # bootstrap bash servido em https://ia-soberano-games.com.br/install
 ├── index.html
+├── engenharia.html
 ├── 404.html
 ├── robots.txt
 └── assets/
@@ -24,6 +25,9 @@ sem fonte remota, sem CDN, sem backend. Custo de hospedagem: zero.
 
 É o único arquivo que merece cuidado. Ele **não contém lógica de instalação** —
 só confere o terreno, baixa a tag e entrega para o `install.sh` do repositório.
+Todo o corpo vive em `main()` e reanexa `</dev/tty` antes do `exec` para que
+`curl -fsSL https://ia-soberano-games.com.br/install | bash` funcione direto no
+TTY em `bash`, `zsh`, `fish` (CachyOS) e `sh`, mantendo a TUI `dialog` interativa.
 
 O topo do arquivo tem dois pinos:
 

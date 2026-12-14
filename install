@@ -2,23 +2,29 @@
 # ==============================================================================
 # Soberano — Bootstrap de instalação
 #
-#   bash <(curl -fsSL https://ia-soberano-games.com.br/install)
-#   bash <(curl -fsSL https://ia-soberano-games.com.br/install) --dry-run
+#   curl -fsSL https://ia-soberano-games.com.br/install | bash
+#   curl -fsSL https://ia-soberano-games.com.br/install | bash -s -- --dry-run
+#
+# Funciona direto no TTY em bash, zsh, fish (CachyOS) e sh.
+# Todo o corpo vive em main() para que o bash leia o script inteiro antes de
+# executar qualquer comando (protege contra queda de rede no meio do pipe).
 #
 # Este arquivo NÃO contém lógica de instalação. Ele confere o terreno, baixa a
 # versão marcada e entrega tudo para o install.sh do repositório.
 # ==============================================================================
 set -euo pipefail
 
-TAG_PADRAO="v2.0.1"
+main() {
+TAG_PADRAO="v2.0.2"
 # Commit publicado de TAG_PADRAO. Se a tag for movida no servidor, o bootstrap
 # recusa rodar: o que executa tem que ser exatamente o que foi auditado.
-COMMIT_PIN="9d8ed81b37d09a2d2e7d5c6bef8717b4f947da01"
+COMMIT_PIN="835cc4023cbc26c377a456ab66d078ac98ef5579"
 TAG="${SOBERANO_TAG:-$TAG_PADRAO}"
 REPO="ViniciusPHDU20/soberano"
 BRANCH="main"
 DEST="${SOBERANO_DIR:-$HOME/dotfiles}"
 MIN_FREE_GB=8
+NON_INTERACTIVE=false
 
 C_RESET=$'\033[0m'; C_B=$'\033[1m'; C_G=$'\033[1;32m'
 C_Y=$'\033[1;33m'; C_R=$'\033[1;31m'; C_C=$'\033[1;36m'
@@ -30,11 +36,18 @@ die()  { printf '%s✗%s %s\n' "$C_R" "$C_RESET" "$*" >&2; exit 1; }
 
 for arg in "$@"; do
     case "$arg" in
+        --auto|-y|--non-interactive)
+            NON_INTERACTIVE=true
+            ;;
         -h|--help)
             cat <<EOF
 Soberano — instalador
 
-  bash <(curl -fsSL https://ia-soberano-games.com.br/install) [opções]
+  curl -fsSL https://ia-soberano-games.com.br/install | bash
+  curl -fsSL https://ia-soberano-games.com.br/install | bash -s -- [opções]
+
+Alternativa sem pipe (qualquer shell / TTY):
+  curl -fsSL https://ia-soberano-games.com.br/install -o /tmp/soberano && bash /tmp/soberano [opções]
 
 Opções repassadas ao instalador:
   --dry-run        Mostra o relatório e sai sem alterar nada
@@ -56,6 +69,8 @@ EOF
             ;;
     esac
 done
+
+export GIT_TERMINAL_PROMPT=0
 
 if [ "$EUID" -eq 0 ]; then
     die "Não rode como root. Use seu usuário normal — o script pede sudo quando precisa."
@@ -149,4 +164,12 @@ if [ "$TAG" = "$TAG_PADRAO" ]; then
 fi
 
 info "Entregando para o instalador..."
+# Quando rodado via `curl ... | bash`, o stdin chega como pipe. Reanexa /dev/tty
+# para que a TUI `dialog` do install.sh funcione de forma interativa no TTY.
+if [ "$NON_INTERACTIVE" = false ] && [ ! -t 0 ] && ( exec </dev/tty ) 2>/dev/null; then
+    exec bash "$DEST/install.sh" "$@" </dev/tty
+fi
 exec bash "$DEST/install.sh" "$@"
+}
+
+main "$@"

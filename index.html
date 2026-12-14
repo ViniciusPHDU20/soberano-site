@@ -77,7 +77,7 @@
           "name": "Como instalar sem quebrar meu sistema atual?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Execute bash <(curl -fsSL https://ia-soberano-games.com.br/install) --dry-run para inspecionar o diagnóstico sem alterar nenhum arquivo. O bootstrap valida a tag e o commit publicado no GitHub antes de rodar."
+            "text": "Execute curl -fsSL https://ia-soberano-games.com.br/install | bash -s -- --dry-run para inspecionar o diagnóstico sem alterar nenhum arquivo. O bootstrap valida a tag e o commit publicado no GitHub antes de rodar."
           }
         },
         {
@@ -125,7 +125,7 @@
       <div class="hero-copy">
         <p class="pill-badge">
           <span class="dot" aria-hidden="true"></span>
-          v2.0.1 · Arch, CachyOS &amp; Manjaro
+          v2.0.2 · Arch, CachyOS &amp; Manjaro
         </p>
         <h1>Soberano</h1>
         <p class="lead">Desktop Wayland em Rust, instalado com um comando.</p>
@@ -135,8 +135,8 @@
           sem custo.
         </p>
 
-        <div class="cmd" data-copy="bash &lt;(curl -fsSL https://ia-soberano-games.com.br/install)">
-          <code><span class="prompt">$</span> bash &lt;(curl -fsSL https://ia-soberano-games.com.br/install)</code>
+        <div class="cmd" data-copy="curl -fsSL https://ia-soberano-games.com.br/install | bash">
+          <code><span class="prompt">$</span> curl -fsSL https://ia-soberano-games.com.br/install | bash</code>
           <button class="copy" type="button" aria-label="Copiar comando">Copiar</button>
         </div>
 
@@ -385,18 +385,19 @@
             Ele baixa a versão marcada, confere o terreno e entrega tudo para o instalador
             do repositório. Nenhuma lógica de instalação mora no comando.
           </p>
-          <div class="cmd" data-copy="bash &lt;(curl -fsSL https://ia-soberano-games.com.br/install)">
-            <code><span class="prompt">$</span> bash &lt;(curl -fsSL https://ia-soberano-games.com.br/install)</code>
+          <div class="cmd" data-copy="curl -fsSL https://ia-soberano-games.com.br/install | bash">
+            <code><span class="prompt">$</span> curl -fsSL https://ia-soberano-games.com.br/install | bash</code>
             <button class="copy" type="button" aria-label="Copiar comando">Copiar</button>
           </div>
           <p class="note">
-            Quer só ver o que ele faria? Acrescente <code>--dry-run</code>.
+            Funciona direto no TTY em <code>bash</code>, <code>zsh</code> e <code>fish</code> (padrão do CachyOS).
+            Quer só ver o que ele faria? Use <code>curl -fsSL https://ia-soberano-games.com.br/install | bash -s -- --dry-run</code>.
             Nada é baixado nem alterado.
           </p>
           <p class="note verify">
-            <strong>Versão fixada</strong> (<code>v2.0.1</code>) no commit
-            <a href="https://github.com/ViniciusPHDU20/soberano/commit/9d8ed81b37d09a2d2e7d5c6bef8717b4f947da01" rel="noopener">9d8ed81</a>
-            · sha256 do instalador <code>5f49b79ada12a4a35cbb77c40a0ca6547e57f484c6854419c036697dd1beb7de</code>.
+            <strong>Versão fixada</strong> (<code>v2.0.2</code>) no commit
+            <a href="https://github.com/ViniciusPHDU20/soberano/commit/835cc4023cbc26c377a456ab66d078ac98ef5579" rel="noopener">835cc40</a>
+            · sha256 do instalador <code>7507da1ebbce48ace5f2be0df053005bb36260fb8b3a246ccbdefc471458c640</code>.
             Se a tag no GitHub não apontar para esse commit, o bootstrap recusa rodar.
           </p>
         </li>
@@ -907,7 +908,7 @@
         <details class="faq-item">
           <summary>Como instalar sem quebrar meu sistema atual?</summary>
           <p>
-            Rode <code>bash &lt;(curl -fsSL https://ia-soberano-games.com.br/install) --dry-run</code>
+            Rode <code>curl -fsSL https://ia-soberano-games.com.br/install | bash -s -- --dry-run</code>
             para revisar o relatório de compatibilidade sem alterar nenhum arquivo. O bootstrap
             confere o commit exato da versão fixada no GitHub antes de iniciar.
           </p>
