@@ -122,6 +122,7 @@
 <main id="main">
 
   <section class="hero">
+    <canvas id="hero-gl" class="hero-gl" aria-hidden="true"></canvas>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="pill-badge">
@@ -348,7 +349,7 @@
       <dl>
         <div><dt>Temas completos</dt><dd>23<span>bundles</span></dd></div>
         <div><dt>Wallpapers WebP</dt><dd>201<span>itens</span></dd></div>
-        <div><dt>Ferramentas Rust</dt><dd>14<span>nativas</span></dd></div>
+        <div><dt>Ferramentas Rust</dt><dd>16<span>nativas</span></dd></div>
         <div><dt>Instalação</dt><dd>1<span>comando</span></dd></div>
       </dl>
     </div>
@@ -1212,6 +1213,7 @@
     } else {
       document.documentElement.setAttribute('data-theme', themeKey);
     }
+    window.dispatchEvent(new CustomEvent('soberano:theme', { detail: { theme: themeKey } }));
 
     pills.forEach(function (p) {
       var on = p === pill;
@@ -1368,5 +1370,6 @@
   }
 })();
 </script>
+<script src="assets/hero-gl.js" defer></script>
 </body>
 </html>

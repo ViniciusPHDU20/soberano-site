@@ -454,7 +454,22 @@ a:hover { color: var(--accent); }
   mask-image: radial-gradient(ellipse 84% 76% at 50% 22%, #000 22%, transparent 82%);
   -webkit-mask-image: radial-gradient(ellipse 84% 76% at 50% 22%, #000 22%, transparent 82%);
   pointer-events: none;
+  transition: opacity .6s ease;
 }
+
+.hero-gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity .65s ease;
+}
+html.has-hero-gl .hero-gl { opacity: 1; }
+html.has-hero-gl .hero::after { opacity: 0; }
 
 :root[data-theme="retro"] .hero::after {
   background-image:
@@ -692,6 +707,7 @@ a:hover { color: var(--accent); }
   display: flex;
   flex-direction: column;
   gap: .85rem;
+  perspective: 1150px;
 }
 
 .hero-shot {
@@ -701,11 +717,35 @@ a:hover { color: var(--accent); }
   border-radius: var(--radius);
   overflow: hidden;
   background: var(--panel);
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, .08) inset,
-    0 40px 100px -38px rgba(0, 0, 0, .95),
+    var(--sx, 0px) calc(40px + var(--sy, 0px)) 100px -38px rgba(0, 0, 0, .95),
     0 0 60px -28px rgba(var(--accent-rgb), .26);
-  transition: box-shadow .4s ease, border-color .4s ease, border-radius .28s ease, background-color .32s ease;
+  transition: box-shadow .35s ease, border-color .4s ease, border-radius .28s ease, background-color .32s ease;
+}
+.hero-shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  border-radius: inherit;
+  opacity: var(--glare, 0);
+  background:
+    radial-gradient(
+      460px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(255, 255, 255, .10),
+      rgba(var(--accent-rgb), .13) 26%,
+      transparent 62%
+    );
+  transition: opacity .28s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero-shot:hover {
+    border-color: rgba(var(--accent-rgb), .48);
+    will-change: transform;
+  }
 }
 :root[data-theme="frost"] .hero-shot,
 :root[data-theme="frost"] .cards article,
@@ -1631,6 +1671,8 @@ dialog#lightbox img {
     transition-duration: .001ms !important;
   }
   .reveal { opacity: 1; transform: none; }
+  .hero-shot { transform: none !important; }
+  .hero-shot::after { display: none; }
 }
 
 @media print {
