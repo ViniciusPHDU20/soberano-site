@@ -454,7 +454,7 @@
           <ul>
             <li>Sem VM JavaScript/V8 nem GC pauses durante jogos ou trabalho pesado.</li>
             <li>Arquitetura sob demanda: abrir um menu carrega ~424 KB–1,1 MB de código nativo (todas as janelas GTK4 compartilham a gramática visual dos 23 temas + temas externos da Loja GitHub via <code>soberano-theme-style</code>) e devolve toda a memória ao fechar; <code>soberano-cursors-gen-rs</code> compila todos os 28 packs duais (23 nativos + 5 da Loja) via <code>librsvg</code> + Cairo em ~32 ms, e <code>soberano-sounds-gen-rs</code> sintetiza todos os 230 <code>.opus</code> em 0,51 s.</li>
-            <li>Tipografia por tema: os 28 temas (23 nativos + 5 da Loja) usam 28 famílias distintas de pacotes oficiais <code>extra</code> do Arch; <code>soberano-theme-rs</code> sincroniza a fonte ativa em Wayle (<code>_theme_font.scss</code>), GTK4, HUDs Cairo, Fuzzel e Kitty (só monoespaçadas), validado com <code>fc-match</code> 28/28 em VM Arch limpa.</li>
+            <li>Tipografia por tema: os 28 temas (23 nativos + 5 da Loja) usam 28 famílias distintas de pacotes oficiais <code>extra</code> do Arch; <code>soberano-theme-rs</code> sincroniza a fonte ativa em Wayle (<code>_theme_font.scss</code>), GTK4, HUDs Cairo, Fuzzel e Kitty (só monoespaçadas), validado com <code>fc-match</code> 28/28 em instalação limpa de Arch Linux.</li>
           </ul>
         </div>
         <div class="tech-card">
@@ -476,7 +476,7 @@
   <section class="eng-sec" id="compilacao">
     <div class="wrap">
       <p class="eyebrow">03 · Motor de Compilação &amp; Multi-Distro</p>
-      <h2>Compilação nativa segura em Arch, CachyOS e Manjaro</h2>
+      <h2>Compilação nativa segura em Arch Linux e CachyOS</h2>
       <p class="sec-intro">
         Quem escolhe o modo <code>--source</code> (ou usa o <code>soberano-sysup</code>) compila os
         pacotes críticos do desktop e as 16 ferramentas Rust para a microarquitetura exata da CPU, com
@@ -496,7 +496,7 @@
         <div class="tech-card">
           <h3>Proteções do <code>soberano-sysup-run.sh</code></h3>
           <ul>
-            <li><strong>Guarda de ABI (<code>pkgver</code>):</strong> compara o <code>PKGBUILD</code> do GitLab oficial do Arch com a versão do repositório da distro (ex.: Manjaro); se divergir, pula o build local para não quebrar bibliotecas compartilhadas.</li>
+            <li><strong>Guarda de ABI (<code>pkgver</code>):</strong> compara o <code>PKGBUILD</code> do GitLab oficial do Arch com a versão do repositório da distro; se divergir, pula o build local para não quebrar bibliotecas compartilhadas.</li>
             <li><strong>Alinhamento de <code>pkgrel</code>:</strong> em derivados como o CachyOS (sufixo <code>.1</code>), alinha o <code>pkgrel</code> via <code>vercmp</code> quando o <code>pkgver</code> coincide, eliminando falsos updates pendentes no <code>pacman -Qu</code>.</li>
             <li><strong>Isolamento &amp; Split Packages:</strong> sincroniza <code>pacman -Su</code> antes de compilar, força Git 100% não-interativo (<code>GIT_TERMINAL_PROMPT=0</code>), exclui pacotes gigantes (<code>gcc</code>, <code>llvm</code>, <code>chromium</code>, <code>linux*</code>) e instala apenas subpacotes já presentes no sistema.</li>
           </ul>
@@ -521,7 +521,7 @@
           <ul>
             <li><strong>Pin de commit:</strong> o bootstrap confere <code>git rev-parse HEAD</code> contra o <code>COMMIT_PIN</code> publicado; se a tag tiver sido movida no servidor, aborta imediatamente.</li>
             <li><strong>Origem verificada:</strong> se <code>~/dotfiles</code> já existir, valida o <code>origin</code> antes de pedir <code>sudo</code>.</li>
-            <li><strong>Helper privilegiado endurecido:</strong> tuning de energia/GameMode usa binário root-owned em <code>/usr/local/libexec/soberano-power-helper</code> (<code>0755</code>) + <code>/etc/sudoers.d/50-soberano-power</code> sem wildcards (validado por <code>visudo -cf</code>), permitindo apenas os 6 perfis fixos de hardware — validado em VMs limpas <strong>Arch Linux</strong> e <strong>CachyOS</strong> com <code>NOPASSWD: ALL</code> revogado.</li>
+            <li><strong>Helper privilegiado endurecido:</strong> tuning de energia/GameMode usa binário root-owned em <code>/usr/local/libexec/soberano-power-helper</code> (<code>0755</code>) + <code>/etc/sudoers.d/50-soberano-power</code> sem wildcards (validado por <code>visudo -cf</code>), permitindo apenas os 6 perfis fixos de hardware — validado em instalações limpas de <strong>Arch Linux</strong> e <strong>CachyOS</strong> com <code>NOPASSWD: ALL</code> revogado.</li>
             <li><strong>Simulação real:</strong> <code>--dry-run</code> executa todo o diagnóstico de hardware, distro e backups sem alterar um único arquivo.</li>
           </ul>
         </div>

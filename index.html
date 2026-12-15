@@ -127,7 +127,7 @@
       <div class="hero-copy">
         <p class="pill-badge">
           <span class="dot" aria-hidden="true"></span>
-          v2.1.4 · Arch, CachyOS &amp; Manjaro · 100% Rust
+          v2.1.4 · Arch Linux &amp; CachyOS · 100% Rust
         </p>
         <h1>Soberano</h1>
         <p class="lead">Desktop Wayland em Rust, instalado com um comando.</p>
@@ -965,8 +965,8 @@
 
             <g class="fn-node" data-flow-stage="4" tabindex="0">
               <rect class="fn-box" x="16" y="266" width="1088" height="146" rx="12"/>
-              <rect class="fn-badge" x="32" y="280" width="322" height="20" rx="6"/>
-              <text class="fn-kicker" x="40" y="294">04 · CADEIA DE CONFIANÇA, AUTO-UPDATE &amp; QA</text>
+              <rect class="fn-badge" x="32" y="280" width="300" height="20" rx="6"/>
+              <text class="fn-kicker" x="40" y="294">04 · INSTALAÇÃO VERIFICADA &amp; UPDATES</text>
               <text class="fn-metric" x="1088" y="294" text-anchor="end">v2.1.4 · Arch Linux &amp; CachyOS</text>
 
               <rect class="fn-inner" x="32" y="310" width="246" height="84" rx="8"/>
@@ -991,9 +991,9 @@
               <line class="fn-edge-solid" x1="818" y1="352" x2="836" y2="352" marker-end="url(#flow-arr)"/>
 
               <rect class="fn-inner" x="842" y="310" width="246" height="84" rx="8"/>
-              <text class="fn-title" x="854" y="331">soberano-sysup-rs + qa-vm</text>
+              <text class="fn-title" x="854" y="331">soberano-sysup-rs</text>
               <text class="fn-sub" x="854" y="351">Multi-CPU anti-OOM + guarda ABI</text>
-              <text class="fn-sub" x="854" y="370">VMs limpas Arch (12) &amp; CachyOS (14)</text>
+              <text class="fn-sub" x="854" y="370">Arch Linux &amp; CachyOS (fast/source)</text>
             </g>
           </svg>
         </div>
@@ -1094,7 +1094,7 @@
         <li class="flow-stage" data-flow-stage="4">
           <div class="flow-head">
             <span class="flow-num">04 · Build &amp; Manutenção</span>
-            <span class="flow-metric">Arch &amp; CachyOS · QA em VM</span>
+            <span class="flow-metric">Arch Linux &amp; CachyOS</span>
           </div>
           <h3>Instalação auditável e updates sem quebra</h3>
           <div class="flow-chain" aria-label="Pipeline de instalação e atualização">
@@ -1110,7 +1110,7 @@
             Depois, <code>soberano-update</code> puxa migrações com backup e troca atômica de binários (sem
             <code>ETXTBSY</code>), <code>soberano-doctor</code> audita a saúde da sessão/shim e
             <code>soberano-sysup-rs</code> gerencia updates em modo <code>fast</code>, <code>aur</code> ou
-            <code>source</code> com guarda de ABI — tudo testado em VMs limpas Arch e CachyOS.
+            <code>source</code> com guarda de ABI em Arch Linux e CachyOS.
           </p>
           <div class="flow-chips" aria-label="Componentes da etapa 4">
             <span>soberano-sysup-rs</span>
@@ -1164,11 +1164,13 @@
           </p>
         </details>
         <details class="faq-item">
-          <summary>Funciona em Arch Linux puro, CachyOS e Manjaro?</summary>
+          <summary>Funciona em Arch Linux puro e CachyOS?</summary>
           <p>
-            Sim. O instalador detecta Arch Linux e derivados (como CachyOS, Manjaro e EndeavourOS),
-            oferece perfil Full ou Minimal com compilação nativa opcional por CPU (x86_64/ARM64),
-            configura GPU NVIDIA, AMD ou Intel e pode ser simulado antes com <code>--dry-run</code>.
+            Sim. O instalador é focado e mantido para <strong>Arch Linux</strong> e <strong>CachyOS</strong>
+            (além de derivados sincronizados diretamente ao repositório oficial do Arch), oferece perfil Full ou
+            Minimal com compilação nativa opcional por CPU (x86_64/ARM64), configura GPU NVIDIA, AMD ou Intel
+            e pode ser simulado antes com <code>--dry-run</code>. Derivados que seguram pacotes atrás do Arch,
+            como o Manjaro Stable, não são suportados.
           </p>
         </details>
         <details class="faq-item">
