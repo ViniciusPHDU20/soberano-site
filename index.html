@@ -38,14 +38,14 @@
       "name": "Soberano",
       "applicationCategory": "DesktopEnvironment",
       "operatingSystem": "Arch Linux, CachyOS, Linux (Wayland / Hyprland)",
-      "softwareVersion": "2.1.3",
+      "softwareVersion": "2.1.4",
       "license": "https://opensource.org/licenses/MIT",
       "url": "https://ia-soberano-games.com.br/",
       "downloadUrl": "https://ia-soberano-games.com.br/install",
       "codeRepository": "https://github.com/ViniciusPHDU20/soberano",
       "image": "https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp",
       "screenshot": "https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp",
-      "description": "Desktop Wayland em Rust para Arch Linux e CachyOS: Hyprland em Lua nativo, barra Wayle em Rust, 23 temas completos com Material You (Matugen), Loja GitHub verificada por SHA-256, cursores duais por tema, overview ao vivo e 16 ferramentas próprias em Rust + GTK4 (0% Python, 293,5 MB PSS).",
+      "description": "Desktop Wayland em Rust para Arch Linux e CachyOS: Hyprland em Lua nativo, barra Wayle em Rust, 23 temas completos com Material You (Matugen), Loja GitHub verificada por SHA-256, cursores duais por tema, overview ao vivo e 16 ferramentas próprias em Rust + GTK4 + shim 125 Hz (0% Python, 0 jq em runtime, 293,5 MB PSS).",
       "inLanguage": "pt-BR",
       "offers": {
         "@type": "Offer",
@@ -127,7 +127,7 @@
       <div class="hero-copy">
         <p class="pill-badge">
           <span class="dot" aria-hidden="true"></span>
-          v2.1.3 · Arch, CachyOS &amp; Manjaro · 100% Rust
+          v2.1.4 · Arch, CachyOS &amp; Manjaro · 100% Rust
         </p>
         <h1>Soberano</h1>
         <p class="lead">Desktop Wayland em Rust, instalado com um comando.</p>
@@ -397,9 +397,9 @@
             Nada é baixado nem alterado.
           </p>
           <p class="note verify">
-            <strong>Versão fixada</strong> (<code>v2.1.3</code>) no commit
-            <a href="https://github.com/ViniciusPHDU20/soberano/commit/520999831e1c8b20adc63b6f9e5c4814b053f859" rel="noopener">5209998</a>
-            · sha256 do instalador <code>6c231e1aca7d42fc84c9cc7763fb96f46d55ec0ced2a82f54de0f516fa3bec63</code>.
+            <strong>Versão fixada</strong> (<code>v2.1.4</code>) no commit
+            <a href="https://github.com/ViniciusPHDU20/soberano/commit/450b3d567d6f6a030b869a738a69ca01e38fe904" rel="noopener">450b3d5</a>
+            · sha256 do instalador <code>03026ab9a9fb89bcb51136837942deb685154345d797351ed909de0afe9bb76e</code>.
             Se a tag no GitHub não apontar para esse commit, o bootstrap recusa rodar.
           </p>
         </li>
@@ -825,17 +825,16 @@
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.5-2.5 1.8-2.8z"/></svg>
           </span>
-          <h3>16 ferramentas em Rust · 0% Python</h3>
+          <h3>16 ferramentas em Rust · 0% Python · 0 <code>jq</code></h3>
           <p>
-            <code>soberano-theme-rs</code> (temas, barras e shaders GLSL), <code>wallpaper-picker-rs</code>
-            (galeria GTK4 + motores estático e live), <code>soberano-power-rs</code> (GameMode e perfis de
-            energia com helper root isolado), <code>soberano-sounds-gen-rs</code> (230 sons DSP em 0,51 s),
-            <code>display-picker-rs</code>, <code>soberano-overview-rs</code>, <code>soberano-dashboard-rs</code>,
-            <code>soberano-keybinds-rs</code>, <code>soberano-hardware-menu-rs</code>, <code>soberano-soundd-rs</code>,
+            <code>soberano-theme-rs</code> (temas, barras, <code>scheme</code>, <code>animations</code> e shaders GLSL), <code>wallpaper-picker-rs</code>
+            (galeria GTK4 + motores estático e live com transição sem janela, overlay <code>v3-hardlink</code>, <code>PKGV</code>, painel <code>project.json</code> e shim cursor <code>libsoberano_lwe_mouse.so</code> 125 Hz),
+            <code>soberano-power-rs</code> (GameMode, perfis de energia e <code>--kill-active</code>), <code>soberano-soundd-rs</code> (daemon + <code>--play</code>/<code>--boot</code>/<code>--ctl</code>/<code>--menu</code>),
+            <code>soberano-sounds-gen-rs</code> (230 sons DSP em 0,51 s), <code>display-picker-rs</code>, <code>soberano-overview-rs</code>,
+            <code>soberano-dashboard-rs</code>, <code>soberano-keybinds-rs</code>, <code>soberano-hardware-menu-rs</code>,
             <code>soberano-cursors-gen-rs</code>, <code>soberano-sysup-rs</code>, <code>soberano-wallpaper-watcher-rs</code>
             e os 3 HUDs Cairo 2D (<code>soberano-theme-hud-rs</code>, <code>soberano-draft-ruler-rs</code> e
-            <code>soberano-cockpit-bar-rs</code>), unidos pela crate <code>soberano-theme-style</code> — zero
-            Electron, zero Qt/WebEngine e zero Python.
+            <code>soberano-cockpit-bar-rs</code>), unidos por <code>soberano-theme-style</code> — zero Electron e zero Python.
           </p>
         </article>
 
@@ -856,10 +855,11 @@
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
           </span>
-          <h3>Atualização sem drama</h3>
+          <h3>Atualização atômica e <code>soberano-doctor</code></h3>
           <p>
-            Um timer do systemd puxa o repositório, roda as migrações e faz backup do que
-            vai substituir. Se o Hyprland quebrar uma opção, a migração acompanha.
+            O timer do systemd puxa o repositório, troca binários ativos atomicamente sem <code>ETXTBSY</code>,
+            preserva builds nativos (<code>LOCAL_BINARIES</code> + shim 125 Hz) e valida tudo via
+            <code>soberano-migrate</code> e <code>soberano-doctor</code>.
           </p>
         </article>
       </div>
@@ -881,8 +881,126 @@
         devolvem 100% da memória assim que fecham.
       </p>
 
+      <div class="flow-diagram-card">
+        <div class="flow-diagram-bar">
+          <strong>Diagrama do fluxo em execução (v2.1.4)</strong>
+          <span class="flow-diagram-hint">passe o mouse ou clique em um bloco para destacar a etapa</span>
+        </div>
+        <div class="flow-diagram-scroll">
+          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama de fluxo da arquitetura Soberano v2.1.4 conectando Boot e Sessão Residente, Motor de Temas e Live Wallpaper, Utilitários Sob Demanda e Instalação Fixada">
+            <defs>
+              <marker id="flow-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path class="fn-arrow-head" d="M 0 1.2 L 9 5 L 0 8.8 z"/>
+              </marker>
+            </defs>
+
+            <path class="fn-edge" data-flow-edge="1-2" d="M 274 106 L 320 106" marker-end="url(#flow-arr)"/>
+            <text class="fn-edge-lbl" x="297" y="96" text-anchor="middle">IPC</text>
+
+            <path class="fn-edge" data-flow-edge="2-3" d="M 796 106 L 842 106" marker-end="url(#flow-arr)"/>
+            <text class="fn-edge-lbl" x="819" y="96" text-anchor="middle">Matugen</text>
+
+            <path class="fn-edge" data-flow-edge="1-3" d="M 180 216 L 180 238 L 975 238 L 975 222" marker-end="url(#flow-arr)"/>
+            <text class="fn-edge-lbl" x="560" y="232" text-anchor="middle">Super + A / K / M / G / F2 / Shift+Q (.socket.sock)</text>
+
+            <path class="fn-edge" data-flow-edge="4-1" d="M 110 266 L 110 222" marker-end="url(#flow-arr)"/>
+            <text class="fn-edge-lbl" x="118" y="250">boot</text>
+
+            <g class="fn-node" data-flow-stage="1" tabindex="0">
+              <rect class="fn-box" x="16" y="20" width="258" height="196" rx="12"/>
+              <rect class="fn-badge" x="28" y="34" width="136" height="20" rx="6"/>
+              <text class="fn-kicker" x="36" y="48">01 · SESSÃO ATIVA</text>
+              <text class="fn-metric" x="262" y="48" text-anchor="end">293,5 MB PSS</text>
+
+              <rect class="fn-inner" x="28" y="64" width="234" height="40" rx="8"/>
+              <text class="fn-title" x="38" y="81">greetd + tuigreet → Hyprland</text>
+              <text class="fn-sub" x="38" y="96">Lua modular + hardware.lua</text>
+
+              <rect class="fn-inner" x="28" y="114" width="234" height="88" rx="8"/>
+              <text class="fn-sub" x="38" y="133">• wayle (Barra, OSD, CAVA)</text>
+              <text class="fn-sub" x="38" y="152">• awww-daemon (Wallpaper)</text>
+              <text class="fn-sub" x="38" y="171">• soundd-rs (.socket2.sock)</text>
+              <text class="fn-sub" x="38" y="190">• wallpaper-watcher (Mute)</text>
+            </g>
+
+            <g class="fn-node" data-flow-stage="2" tabindex="0">
+              <rect class="fn-box" x="326" y="20" width="470" height="196" rx="12"/>
+              <rect class="fn-badge" x="340" y="34" width="244" height="20" rx="6"/>
+              <text class="fn-kicker" x="348" y="48">02 · TEMAS, LIVE ENGINE &amp; SHADERS</text>
+              <text class="fn-metric" x="782" y="48" text-anchor="end">0 jq em runtime</text>
+
+              <rect class="fn-inner" x="340" y="64" width="214" height="84" rx="8"/>
+              <text class="fn-title" x="352" y="83">soberano-theme-rs</text>
+              <text class="fn-sub" x="352" y="102">23 temas · 26 barras · Loja</text>
+              <text class="fn-sub" x="352" y="119">scheme · animations · GLSL</text>
+              <text class="fn-sub" x="352" y="136">HUDs Cairo (-73% PSS)</text>
+
+              <rect class="fn-inner" x="564" y="64" width="218" height="84" rx="8"/>
+              <text class="fn-title" x="576" y="83">wallpaper-picker-rs</text>
+              <text class="fn-sub" x="576" y="102">awww + linux-wallpaperengine</text>
+              <text class="fn-sub" x="576" y="119">Overlay v3-hardlink + PKGV</text>
+              <text class="fn-sub" x="576" y="136">Transição zero-window</text>
+
+              <rect class="fn-inner" x="340" y="156" width="442" height="46" rx="8"/>
+              <text class="fn-sub" x="352" y="175">matugen + cursors-gen (28) + sounds-gen (230 .opus em 0,51s)</text>
+              <text class="fn-sub" x="352" y="192">libsoberano_lwe_mouse.so · cursor global Hyprland a 125 Hz</text>
+            </g>
+
+            <g class="fn-node" data-flow-stage="3" tabindex="0">
+              <rect class="fn-box" x="846" y="20" width="258" height="196" rx="12"/>
+              <rect class="fn-badge" x="858" y="34" width="132" height="20" rx="6"/>
+              <text class="fn-kicker" x="866" y="48">03 · SOB DEMANDA</text>
+              <text class="fn-metric" x="1092" y="48" text-anchor="end">0 MB idle</text>
+
+              <rect class="fn-inner" x="858" y="64" width="234" height="58" rx="8"/>
+              <text class="fn-title" x="868" y="83">UI GTK4 / Layer-Shell</text>
+              <text class="fn-sub" x="868" y="102">overview · dashboard · hardware</text>
+              <text class="fn-sub" x="868" y="116">keybinds · display-picker</text>
+
+              <rect class="fn-inner" x="858" y="132" width="234" height="70" rx="8"/>
+              <text class="fn-title" x="868" y="151">soberano-power-rs</text>
+              <text class="fn-sub" x="868" y="170">--gamemode · --eco · --kill-active</text>
+              <text class="fn-sub" x="868" y="189">↳ power-helper (root visudo)</text>
+            </g>
+
+            <g class="fn-node" data-flow-stage="4" tabindex="0">
+              <rect class="fn-box" x="16" y="266" width="1088" height="146" rx="12"/>
+              <rect class="fn-badge" x="32" y="280" width="322" height="20" rx="6"/>
+              <text class="fn-kicker" x="40" y="294">04 · CADEIA DE CONFIANÇA, AUTO-UPDATE &amp; QA</text>
+              <text class="fn-metric" x="1088" y="294" text-anchor="end">v2.1.4 · Arch Linux &amp; CachyOS</text>
+
+              <rect class="fn-inner" x="32" y="310" width="246" height="84" rx="8"/>
+              <text class="fn-title" x="44" y="331">/install (COMMIT_PIN)</text>
+              <text class="fn-sub" x="44" y="351">Confere tag v2.1.4 no GitHub</text>
+              <text class="fn-sub" x="44" y="370">install.sh (--binary | --source)</text>
+
+              <line class="fn-edge-solid" x1="278" y1="352" x2="296" y2="352" marker-end="url(#flow-arr)"/>
+
+              <rect class="fn-inner" x="302" y="310" width="246" height="84" rx="8"/>
+              <text class="fn-title" x="314" y="331">soberano-update.timer</text>
+              <text class="fn-sub" x="314" y="351">Backup + rename (0 ETXTBUSY)</text>
+              <text class="fn-sub" x="314" y="370">Preserva LOCAL_BINARIES + shim</text>
+
+              <line class="fn-edge-solid" x1="548" y1="352" x2="566" y2="352" marker-end="url(#flow-arr)"/>
+
+              <rect class="fn-inner" x="572" y="310" width="246" height="84" rx="8"/>
+              <text class="fn-title" x="584" y="331">soberano-migrate + doctor</text>
+              <text class="fn-sub" x="584" y="351">Migrações idempotentes 0001–0006</text>
+              <text class="fn-sub" x="584" y="370">Diagnóstico systemd + shim 125 Hz</text>
+
+              <line class="fn-edge-solid" x1="818" y1="352" x2="836" y2="352" marker-end="url(#flow-arr)"/>
+
+              <rect class="fn-inner" x="842" y="310" width="246" height="84" rx="8"/>
+              <text class="fn-title" x="854" y="331">soberano-sysup-rs + qa-vm</text>
+              <text class="fn-sub" x="854" y="351">Multi-CPU anti-OOM + guarda ABI</text>
+              <text class="fn-sub" x="854" y="370">VMs limpas Arch (12) &amp; CachyOS (14)</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
       <ol class="flow-grid">
-        <li class="flow-stage">
+        <li class="flow-stage" data-flow-stage="1">
           <div class="flow-head">
             <span class="flow-num">01 · Boot &amp; Sessão</span>
             <span class="flow-metric">4 processos · 293,5 MB PSS</span>
@@ -909,27 +1027,25 @@
           </div>
         </li>
 
-        <li class="flow-stage">
+        <li class="flow-stage" data-flow-stage="2">
           <div class="flow-head">
-            <span class="flow-num">02 · Identidade &amp; Temas</span>
-            <span class="flow-metric">1 clique · 28 fontes · -73% PSS HUDs</span>
+            <span class="flow-num">02 · Identidade, Live Engine &amp; Temas</span>
+            <span class="flow-metric">0 jq · shim 125 Hz · -73% PSS</span>
           </div>
           <h3>Motor visual unificado pelo wallpaper</h3>
           <div class="flow-chain" aria-label="Pipeline de temas e wallpaper">
             <span>Super+Ctrl+B / Super+W</span>
             <span class="flow-arrow" aria-hidden="true">→</span>
-            <span>soberano-theme-rs + Matugen</span>
+            <span>soberano-theme-rs + wallpaper-picker-rs</span>
             <span class="flow-arrow" aria-hidden="true">→</span>
-            <span>Wayle · GTK4 · HUDs · GLSL · Áudio</span>
+            <span>Wayle · LWE · GTK4 · HUDs · GLSL</span>
           </div>
           <p>
-            Trocar tema ou wallpaper (<code>wallpaper-picker-rs</code> em modo estático ou live, monitorado por
-            <code>soberano-wallpaper-watcher-rs</code>) recalcula a paleta no Matugen e atualiza em bloco:
-            26 layouts Wayle, 28 fontes oficiais do Arch, 7 janelas GTK4 via <code>soberano-theme-style</code>,
-            os 3 HUDs Cairo 2D sem driver GPU (<code>soberano-theme-hud-rs</code>,
-            <code>soberano-draft-ruler-rs</code>, <code>soberano-cockpit-bar-rs</code>), shaders
-            <code>GLSL 300 es</code>, 28 cursores duais (<code>soberano-cursors-gen-rs</code>), 230 sons Opus
-            (<code>soberano-sounds-gen-rs</code>) e pacotes <code>.tar.zst</code> SHA-256 da Loja GitHub.
+            Trocar tema, esquema (<code>scheme</code>), animações (<code>animations</code>) ou wallpaper
+            (<code>wallpaper-picker-rs</code> em modo estático ou <code>linux-wallpaperengine</code> sem janela piscando,
+            com overlay <code>v3-hardlink</code>, parser <code>PKGV</code> e shim global
+            <code>libsoberano_lwe_mouse.so</code> a 125 Hz) atualiza em bloco: 26 layouts Wayle, 28 fontes oficiais,
+            7 janelas GTK4, os 3 HUDs Cairo 2D, shaders <code>GLSL 300 es</code>, 28 cursores duais e 230 sons Opus.
           </p>
           <div class="flow-chips" aria-label="Componentes da etapa 2">
             <span>soberano-theme-rs</span>
@@ -944,23 +1060,23 @@
           </div>
         </li>
 
-        <li class="flow-stage">
+        <li class="flow-stage" data-flow-stage="3">
           <div class="flow-head">
             <span class="flow-num">03 · Jogos, Energia &amp; Controle</span>
             <span class="flow-metric">0 MB idle · resposta &lt; 1 ms</span>
           </div>
           <h3>Utilitários sob demanda e tuning isolado</h3>
           <div class="flow-chain" aria-label="Pipeline de energia e utilitários">
-            <span>Super+G / F2 / A / M / K</span>
+            <span>Super+G / F2 / A / M / K / Shift+Q</span>
             <span class="flow-arrow" aria-hidden="true">→</span>
             <span>Binário GTK4 / CLI Rust</span>
             <span class="flow-arrow" aria-hidden="true">→</span>
             <span>IPC Hyprland / helper visudo</span>
           </div>
           <p>
-            <code>soberano-power-rs</code> aplica GameMode e perfis de energia sem travar atalhos, delegando
-            escritas de CPU/GPU/kernel ao <code>/usr/local/libexec/soberano-power-helper</code> validado por
-            <code>visudo</code>. No dia a dia, <code>soberano-overview-rs</code> (captura nativa
+            <code>soberano-power-rs</code> aplica GameMode, perfis de energia e <code>--kill-active</code> sem
+            <code>jq</code>, delegando escritas de CPU/GPU/kernel ao <code>/usr/local/libexec/soberano-power-helper</code>
+            validado por <code>visudo</code>. No dia a dia, <code>soberano-overview-rs</code> (captura nativa
             <code>ext-image-copy-capture</code>), <code>soberano-dashboard-rs</code>,
             <code>soberano-hardware-menu-rs</code>, <code>display-picker-rs</code> e
             <code>soberano-keybinds-rs</code> abrem na hora e liberam toda a RAM ao sair.
@@ -975,7 +1091,7 @@
           </div>
         </li>
 
-        <li class="flow-stage">
+        <li class="flow-stage" data-flow-stage="4">
           <div class="flow-head">
             <span class="flow-num">04 · Build &amp; Manutenção</span>
             <span class="flow-metric">Arch &amp; CachyOS · QA em VM</span>
@@ -986,18 +1102,20 @@
             <span class="flow-arrow" aria-hidden="true">→</span>
             <span>--binary ou --source</span>
             <span class="flow-arrow" aria-hidden="true">→</span>
-            <span>soberano-update + sysup-rs</span>
+            <span>soberano-update + doctor + sysup-rs</span>
           </div>
           <p>
             O instalador valida o commit fixado antes de configurar <code>--full</code> ou <code>--minimal</code>,
             mantendo binários portáveis sem AVX-512 ou compilação otimizada para a CPU com limite anti-OOM.
-            Depois, <code>soberano-update</code> puxa migrações com backup e merge em <code>awk</code> puro
-            (0% Python), enquanto <code>soberano-sysup-rs</code> gerencia updates em modo <code>fast</code>,
-            <code>aur</code> ou <code>source</code> com guarda de ABI — tudo testado em VMs limpas Arch e CachyOS.
+            Depois, <code>soberano-update</code> puxa migrações com backup e troca atômica de binários (sem
+            <code>ETXTBSY</code>), <code>soberano-doctor</code> audita a saúde da sessão/shim e
+            <code>soberano-sysup-rs</code> gerencia updates em modo <code>fast</code>, <code>aur</code> ou
+            <code>source</code> com guarda de ABI — tudo testado em VMs limpas Arch e CachyOS.
           </p>
           <div class="flow-chips" aria-label="Componentes da etapa 4">
             <span>soberano-sysup-rs</span>
             <span>soberano-update</span>
+            <span>soberano-doctor</span>
             <span>install.sh</span>
             <span>bench/run.sh</span>
           </div>
@@ -1368,6 +1486,40 @@
       io.observe(el);
     });
   }
+
+  // Sincroniza hover/clique entre o diagrama SVG (#fluxo) e os cartões das 4 etapas
+  var flowNodes = document.querySelectorAll('.flow-svg .fn-node[data-flow-stage]');
+  var flowCards = document.querySelectorAll('.flow-stage[data-flow-stage]');
+  var flowEdges = document.querySelectorAll('.flow-svg .fn-edge[data-flow-edge]');
+  function setActiveFlowStage(stage) {
+    flowNodes.forEach(function (n) {
+      n.classList.toggle('is-active', stage && n.getAttribute('data-flow-stage') === stage);
+    });
+    flowCards.forEach(function (c) {
+      c.classList.toggle('is-active', stage && c.getAttribute('data-flow-stage') === stage);
+    });
+    flowEdges.forEach(function (e) {
+      var rel = (e.getAttribute('data-flow-edge') || '').split('-');
+      e.classList.toggle('is-active', !!(stage && rel.indexOf(stage) !== -1));
+    });
+  }
+  flowNodes.forEach(function (n) {
+    var st = n.getAttribute('data-flow-stage');
+    n.addEventListener('mouseenter', function () { setActiveFlowStage(st); });
+    n.addEventListener('focus', function () { setActiveFlowStage(st); });
+    n.addEventListener('mouseleave', function () { setActiveFlowStage(null); });
+    n.addEventListener('blur', function () { setActiveFlowStage(null); });
+    n.addEventListener('click', function () {
+      var targetCard = document.querySelector('.flow-stage[data-flow-stage="' + st + '"]');
+      if (targetCard) targetCard.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+      setActiveFlowStage(st);
+    });
+  });
+  flowCards.forEach(function (c) {
+    var st = c.getAttribute('data-flow-stage');
+    c.addEventListener('mouseenter', function () { setActiveFlowStage(st); });
+    c.addEventListener('mouseleave', function () { setActiveFlowStage(null); });
+  });
 })();
 </script>
 <script src="assets/hero-gl.js" defer></script>

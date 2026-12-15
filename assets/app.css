@@ -1391,9 +1391,146 @@ html.has-hero-gl .hero::after { opacity: 0; }
   background: var(--panel);
   transition: border-color .18s ease, color .18s ease;
 }
-.flow-stage:hover .flow-chips span {
+.flow-stage:hover .flow-chips span,
+.flow-stage.is-active .flow-chips span {
   border-color: rgba(var(--accent-rgb), .26);
   color: var(--text);
+}
+
+.flow-stage.is-active {
+  border-color: rgba(var(--accent-rgb), .52);
+  border-top-color: var(--accent);
+  background: var(--card-bg-hi);
+  transform: translateY(-2px);
+}
+
+/* Interactive CSP-safe inline SVG flow diagram */
+.flow-diagram-card {
+  margin: clamp(1.8rem, 4vw, 2.5rem) 0 0;
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color .22s ease, border-radius .28s ease;
+}
+.flow-diagram-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  padding: .78rem 1.15rem;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--line-soft);
+  font-family: var(--mono);
+  font-size: .74rem;
+  color: var(--muted);
+}
+.flow-diagram-bar strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.flow-diagram-hint {
+  color: var(--dim);
+  font-size: .7rem;
+}
+.flow-diagram-scroll {
+  overflow-x: auto;
+  padding: clamp(.8rem, 2vw, 1.25rem);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(var(--accent-rgb), .07), transparent 46%),
+    radial-gradient(circle at 84% 78%, rgba(var(--glow-2-rgb), .06), transparent 44%);
+}
+.flow-svg {
+  display: block;
+  width: 100%;
+  min-width: 760px;
+  height: auto;
+  font-family: var(--mono);
+}
+.flow-svg .fn-box {
+  fill: var(--panel);
+  stroke: var(--line);
+  stroke-width: 1.4;
+  transition: stroke .2s ease, fill .2s ease;
+}
+.flow-svg .fn-inner {
+  fill: var(--bg-soft);
+  stroke: var(--line-soft);
+  stroke-width: 1.1;
+  transition: stroke .2s ease, fill .2s ease;
+}
+.flow-svg .fn-node {
+  cursor: pointer;
+  outline: none;
+}
+.flow-svg .fn-node:hover .fn-box,
+.flow-svg .fn-node:focus-visible .fn-box,
+.flow-svg .fn-node.is-active .fn-box {
+  stroke: var(--accent);
+  fill: var(--panel-hi);
+}
+.flow-svg .fn-node:hover .fn-inner,
+.flow-svg .fn-node:focus-visible .fn-inner,
+.flow-svg .fn-node.is-active .fn-inner {
+  stroke: rgba(var(--accent-rgb), .38);
+}
+.flow-svg .fn-badge {
+  fill: rgba(var(--accent-rgb), .14);
+  stroke: rgba(var(--accent-rgb), .42);
+  stroke-width: 1;
+}
+.flow-svg .fn-kicker {
+  fill: var(--accent);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+.flow-svg .fn-metric {
+  fill: var(--dim);
+  font-size: 10px;
+  text-anchor: end;
+}
+.flow-svg .fn-title {
+  fill: var(--text);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.flow-svg .fn-sub {
+  fill: var(--muted);
+  font-size: 10.2px;
+}
+.flow-svg .fn-edge {
+  fill: none;
+  stroke: rgba(var(--accent-rgb), .52);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 5 5;
+  animation: flowDash 18s linear infinite;
+  transition: stroke .2s ease, stroke-width .2s ease, opacity .2s ease;
+}
+.flow-svg .fn-edge-solid {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.4;
+}
+.flow-svg .fn-edge.is-active {
+  stroke: var(--accent);
+  stroke-width: 2.3;
+}
+.flow-svg .fn-arrow-head {
+  fill: var(--accent);
+}
+.flow-svg .fn-edge-lbl {
+  fill: var(--dim);
+  font-size: 9.8px;
+}
+@keyframes flowDash {
+  to { stroke-dashoffset: -120; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-svg .fn-edge { animation: none; stroke-dasharray: none; }
 }
 
 /* ------------------------------------------------------------- shortcuts */
