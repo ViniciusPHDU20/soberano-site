@@ -53,9 +53,8 @@ Para publicar uma versão nova: mova a tag no repositório de dotfiles, atualize
 
 ## Segurança
 
-- Nenhum segredo, token, chave ou caminho pessoal entra neste repositório.
-- O site não faz requisição externa, não usa cookie, `localStorage` ou formulário.
-- O único JavaScript é inline e local: copiar comando, lightbox e reveal.
+- Nenhum segredo, API key, cookie, `localStorage` ou formulário entra neste repositório.
+- O código de página roda localmente; apenas o beacon público sem cookies do Cloudflare Web Analytics (`static.cloudflareinsights.com` / `cloudflareinsights.com`) é autorizado na CSP.
 - O GitHub Pages não permite cabeçalhos HTTP próprios (HSTS, `X-Frame-Options`);
   o que dá para fixar no HTML está fixado (CSP e `referrer`).
 - Push usa deploy key por repositório, não token de conta.
