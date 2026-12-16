@@ -398,8 +398,8 @@
           </p>
           <p class="note verify">
             <strong>Versão fixada</strong> (<code>v2.2.0</code>) no commit
-            <a href="https://github.com/ViniciusPHDU20/soberano/commit/d524683198b5108038520049b26da1abde0b0fa0" rel="noopener">d524683</a>
-            · sha256 do instalador <code>aaa2b2fb7f221e498f9ec863b579592545a4b3a1983514730c85998b5c756b70</code>.
+            <a href="https://github.com/ViniciusPHDU20/soberano/commit/14ef58813644a92eb4d331d2a9673d4f25e0fa65" rel="noopener">14ef588</a>
+            · sha256 do instalador <code>aa6a4be110ca4bb3eac3fb320041c6b34e9b226d87233c552bf73db6dbe38366</code>.
             Se a tag no GitHub não apontar para esse commit, o bootstrap recusa rodar.
           </p>
         </li>
@@ -974,11 +974,11 @@
           </span>
           <h3>16 ferramentas em Rust · 0% Python · 0 <code>jq</code></h3>
           <p>
-            <code>soberano-theme-rs</code> (temas, barras, <code>scheme</code>, <code>animations</code> e shaders GLSL), <code>wallpaper-picker-rs</code>
-            (galeria GTK4 + motores estático e live com transição sem janela, overlay <code>v3-hardlink</code>, <code>PKGV</code>, painel <code>project.json</code> e shim cursor <code>libsoberano_lwe_mouse.so</code> 125 Hz),
-            <code>soberano-power-rs</code> (GameMode, perfis de energia e <code>--kill-active</code>), <code>soberano-soundd-rs</code> (daemon + <code>--play</code>/<code>--boot</code>/<code>--ctl</code>/<code>--menu</code>),
+            <code>soberano-theme-rs</code> (temas, barras, <code>scheme</code>, <code>animations</code>, shaders GLSL e emblemas simbólicos unificados), <code>wallpaper-picker-rs</code>
+            (galeria GTK4 + motores estático e live com transição sem janela, overlay <code>v3-hardlink</code>, <code>PKGV</code>, painel <code>project.json</code>, <code>--live-restore</code> no GameMode e shim cursor <code>libsoberano_lwe_mouse.so</code> 125 Hz),
+            <code>soberano-power-rs</code> (GameMode com tearing <code>immediate</code> e restauração de Wallpaper Engine, perfis de energia, <code>--kill-active</code> e hibernação / dormir híbrido seguros para Limine/systemd-boot/GRUB/NVIDIA), <code>soberano-soundd-rs</code> (daemon + <code>--play</code>/<code>--boot</code>/<code>--ctl</code>/<code>--menu</code>),
             <code>soberano-sounds-gen-rs</code> (230 sons DSP em 0,51 s), <code>display-picker-rs</code>, <code>soberano-overview-rs</code>,
-            <code>soberano-dashboard-rs</code>, <code>soberano-keybinds-rs</code>, <code>soberano-hardware-menu-rs</code>,
+            <code>soberano-dashboard-rs</code> (grade <code>3×2</code> de energia com <code>Hibernar</code> e <code>Dormir Híbrido</code>), <code>soberano-keybinds-rs</code>, <code>soberano-hardware-menu-rs</code>,
             <code>soberano-cursors-gen-rs</code>, <code>soberano-sysup-rs</code>, <code>soberano-wallpaper-watcher-rs</code>
             e os 3 HUDs Cairo 2D (<code>soberano-theme-hud-rs</code>, <code>soberano-draft-ruler-rs</code> e
             <code>soberano-cockpit-bar-rs</code>), unidos por <code>soberano-theme-style</code> — zero Electron e zero Python.
@@ -1221,7 +1221,7 @@
             <span>IPC Hyprland / helper visudo</span>
           </div>
           <p>
-            <code>soberano-power-rs</code> aplica GameMode, perfis de energia e <code>--kill-active</code> sem
+            <code>soberano-power-rs</code> aplica GameMode (com teclado <code>220 ms / 45 Hz</code>, tearing <code>immediate</code> em jogos, áudio PipeWire <code>512 → 256</code> frames e restauração do Wallpaper Engine via <code>--live-restore</code>), perfis de energia, <code>--hibernate</code> / <code>--suspend-then-hibernate</code> e <code>--kill-active</code> sem
             <code>jq</code>, delegando escritas de CPU/GPU/kernel ao <code>/usr/local/libexec/soberano-power-helper</code>
             validado por <code>visudo</code>. No dia a dia, <code>soberano-overview-rs</code> (captura nativa
             <code>ext-image-copy-capture</code>), <code>soberano-dashboard-rs</code>,

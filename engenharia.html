@@ -350,17 +350,18 @@
 
       <div class="two-col" style="margin-bottom:1.4rem">
         <div class="tech-card">
-          <h3>Ganhos reais na v2.1.x (0% Python · -73% PSS nos HUDs)</h3>
+          <h3>Ganhos reais na v2.2.0 (0% Python · Latência mínima &amp; Hibernação)</h3>
           <p>
-            Mesmo com consumo já muito baixo, zeramos chamadas <code>python3</code> em todo o projeto
+            Zeramos chamadas <code>python3</code> em todo o projeto
             (inclusive em <code>soberano-update.sh</code> e <code>bench/run.sh</code>), eliminamos
-            polling ocioso e cortamos a carga indevida de drivers GPU nos HUDs 2D em
-            <strong>NVIDIA, AMD, Intel e VMs</strong>:
+            polling ocioso, reduzimos a pilha GPU nos HUDs 2D em
+            <strong>NVIDIA, AMD, Intel e VMs</strong> e adicionamos tuning de resposta instantânea sem perda de FPS:
           </p>
           <ul>
             <li><strong>HUDs Cairo sem pilha Vulkan/GL (-73% PSS):</strong> <code>GSK_RENDERER=cairo</code> + <code>GDK_DISABLE=vulkan,gl,dmabuf</code> + limpeza de <code>__GLX_VENDOR_LIBRARY_NAME</code> antes do construtor ELF da <code>libGLX.so.0</code> derrubaram o <code>soberano-draft-ruler-rs</code> de <strong>101,1 MB PSS / 158,5 MB RSS</strong> para <strong>27,0 MB PSS / 57,5 MB RSS</strong> (<strong>0 FDs de GPU</strong>), sem tocar no ambiente de jogos XWayland.</li>
-            <li><strong>Daemons event-driven (0 wakeups em idle):</strong> <code>soberano-soundd-rs</code> migrou de polling 10 Hz para <code>.socket2.sock</code> (reação &lt;1 ms + <code>--bench-ipc</code> nativo); <code>soberano-overview-rs</code> zerou timers de 30/120/200 ms quando oculto via <code>MainContext::invoke</code>.</li>
-            <li><strong><code>soberano-power-rs</code> (464 KB) &amp; <code>soberano-sounds-gen-rs</code> (500 KB, zero deps):</strong> status em <strong>0,24 ms</strong>, <code>--install-helper</code> para upgrades, <code>--kill-active</code> sem <code>jq</code> lendo direto o <code>.socket.sock</code>, e síntese paralela dos <strong>230 <code>.opus</code></strong> em <strong>0,51 s</strong> (32 threads).</li>
+            <li><strong>Daemons event-driven &amp; DSP paralelo (0 wakeups em idle):</strong> <code>soberano-soundd-rs</code> migrou de polling 10 Hz para <code>.socket2.sock</code> (reação &lt;1 ms + <code>--bench-ipc</code> nativo); <code>soberano-overview-rs</code> zerou timers quando oculto via <code>MainContext::invoke</code>; e <code>soberano-sounds-gen-rs</code> (500 KB) sintetiza os <strong>230 <code>.opus</code></strong> em <strong>0,51 s</strong> (32 threads).</li>
+            <li><strong>Input lag mínimo, PipeWire &amp; GameMode sem regressão (<code>v2.2.0</code>):</strong> <code>inputs.lua</code> fixa mouse <code>flat</code> + <code>repeat_delay = 220 ms</code> / <code>45 Hz</code>; <code>windowrules.lua</code> libera <code>immediate = true</code> para jogos sob <code>allow_tearing = true</code> no GameMode; <code>50-soberano-lowlatency.conf</code> reduz o PipeWire de <code>1024</code> para <code>512</code> frames (<code>256</code> dinâmico em jogo); e a saída do GameMode restaura o Wallpaper Engine via <code>--live-restore</code> antes do Wayle, além de <code>Nemo</code>/<code>GTK3-4</code> alinhados ao Matugen e emblemas simbólicos unificados.</li>
+            <li><strong><code>soberano-power-rs</code> (532 KB) &amp; Hibernação multi-hardware (<code>v2.2.0</code>):</strong> status em <strong>0,24 ms</strong>, <code>--install-helper</code> para upgrades, <code>--kill-active</code> direto no <code>.socket.sock</code>, mais <code>--hibernate</code> / <code>--suspend-then-hibernate</code> / <code>--hibernate-setup</code> validando ZRAM vs swap em disco (<code>pri=10</code>), <code>Limine</code> (preservando entradas manuais), <code>systemd-boot</code>, <code>GRUB</code>, <code>ext4</code>/<code>Btrfs</code> e preservação de VRAM NVIDIA (<code>/var/tmp</code>).</li>
           </ul>
         </div>
         <div class="tech-card">
@@ -387,12 +388,12 @@
             </thead>
             <tbody>
               <tr><td><code>soberano-wallpaper-watcher-rs</code></td><td class="num">424 KB</td></tr>
-              <tr><td><code>soberano-power-rs</code></td><td class="num">464 KB</td></tr>
               <tr><td><code>soberano-keybinds-rs</code></td><td class="num">476 KB</td></tr>
               <tr><td><code>soberano-draft-ruler-rs</code></td><td class="num">480 KB</td></tr>
               <tr><td><code>soberano-sounds-gen-rs</code></td><td class="num">500 KB</td></tr>
               <tr><td><code>soberano-cockpit-bar-rs</code></td><td class="num">520 KB</td></tr>
               <tr><td><code>soberano-soundd-rs</code></td><td class="num">528 KB</td></tr>
+              <tr><td><code>soberano-power-rs</code></td><td class="num">532 KB</td></tr>
               <tr><td><code>soberano-sysup-rs</code></td><td class="num">544 KB</td></tr>
               <tr><td><code>libsoberano_lwe_mouse.so</code> (<code>cdylib</code> 125 Hz)</td><td class="num">380 KB</td></tr>
             </tbody>
