@@ -235,7 +235,7 @@
     <div class="wrap">
       <p class="pill-badge">
         <span class="dot" aria-hidden="true"></span>
-        Arquitetura &amp; Benchmarks Reais · v2.2.0 · 0% Python
+        Arquitetura &amp; Benchmarks Reais · v2.2.1 · 0% Python
       </p>
       <h1>Engenharia do Soberano</h1>
       <p class="lead">
@@ -255,9 +255,9 @@
           <div class="kpi-sub">Unix socket Hyprland · 20 amostras (min 0.01 / max 0.05 ms)</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-val">9.89 MiB</div>
+          <div class="kpi-val">9.91 MiB</div>
           <div class="kpi-lbl">16 binários Rust somados</div>
-          <div class="kpi-sub">Release LTO + strip · 424 KB a 1.072 KB (+ shim 380 KB) · 0% Python</div>
+          <div class="kpi-sub">Release LTO + strip · 424 KB a 1.076 KB (+ shim 380 KB) · 0% Python</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-val">0 MB idle</div>
@@ -350,7 +350,7 @@
 
       <div class="two-col" style="margin-bottom:1.4rem">
         <div class="tech-card">
-          <h3>Ganhos reais na v2.2.0 (0% Python · Latência mínima &amp; Hibernação)</h3>
+          <h3>Ganhos reais na v2.2.0 → v2.2.1 (0% Python · Latência mínima &amp; Hibernação Segura)</h3>
           <p>
             Zeramos chamadas <code>python3</code> em todo o projeto
             (inclusive em <code>soberano-update.sh</code> e <code>bench/run.sh</code>), eliminamos
@@ -361,7 +361,7 @@
             <li><strong>HUDs Cairo sem pilha Vulkan/GL (-73% PSS):</strong> <code>GSK_RENDERER=cairo</code> + <code>GDK_DISABLE=vulkan,gl,dmabuf</code> + limpeza de <code>__GLX_VENDOR_LIBRARY_NAME</code> antes do construtor ELF da <code>libGLX.so.0</code> derrubaram o <code>soberano-draft-ruler-rs</code> de <strong>101,1 MB PSS / 158,5 MB RSS</strong> para <strong>27,0 MB PSS / 57,5 MB RSS</strong> (<strong>0 FDs de GPU</strong>), sem tocar no ambiente de jogos XWayland.</li>
             <li><strong>Daemons event-driven &amp; DSP paralelo (0 wakeups em idle):</strong> <code>soberano-soundd-rs</code> migrou de polling 10 Hz para <code>.socket2.sock</code> (reação &lt;1 ms + <code>--bench-ipc</code> nativo); <code>soberano-overview-rs</code> zerou timers quando oculto via <code>MainContext::invoke</code>; e <code>soberano-sounds-gen-rs</code> (500 KB) sintetiza os <strong>230 <code>.opus</code></strong> em <strong>0,51 s</strong> (32 threads).</li>
             <li><strong>Input lag mínimo, PipeWire &amp; GameMode sem regressão (<code>v2.2.0</code>):</strong> <code>inputs.lua</code> fixa mouse <code>flat</code> + <code>repeat_delay = 220 ms</code> / <code>45 Hz</code>; <code>windowrules.lua</code> libera <code>immediate = true</code> para jogos sob <code>allow_tearing = true</code> no GameMode; <code>50-soberano-lowlatency.conf</code> reduz o PipeWire de <code>1024</code> para <code>512</code> frames (<code>256</code> dinâmico em jogo); e a saída do GameMode restaura o Wallpaper Engine via <code>--live-restore</code> antes do Wayle, além de <code>Nemo</code>/<code>GTK3-4</code> alinhados ao Matugen e emblemas simbólicos unificados.</li>
-            <li><strong><code>soberano-power-rs</code> (532 KB) &amp; Hibernação multi-hardware (<code>v2.2.0</code>):</strong> status em <strong>0,24 ms</strong>, <code>--install-helper</code> para upgrades, <code>--kill-active</code> direto no <code>.socket.sock</code>, mais <code>--hibernate</code> / <code>--suspend-then-hibernate</code> / <code>--hibernate-setup</code> validando ZRAM vs swap em disco (<code>pri=10</code>), <code>Limine</code> (preservando entradas manuais), <code>systemd-boot</code>, <code>GRUB</code>, <code>ext4</code>/<code>Btrfs</code> e preservação de VRAM NVIDIA (<code>/var/tmp</code>).</li>
+            <li><strong><code>soberano-power-rs</code> (544 KB) &amp; Hibernação segura multi-hardware (<code>v2.2.0</code> → <code>v2.2.1</code>):</strong> status em <strong>0,24 ms</strong>, <code>--install-helper</code> para upgrades, <code>--kill-active</code> direto no <code>.socket.sock</code>, mais <code>--hibernate</code> / <code>--suspend-then-hibernate</code> / <code>--hibernate-setup</code> validando ZRAM vs swap em disco (<code>pri=10</code>), <code>Limine</code> (preservando entradas manuais), <code>systemd-boot</code>, <code>GRUB</code>, <code>ext4</code>/<code>Btrfs</code>, detecção de <code>NVreg_UseKernelSuspendNotifiers=1</code> em drivers NVIDIA <code>595+</code>/<code>620+</code> e bloqueio automático de S4 quando há Early KMS NVIDIA (<code>10-chwd.conf</code>) ou <code>gpu_unlock</code> (<code>PM_POST_SUSPEND</code> apenas), protegendo a retomada e orientando para <code>Suspender</code> (S3 na RAM).</li>
           </ul>
         </div>
         <div class="tech-card">
@@ -393,7 +393,7 @@
               <tr><td><code>soberano-sounds-gen-rs</code></td><td class="num">500 KB</td></tr>
               <tr><td><code>soberano-cockpit-bar-rs</code></td><td class="num">520 KB</td></tr>
               <tr><td><code>soberano-soundd-rs</code></td><td class="num">528 KB</td></tr>
-              <tr><td><code>soberano-power-rs</code></td><td class="num">532 KB</td></tr>
+              <tr><td><code>soberano-power-rs</code></td><td class="num">544 KB</td></tr>
               <tr><td><code>soberano-sysup-rs</code></td><td class="num">544 KB</td></tr>
               <tr><td><code>libsoberano_lwe_mouse.so</code> (<code>cdylib</code> 125 Hz)</td><td class="num">380 KB</td></tr>
             </tbody>
@@ -454,7 +454,7 @@
           </p>
           <ul>
             <li>Sem VM JavaScript/V8 nem GC pauses durante jogos ou trabalho pesado.</li>
-            <li>Arquitetura sob demanda: abrir um menu carrega ~424 KB–1.072 KB de código nativo (todas as janelas GTK4 compartilham a gramática visual dos 23 temas + 25 temas externos da Loja GitHub via <code>soberano-theme-style</code>) e devolve toda a memória ao fechar; <code>soberano-cursors-gen-rs</code> compila todos os 48 packs duais (23 nativos + 25 da Loja) via <code>librsvg</code> + Cairo e <code>soberano-sounds-gen-rs</code> sintetiza todos os 230 <code>.opus</code> nativos em 0,51 s (+ 250 na Loja).</li>
+            <li>Arquitetura sob demanda: abrir um menu carrega ~424 KB–1.076 KB de código nativo (todas as janelas GTK4 compartilham a gramática visual dos 23 temas + 25 temas externos da Loja GitHub via <code>soberano-theme-style</code>) e devolve toda a memória ao fechar; <code>soberano-cursors-gen-rs</code> compila todos os 48 packs duais (23 nativos + 25 da Loja) via <code>librsvg</code> + Cairo e <code>soberano-sounds-gen-rs</code> sintetiza todos os 230 <code>.opus</code> nativos em 0,51 s (+ 250 na Loja).</li>
             <li>Tipografia por tema: os 48 temas (23 nativos + 25 da Loja) usam 48 famílias distintas de pacotes oficiais <code>extra</code> do Arch; <code>soberano-theme-rs</code> sincroniza a fonte ativa em Wayle (<code>_theme_font.scss</code>), GTK4, HUDs Cairo, Fuzzel e Kitty (só monoespaçadas), validado com <code>fc-match</code> em instalação limpa de Arch Linux.</li>
           </ul>
         </div>

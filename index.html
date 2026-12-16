@@ -127,7 +127,7 @@
       <div class="hero-copy">
         <p class="pill-badge">
           <span class="dot" aria-hidden="true"></span>
-          v2.2.0 · Arch Linux &amp; CachyOS · 100% Rust
+          v2.2.1 · Arch Linux &amp; CachyOS · 100% Rust
         </p>
         <h1>Soberano</h1>
         <p class="lead">Desktop Wayland em Rust, instalado com um comando.</p>
@@ -397,9 +397,9 @@
             Nada é baixado nem alterado.
           </p>
           <p class="note verify">
-            <strong>Versão fixada</strong> (<code>v2.2.0</code>) no commit
-            <a href="https://github.com/ViniciusPHDU20/soberano/commit/14ef58813644a92eb4d331d2a9673d4f25e0fa65" rel="noopener">14ef588</a>
-            · sha256 do instalador <code>aa6a4be110ca4bb3eac3fb320041c6b34e9b226d87233c552bf73db6dbe38366</code>.
+            <strong>Versão fixada</strong> (<code>v2.2.1</code>) no commit
+            <a href="https://github.com/ViniciusPHDU20/soberano/commit/d3dc7a2463e2582362494c55aef64880397e7134" rel="noopener">d3dc7a2</a>
+            · sha256 do instalador <code>3eee47d5cb91bb33e2eb3a7fd126115429835fe8a0a10dc05d7fef470aacd4b5</code>.
             Se a tag no GitHub não apontar para esse commit, o bootstrap recusa rodar.
           </p>
         </li>
@@ -976,7 +976,7 @@
           <p>
             <code>soberano-theme-rs</code> (temas, barras, <code>scheme</code>, <code>animations</code>, shaders GLSL e emblemas simbólicos unificados), <code>wallpaper-picker-rs</code>
             (galeria GTK4 + motores estático e live com transição sem janela, overlay <code>v3-hardlink</code>, <code>PKGV</code>, painel <code>project.json</code>, <code>--live-restore</code> no GameMode e shim cursor <code>libsoberano_lwe_mouse.so</code> 125 Hz),
-            <code>soberano-power-rs</code> (GameMode com tearing <code>immediate</code> e restauração de Wallpaper Engine, perfis de energia, <code>--kill-active</code> e hibernação / dormir híbrido seguros para Limine/systemd-boot/GRUB/NVIDIA), <code>soberano-soundd-rs</code> (daemon + <code>--play</code>/<code>--boot</code>/<code>--ctl</code>/<code>--menu</code>),
+            <code>soberano-power-rs</code> (GameMode com tearing <code>immediate</code> e restauração de Wallpaper Engine, perfis de energia, <code>--kill-active</code> e hibernação / dormir híbrido seguros com blindagem S4 para NVIDIA <code>595+</code>/<code>620+</code>, Early KMS e <code>gpu_unlock</code> em Limine/systemd-boot/GRUB), <code>soberano-soundd-rs</code> (daemon + <code>--play</code>/<code>--boot</code>/<code>--ctl</code>/<code>--menu</code>),
             <code>soberano-sounds-gen-rs</code> (230 sons DSP em 0,51 s), <code>display-picker-rs</code>, <code>soberano-overview-rs</code>,
             <code>soberano-dashboard-rs</code> (grade <code>3×2</code> de energia com <code>Hibernar</code> e <code>Dormir Híbrido</code>), <code>soberano-keybinds-rs</code>, <code>soberano-hardware-menu-rs</code>,
             <code>soberano-cursors-gen-rs</code>, <code>soberano-sysup-rs</code>, <code>soberano-wallpaper-watcher-rs</code>
@@ -1030,11 +1030,11 @@
 
       <div class="flow-diagram-card">
         <div class="flow-diagram-bar">
-          <strong>Diagrama do fluxo em execução (v2.2.0)</strong>
+          <strong>Diagrama do fluxo em execução (v2.2.1)</strong>
           <span class="flow-diagram-hint">passe o mouse ou clique em um bloco para destacar a etapa</span>
         </div>
         <div class="flow-diagram-scroll">
-          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama de fluxo da arquitetura Soberano v2.2.0 conectando Boot e Sessão Residente, Motor de Temas e Live Wallpaper, Utilitários Sob Demanda e Instalação Fixada">
+          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama de fluxo da arquitetura Soberano v2.2.1 conectando Boot e Sessão Residente, Motor de Temas e Live Wallpaper, Utilitários Sob Demanda e Instalação Fixada">
             <defs>
               <marker id="flow-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                 <path class="fn-arrow-head" d="M 0 1.2 L 9 5 L 0 8.8 z"/>
@@ -1114,11 +1114,11 @@
               <rect class="fn-box" x="16" y="266" width="1088" height="146" rx="12"/>
               <rect class="fn-badge" x="32" y="280" width="300" height="20" rx="6"/>
               <text class="fn-kicker" x="40" y="294">04 · INSTALAÇÃO VERIFICADA &amp; UPDATES</text>
-              <text class="fn-metric" x="1088" y="294" text-anchor="end">v2.2.0 · Arch Linux &amp; CachyOS</text>
+              <text class="fn-metric" x="1088" y="294" text-anchor="end">v2.2.1 · Arch Linux &amp; CachyOS</text>
 
               <rect class="fn-inner" x="32" y="310" width="246" height="84" rx="8"/>
               <text class="fn-title" x="44" y="331">/install (COMMIT_PIN)</text>
-              <text class="fn-sub" x="44" y="351">Confere tag v2.2.0 no GitHub</text>
+              <text class="fn-sub" x="44" y="351">Confere tag v2.2.1 no GitHub</text>
               <text class="fn-sub" x="44" y="370">install.sh (--binary | --source)</text>
 
               <line class="fn-edge-solid" x1="278" y1="352" x2="296" y2="352" marker-end="url(#flow-arr)"/>
@@ -1221,7 +1221,7 @@
             <span>IPC Hyprland / helper visudo</span>
           </div>
           <p>
-            <code>soberano-power-rs</code> aplica GameMode (com teclado <code>220 ms / 45 Hz</code>, tearing <code>immediate</code> em jogos, áudio PipeWire <code>512 → 256</code> frames e restauração do Wallpaper Engine via <code>--live-restore</code>), perfis de energia, <code>--hibernate</code> / <code>--suspend-then-hibernate</code> e <code>--kill-active</code> sem
+            <code>soberano-power-rs</code> aplica GameMode (com teclado <code>220 ms / 45 Hz</code>, tearing <code>immediate</code> em jogos, áudio PipeWire <code>512 → 256</code> frames e restauração do Wallpaper Engine via <code>--live-restore</code>), perfis de energia, <code>--hibernate</code> / <code>--suspend-then-hibernate</code> (com guarda S4 para NVIDIA <code>595+</code>/<code>620+</code>, Early KMS e <code>gpu_unlock</code>) e <code>--kill-active</code> sem
             <code>jq</code>, delegando escritas de CPU/GPU/kernel ao <code>/usr/local/libexec/soberano-power-helper</code>
             validado por <code>visudo</code>. No dia a dia, <code>soberano-overview-rs</code> (captura nativa
             <code>ext-image-copy-capture</code>), <code>soberano-dashboard-rs</code>,
