@@ -235,7 +235,7 @@
     <div class="wrap">
       <p class="pill-badge">
         <span class="dot" aria-hidden="true"></span>
-        Arquitetura &amp; Benchmarks Reais · v2.2.1 · 0% Python
+        Arquitetura &amp; Benchmarks Reais · v2.2.2 · 0% Python
       </p>
       <h1>Engenharia do Soberano</h1>
       <p class="lead">
@@ -350,7 +350,7 @@
 
       <div class="two-col" style="margin-bottom:1.4rem">
         <div class="tech-card">
-          <h3>Ganhos reais na v2.2.0 → v2.2.1 (0% Python · Latência mínima &amp; Hibernação Segura)</h3>
+          <h3>Ganhos reais na v2.2.0 → v2.2.2 (0% Python · Latência mínima &amp; Hibernação Segura)</h3>
           <p>
             Zeramos chamadas <code>python3</code> em todo o projeto
             (inclusive em <code>soberano-update.sh</code> e <code>bench/run.sh</code>), eliminamos
@@ -361,7 +361,7 @@
             <li><strong>HUDs Cairo sem pilha Vulkan/GL (-73% PSS):</strong> <code>GSK_RENDERER=cairo</code> + <code>GDK_DISABLE=vulkan,gl,dmabuf</code> + limpeza de <code>__GLX_VENDOR_LIBRARY_NAME</code> antes do construtor ELF da <code>libGLX.so.0</code> derrubaram o <code>soberano-draft-ruler-rs</code> de <strong>101,1 MB PSS / 158,5 MB RSS</strong> para <strong>27,0 MB PSS / 57,5 MB RSS</strong> (<strong>0 FDs de GPU</strong>), sem tocar no ambiente de jogos XWayland.</li>
             <li><strong>Daemons event-driven &amp; DSP paralelo (0 wakeups em idle):</strong> <code>soberano-soundd-rs</code> migrou de polling 10 Hz para <code>.socket2.sock</code> (reação &lt;1 ms + <code>--bench-ipc</code> nativo); <code>soberano-overview-rs</code> zerou timers quando oculto via <code>MainContext::invoke</code>; e <code>soberano-sounds-gen-rs</code> (500 KB) sintetiza os <strong>230 <code>.opus</code></strong> em <strong>0,51 s</strong> (32 threads).</li>
             <li><strong>Input lag mínimo, PipeWire &amp; GameMode sem regressão (<code>v2.2.0</code>):</strong> <code>inputs.lua</code> fixa mouse <code>flat</code> + <code>repeat_delay = 220 ms</code> / <code>45 Hz</code>; <code>windowrules.lua</code> libera <code>immediate = true</code> para jogos sob <code>allow_tearing = true</code> no GameMode; <code>50-soberano-lowlatency.conf</code> reduz o PipeWire de <code>1024</code> para <code>512</code> frames (<code>256</code> dinâmico em jogo); e a saída do GameMode restaura o Wallpaper Engine via <code>--live-restore</code> antes do Wayle, além de <code>Nemo</code>/<code>GTK3-4</code> alinhados ao Matugen e emblemas simbólicos unificados.</li>
-            <li><strong><code>soberano-power-rs</code> (544 KB) &amp; Hibernação segura multi-hardware (<code>v2.2.0</code> → <code>v2.2.1</code>):</strong> status em <strong>0,24 ms</strong>, <code>--install-helper</code> para upgrades, <code>--kill-active</code> direto no <code>.socket.sock</code>, mais <code>--hibernate</code> / <code>--suspend-then-hibernate</code> / <code>--hibernate-setup</code> validando ZRAM vs swap em disco (<code>pri=10</code>), <code>Limine</code> (preservando entradas manuais), <code>systemd-boot</code>, <code>GRUB</code>, <code>ext4</code>/<code>Btrfs</code>, detecção de <code>NVreg_UseKernelSuspendNotifiers=1</code> em drivers NVIDIA <code>595+</code>/<code>620+</code> e bloqueio automático de S4 quando há Early KMS NVIDIA (<code>10-chwd.conf</code>) ou <code>gpu_unlock</code> (<code>PM_POST_SUSPEND</code> apenas), protegendo a retomada e orientando para <code>Suspender</code> (S3 na RAM).</li>
+            <li><strong><code>soberano-power-rs</code> (544 KB) &amp; Hibernação segura multi-hardware (<code>v2.2.0</code> → <code>v2.2.2</code>):</strong> status em <strong>0,24 ms</strong>, <code>--install-helper</code> para upgrades, <code>--kill-active</code> direto no <code>.socket.sock</code>, mais <code>--hibernate</code> / <code>--suspend-then-hibernate</code> / <code>--hibernate-setup</code> validando ZRAM vs swap em disco (<code>pri=10</code>), swapfile compacto adaptativo (<code>&gt;= 60%</code> RAM preservando margem rígida de <code>8 GiB</code> livres em <code>/</code>) ou bloqueio seguro com orientação para <code>Suspender (S3)</code> quando falta espaço, substituição de swapfiles insuficientes pré-existentes (<code>archinstall</code> Btrfs), <code>Limine</code>, <code>systemd-boot</code>, <code>GRUB</code>, detecção de <code>NVreg_UseKernelSuspendNotifiers=1</code> + Early KMS + <code>gpu_unlock</code> e ciclo S4 ponta-a-ponta validado em VMs Arch/CachyOS (DRM aberto + Btrfs + GRUB).</li>
           </ul>
         </div>
         <div class="tech-card">
