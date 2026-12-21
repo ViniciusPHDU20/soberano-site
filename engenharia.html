@@ -240,7 +240,7 @@
     <div class="wrap">
       <p class="pill-badge">
         <span class="dot" aria-hidden="true"></span>
-        Arquitetura &amp; Benchmarks Reais · v2.3.1 · 0% Python
+        Arquitetura &amp; Benchmarks Reais · v2.3.2 · 0% Python
       </p>
       <h1>Engenharia do Soberano</h1>
       <p class="lead">
@@ -260,7 +260,7 @@
           <div class="kpi-sub">Unix socket Hyprland · 20 amostras (min 0.01 / max 0.05 ms)</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-val">26.63 MiB</div>
+          <div class="kpi-val">26.79 MiB</div>
           <div class="kpi-lbl">19 binários Rust somados</div>
           <div class="kpi-sub">Release --portable LTO + strip · inclui wgpu lockscreen + PipeWire (+ shim 384 KB) · 0% Python</div>
         </div>
@@ -362,7 +362,7 @@
 
       <div class="two-col" style="margin-bottom:1.4rem">
         <div class="tech-card">
-          <h3>Evolução medida na v2.2.0 → v2.3.1 (Lock, PipeWire, Autônomo &amp; Hot-Reload)</h3>
+          <h3>Evolução medida na v2.2.0 → v2.3.2 (Lock 23 Layouts, PipeWire, Autônomo &amp; Hot-Reload)</h3>
           <p>
             Substituímos dependências antigas (<code>hyprlock</code>, <code>pavucontrol</code>,
             <code>quickshell</code>) por binários nativos em Rust, criamos o modo autônomo headless opt-in
@@ -370,7 +370,7 @@
             <strong>Arch Linux (24/24 PASS)</strong> e <strong>CachyOS (26/26 PASS)</strong>:
           </p>
           <ul>
-            <li><strong><code>soberano-lock-rs</code> (<code>v2.3.0</code>):</strong> lockscreen nativo sobre <code>ext-session-lock-v1</code> em <code>wgpu</code> + <code>glyphon</code> com blur 25-tap, vídeo/wallpaper, PAM em thread dedicada (fail-closed) e fronteira de segurança impedindo que <code>lock.toml</code> de temas externos sobrescreva <code>[auth]</code> ou <code>[profile]</code>.</li>
+            <li><strong><code>soberano-lock-rs</code> (<code>v2.3.0</code> → <code>v2.3.2</code>):</strong> lockscreen nativo sobre <code>ext-session-lock-v1</code> em <code>wgpu</code> + <code>glyphon</code> com <strong>23 arquiteturas/materiais distintos por tema</strong> (+ 9 presets de material da Loja: chanfro 45°, vidro fosco, sidebar editorial, folha CAD, anéis de astrolábio/radar, janela CRT, cassete, shoji vertical, domo bioluminescente), 100% coloridos pelo papel de parede via Matugen, blur suave 32-tap Vogel, sincronização automática com o <strong>Wallpaper Engine</strong> (vídeo em loop via <code>ffmpeg</code> ou frame capturado para cenas 3D/Web), PAM em thread dedicada (fail-closed) e isolamento de <code>[auth]</code>/<code>[profile]</code> para temas externos.</li>
             <li><strong><code>soberano-audiod</code> + <code>soberano-audiod-rs</code> (<code>v2.3.0</code> → <code>v2.3.1</code>):</strong> arquitetura split com daemon headless PipeWire/WirePlumber (<strong>2,6 MB PSS</strong>, <strong>0 libs GTK/GLib/EGL</strong> no <code>ldd</code>) e GUI GTK4 com canais virtuais, microfones virtuais com mix (<code>Audio/Source/Virtual</code>), regras por app com override persistente, perfis por dispositivo, cenas TOML, <code>watch --json</code> e hot-reload ao vivo via monitor inotify de diretório (prioridade <code>USER + 1</code>, 2 FDs, zero hex hardcoded).</li>
             <li><strong>Central de Updates &amp; Modo Autônomo Opt-in (<code>v2.3.1</code>):</strong> perfil único em <code>~/.config/soberano/system.conf</code> (<code>fast</code>/<code>aur</code>/<code>source</code>), botões <strong>Só Soberano</strong> (sem <code>sudo</code>) e <strong>Atualizar Tudo</strong>, agendador <code>Manual</code>/<code>Auto (2h)</code>/<code>Diário HH:MM</code>, e <strong>Modo Autônomo Headless</strong> (1× senha instala <code>/usr/local/libexec/soberano-sysup-helper</code> <code>0:0:755</code> + <code>/etc/sudoers.d/50-soberano-sysup</code> com 0 wildcards + <code>soberano-sysup-auto.timer</code>, adia em GameMode/jogos/fullscreen/bateria, drop de privilégio via <code>runuser</code> e revogação em 1 clique).</li>
             <li><strong>Hot-reload em todos os painéis, Input Lag, S4 &amp; Oficina Steam:</strong> <code>soberano-audiod-rs</code>, <code>soberano-sysup-rs</code>, <code>wallpaper-picker-rs</code> e <code>display-picker-rs</code> acompanham troca de tema e modo claro/escuro ao vivo via inotify; HUDs Cairo em <code>0 FDs de GPU</code> (<code>-73% PSS</code>); GameMode com tearing <code>immediate</code> + PipeWire <code>256</code> frames + <code>--live-restore</code>; hibernação S4 adaptativa validada em VMs; e <code>libsoberano_lwe_mouse.so</code> com <code>eglSwapInterval(0)</code> cravando <strong>165 swaps/s</strong>.</li>
@@ -430,7 +430,7 @@
               <tr><td><code>wallpaper-picker-rs</code></td><td class="num">1.436 KB</td></tr>
               <tr><td><code>soberano-audiod</code> (daemon headless)</td><td class="num">3.508 KB</td></tr>
               <tr><td><code>soberano-audiod-rs</code> (GUI GTK4 + CLI)</td><td class="num">3.784 KB</td></tr>
-              <tr><td><code>soberano-lock-rs</code> (wgpu + glyphon)</td><td class="num">9.308 KB</td></tr>
+              <tr><td><code>soberano-lock-rs</code> (wgpu + glyphon)</td><td class="num">9.480 KB</td></tr>
             </tbody>
           </table>
         </div>
