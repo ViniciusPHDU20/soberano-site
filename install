@@ -18,7 +18,7 @@ main() {
 TAG_PADRAO="v2.3.2"
 # Commit publicado de TAG_PADRAO. Se a tag for movida no servidor, o bootstrap
 # recusa rodar: o que executa tem que ser exatamente o que foi auditado.
-COMMIT_PIN="efcdc67207192bb7bd55e4ba9a7b193af417c111"
+COMMIT_PIN="503893d1ef489261365be38416f1534ada67742d"
 TAG="${SOBERANO_TAG:-$TAG_PADRAO}"
 REPO="ViniciusPHDU20/soberano"
 BRANCH="main"
