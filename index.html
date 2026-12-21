@@ -6,7 +6,7 @@
 <title>Soberano — Desktop Wayland em Rust para Arch Linux e CachyOS</title>
 <link rel="canonical" href="https://ia-soberano-games.com.br/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="description" content="Soberano: Desktop Wayland em Rust para Arch Linux e CachyOS — Hyprland em Lua nativo, barra Wayle, 23 temas nativos com Material You (Matugen), 25 arquiteturas na Loja GitHub verificadas por SHA-256, 48 fontes exclusivas por tema, cursores duais e 16 ferramentas próprias em Rust (0% Python, 293,5 MB PSS). Instalação em um comando, sem telemetria e sem custo.">
+<meta name="description" content="Soberano: Desktop Wayland em Rust para Arch Linux e CachyOS — Hyprland em Lua nativo, barra Wayle, 23 temas nativos com Material You (Matugen), 25 arquiteturas na Loja GitHub verificadas por SHA-256, 48 fontes exclusivas por tema, cursores duais, lockscreen nativo, gestor de áudio PipeWire e 19 binários próprios em Rust (0% Python, &lt;300 MB PSS). Instalação em um comando, sem telemetria e sem custo.">
 <meta name="theme-color" content="#090a0d">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://ia-soberano-games.com.br/">
 <meta property="og:title" content="Soberano — Desktop Wayland em Rust para Arch Linux e CachyOS">
-<meta property="og:description" content="Barra Wayle em Rust, 23 temas com Material You, cursores duais por tema, 16 ferramentas nativas em Rust (0% Python) e stack residente abaixo de 300 MB PSS. Instalação em um comando.">
+<meta property="og:description" content="Barra Wayle em Rust, 23 temas com Material You, cursores duais por tema, 19 binários nativos em Rust (0% Python) — incluindo lockscreen, gestor de áudio PipeWire e central de updates — com stack residente abaixo de 300 MB PSS.">
 <meta property="og:image" content="https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="900">
@@ -38,7 +38,7 @@
       "name": "Soberano",
       "applicationCategory": "DesktopEnvironment",
       "operatingSystem": "Arch Linux, CachyOS, Linux (Wayland / Hyprland)",
-      "softwareVersion": "2.1.7",
+      "softwareVersion": "2.3.0",
       "license": "https://opensource.org/licenses/MIT",
       "url": "https://ia-soberano-games.com.br/",
       "downloadUrl": "https://ia-soberano-games.com.br/install",
@@ -51,7 +51,7 @@
       },
       "image": "https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp",
       "screenshot": "https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp",
-      "description": "Desktop Wayland em Rust para Arch Linux e CachyOS: Hyprland em Lua nativo, barra Wayle em Rust, 23 temas completos com Material You (Matugen), Loja GitHub verificada por SHA-256, cursores duais por tema, overview ao vivo e 16 ferramentas próprias em Rust + GTK4 + shim 125 Hz (0% Python, 0 jq em runtime, 293,5 MB PSS).",
+      "description": "Desktop Wayland em Rust para Arch Linux e CachyOS: Hyprland em Lua nativo, barra Wayle em Rust, 23 temas completos com Material You (Matugen), Loja GitHub verificada por SHA-256, cursores duais por tema, overview ao vivo, lockscreen ext-session-lock-v1, gestor de áudio PipeWire, central unificada de updates e 19 binários próprios em Rust + GTK4 + shim 125 Hz (0% Python, 0 jq em runtime, &lt;300 MB PSS).",
       "inLanguage": "pt-BR",
       "offers": {
         "@type": "Offer",
@@ -67,7 +67,7 @@
           "name": "O que é o Soberano?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "É uma arquitetura completa de desktop para Hyprland escrita sobre Wayland, usando barra Wayle em Rust, 23 temas com Material You (Matugen), cursores duais dedicados e 16 utilitários nativos em Rust e GTK4, com 0% Python em runtime e sem camadas pesadas de Electron ou JavaScript."
+            "text": "É uma arquitetura completa de desktop para Hyprland escrita sobre Wayland, usando barra Wayle em Rust, 23 temas com Material You (Matugen), cursores duais dedicados e 19 binários nativos em Rust e GTK4 (incluindo lockscreen, gestor de áudio PipeWire e central de atualizações), com 0% Python em runtime e sem camadas pesadas de Electron ou JavaScript."
           }
         },
         {
@@ -134,14 +134,14 @@
       <div class="hero-copy">
         <p class="pill-badge">
           <span class="dot" aria-hidden="true"></span>
-          v2.2.3 · Arch Linux &amp; CachyOS · 100% Rust
+          v2.3.0 · Arch Linux &amp; CachyOS · 100% Rust
         </p>
         <h1>Soberano</h1>
         <p class="lead">Desktop Wayland em Rust, instalado com um comando.</p>
         <p class="body">
           Barra Wayle (wayle-rs) em Rust, 23 temas que trocam barra, dashboard, cursores e sons de uma vez,
-          16 ferramentas próprias em Rust (0% Python) e stack residente abaixo de 300 MB PSS. Sem telemetria,
-          sem conta, sem custo.
+          19 binários próprios em Rust (0% Python) — incluindo lockscreen, gestor de áudio PipeWire e central de updates —
+          e stack residente abaixo de 300 MB PSS. Sem telemetria, sem conta, sem custo.
         </p>
 
         <div class="cmd" data-copy="curl -fsSL https://ia-soberano-games.com.br/install | bash">
@@ -404,9 +404,9 @@
             Nada é baixado nem alterado.
           </p>
           <p class="note verify">
-            <strong>Versão fixada</strong> (<code>v2.2.3</code>) no commit
-            <a href="https://github.com/ViniciusPHDU20/soberano/commit/8ab8d0935665b1173571d333391a7ec990912a0d" rel="noopener">8ab8d09</a>
-            · sha256 do instalador <code>98e911989b4af6b131799f3c204fba63d205a9c114f57c4a68b99f9e6d565e11</code>.
+            <strong>Versão fixada</strong> (<code>v2.3.0</code>) no commit
+            <a href="https://github.com/ViniciusPHDU20/soberano/commit/a55c232d79ddde6590e193b63f4e4e468f7b4bb7" rel="noopener">a55c232</a>
+            · sha256 do instalador <code>3cc185651864e9507e2e3b274e56dd6e67b76394d554b7a8b98edd8c376e6617</code>.
             Se a tag no GitHub não apontar para esse commit, o bootstrap recusa rodar.
           </p>
         </li>
@@ -979,14 +979,17 @@
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.5-2.5 1.8-2.8z"/></svg>
           </span>
-          <h3>16 ferramentas em Rust · 0% Python · 0 <code>jq</code></h3>
+          <h3>19 binários em Rust · 0% Python · 0 <code>jq</code></h3>
           <p>
             <code>soberano-theme-rs</code> (temas, barras, <code>scheme</code>, <code>animations</code>, shaders GLSL e emblemas simbólicos unificados), <code>wallpaper-picker-rs</code>
-            (galeria GTK4 + motores estático e live sem janela, <strong>Oficina Steam <code>431960</code></strong> com parser SSR 1 round-trip + cache TTL, login QR Code Steam Mobile, filtros combináveis <code>SFW</code>/<code>18+</code>/período/resolução/gênero, exclusão de <code>.exe</code>, sub-modo <strong>Inscritos</strong> e onda HTTP/2 em qualidade nativa com despejo por viewport, overlay <code>v3-hardlink</code>, <code>PKGV</code>, painel <code>project.json</code>, <code>--live-restore</code> no GameMode e shim cursor <code>libsoberano_lwe_mouse.so</code> 125 Hz),
-            <code>soberano-power-rs</code> (GameMode com tearing <code>immediate</code> e restauração de Wallpaper Engine, perfis de energia, <code>--kill-active</code> e hibernação / dormir híbrido seguros com swapfile adaptativo para SSDs menores, bloqueio em disco lotado redirecionando para <code>Suspender</code>, substituição Btrfs e blindagem S4 NVIDIA <code>595+</code>/<code>620+</code>/Early KMS), <code>soberano-soundd-rs</code> (daemon + <code>--play</code>/<code>--boot</code>/<code>--ctl</code>/<code>--menu</code>),
+            (galeria GTK4 + motores estático e live sem janela, <strong>Oficina Steam <code>431960</code></strong> com parser SSR 1 round-trip + cache TTL, login QR Code Steam Mobile, filtros combináveis <code>SFW</code>/<code>18+</code>/período/resolução/gênero, exclusão de <code>.exe</code>, sub-modo <strong>Inscritos</strong> e onda HTTP/2 em qualidade nativa com despejo por viewport, overlay <code>v3-hardlink</code>, <code>PKGV</code>, painel <code>project.json</code>, <code>--live-restore</code> no GameMode, <code>effective_lwe_fps</code> + shim <code>libsoberano_lwe_mouse.so</code> com <code>eglSwapInterval(0)</code> por superfície cravando <code>165 swaps/s</code>),
+            <code>soberano-lock-rs</code> (lockscreen nativo <code>ext-session-lock-v1</code> em <code>wgpu</code> + <code>glyphon</code> com PAM em thread dedicada, fail-closed e isolamento de <code>lock.toml</code> externo),
+            <code>soberano-audiod</code> + <code>soberano-audiod-rs</code> (control plane PipeWire/WirePlumber split: daemon headless sem GTK com canais/microfones virtuais, mix, regras por app com override persistente, perfis por dispositivo, cenas TOML, <code>watch --json</code> e GUI GTK4 com paridade nos 48 temas via <code>gio::FileMonitor</code>),
+            <code>soberano-sysup-rs</code> (central unificada de atualização com perfis <code>fast</code>/<code>aur</code>/<code>source</code> em <code>system.conf</code>, <strong>Só Soberano</strong> sem <code>sudo</code>, agendador <code>Manual</code>/<code>Auto (2h)</code>/<code>Diário HH:MM</code>, limpeza segura de legados e paridade nos 48 temas),
+            <code>soberano-power-rs</code> (GameMode com tearing <code>immediate</code> e restauração de Wallpaper Engine, perfis de energia, <code>--kill-active</code> e hibernação / dormir híbrido seguros com swapfile adaptativo, guarda de disco cheio/S3, substituição Btrfs e blindagem S4 NVIDIA <code>595+</code>/<code>620+</code>/Early KMS), <code>soberano-soundd-rs</code> (daemon + <code>--play</code>/<code>--boot</code>/<code>--ctl</code>/<code>--menu</code> com <code>pw-play -P</code> blindado contra stream-restore),
             <code>soberano-sounds-gen-rs</code> (230 sons DSP em 0,51 s), <code>display-picker-rs</code>, <code>soberano-overview-rs</code>,
-            <code>soberano-dashboard-rs</code> (grade <code>3×2</code> de energia com <code>Hibernar</code> e <code>Dormir Híbrido</code>), <code>soberano-keybinds-rs</code>, <code>soberano-hardware-menu-rs</code>,
-            <code>soberano-cursors-gen-rs</code>, <code>soberano-sysup-rs</code>, <code>soberano-wallpaper-watcher-rs</code>
+            <code>soberano-dashboard-rs</code> (grade <code>3×2</code> de energia com <code>Hibernar</code>, <code>Dormir Híbrido</code> e bloqueio direto em <code>soberano-lock-rs</code>), <code>soberano-keybinds-rs</code>, <code>soberano-hardware-menu-rs</code>,
+            <code>soberano-cursors-gen-rs</code>, <code>soberano-wallpaper-watcher-rs</code>
             e os 3 HUDs Cairo 2D (<code>soberano-theme-hud-rs</code>, <code>soberano-draft-ruler-rs</code> e
             <code>soberano-cockpit-bar-rs</code>), unidos por <code>soberano-theme-style</code> — zero Electron e zero Python.
           </p>
@@ -998,9 +1001,10 @@
           </span>
           <h3>Consumo ainda menor, sem cortes</h3>
           <p>
-            Stack residente base em <strong>293,5 MB PSS</strong>, daemon de áudio event-push no
+            Stack residente base em <strong>293,5 MB PSS</strong> (+ <strong>2,6 MB PSS</strong> do daemon
+            headless <code>soberano-audiod</code> sem libs GTK/EGL), daemon de som event-push no
             <code>.socket2.sock</code> (0 wakeups em idle), HUDs Cairo com <strong>-73% de PSS</strong>
-            e <strong>0 FDs de GPU</strong> em NVIDIA, AMD, Intel e VMs, e os 11 utilitários sob demanda
+            e <strong>0 FDs de GPU</strong> em NVIDIA, AMD, Intel e VMs, e os 13 utilitários sob demanda
             devolvendo 100% da RAM ao fechar — <a href="engenharia.html#benchmarks">ver benchmarks reais</a>.
           </p>
         </article>
@@ -1009,11 +1013,13 @@
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
           </span>
-          <h3>Atualização atômica e <code>soberano-doctor</code></h3>
+          <h3>Central de updates, agendador e <code>soberano-doctor</code></h3>
           <p>
-            O timer do systemd puxa o repositório, troca binários ativos atomicamente sem <code>ETXTBSY</code>,
-            preserva builds nativos (<code>LOCAL_BINARIES</code> + shim 125 Hz) e valida tudo via
-            <code>soberano-migrate</code> e <code>soberano-doctor</code>.
+            <code>soberano-sysup-rs</code> unifica perfis (<code>fast</code>/<code>aur</code>/<code>source</code>),
+            agendamento (<code>Manual</code>, <code>Auto 2h</code>, <code>Diário HH:MM</code>) e atualização
+            <strong>Só Soberano</strong> sem <code>sudo</code>; <code>soberano-update</code> troca binários
+            atomicamente sem <code>ETXTBSY</code>, preserva builds locais (<code>LOCAL_BINARIES</code>) e
+            <code>soberano-cleanup-legacy.sh</code> aposenta <code>pavucontrol</code>/<code>hyprlock</code> com segurança.
           </p>
         </article>
       </div>
@@ -1030,18 +1036,19 @@
         <a class="flow-link" href="engenharia.html#arquitetura">Ver arquitetura completa <span aria-hidden="true">↗</span></a>
       </div>
       <p class="section-lead">
-        Apenas quatro processos ficam residentes mantendo a sessão no ar (<strong>293,5 MB PSS</strong>).
-        Temas, energia, overview, menus e atualizações disparam binários nativos em Rust sob demanda e
-        devolvem 100% da memória assim que fecham.
+        Apenas cinco processos ficam residentes mantendo a sessão no ar (stack base em <strong>293,5 MB PSS</strong>
+        + <strong>2,6 MB PSS</strong> do daemon headless <code>soberano-audiod</code>). Temas, lockscreen, GUI de
+        áudio, energia, overview, menus e atualizações disparam binários nativos em Rust sob demanda e devolvem
+        100% da memória assim que fecham.
       </p>
 
       <div class="flow-diagram-card">
         <div class="flow-diagram-bar">
-          <strong>Diagrama do fluxo em execução (v2.2.3)</strong>
+          <strong>Diagrama do fluxo em execução (v2.3.0)</strong>
           <span class="flow-diagram-hint">passe o mouse ou clique em um bloco para destacar a etapa</span>
         </div>
         <div class="flow-diagram-scroll">
-          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama de fluxo da arquitetura Soberano v2.2.3 conectando Boot e Sessão Residente, Motor de Temas e Live Wallpaper, Utilitários Sob Demanda e Instalação Fixada">
+          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama de fluxo da arquitetura Soberano v2.3.0 conectando Boot e Sessão Residente, Motor de Temas e Live Wallpaper, Utilitários Sob Demanda e Instalação Fixada">
             <defs>
               <marker id="flow-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                 <path class="fn-arrow-head" d="M 0 1.2 L 9 5 L 0 8.8 z"/>
@@ -1055,7 +1062,7 @@
             <text class="fn-edge-lbl" x="819" y="96" text-anchor="middle">Matugen</text>
 
             <path class="fn-edge" data-flow-edge="1-3" d="M 180 216 L 180 238 L 975 238 L 975 222" marker-end="url(#flow-arr)"/>
-            <text class="fn-edge-lbl" x="560" y="232" text-anchor="middle">Super + A / K / M / G / F2 / Shift+Q (.socket.sock)</text>
+            <text class="fn-edge-lbl" x="560" y="232" text-anchor="middle">Super + A / K / M / G / L / Alt+O / Shift+Q (.socket.sock)</text>
 
             <path class="fn-edge" data-flow-edge="4-1" d="M 110 266 L 110 222" marker-end="url(#flow-arr)"/>
             <text class="fn-edge-lbl" x="118" y="250">boot</text>
@@ -1064,7 +1071,7 @@
               <rect class="fn-box" x="16" y="20" width="258" height="196" rx="12"/>
               <rect class="fn-badge" x="28" y="34" width="136" height="20" rx="6"/>
               <text class="fn-kicker" x="36" y="48">01 · SESSÃO ATIVA</text>
-              <text class="fn-metric" x="262" y="48" text-anchor="end">293,5 MB PSS</text>
+              <text class="fn-metric" x="262" y="48" text-anchor="end">&lt;300 MB PSS</text>
 
               <rect class="fn-inner" x="28" y="64" width="234" height="40" rx="8"/>
               <text class="fn-title" x="38" y="81">greetd + tuigreet → Hyprland</text>
@@ -1072,8 +1079,8 @@
 
               <rect class="fn-inner" x="28" y="114" width="234" height="88" rx="8"/>
               <text class="fn-sub" x="38" y="133">• wayle (Barra, OSD, CAVA)</text>
-              <text class="fn-sub" x="38" y="152">• awww-daemon (Wallpaper)</text>
-              <text class="fn-sub" x="38" y="171">• soundd-rs (.socket2.sock)</text>
+              <text class="fn-sub" x="38" y="152">• awww + soundd-rs (.socket2)</text>
+              <text class="fn-sub" x="38" y="171">• soberano-audiod (PipeWire)</text>
               <text class="fn-sub" x="38" y="190">• wallpaper-watcher (Mute)</text>
             </g>
 
@@ -1093,11 +1100,11 @@
               <text class="fn-title" x="576" y="83">wallpaper-picker-rs</text>
               <text class="fn-sub" x="576" y="102">awww + linux-wallpaperengine</text>
               <text class="fn-sub" x="576" y="119">Overlay v3-hardlink + PKGV</text>
-              <text class="fn-sub" x="576" y="136">Oficina Steam (QR) + Sync</text>
+              <text class="fn-sub" x="576" y="136">Oficina Steam (QR) + 165fps</text>
 
               <rect class="fn-inner" x="340" y="156" width="442" height="46" rx="8"/>
               <text class="fn-sub" x="352" y="175">matugen + cursors-gen (48) + sounds-gen (230+250 .opus)</text>
-              <text class="fn-sub" x="352" y="192">libsoberano_lwe_mouse.so · cursor global Hyprland a 125 Hz</text>
+              <text class="fn-sub" x="352" y="192">libsoberano_lwe_mouse.so · 125 Hz + eglSwapInterval(0)</text>
             </g>
 
             <g class="fn-node" data-flow-stage="3" tabindex="0">
@@ -1107,13 +1114,13 @@
               <text class="fn-metric" x="1092" y="48" text-anchor="end">0 MB idle</text>
 
               <rect class="fn-inner" x="858" y="64" width="234" height="58" rx="8"/>
-              <text class="fn-title" x="868" y="83">UI GTK4 / Layer-Shell</text>
-              <text class="fn-sub" x="868" y="102">overview · dashboard · hardware</text>
-              <text class="fn-sub" x="868" y="116">keybinds · display-picker</text>
+              <text class="fn-title" x="868" y="83">UI GTK4 &amp; wgpu Nativo</text>
+              <text class="fn-sub" x="868" y="102">lock · audio · overview · dash</text>
+              <text class="fn-sub" x="868" y="116">hardware · keybinds · display</text>
 
               <rect class="fn-inner" x="858" y="132" width="234" height="70" rx="8"/>
               <text class="fn-title" x="868" y="151">soberano-power-rs</text>
-              <text class="fn-sub" x="868" y="170">--gamemode · --eco · --kill-active</text>
+              <text class="fn-sub" x="868" y="170">--gamemode · --eco · --hibernate</text>
               <text class="fn-sub" x="868" y="189">↳ power-helper (root visudo)</text>
             </g>
 
@@ -1121,33 +1128,33 @@
               <rect class="fn-box" x="16" y="266" width="1088" height="146" rx="12"/>
               <rect class="fn-badge" x="32" y="280" width="300" height="20" rx="6"/>
               <text class="fn-kicker" x="40" y="294">04 · INSTALAÇÃO VERIFICADA &amp; UPDATES</text>
-              <text class="fn-metric" x="1088" y="294" text-anchor="end">v2.2.3 · Arch Linux &amp; CachyOS</text>
+              <text class="fn-metric" x="1088" y="294" text-anchor="end">v2.3.0 · Arch Linux &amp; CachyOS</text>
 
               <rect class="fn-inner" x="32" y="310" width="246" height="84" rx="8"/>
               <text class="fn-title" x="44" y="331">/install (COMMIT_PIN)</text>
-              <text class="fn-sub" x="44" y="351">Confere tag v2.2.3 no GitHub</text>
+              <text class="fn-sub" x="44" y="351">Confere tag v2.3.0 no GitHub</text>
               <text class="fn-sub" x="44" y="370">install.sh (--binary | --source)</text>
 
               <line class="fn-edge-solid" x1="278" y1="352" x2="296" y2="352" marker-end="url(#flow-arr)"/>
 
               <rect class="fn-inner" x="302" y="310" width="246" height="84" rx="8"/>
               <text class="fn-title" x="314" y="331">soberano-update.timer</text>
-              <text class="fn-sub" x="314" y="351">Backup + rename (0 ETXTBUSY)</text>
-              <text class="fn-sub" x="314" y="370">Preserva LOCAL_BINARIES + shim</text>
+              <text class="fn-sub" x="314" y="351">Manual · Auto 2h · Diário HH:MM</text>
+              <text class="fn-sub" x="314" y="370">Backup + rename (0 ETXTBUSY)</text>
 
               <line class="fn-edge-solid" x1="548" y1="352" x2="566" y2="352" marker-end="url(#flow-arr)"/>
 
               <rect class="fn-inner" x="572" y="310" width="246" height="84" rx="8"/>
               <text class="fn-title" x="584" y="331">soberano-migrate + doctor</text>
-              <text class="fn-sub" x="584" y="351">Migrações idempotentes 0001–0006</text>
+              <text class="fn-sub" x="584" y="351">19 binários + cleanup-legacy</text>
               <text class="fn-sub" x="584" y="370">Diagnóstico systemd + shim 125 Hz</text>
 
               <line class="fn-edge-solid" x1="818" y1="352" x2="836" y2="352" marker-end="url(#flow-arr)"/>
 
               <rect class="fn-inner" x="842" y="310" width="246" height="84" rx="8"/>
               <text class="fn-title" x="854" y="331">soberano-sysup-rs</text>
-              <text class="fn-sub" x="854" y="351">Multi-CPU anti-OOM + guarda ABI</text>
-              <text class="fn-sub" x="854" y="370">Arch Linux &amp; CachyOS (fast/source)</text>
+              <text class="fn-sub" x="854" y="351">Só Soberano (0 sudo) + Tudo</text>
+              <text class="fn-sub" x="854" y="370">Perfis fast / aur / source + ABI</text>
             </g>
           </svg>
         </div>
@@ -1157,7 +1164,7 @@
         <li class="flow-stage" data-flow-stage="1">
           <div class="flow-head">
             <span class="flow-num">01 · Boot &amp; Sessão</span>
-            <span class="flow-metric">4 processos · 293,5 MB PSS</span>
+            <span class="flow-metric">5 processos · &lt;300 MB PSS</span>
           </div>
           <h3>Sessão enxuta e orientada a eventos</h3>
           <div class="flow-chain" aria-label="Pipeline de inicialização da sessão">
@@ -1165,19 +1172,21 @@
             <span class="flow-arrow" aria-hidden="true">→</span>
             <span>Hyprland (Lua + hardware.lua)</span>
             <span class="flow-arrow" aria-hidden="true">→</span>
-            <span>wayle + awww + soundd-rs</span>
+            <span>wayle + awww + soundd + audiod</span>
           </div>
           <p>
             O login entrega direto para o Hyprland em Lua modular com <code>hardware.lua</code> ajustado para
             NVIDIA, AMD, Intel ou VM e overrides pessoais isolados em <code>user_*.lua</code>. Ficam residentes
-            apenas <code>Hyprland</code>, barra <code>wayle</code>, <code>awww-daemon</code> e
-            <code>soberano-soundd-rs</code> ouvindo <code>.socket2.sock</code> por event-push (0 wakeups em idle).
+            apenas <code>Hyprland</code>, barra <code>wayle</code>, <code>awww-daemon</code>,
+            <code>soberano-soundd-rs</code> ouvindo <code>.socket2.sock</code> por event-push (0 wakeups em idle)
+            e o daemon headless <code>soberano-audiod</code> (control plane PipeWire sem GTK, <strong>2,6 MB PSS</strong>).
           </p>
           <div class="flow-chips" aria-label="Componentes da etapa 1">
             <span>Hyprland Lua</span>
             <span>wayle</span>
             <span>awww-daemon</span>
             <span>soberano-soundd-rs</span>
+            <span>soberano-audiod</span>
           </div>
         </li>
 
@@ -1230,13 +1239,16 @@
           <p>
             <code>soberano-power-rs</code> aplica GameMode (com teclado <code>220 ms / 45 Hz</code>, tearing <code>immediate</code> em jogos, áudio PipeWire <code>512 → 256</code> frames e restauração do Wallpaper Engine via <code>--live-restore</code>), perfis de energia, <code>--hibernate</code> / <code>--suspend-then-hibernate</code> (com swapfile adaptativo, guarda de disco cheio/S3 e blindagem NVIDIA <code>595+</code>/<code>620+</code>, Early KMS e <code>gpu_unlock</code>) e <code>--kill-active</code> sem
             <code>jq</code>, delegando escritas de CPU/GPU/kernel ao <code>/usr/local/libexec/soberano-power-helper</code>
-            validado por <code>visudo</code>. No dia a dia, <code>soberano-overview-rs</code> (captura nativa
-            <code>ext-image-copy-capture</code>), <code>soberano-dashboard-rs</code>,
+            validado por <code>visudo</code>. No dia a dia, <code>soberano-lock-rs</code> (<code>ext-session-lock-v1</code>),
+            <code>soberano-audiod-rs</code> (<code>Super + Alt + O</code>, canais/mics virtuais, regras por app e cenas),
+            <code>soberano-overview-rs</code> (captura nativa <code>ext-image-copy-capture</code>), <code>soberano-dashboard-rs</code>,
             <code>soberano-hardware-menu-rs</code>, <code>display-picker-rs</code> e
             <code>soberano-keybinds-rs</code> abrem na hora e liberam toda a RAM ao sair.
           </p>
           <div class="flow-chips" aria-label="Componentes da etapa 3">
             <span>soberano-power-rs</span>
+            <span>soberano-lock-rs</span>
+            <span>soberano-audiod-rs</span>
             <span>soberano-overview-rs</span>
             <span>soberano-dashboard-rs</span>
             <span>soberano-hardware-menu-rs</span>
@@ -1256,21 +1268,23 @@
             <span class="flow-arrow" aria-hidden="true">→</span>
             <span>--binary ou --source</span>
             <span class="flow-arrow" aria-hidden="true">→</span>
-            <span>soberano-update + doctor + sysup-rs</span>
+            <span>soberano-sysup-rs + update + doctor</span>
           </div>
           <p>
             O instalador valida o commit fixado antes de configurar <code>--full</code> ou <code>--minimal</code>,
             mantendo binários portáveis sem AVX-512 ou compilação otimizada para a CPU com limite anti-OOM.
-            Depois, <code>soberano-update</code> puxa migrações com backup, atualiza temas da Loja
-            preservando o tema ativo (<code>ext:&lt;slug&gt;</code>) com troca atômica de binários (sem
-            <code>ETXTBSY</code>), <code>soberano-doctor</code> audita a saúde da sessão/shim e
-            <code>soberano-sysup-rs</code> gerencia updates em modo <code>fast</code>, <code>aur</code> ou
-            <code>source</code> com guarda de ABI em Arch Linux e CachyOS.
+            Depois, <code>soberano-sysup-rs</code> centraliza perfis (<code>fast</code>/<code>aur</code>/<code>source</code>
+            em <code>system.conf</code>), atualização <strong>Só Soberano</strong> (sem <code>sudo</code>) ou
+            <strong>Atualizar Tudo</strong>, agendamento (<code>Manual</code>, <code>Auto 2h</code>,
+            <code>Diário HH:MM</code>) e remoção segura de legados (<code>soberano-cleanup-legacy.sh</code>);
+            <code>soberano-update</code> puxa migrações com backup preservando <code>ext:&lt;slug&gt;</code> e
+            <code>soberano-doctor</code> audita os 19 binários, systemd e shim em Arch Linux e CachyOS.
           </p>
           <div class="flow-chips" aria-label="Componentes da etapa 4">
             <span>soberano-sysup-rs</span>
             <span>soberano-update</span>
             <span>soberano-doctor</span>
+            <span>soberano-cleanup-legacy</span>
             <span>install.sh</span>
             <span>bench/run.sh</span>
           </div>
@@ -1300,7 +1314,8 @@
         <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>S</kbd></span><span class="desc">Workspace especial</span></div>
         <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>V</kbd></span><span class="desc">Histórico de clipboard</span></div>
         <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>Alt</kbd><span class="plus">+</span><kbd>S</kbd></span><span class="desc">Shaders de tela</span></div>
-        <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>L</kbd></span><span class="desc">Bloquear sessão</span></div>
+        <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>Alt</kbd><span class="plus">+</span><kbd>O</kbd></span><span class="desc">Gestor de áudio PipeWire</span></div>
+        <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>L</kbd></span><span class="desc">Bloquear sessão (Soberano Lock)</span></div>
       </div>
     </div>
   </section>
@@ -1315,7 +1330,8 @@
           <p>
             É uma arquitetura completa de desktop para Hyprland em Lua nativo sobre Wayland,
             usando barra Wayle em Rust, 23 temas com Material You (Matugen), cursores duais
-            por tema e 16 utilitários próprios em Rust e GTK4 (0% Python), sem Electron nem runtime JavaScript residente.
+            por tema e 19 binários próprios em Rust e GTK4 (0% Python) — incluindo lockscreen nativo,
+            gestor de áudio PipeWire e central unificada de updates — sem Electron nem runtime JavaScript residente.
           </p>
         </details>
         <details class="faq-item">
@@ -1357,11 +1373,11 @@
           <summary>Qual a diferença entre os perfis --minimal e --full?</summary>
           <p>
             O perfil <code>--minimal</code> instala apenas o núcleo funcional do desktop (Hyprland,
-            <code>hyprlock</code>, barra Wayle, terminal Kitty, Fish, Fuzzel, áudio, print e clipboard),
+            <code>soberano-lock-rs</code>, barra Wayle, terminal Kitty, Fish, Fuzzel, gestor de áudio PipeWire, print e clipboard),
             sem nenhum app de usuário para você escolher os seus. O perfil <code>--full</code> entrega o
             desktop pronto com explorador (<code>nemo</code>), navegador (<code>firefox</code>), editor,
             calculadora, <code>btop</code>, <code>fastfetch</code> e extras multimídia. Nos dois perfis,
-            a flag <code>--source</code> compila os pacotes-chave e as 16 ferramentas Rust para a sua CPU,
+            a flag <code>--source</code> compila os pacotes-chave e as 20 crates Rust (19 binários) para a sua CPU,
             enquanto <code>--binary</code> usa os executáveis portáveis sem AVX-512/AVX2.
           </p>
         </details>
@@ -1370,8 +1386,8 @@
           <p>
             Sim. O <code>soberano-update</code> (ou o timer automático) atualiza configs, scripts,
             symlinks, migrações e recompila automaticamente as ferramentas Rust alteradas. Para puxar
-            também novos pacotes de sistema adicionados em versões mais recentes (como <code>hyprlock</code>
-            ou <code>expac</code>), basta rodar novamente o comando de instalação — ele reconhece o
+            também novos pacotes de sistema adicionados em versões mais recentes (como <code>pam</code>
+            ou <code>expac</code>) e aposentar legados já substituídos (<code>pavucontrol</code>/<code>hyprlock</code>), basta rodar novamente o comando de instalação — ele reconhece o
             Soberano já instalado e adiciona apenas o que faltar com <code>--needed</code>.
           </p>
         </details>

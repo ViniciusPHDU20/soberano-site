@@ -6,7 +6,7 @@
 <title>Engenharia &amp; Benchmarks — Soberano (Desktop Wayland em Rust)</title>
 <link rel="canonical" href="https://ia-soberano-games.com.br/engenharia.html">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="description" content="Arquitetura técnica, benchmarks reais reproduzíveis (293,5 MB PSS, latência IPC 0,01 ms, 16 binários nativos em Rust, 0% Python), motor de compilação nativa e cadeia de confiança do Soberano (Desktop Wayland em Rust).">
+<meta name="description" content="Arquitetura técnica, benchmarks reais reproduzíveis (293,5 MB PSS base + 2,6 MB PSS soberano-audiod, latência IPC 0,01 ms, 19 binários nativos em Rust, 0% Python), motor de compilação nativa e cadeia de confiança do Soberano (Desktop Wayland em Rust).">
 <meta name="theme-color" content="#090a0d">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://ia-soberano-games.com.br/engenharia.html">
 <meta property="og:title" content="Engenharia &amp; Benchmarks — Soberano (Desktop Wayland em Rust)">
-<meta property="og:description" content="Métricas reais de memória (293,5 MB PSS), latência IPC de 0,01 ms, 16 binários nativos em Rust (0% Python), síntese de 230 sons Opus em 0,51 s e pipeline de compilação portável/nativa.">
+<meta property="og:description" content="Métricas reais de memória (&lt;300 MB PSS), latência IPC de 0,01 ms, 19 binários nativos em Rust (0% Python), lockscreen ext-session-lock-v1, control plane PipeWire headless e pipeline de compilação portável/nativa.">
 <meta property="og:image" content="https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp">
 <link rel="icon" type="image/webp" href="assets/beastie.webp">
 <link rel="apple-touch-icon" href="assets/beastie.webp">
@@ -236,11 +236,11 @@
     <div class="wrap">
       <p class="pill-badge">
         <span class="dot" aria-hidden="true"></span>
-        Arquitetura &amp; Benchmarks Reais · v2.2.3 · 0% Python
+        Arquitetura &amp; Benchmarks Reais · v2.3.0 · 0% Python
       </p>
       <h1>Engenharia do Soberano</h1>
       <p class="lead">
-        Números medidos em execução real, 16 ferramentas próprias em Rust sem nenhum script Python
+        Números medidos em execução real, 19 binários próprios em Rust (20 crates, sem nenhum script Python)
         e eficiência máxima de RAM e latência sem abrir mão de nenhum recurso visual ou funcional.
       </p>
 
@@ -248,7 +248,7 @@
         <div class="kpi-card">
           <div class="kpi-val">293.5 MB</div>
           <div class="kpi-lbl">Stack residente base (PSS)</div>
-          <div class="kpi-sub">Hyprland + Wayle + awww-daemon + soundd-rs (antes 320.3 MB)</div>
+          <div class="kpi-sub">Hyprland + Wayle + awww + soundd-rs (+ 2.6 MB PSS do soberano-audiod headless)</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-val">0.01 ms</div>
@@ -256,14 +256,14 @@
           <div class="kpi-sub">Unix socket Hyprland · 20 amostras (min 0.01 / max 0.05 ms)</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-val">10.25 MiB</div>
-          <div class="kpi-lbl">16 binários Rust somados</div>
-          <div class="kpi-sub">Release LTO + strip · 424 KB a 1.424 KB (+ shim 380 KB) · 0% Python</div>
+          <div class="kpi-val">26.50 MiB</div>
+          <div class="kpi-lbl">19 binários Rust somados</div>
+          <div class="kpi-sub">Release LTO + strip · inclui wgpu lockscreen + PipeWire (+ shim 384 KB) · 0% Python</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-val">0 MB idle</div>
-          <div class="kpi-lbl">11 utilitários sob demanda</div>
-          <div class="kpi-sub">Menus, energia, geradores (+ 3 HUDs Cairo) devolvem 100% da RAM</div>
+          <div class="kpi-lbl">13 utilitários sob demanda</div>
+          <div class="kpi-sub">Lock, Audio GUI, SysUp, menus, energia (+ 3 HUDs Cairo) devolvem 100% da RAM</div>
         </div>
       </div>
     </div>
@@ -332,7 +332,14 @@
               <td class="num">2.5 MB</td>
             </tr>
             <tr>
-              <td><code>power</code> · <code>sounds-gen</code> · <code>theme</code> · <code>wallpaper</code> · <code>overview</code> · <code>dashboard</code> · <code>hardware</code> · <code>keybinds</code> · <code>sysup</code> · <code>display</code> · <code>cursors</code> · HUDs</td>
+              <td><code>soberano-audiod</code> <small>(v2.3.0, medido 2026-12-21)</small></td>
+              <td>Control plane PipeWire headless (Rust · 0 libs GTK/GLib/EGL)</td>
+              <td class="num">2.5 MB</td>
+              <td class="num">2.6 MB</td>
+              <td class="num">6.0 MB</td>
+            </tr>
+            <tr>
+              <td><code>lock</code> · <code>audiod-rs</code> · <code>sysup</code> · <code>power</code> · <code>sounds-gen</code> · <code>theme</code> · <code>wallpaper</code> · <code>overview</code> · <code>dashboard</code> · <code>hardware</code> · <code>keybinds</code> · <code>display</code> · <code>cursors</code> · HUDs</td>
               <td><span class="tag-ondemand">efêmero / sob demanda</span></td>
               <td class="num">0.0 MB</td>
               <td class="num">0.0 MB</td>
@@ -340,7 +347,7 @@
             </tr>
             <tr class="total">
               <td>Total residente base em sessão ativa</td>
-              <td>4 processos permanentes</td>
+              <td>4 processos base (2026-12-14) · + 2.6 MB PSS com <code>soberano-audiod</code></td>
               <td class="num">264.5 MB</td>
               <td class="num">293.5 MB</td>
               <td class="num">403.5 MB</td>
@@ -351,29 +358,29 @@
 
       <div class="two-col" style="margin-bottom:1.4rem">
         <div class="tech-card">
-          <h3>Ganhos reais na v2.2.0 → v2.2.3 (0% Python · Latência, Hibernação &amp; Oficina Steam)</h3>
+          <h3>Ganhos reais na v2.2.0 → v2.3.0 (Lockscreen, PipeWire, Central de Updates &amp; 165 Hz)</h3>
           <p>
-            Zeramos chamadas <code>python3</code> em todo o projeto
-            (inclusive em <code>soberano-update.sh</code> e <code>bench/run.sh</code>), eliminamos
-            polling ocioso, reduzimos a pilha GPU nos HUDs 2D em
-            <strong>NVIDIA, AMD, Intel e VMs</strong> e adicionamos tuning de resposta instantânea sem perda de FPS:
+            Zeramos chamadas <code>python3</code> em todo o projeto, aposentamos dependências legadas
+            (<code>hyprlock</code>, <code>pavucontrol</code>, <code>quickshell</code>) com substitutos nativos em
+            Rust, unificamos o gestor de atualizações e validamos ponta-a-ponta em VMs limpas de
+            <strong>Arch Linux (23/23 PASS)</strong> e <strong>CachyOS (25/25 PASS)</strong>:
           </p>
           <ul>
-            <li><strong>HUDs Cairo sem pilha Vulkan/GL (-73% PSS):</strong> <code>GSK_RENDERER=cairo</code> + <code>GDK_DISABLE=vulkan,gl,dmabuf</code> + limpeza de <code>__GLX_VENDOR_LIBRARY_NAME</code> antes do construtor ELF da <code>libGLX.so.0</code> derrubaram o <code>soberano-draft-ruler-rs</code> de <strong>101,1 MB PSS / 158,5 MB RSS</strong> para <strong>27,0 MB PSS / 57,5 MB RSS</strong> (<strong>0 FDs de GPU</strong>), sem tocar no ambiente de jogos XWayland.</li>
-            <li><strong>Daemons event-driven &amp; DSP paralelo (0 wakeups em idle):</strong> <code>soberano-soundd-rs</code> migrou de polling 10 Hz para <code>.socket2.sock</code> (reação &lt;1 ms + <code>--bench-ipc</code> nativo); <code>soberano-overview-rs</code> zerou timers quando oculto via <code>MainContext::invoke</code>; e <code>soberano-sounds-gen-rs</code> (500 KB) sintetiza os <strong>230 <code>.opus</code></strong> em <strong>0,51 s</strong> (32 threads).</li>
-            <li><strong>Input lag mínimo, PipeWire &amp; GameMode sem regressão (<code>v2.2.0</code>):</strong> <code>inputs.lua</code> fixa mouse <code>flat</code> + <code>repeat_delay = 220 ms</code> / <code>45 Hz</code>; <code>windowrules.lua</code> libera <code>immediate = true</code> para jogos sob <code>allow_tearing = true</code> no GameMode; <code>50-soberano-lowlatency.conf</code> reduz o PipeWire de <code>1024</code> para <code>512</code> frames (<code>256</code> dinâmico em jogo); e a saída do GameMode restaura o Wallpaper Engine via <code>--live-restore</code> antes do Wayle, além de <code>Nemo</code>/<code>GTK3-4</code> alinhados ao Matugen e emblemas simbólicos unificados.</li>
-            <li><strong><code>soberano-power-rs</code> (544 KB) &amp; Hibernação segura multi-hardware (<code>v2.2.0</code> → <code>v2.2.2</code>):</strong> status em <strong>0,24 ms</strong>, <code>--install-helper</code> para upgrades, <code>--kill-active</code> direto no <code>.socket.sock</code>, mais <code>--hibernate</code> / <code>--suspend-then-hibernate</code> / <code>--hibernate-setup</code> validando ZRAM vs swap em disco (<code>pri=10</code>), swapfile compacto adaptativo (<code>&gt;= 60%</code> RAM preservando margem rígida de <code>8 GiB</code> livres em <code>/</code>) ou bloqueio seguro com orientação para <code>Suspender (S3)</code> quando falta espaço, substituição de swapfiles insuficientes pré-existentes (<code>archinstall</code> Btrfs), <code>Limine</code>, <code>systemd-boot</code>, <code>GRUB</code>, detecção de <code>NVreg_UseKernelSuspendNotifiers=1</code> + Early KMS + <code>gpu_unlock</code> e ciclo S4 ponta-a-ponta validado em VMs Arch/CachyOS (DRM aberto + Btrfs + GRUB).</li>
+            <li><strong><code>soberano-lock-rs</code> (<code>v2.3.0</code>):</strong> lockscreen nativo sobre <code>ext-session-lock-v1</code> em <code>wgpu</code> + <code>glyphon</code> com blur 25-tap, vídeo/wallpaper, PAM em thread dedicada (fail-closed) e fronteira de segurança impedindo que <code>lock.toml</code> de temas externos sobrescreva <code>[auth]</code> ou <code>[profile]</code>.</li>
+            <li><strong><code>soberano-audiod</code> + <code>soberano-audiod-rs</code> (<code>v2.3.0</code>):</strong> arquitetura split com daemon headless PipeWire/WirePlumber (<strong>2,6 MB PSS</strong>, <strong>0 libs GTK/GLib/EGL</strong> no <code>ldd</code>) e GUI GTK4 com paridade nos 48 temas via <code>soberano-theme-style</code> + <code>gio::FileMonitor</code> (0 polling, 0 hex hardcoded); canais virtuais, microfones virtuais (<code>Audio/Source/Virtual</code> com mix), regras por app com prioridade/override persistente, perfis por dispositivo, cenas TOML e <code>watch --json</code>; <code>soberano-soundd-rs</code> agora usa <code>pw-play -P</code> para evitar restauração indesejada de streams.</li>
+            <li><strong>Central Unificada de Atualização &amp; Legados (<code>soberano-sysup-rs</code> + <code>soberano-cleanup-legacy.sh</code>):</strong> perfil único em <code>~/.config/soberano/system.conf</code> (<code>fast</code>/<code>aur</code>/<code>source</code>), ordem de build corrigida (<code>git pull</code> antes da compilação nativa), botões <strong>Só Soberano</strong> (sem <code>sudo</code>) e <strong>Atualizar Tudo</strong>, agendador <code>Manual</code> / <code>Auto (2h)</code> / <code>Diário HH:MM</code> via drop-in systemd, notificações discretas de Arch/AUR, paridade visual nos 48 temas e remoção segura de <code>pavucontrol</code>/<code>hyprlock</code> somente quando <code>Required By = None</code> e o binário Rust foi verificado.</li>
+            <li><strong>HUDs Cairo (-73% PSS), Input Lag, Hibernação S4 &amp; Oficina Steam (<code>v2.2.0</code> → <code>v2.2.3</code>):</strong> <code>GSK_RENDERER=cairo</code> (0 FDs de GPU), <code>soberano-soundd-rs</code> event-push em <code>.socket2.sock</code>, <code>soberano-sounds-gen-rs</code> (230 <code>.opus</code> em 0,51 s), mouse <code>flat</code> + tearing <code>immediate</code> + PipeWire <code>512 → 256</code> frames + <code>--live-restore</code> no GameMode, hibernação S4 com swapfile adaptativo/guarda NVIDIA <code>595+</code> e <code>wallpaper-picker-rs</code> com Oficina Steam 1-RTT/QR Code.</li>
           </ul>
         </div>
         <div class="tech-card">
           <h3>Caminhos quentes consolidados (zero <code>jq</code> em runtime)</h3>
           <p>
-            Troca de wallpaper, animações, esquema Matugen, volume/áudio, finalização de janela e shaders GLSL
+            Troca de wallpaper, animações, esquema Matugen, áudio, lockscreen, finalização de janela e shaders GLSL
             deixaram de disparar subshells encadeados ou <code>jq</code>:
           </p>
           <ul>
-            <li><strong><code>wallpaper-picker-rs</code> (1.424 KB) &amp; Oficina Steam + <code>libsoberano_lwe_mouse.so</code> (<code>v2.2.3</code>):</strong> absorveu <code>WallpaperSelect.sh</code> e <code>soberano-livewallpaper.sh</code> com transição instantânea no <code>linux-wallpaperengine</code> sem flash de janela, overlay <code>v3-hardlink</code> (com patch <code>_rt_FullDepthBuffer</code>), scanner <code>PKGV</code>, deduplicação da Workshop, shim <code>LD_PRELOAD</code> a <code>125 Hz</code> e nova aba <strong>Oficina Steam (<code>AppID 431960</code>)</strong> em 1 único round-trip HTTP/2 (<code>--compressed</code> + parser JSON <code>valve-ssr-data</code>), cache em disco TTL (<code>10 min</code>), sub-modo <strong>Inscritos</strong> (conta + ACF offline), filtros combináveis (<code>SFW</code> / <code>18+</code>, período <code>days=</code>, resolução do monitor ativo, gênero e exclusão de <code>.exe</code>), login por <strong>QR Code vetorial Cairo</strong> (<code>IAuthenticationService</code>, tokens via <code>stdin</code>/<code>0600</code> fora de <code>/proc/cmdline</code> e jars efêmeros RAII) e onda HTTP/2 priorizando os 9 cards visíveis em qualidade nativa (<code>stdbuf -oL</code> + cap via <code>Pixbuf::file_info</code>, ring cache de 4 páginas e despejo por viewport).</li>
-            <li><strong><code>soberano-theme-rs</code> &amp; <code>soberano-soundd-rs</code>:</strong> absorveram <code>shader-manager.sh</code>, <code>MatugenSchemeSelect.sh</code> (<code>scheme</code>, sem <code>jq</code> + <code>shader refresh</code>), <code>HyprAnimationsSelector.sh</code> (<code>animations</code>) e <code>soberano-sound*.sh</code> / <code>soberano-boot-sound.sh</code> (<code>--play</code>, <code>--boot</code>, <code>--ctl</code>, <code>--menu</code>), mantendo shims compatíveis para atalhos legados.</li>
+            <li><strong><code>wallpaper-picker-rs</code> (1.428 KB) &amp; <code>libsoberano_lwe_mouse.so</code> (384 KB · <code>v2.3.0</code>):</strong> transição instantânea no <code>linux-wallpaperengine</code> sem flash de janela, overlay <code>v3-hardlink</code> (<code>_rt_FullDepthBuffer</code>), scanner <code>PKGV</code>, deduplicação da Workshop, <strong>Oficina Steam (<code>AppID 431960</code>)</strong> em 1 round-trip HTTP/2 + cache TTL + QR Code Steam Mobile + filtros <code>SFW</code>/<code>18+</code>/resolução + aba <strong>Inscritos</strong> + onda HTTP/2 por viewport, e novo pacing <code>eglSwapInterval(display, 0)</code> por superfície EGL + <code>effective_lwe_fps()</code> sustentando <strong><code>165 / 165 / 165 swaps/s</code></strong> em painel <code>165 Hz</code>.</li>
+            <li><strong><code>soberano-theme-rs</code>, <code>soberano-soundd-rs</code> &amp; <code>soberano-audiod</code>:</strong> absorveram <code>shader-manager.sh</code>, <code>MatugenSchemeSelect.sh</code> (<code>scheme</code>), <code>HyprAnimationsSelector.sh</code> (<code>animations</code>), <code>soberano-sound*.sh</code> (<code>--play</code>/<code>--boot</code>/<code>--ctl</code>/<code>--menu</code>) e todo o controle de roteamento PipeWire antes dependente de <code>pavucontrol</code>.</li>
           </ul>
         </div>
       </div>
@@ -383,20 +390,21 @@
           <table class="bench">
             <thead>
               <tr>
-                <th>Binário Rust (<code>scripts/*-rs</code>)</th>
-                <th class="num">Tamanho (du -h · LTO + strip)</th>
+                <th>Binário Rust (<code>scripts/*</code>)</th>
+                <th class="num">Tamanho (du -k · LTO + strip)</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td><code>soberano-wallpaper-watcher-rs</code></td><td class="num">424 KB</td></tr>
-              <tr><td><code>soberano-keybinds-rs</code></td><td class="num">476 KB</td></tr>
+              <tr><td><code>soberano-wallpaper-watcher-rs</code></td><td class="num">444 KB</td></tr>
+              <tr><td><code>soberano-keybinds-rs</code></td><td class="num">480 KB</td></tr>
               <tr><td><code>soberano-draft-ruler-rs</code></td><td class="num">480 KB</td></tr>
               <tr><td><code>soberano-sounds-gen-rs</code></td><td class="num">500 KB</td></tr>
-              <tr><td><code>soberano-cockpit-bar-rs</code></td><td class="num">520 KB</td></tr>
+              <tr><td><code>soberano-cockpit-bar-rs</code></td><td class="num">524 KB</td></tr>
               <tr><td><code>soberano-soundd-rs</code></td><td class="num">528 KB</td></tr>
               <tr><td><code>soberano-power-rs</code></td><td class="num">544 KB</td></tr>
-              <tr><td><code>soberano-sysup-rs</code></td><td class="num">544 KB</td></tr>
-              <tr><td><code>libsoberano_lwe_mouse.so</code> (<code>cdylib</code> 125 Hz)</td><td class="num">380 KB</td></tr>
+              <tr><td><code>soberano-hardware-menu-rs</code></td><td class="num">548 KB</td></tr>
+              <tr><td><code>soberano-sysup-rs</code></td><td class="num">592 KB</td></tr>
+              <tr><td><code>libsoberano_lwe_mouse.so</code> (<code>cdylib</code> 125 Hz + EGL)</td><td class="num">384 KB</td></tr>
             </tbody>
           </table>
         </div>
@@ -404,19 +412,21 @@
           <table class="bench">
             <thead>
               <tr>
-                <th>Binário Rust (<code>scripts/*-rs</code>)</th>
-                <th class="num">Tamanho (du -h · LTO + strip)</th>
+                <th>Binário Rust (<code>scripts/*</code>)</th>
+                <th class="num">Tamanho (du -k · LTO + strip)</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td><code>soberano-hardware-menu-rs</code></td><td class="num">548 KB</td></tr>
               <tr><td><code>soberano-cursors-gen-rs</code></td><td class="num">596 KB</td></tr>
               <tr><td><code>display-picker-rs</code></td><td class="num">644 KB</td></tr>
               <tr><td><code>soberano-dashboard-rs</code></td><td class="num">712 KB</td></tr>
               <tr><td><code>soberano-theme-hud-rs</code></td><td class="num">712 KB</td></tr>
               <tr><td><code>soberano-overview-rs</code></td><td class="num">768 KB</td></tr>
               <tr><td><code>soberano-theme-rs</code></td><td class="num">1.076 KB</td></tr>
-              <tr><td><code>wallpaper-picker-rs</code></td><td class="num">1.424 KB</td></tr>
+              <tr><td><code>wallpaper-picker-rs</code></td><td class="num">1.428 KB</td></tr>
+              <tr><td><code>soberano-audiod</code> (daemon headless)</td><td class="num">3.508 KB</td></tr>
+              <tr><td><code>soberano-audiod-rs</code> (GUI GTK4 + CLI)</td><td class="num">3.780 KB</td></tr>
+              <tr><td><code>soberano-lock-rs</code> (wgpu + glyphon)</td><td class="num">9.308 KB</td></tr>
             </tbody>
           </table>
         </div>
@@ -481,9 +491,11 @@
       <h2>Compilação nativa segura em Arch Linux e CachyOS</h2>
       <p class="sec-intro">
         Quem escolhe o modo <code>--source</code> (ou usa o <code>soberano-sysup</code>) compila os
-        pacotes críticos do desktop e as 16 ferramentas Rust para a microarquitetura exata da CPU, com
+        pacotes críticos do desktop e os 19 binários Rust (20 crates) para a microarquitetura exata da CPU, com
         proteções contra OOM, prompts travados e quebra de ABI; no modo <code>--binary</code>, os binários
-        pré-compilados usam baseline portável (<code>x86-64</code> sem AVX2/AVX-512).
+        pré-compilados usam baseline portável (<code>x86-64</code> sem AVX2/AVX-512). Perfis
+        (<code>fast</code>/<code>aur</code>/<code>source</code>) e agendamento (<code>Manual</code>,
+        <code>Auto 2h</code>, <code>Diário HH:MM</code>) ficam unificados em <code>~/.config/soberano/system.conf</code>.
       </p>
 
       <div class="two-col">
