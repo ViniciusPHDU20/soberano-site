@@ -67,6 +67,26 @@
       <image:title>HUD de atalhos soberano-keybinds-rs</image:title>
     </image:image>
     <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/ferramenta-audio.webp</image:loc>
+      <image:title>Soberano Audio — gestor de áudio PipeWire com canais virtuais, apps e cenas</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/ferramenta-sysup.webp</image:loc>
+      <image:title>Soberano Update — central de atualizações, compilação nativa e Modo Autônomo</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/ferramenta-lock.webp</image:loc>
+      <image:title>Soberano Lock — lockscreen nativo Wayland ext-session-lock-v1 em wgpu e glyphon</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/ferramenta-oficina.webp</image:loc>
+      <image:title>Oficina Steam integrada no wallpaper-picker-rs com login QR Code e filtros SFW/18+</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/ferramenta-dashboard.webp</image:loc>
+      <image:title>Dashboard adaptativo soberano-dashboard-rs com grade 3x2 de energia e Hibernar</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://ia-soberano-games.com.br/assets/shots/ferramenta-hardware.webp</image:loc>
       <image:title>Monitor de hardware soberano-hardware-menu-rs</image:title>
     </image:image>
