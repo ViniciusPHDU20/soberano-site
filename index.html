@@ -29,6 +29,7 @@
 <link rel="apple-touch-icon" href="assets/beastie.webp">
 <link rel="preload" as="image" href="assets/shots/soberano-desktop.webp" fetchpriority="high">
 <link rel="stylesheet" href="assets/app.css">
+<script>(function(){try{var t=localStorage.getItem('soberano-theme');if(t&&/^[a-z0-9-]+$/.test(t)&&t!=='default'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1629,14 +1630,21 @@
   var pills = document.querySelectorAll('.theme-pill[data-theme]');
   var applyBtns = document.querySelectorAll('.shot-apply[data-apply-theme]');
 
-  function applySiteTheme(themeKey) {
+  function applySiteTheme(themeKey, opts) {
     var pill = document.querySelector('.theme-pill[data-theme="' + themeKey + '"]');
     if (!pill) return;
+    var instant = !!(opts && opts.instant);
 
     if (themeKey === 'default') {
       document.documentElement.removeAttribute('data-theme');
     } else {
       document.documentElement.setAttribute('data-theme', themeKey);
+    }
+    if (!opts || opts.persist !== false) {
+      try {
+        if (themeKey === 'default') localStorage.removeItem('soberano-theme');
+        else localStorage.setItem('soberano-theme', themeKey);
+      } catch (e) {}
     }
     window.dispatchEvent(new CustomEvent('soberano:theme', { detail: { theme: themeKey } }));
 
@@ -1663,14 +1671,19 @@
     var metaHtml = pill.getAttribute('data-meta');
 
     if (heroImg && src) {
-      heroImg.classList.add('switching');
-      var next = new Image();
-      next.onload = function () {
+      if (instant) {
         heroImg.src = src;
         heroImg.alt = cap || heroImg.alt;
-        heroImg.classList.remove('switching');
-      };
-      next.src = src;
+      } else {
+        heroImg.classList.add('switching');
+        var next = new Image();
+        next.onload = function () {
+          heroImg.src = src;
+          heroImg.alt = cap || heroImg.alt;
+          heroImg.classList.remove('switching');
+        };
+        next.src = src;
+      }
     }
     if (heroCap && cap) heroCap.textContent = cap;
     if (themeMeta && metaHtml) themeMeta.innerHTML = metaHtml;
@@ -1690,6 +1703,23 @@
     btn.addEventListener('click', function () {
       applySiteTheme(btn.getAttribute('data-apply-theme'));
     });
+  });
+
+  // Restaura tema salvo ao voltar de engenharia.html ou recarregar a página
+  var savedTheme = document.documentElement.getAttribute('data-theme');
+  if (savedTheme) {
+    if (document.querySelector('.theme-pill[data-theme="' + savedTheme + '"]')) {
+      applySiteTheme(savedTheme, { persist: false, instant: true });
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+      try { localStorage.removeItem('soberano-theme'); } catch (e) {}
+    }
+  }
+
+  window.addEventListener('storage', function (e) {
+    if (e.key !== 'soberano-theme') return;
+    var nextKey = e.newValue && /^[a-z0-9-]+$/.test(e.newValue) ? e.newValue : 'default';
+    applySiteTheme(nextKey, { persist: false });
   });
 
   // Filtro da Galeria (Todos / Temas / Ferramentas)

@@ -21,10 +21,14 @@
 <link rel="icon" type="image/webp" href="assets/beastie.webp">
 <link rel="apple-touch-icon" href="assets/beastie.webp">
 <link rel="stylesheet" href="assets/app.css">
+<script>(function(){try{var t=localStorage.getItem('soberano-theme');if(t&&/^[a-z0-9-]+$/.test(t)&&t!=='default'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
 <style>
   .eng-hero {
     padding: clamp(3.2rem, 7vw, 5.2rem) 0 clamp(2rem, 4vw, 3rem);
     border-bottom: 1px solid var(--line-soft);
+    background:
+      radial-gradient(56% 68% at 22% 18%, rgba(var(--accent-rgb), .14), transparent 70%),
+      radial-gradient(44% 58% at 84% 24%, rgba(var(--glow-2-rgb), .09), transparent 72%);
   }
   .eng-hero h1 {
     font-size: clamp(2.1rem, 5vw, 3.3rem);
@@ -45,7 +49,7 @@
     margin-top: 2rem;
   }
   .kpi-card {
-    background: var(--panel);
+    background: var(--card-bg);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     padding: 1.2rem 1.3rem;
@@ -156,7 +160,7 @@
     gap: 1.2rem;
   }
   .tech-card {
-    background: var(--panel);
+    background: var(--card-bg);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     padding: 1.35rem 1.45rem;
@@ -579,6 +583,25 @@
 <script>
 (function () {
   'use strict';
+
+  var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  function syncThemeColor() {
+    if (!themeColorMeta) return;
+    var bgVal = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+    if (bgVal) themeColorMeta.setAttribute('content', bgVal);
+  }
+  syncThemeColor();
+
+  window.addEventListener('storage', function (e) {
+    if (e.key !== 'soberano-theme') return;
+    if (e.newValue && /^[a-z0-9-]+$/.test(e.newValue) && e.newValue !== 'default') {
+      document.documentElement.setAttribute('data-theme', e.newValue);
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    syncThemeColor();
+  });
+
   document.querySelectorAll('.cmd').forEach(function (box) {
     var btn = box.querySelector('.copy');
     if (!btn) return;
