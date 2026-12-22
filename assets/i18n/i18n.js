@@ -209,6 +209,7 @@
       function setOpen(open) {
         wrap.classList.toggle('open', open);
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menu.hidden = !open;
       }
 
       btn.addEventListener('click', function (e) {
@@ -219,6 +220,8 @@
             other.classList.remove('open');
             var ob = other.querySelector('.lang-btn');
             if (ob) ob.setAttribute('aria-expanded', 'false');
+            var om = other.querySelector('.lang-menu');
+            if (om) om.hidden = true;
           }
         });
         setOpen(next);
