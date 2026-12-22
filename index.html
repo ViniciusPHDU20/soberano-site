@@ -28,7 +28,7 @@
 <link rel="icon" type="image/webp" href="assets/beastie.webp">
 <link rel="apple-touch-icon" href="assets/beastie.webp">
 <link rel="preload" as="image" href="assets/shots/soberano-desktop.webp" fetchpriority="high">
-<link rel="stylesheet" href="assets/app.css?v=2.5.2">
+<link rel="stylesheet" href="assets/app.css?v=2.5.2b">
 <script>(function(){try{var t=localStorage.getItem('soberano-theme');if(t&&/^[a-z0-9-]+$/.test(t)&&t!=='default'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}try{var q=new URLSearchParams(location.search).get('lang'),s=q||localStorage.getItem('soberano-lang')||(navigator.languages&&navigator.languages[0])||navigator.language||'en',m=String(s).toLowerCase().replace(/_/g,'-'),l=/^pt(-|$)/.test(m)?'pt-BR':/^en(-|$)/.test(m)?'en':/^es(-|$)/.test(m)?'es':/^ru(-|$)/.test(m)?'ru':/^zh(-|$)/.test(m)?'zh-CN':/^ja(-|$)/.test(m)?'ja':/^de(-|$)/.test(m)?'de':/^fr(-|$)/.test(m)?'fr':'en';document.documentElement.lang=l;document.documentElement.setAttribute('data-lang',l);if(l!=='pt-BR')document.documentElement.setAttribute('data-i18n-pending','1');}catch(e){}})();</script>
 <script type="application/ld+json">
 {
@@ -1203,7 +1203,7 @@
           </span>
           <h3 data-i18n="res.c9_h3">25 binários Rust &amp; consumo comprovado</h3>
           <p data-i18n-html="res.c9_p">
-            Stack residente completa de 6 processos em <strong>149,8 MB PSS</strong> (-49,4% vs v2.4.5),
+            Stack residente base de 6 processos em <strong>149,8 MB PSS</strong> (-49,4% vs v2.4.5),
             shell <code>soberano-bar-rs</code> em Rust puro com <code>0 GPU FDs</code>, Polkit cortado em
             <strong>-95,7%</strong> (<code>25,1 → 0,4–1,09 MB PSS</code>), HUDs Cairo em <strong>-73% PSS</strong>,
             18 ferramentas sob demanda em <strong>0 MB idle</strong>, zero Python e QA limpo em VMs Arch/CachyOS —
@@ -1224,7 +1224,7 @@
         <a class="flow-link" href="engenharia.html#arquitetura"><span data-i18n="flow.link">Ver arquitetura completa</span> <span aria-hidden="true">↗</span></a>
       </div>
       <p class="section-lead" data-i18n-html="flow.lead">
-        Apenas seis processos ficam residentes mantendo toda a sessão no ar (<strong>149,8 MB PSS</strong> no total:
+        Apenas seis processos base ficam residentes mantendo toda a sessão no ar (<strong>149,8 MB PSS</strong> no total:
         Hyprland + <code>soberano-bar-rs</code> + awww + <code>soundd-rs</code> 0,5 MB + <code>audiod</code> 2,1 MB + <code>polkitd</code>
         <strong>0,4–1,09 MB</strong>). As outras 18 ferramentas nativas abrem sob demanda e devolvem 100% da RAM ao fechar.
       </p>
@@ -1711,7 +1711,7 @@
   </div>
 </dialog>
 
-<script src="assets/i18n/i18n.js?v=2.5.2" defer></script>
+<script src="assets/i18n/i18n.js?v=2.5.2b" defer></script>
 <script>
 (function () {
   'use strict';
