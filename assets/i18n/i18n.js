@@ -74,7 +74,7 @@
 
   function loadDict(lang) {
     if (cache[lang]) return Promise.resolve(cache[lang]);
-    var url = basePath().replace(/\/+$/, '') + '/' + lang + '.json?v=2.4.1';
+    var url = basePath().replace(/\/+$/, '') + '/' + lang + '.json?v=2.4.2';
     return fetch(url, { credentials: 'same-origin' })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
