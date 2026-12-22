@@ -1,10 +1,11 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.4.5",
+  "latest": "v2.5.0",
   "first": "v1.0.0",
-  "total_releases": 56,
-  "total_commits": 291,
+  "total_releases": 57,
+  "total_commits": 292,
   "series_order": [
+    "v2.5",
     "v2.4",
     "v2.3",
     "v2.2",
@@ -13,6 +14,37 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.5.0",
+      "prev": "v2.4.5",
+      "series": "v2.5",
+      "major": true,
+      "date": "2026-12-22",
+      "commit": "6e25d14",
+      "commit_full": "6e25d14070f73ed9e3f12565faf6780253fa95b9",
+      "title": "Soberano v2.5.0 — Pure-Rust soberano-bar-rs shell, -49.4% session RAM, migration 0009 & 25-tool QA",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 45,
+        "insertions": 10981,
+        "deletions": 507
+      },
+      "commits": [
+        {
+          "hash": "6e25d14",
+          "full": "6e25d14070f73ed9e3f12565faf6780253fa95b9",
+          "date": "2026-12-22",
+          "subject": "release(v2.5.0): pure-Rust soberano-bar-rs shell replacing wayle-bin, migration 0009, full docs & QA",
+          "details": [
+            "- New pure-Rust Wayland shell soberano-bar-rs (wl_shm + Cairo + PangoCairo + librsvg-2 + GIO D-Bus): 0 GTK4, 0 GPU FDs, 13.8-22.4 MB PSS (-87.1% to -92.1% vs wayle-bin 173.8 MB), built-in org.freedesktop.Notifications, SNI+DBusMenu systray, OSD, tooltips, 48-theme/26-preset parity and ~328 ms theme switching",
+            "- migrations/0009-wayle-to-soberano-bar.sh plus updated installer, updater, cleaner, doctor, build.sh and qa-vm.sh for 25 native Rust binaries (25 crates, 32.32 MiB)",
+            "- 6-process base session cut from 296.3 MB to 149.8 MB PSS (-49.4%, 134.4 MB private, 210.7 MB RSS) with all 4 Soberano daemons at 0 GPU FDs",
+            "- systemd user unit soberano-bar.service, Hyprland autostart/keybind updates, refreshed READMEs in 8 languages and QA on clean Arch Linux (16/16) and CachyOS (18/18) KVM VMs"
+          ]
+        }
+      ]
+    },
     {
       "tag": "v2.4.5",
       "prev": "v2.4.4",

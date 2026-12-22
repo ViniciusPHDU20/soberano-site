@@ -6,7 +6,7 @@
 <title>Soberano — Desktop Wayland em Rust para Arch Linux e CachyOS</title>
 <link rel="canonical" href="https://ia-soberano-games.com.br/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="description" content="Soberano: Ecossistema Desktop Wayland em Rust para Arch Linux e CachyOS — 24 binários próprios em Rust (+ 1 shim, 0% Python), 48 temas (23 + 25 Loja), launcher com 8 layouts e 7 materiais, captura vetorial + conta-gotas, login/lockscreen 60 FPS WGSL, Polkit headless de 1,09 MB PSS (-95,7%), áudio PipeWire, Oficina Steam e stack residente em 296,3 MB PSS.">
+<meta name="description" content="Soberano: Ecossistema Desktop Wayland em Rust para Arch Linux e CachyOS — 25 binários próprios em Rust (+ 1 shim, 0% Python), shell soberano-bar-rs em Rust puro (0 GTK4, 0 GPU FDs), 48 temas (23 + 25 Loja), launcher com 8 layouts e 7 materiais, captura vetorial + conta-gotas, login/lockscreen 60 FPS WGSL, Polkit headless (0,4–1,09 MB PSS, -95,7%), áudio PipeWire, Oficina Steam e stack residente em 149,8 MB PSS.">
 <meta name="theme-color" content="#090a0d">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
@@ -16,19 +16,19 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://ia-soberano-games.com.br/">
 <meta property="og:title" content="Soberano — Desktop Wayland em Rust para Arch Linux e CachyOS">
-<meta property="og:description" content="Ecossistema Desktop Wayland em Rust para Arch Linux e CachyOS: 24 binários nativos próprios (launcher 8 layouts, captura vetorial, greeter/lock 60 FPS, Polkit 1,09 MB, áudio PipeWire, central autônoma), 48 temas, 11+ legados aposentados e 296,3 MB PSS.">
+<meta property="og:description" content="Ecossistema Desktop Wayland em Rust para Arch Linux e CachyOS: 25 binários nativos próprios (shell soberano-bar-rs, launcher 8 layouts, captura vetorial, greeter/lock 60 FPS, Polkit 0,4–1,09 MB, áudio PipeWire, central autônoma), 48 temas, 12+ legados aposentados e 149,8 MB PSS.">
 <meta property="og:image" content="https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="900">
-<meta property="og:image:alt" content="Desktop Soberano com Hyprland, barra Wayle em Rust e paleta Matugen.">
+<meta property="og:image:alt" content="Desktop Soberano com Hyprland, barra soberano-bar-rs em Rust puro e paleta Matugen.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Soberano — Desktop Wayland em Rust para Arch Linux e CachyOS">
-<meta name="twitter:description" content="Desktop Hyprland modular para Arch Linux e CachyOS com barra Wayle e ferramentas nativas em Rust.">
+<meta name="twitter:description" content="Desktop Hyprland modular para Arch Linux e CachyOS com shell soberano-bar-rs em Rust puro e ferramentas nativas.">
 <meta name="twitter:image" content="https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp">
 <link rel="icon" type="image/webp" href="assets/beastie.webp">
 <link rel="apple-touch-icon" href="assets/beastie.webp">
 <link rel="preload" as="image" href="assets/shots/soberano-desktop.webp" fetchpriority="high">
-<link rel="stylesheet" href="assets/app.css?v=2.4.5">
+<link rel="stylesheet" href="assets/app.css?v=2.5.0">
 <script>(function(){try{var t=localStorage.getItem('soberano-theme');if(t&&/^[a-z0-9-]+$/.test(t)&&t!=='default'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}try{var q=new URLSearchParams(location.search).get('lang'),s=q||localStorage.getItem('soberano-lang')||(navigator.languages&&navigator.languages[0])||navigator.language||'en',m=String(s).toLowerCase().replace(/_/g,'-'),l=/^pt(-|$)/.test(m)?'pt-BR':/^en(-|$)/.test(m)?'en':/^es(-|$)/.test(m)?'es':/^ru(-|$)/.test(m)?'ru':/^zh(-|$)/.test(m)?'zh-CN':/^ja(-|$)/.test(m)?'ja':/^de(-|$)/.test(m)?'de':/^fr(-|$)/.test(m)?'fr':'en';document.documentElement.lang=l;document.documentElement.setAttribute('data-lang',l);if(l!=='pt-BR')document.documentElement.setAttribute('data-i18n-pending','1');}catch(e){}})();</script>
 <script type="application/ld+json">
 {
@@ -39,7 +39,7 @@
       "name": "Soberano",
       "applicationCategory": "DesktopEnvironment",
       "operatingSystem": "Arch Linux, CachyOS, Linux (Wayland / Hyprland)",
-      "softwareVersion": "2.3.2",
+      "softwareVersion": "2.5.0",
       "license": "https://opensource.org/licenses/MIT",
       "url": "https://ia-soberano-games.com.br/",
       "downloadUrl": "https://ia-soberano-games.com.br/install",
@@ -52,7 +52,7 @@
       },
       "image": "https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp",
       "screenshot": "https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp",
-      "description": "Ecossistema Desktop Wayland em Rust para Arch Linux e CachyOS: Hyprland em Lua, barra Wayle, 48 temas completos (23 nativos + 25 na Loja GitHub verificados por SHA-256) e 24 binários próprios em Rust (+ 1 shim, 0% Python): launcher com 8 layouts e 7 materiais, captura + editor vetorial + color picker, login e lockscreen 60 FPS WGSL, Polkit headless de 1,09 MB PSS (-95,7%), control plane PipeWire, menu de sessão/S4, Alt+Tab ao vivo, central de updates autônoma e Oficina Steam — 11+ pacotes legados aposentados e stack residente em 296,3 MB PSS.",
+      "description": "Ecossistema Desktop Wayland em Rust para Arch Linux e CachyOS: Hyprland em Lua, shell soberano-bar-rs em Rust puro (0 GTK4, 0 GPU FDs, 13,8–22,4 MB PSS), 48 temas completos (23 nativos + 25 na Loja GitHub verificados por SHA-256) e 25 binários próprios em Rust (+ 1 shim, 0% Python): launcher com 8 layouts e 7 materiais, captura + editor vetorial + color picker, login e lockscreen 60 FPS WGSL, Polkit headless de 0,4–1,09 MB PSS (-95,7%), control plane PipeWire, menu de sessão/S4, Alt+Tab ao vivo, central de updates autônoma e Oficina Steam — 12+ pacotes legados aposentados e stack residente em 149,8 MB PSS.",
       "inLanguage": "pt-BR",
       "offers": {
         "@type": "Offer",
@@ -68,7 +68,7 @@
           "name": "O que é o Soberano?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "É um ecossistema próprio de desktop Wayland em Rust para Arch Linux e CachyOS, com ferramenta nativa para quase tudo: Hyprland em Lua, barra Wayle, 48 temas Material You (Matugen) e 24 binários próprios em Rust (+ 1 shim, 0% Python) cobrindo launcher com 8 layouts/7 materiais, captura com editor vetorial e color picker, login e lockscreen 60 FPS WGSL, agente Polkit headless de 1,09 MB PSS, gestor de áudio PipeWire, sessão/S4, Alt+Tab ao vivo e central de updates — aposentando mais de 11 ferramentas externas."
+            "text": "É um ecossistema próprio de desktop Wayland em Rust para Arch Linux e CachyOS, com ferramenta nativa para quase tudo: Hyprland em Lua, barra soberano-bar-rs, 48 temas Material You (Matugen) e 25 binários próprios em Rust (+ 1 shim, 0% Python) cobrindo launcher com 8 layouts/7 materiais, captura com editor vetorial e color picker, login e lockscreen 60 FPS WGSL, agente Polkit headless de 0,4–1,09 MB PSS, gestor de áudio PipeWire, sessão/S4, Alt+Tab ao vivo e central de updates — aposentando mais de 12 ferramentas externas."
           }
         },
         {
@@ -108,7 +108,7 @@
           "name": "Ainda precisa de pavucontrol, hyprlock, fuzzel, grim, slurp, hyprpolkitagent ou Quickshell?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Não. Mais de 11 ferramentas externas foram substituídas pelo ecossistema nativo em Rust do Soberano: soberano-launcher-rs no lugar de fuzzel + gnome-calculator, soberano-shot-rs no lugar de grim + slurp + swappy + hyprpicker, soberano-polkitd (1,09 MB PSS, -95,7%) no lugar do hyprpolkitagent, soberano-audiod no lugar do pavucontrol, soberano-lock-rs + soberano-greeter no lugar de hyprlock e SDDM/tuigreet (com escolha segura ao atualizar) e soberano-overview-rs no lugar do Quickshell."
+            "text": "Não. Mais de 12 ferramentas externas foram substituídas pelo ecossistema nativo em Rust do Soberano: soberano-bar-rs no lugar de wayle-bin, soberano-launcher-rs no lugar de fuzzel + gnome-calculator, soberano-shot-rs no lugar de grim + slurp + swappy + hyprpicker, soberano-polkitd (0,4–1,09 MB PSS, -95,7%) no lugar do hyprpolkitagent, soberano-audiod no lugar do pavucontrol, soberano-lock-rs + soberano-greeter no lugar de hyprlock e SDDM/tuigreet (com escolha segura ao atualizar) e soberano-overview-rs no lugar do Quickshell."
           }
         }
       ]
@@ -174,11 +174,13 @@
         <h1 translate="no">Soberano</h1>
         <p class="lead" data-i18n="hero.lead">Um ecossistema Wayland próprio em Rust — pronto em um comando.</p>
         <p class="body" data-i18n="hero.body">
-          Hoje o Soberano vai muito além de dotfiles: são 24 binários nativos próprios em Rust (+ 1 shim)
-          com ferramenta sob medida para quase tudo — launcher com 8 layouts e 7 materiais, captura vetorial
-          com conta-gotas, tela de login e bloqueio 60 FPS WGSL, Polkit headless de 1,09 MB PSS (-95,7%),
-          áudio PipeWire, sessão/hibernação S4, Alt+Tab ao vivo, Oficina Steam e central autônoma —
-          aposentando 11+ pacotes legados em 296,3 MB PSS residentes e abrindo caminho para ainda mais ferramentas nativas.
+          Hoje o Soberano vai muito além de dotfiles: são 25 binários nativos próprios em Rust (+ 1 shim)
+          com ferramenta sob medida para quase tudo — shell soberano-bar-rs em Rust puro (0 GTK4, 0 GPU FDs,
+          13,8–22,4 MB PSS substituindo os 173,8 MB do wayle-bin), launcher com 8 layouts e 7 materiais,
+          captura vetorial com conta-gotas, tela de login e bloqueio 60 FPS WGSL, Polkit headless
+          (0,4–1,09 MB PSS, -95,7%), áudio PipeWire, sessão/hibernação S4, Alt+Tab ao vivo, Oficina Steam
+          e central autônoma — aposentando 12+ pacotes legados com a stack residente de 6 processos reduzida a
+          149,8 MB PSS (-49,4%) e abrindo caminho para ainda mais ferramentas nativas.
         </p>
 
         <div class="cmd" data-copy="curl -fsSL https://ia-soberano-games.com.br/install | bash" translate="no">
@@ -201,11 +203,11 @@
         <figure class="hero-shot">
           <button class="hero-shot-btn" type="button" id="hero-zoom" data-full="assets/shots/soberano-desktop.webp" aria-label="Ampliar captura principal" data-i18n-attr="aria-label:ui.zoom_main_aria">
             <img id="hero-img" src="assets/shots/soberano-desktop.webp" width="1600" height="900"
-                 alt="Desktop Soberano: barra Wayle no topo e terminal Kitty com fastfetch mostrando hardware e software."
+                 alt="Desktop Soberano: barra soberano-bar-rs no topo e terminal Kitty com fastfetch mostrando hardware e software."
                  fetchpriority="high" decoding="async">
           </button>
           <figcaption>
-            <span class="cap-left" id="hero-cap">CachyOS · Hyprland 0.57.2 · Wayle 0.7.1</span>
+            <span class="cap-left" id="hero-cap">CachyOS · Hyprland 0.57.2 · soberano-bar-rs</span>
             <span class="cap-hint" data-i18n="ui.zoom_hint">clique p/ ampliar</span>
           </figcaption>
         </figure>
@@ -214,7 +216,7 @@
           <button class="theme-pill active" type="button" style="--sw:#e0a458" aria-pressed="true"
                   data-theme="default"
                   data-img="assets/shots/soberano-desktop.webp"
-                  data-cap="CachyOS · Hyprland 0.57.2 · Wayle 0.7.1"
+                  data-cap="CachyOS · Hyprland 0.57.2 · soberano-bar-rs"
                   data-meta="<strong>Desktop padrão</strong> · clique nos 23 temas para mudar cores, bordas e estilo direto no site">
             <span class="swatch" aria-hidden="true"></span><span data-i18n="hero.pill_default">Desktop</span>
           </button>
@@ -222,161 +224,161 @@
                   data-theme="nordic"
                   data-img="assets/shots/tema-nordic-slate.webp"
                   data-cap="01 · Nordic Slate · Chips Sóbrios"
-                  data-meta="<strong>#01 Nordic Slate</strong> · Wayle #2 · Matugen Neutral · Cursor Soberano-Nordic · Som nordic-slate">
+                  data-meta="<strong>#01 Nordic Slate</strong> · Soberano Bar #2 · Matugen Neutral · Cursor Soberano-Nordic · Som nordic-slate">
             <span class="swatch" aria-hidden="true"></span>Nordic
           </button>
           <button class="theme-pill" type="button" style="--sw:#00f0ff" aria-pressed="false"
                   data-theme="cyberpunk"
                   data-img="assets/shots/tema-cyberpunk-glow.webp"
                   data-cap="02 · Cyberpunk Glow · Lâmina 0px · HUD Cyber"
-                  data-meta="<strong>#02 Cyberpunk Glow</strong> · Wayle #3 · Shader cyberpunk · Bordas 0px · Cursor Soberano-Cyberpunk">
+                  data-meta="<strong>#02 Cyberpunk Glow</strong> · Soberano Bar #3 · Shader cyberpunk · Bordas 0px · Cursor Soberano-Cyberpunk">
             <span class="swatch" aria-hidden="true"></span>Cyberpunk
           </button>
           <button class="theme-pill" type="button" style="--sw:#cba6f7" aria-pressed="false"
                   data-theme="velvet"
                   data-img="assets/shots/tema-catppuccin-velvet.webp"
                   data-cap="03 · Catppuccin Velvet · Pílula Aveludada"
-                  data-meta="<strong>#03 Catppuccin Velvet</strong> · Wayle #1 · Tonal-Spot · Shader soft-bloom · Cursor Soberano-Velvet">
+                  data-meta="<strong>#03 Catppuccin Velvet</strong> · Soberano Bar #1 · Tonal-Spot · Shader soft-bloom · Cursor Soberano-Velvet">
             <span class="swatch" aria-hidden="true"></span>Velvet
           </button>
           <button class="theme-pill" type="button" style="--sw:#c94a38" aria-pressed="false"
                   data-theme="zen"
                   data-img="assets/shots/tema-japanese-minimalist.webp"
                   data-cap="04 · Japanese Minimalist · Shoji Vertical + Hanko HUD"
-                  data-meta="<strong>#04 Japanese Minimalist</strong> · Wayle #11 · Shader washi-zen · Cursor Soberano-Zen">
+                  data-meta="<strong>#04 Japanese Minimalist</strong> · Soberano Bar #11 · Shader washi-zen · Cursor Soberano-Zen">
             <span class="swatch" aria-hidden="true"></span>Zen
           </button>
           <button class="theme-pill" type="button" style="--sw:#a7c080" aria-pressed="false"
                   data-theme="everforest"
                   data-img="assets/shots/tema-everforest-mist.webp"
                   data-cap="05 · Everforest Mist · Ilhas Orgânicas"
-                  data-meta="<strong>#05 Everforest Mist</strong> · Wayle #7 · Content · Cursor Soberano-Everforest · Som everforest-mist">
+                  data-meta="<strong>#05 Everforest Mist</strong> · Soberano Bar #7 · Content · Cursor Soberano-Everforest · Som everforest-mist">
             <span class="swatch" aria-hidden="true"></span>Everforest
           </button>
           <button class="theme-pill" type="button" style="--sw:#ff3b5c" aria-pressed="false"
                   data-theme="eclipse"
                   data-img="assets/shots/tema-crimson-eclipse.webp"
                   data-cap="06 · Crimson Eclipse · Corona HUD 0px"
-                  data-meta="<strong>#06 Crimson Eclipse</strong> · Wayle #17 · Shader eclipse-corona · Bordas 0px · Cursor Soberano-Eclipse">
+                  data-meta="<strong>#06 Crimson Eclipse</strong> · Soberano Bar #17 · Shader eclipse-corona · Bordas 0px · Cursor Soberano-Eclipse">
             <span class="swatch" aria-hidden="true"></span>Eclipse
           </button>
           <button class="theme-pill" type="button" style="--sw:#22e6b8" aria-pressed="false"
                   data-theme="aurora"
                   data-img="assets/shots/tema-aurora-soundstage.webp"
                   data-cap="07 · Aurora Soundstage · CAVA &amp; Espectro"
-                  data-meta="<strong>#07 Aurora Soundstage</strong> · Wayle #8 · Matugen Rainbow · Shader vibrance · Cursor Soberano-Aurora">
+                  data-meta="<strong>#07 Aurora Soundstage</strong> · Soberano Bar #8 · Matugen Rainbow · Shader vibrance · Cursor Soberano-Aurora">
             <span class="swatch" aria-hidden="true"></span>Aurora
           </button>
           <button class="theme-pill" type="button" style="--sw:#ff8ec4" aria-pressed="false"
                   data-theme="sakura"
                   data-img="assets/shots/tema-tokyo-sakura.webp"
                   data-cap="08 · Tokyo Sakura · Top-Notch Flush"
-                  data-meta="<strong>#08 Tokyo Sakura</strong> · Wayle #13 · Shader soft-bloom · Cursor Soberano-Sakura · Som tokyo-sakura">
+                  data-meta="<strong>#08 Tokyo Sakura</strong> · Soberano Bar #13 · Shader soft-bloom · Cursor Soberano-Sakura · Som tokyo-sakura">
             <span class="swatch" aria-hidden="true"></span>Sakura
           </button>
           <button class="theme-pill" type="button" style="--sw:#7dcfff" aria-pressed="false"
                   data-theme="frost"
                   data-img="assets/shots/tema-glassmorphism-frost.webp"
                   data-cap="09 · Glassmorphism Frost · Cristal Glacial"
-                  data-meta="<strong>#09 Glassmorphism Frost</strong> · Wayle #9 · Shader frost-lens · Blur glacial · Cursor Soberano-Frost">
+                  data-meta="<strong>#09 Glassmorphism Frost</strong> · Soberano Bar #9 · Shader frost-lens · Blur glacial · Cursor Soberano-Frost">
             <span class="swatch" aria-hidden="true"></span>Frost
           </button>
           <button class="theme-pill" type="button" style="--sw:#ff1744" aria-pressed="false"
                   data-theme="rog"
                   data-img="assets/shots/tema-rog-cyber-hud.webp"
                   data-cap="10 · ROG Cyber-HUD · Cockpit Dual-Surface"
-                  data-meta="<strong>#10 ROG Cyber-HUD</strong> · Wayle #18 · cockpit-bar-rs · Bordas 0px · Cursor Soberano-ROG">
+                  data-meta="<strong>#10 ROG Cyber-HUD</strong> · Soberano Bar #18 · cockpit-bar-rs · Bordas 0px · Cursor Soberano-ROG">
             <span class="swatch" aria-hidden="true"></span>ROG HUD
           </button>
           <button class="theme-pill" type="button" style="--sw:#e11d48" aria-pressed="false"
                   data-theme="swiss"
                   data-img="assets/shots/tema-swiss-editorial.webp"
                   data-cap="11 · Swiss Editorial · Grade Tipográfica"
-                  data-meta="<strong>#11 Swiss Editorial</strong> · Wayle #14 · Shader swiss-grid · Cursor Soberano-Swiss">
+                  data-meta="<strong>#11 Swiss Editorial</strong> · Soberano Bar #14 · Shader swiss-grid · Cursor Soberano-Swiss">
             <span class="swatch" aria-hidden="true"></span>Swiss
           </button>
           <button class="theme-pill" type="button" style="--sw:#39ff14" aria-pressed="false"
                   data-theme="retro"
                   data-img="assets/shots/tema-retro-terminal.webp"
                   data-cap="12 · Retro Terminal · Mainframe CRT"
-                  data-meta="<strong>#12 Retro Terminal</strong> · Wayle #15 · Shader crt-retro · Scanlines · Cursor Soberano-Retro">
+                  data-meta="<strong>#12 Retro Terminal</strong> · Soberano Bar #15 · Shader crt-retro · Scanlines · Cursor Soberano-Retro">
             <span class="swatch" aria-hidden="true"></span>Retro
           </button>
           <button class="theme-pill" type="button" style="--sw:#2dd4bf" aria-pressed="false"
                   data-theme="archipelago"
                   data-img="assets/shots/tema-archipelago-float.webp"
                   data-cap="13 · Archipelago Float · Trio de Ilhas"
-                  data-meta="<strong>#13 Archipelago Float</strong> · Wayle #16 · Tonal-Spot · Cursor Soberano-Archipelago">
+                  data-meta="<strong>#13 Archipelago Float</strong> · Soberano Bar #16 · Tonal-Spot · Cursor Soberano-Archipelago">
             <span class="swatch" aria-hidden="true"></span>Archipelago
           </button>
           <button class="theme-pill" type="button" style="--sw:#7ab8ff" aria-pressed="false"
                   data-theme="macos"
                   data-img="assets/shots/tema-macos-dock.webp"
                   data-cap="14 · macOS Dock · Cápsula Inferior"
-                  data-meta="<strong>#14 macOS Dock</strong> · Wayle #4 · Central de Controle · Cursor Soberano-macOS">
+                  data-meta="<strong>#14 macOS Dock</strong> · Soberano Bar #4 · Central de Controle · Cursor Soberano-macOS">
             <span class="swatch" aria-hidden="true"></span>macOS
           </button>
           <button class="theme-pill" type="button" style="--sw:#e4e4e7" aria-pressed="false"
                   data-theme="stealth"
                   data-img="assets/shots/tema-stealth-dark.webp"
                   data-cap="15 · Stealth Dark · Wings P&amp;B"
-                  data-meta="<strong>#15 Stealth Dark</strong> · Wayle #5 · Shader stealth-noir · Cursor Soberano-Stealth">
+                  data-meta="<strong>#15 Stealth Dark</strong> · Soberano Bar #5 · Shader stealth-noir · Cursor Soberano-Stealth">
             <span class="swatch" aria-hidden="true"></span>Stealth
           </button>
           <button class="theme-pill" type="button" style="--sw:#88c8ff" aria-pressed="false"
                   data-theme="blueprint"
                   data-img="assets/shots/tema-blueprint-cyanotype.webp"
                   data-cap="16 · Blueprint Cyanotype · Prancha CAD SOB-016"
-                  data-meta="<strong>#16 Blueprint Cyanotype</strong> · Wayle #19 · draft-ruler-rs · Shader blueprint · Cursor Soberano-Blueprint">
+                  data-meta="<strong>#16 Blueprint Cyanotype</strong> · Soberano Bar #19 · draft-ruler-rs · Shader blueprint · Cursor Soberano-Blueprint">
             <span class="swatch" aria-hidden="true"></span>Blueprint
           </button>
           <button class="theme-pill" type="button" style="--sw:#39ff14" aria-pressed="false"
                   data-theme="portal"
                   data-img="assets/shots/tema-portal-c137.webp"
                   data-cap="17 · Portal C-137 · Garagem &amp; Multiverso"
-                  data-meta="<strong>#17 Portal C-137</strong> · Wayle #20 (C1..C9) · Shader portal-c137 · Cursor Soberano-Portal · Som portal-c137">
+                  data-meta="<strong>#17 Portal C-137</strong> · Soberano Bar #20 (C1..C9) · Shader portal-c137 · Cursor Soberano-Portal · Som portal-c137">
             <span class="swatch" aria-hidden="true"></span>Portal C-137
           </button>
           <button class="theme-pill" type="button" style="--sw:#d4af37" aria-pressed="false"
                   data-theme="baphomet"
                   data-img="assets/shots/tema-baphomet-sigil.webp?v=1.4.2"
                   data-cap="18 · Baphomet Sigil · Ilhas Góticas, Cuneiforme &amp; Oraculum"
-                  data-meta="<strong>#18 Baphomet Sigil</strong> · Wayle #21 (Cuneiforme 𒁹..𒐝) · Oraculum Hermeticum · Shader baphomet-sigil · Cursor Soberano-Baphomet">
+                  data-meta="<strong>#18 Baphomet Sigil</strong> · Soberano Bar #21 (Cuneiforme 𒁹..𒐝) · Oraculum Hermeticum · Shader baphomet-sigil · Cursor Soberano-Baphomet">
             <span class="swatch" aria-hidden="true"></span>Baphomet
           </button>
           <button class="theme-pill" type="button" style="--sw:#e2b866" aria-pressed="false"
                   data-theme="chronos"
                   data-img="assets/shots/tema-chronos-astrolabe.webp"
                   data-cap="19 · Chronos Astrolabe · Observatório Horológico &amp; Meridiano GMST"
-                  data-meta="<strong>#19 Chronos Astrolabe</strong> · Wayle #22 (Romanos I..IX) · Swatch .beats + GMST · Shader chronos-astrolabe · Cursor Soberano-Chronos">
+                  data-meta="<strong>#19 Chronos Astrolabe</strong> · Soberano Bar #22 (Romanos I..IX) · Swatch .beats + GMST · Shader chronos-astrolabe · Cursor Soberano-Chronos">
             <span class="swatch" aria-hidden="true"></span>Chronos
           </button>
           <button class="theme-pill" type="button" style="--sw:#20e3b2" aria-pressed="false"
                   data-theme="sonar"
                   data-img="assets/shots/tema-radar-sonar.webp"
                   data-cap="20 · Radar Sonar · Escopo PPI Abissal &amp; Osciloscópio Dual"
-                  data-meta="<strong>#20 Radar Sonar</strong> · Wayle #23 (Azimute 01°..09°) · Radar PPI Cairo + /proc/net/dev · Shader radar-sonar · Cursor Soberano-Sonar">
+                  data-meta="<strong>#20 Radar Sonar</strong> · Soberano Bar #23 (Azimute 01°..09°) · Radar PPI Cairo + /proc/net/dev · Shader radar-sonar · Cursor Soberano-Sonar">
             <span class="swatch" aria-hidden="true"></span>Radar Sonar
           </button>
           <button class="theme-pill" type="button" style="--sw:#e76f51" aria-pressed="false"
                   data-theme="origami"
                   data-img="assets/shots/tema-origami-paper.webp"
                   data-cap="21 · Origami Paper · Trilho Dobrado &amp; Fita Direita Áurea (φ)"
-                  data-meta="<strong>#21 Origami Paper</strong> · Wayle #24 (Vertical ①..⑨) · Fita Origami Direita + Espiral φ · Shader origami-paper · Cursor Soberano-Origami">
+                  data-meta="<strong>#21 Origami Paper</strong> · Soberano Bar #24 (Vertical ①..⑨) · Fita Origami Direita + Espiral φ · Shader origami-paper · Cursor Soberano-Origami">
             <span class="swatch" aria-hidden="true"></span>Origami
           </button>
           <button class="theme-pill" type="button" style="--sw:#f59e0b" aria-pressed="false"
                   data-theme="tape"
                   data-img="assets/shots/tema-synthwave-tape.webp"
                   data-cap="22 · Synthwave Tape · Deck Hi-Fi &amp; VU-Meters PipeWire ao Vivo"
-                  data-meta="<strong>#22 Synthwave Tape</strong> · Wayle #25 (Faixas A1..A9) · VU-Meters Analógicos PipeWire + Carretéis · Shader synthwave-tape · Cursor Soberano-Tape">
+                  data-meta="<strong>#22 Synthwave Tape</strong> · Soberano Bar #25 (Faixas A1..A9) · VU-Meters Analógicos PipeWire + Carretéis · Shader synthwave-tape · Cursor Soberano-Tape">
             <span class="swatch" aria-hidden="true"></span>Synthwave Tape
           </button>
           <button class="theme-pill" type="button" style="--sw:#38bdf8" aria-pressed="false"
                   data-theme="biolum"
                   data-img="assets/shots/tema-biolum-reef.webp"
                   data-cap="23 · Biolum Reef · Santuário Abissal &amp; Filamentos Bioluminescentes"
-                  data-meta="<strong>#23 Biolum Reef</strong> · Wayle #26 (Bio-nós α..ι) · Filamentos Cairo + Pulso BPM · Shader biolum-reef · Cursor Soberano-Biolum">
+                  data-meta="<strong>#23 Biolum Reef</strong> · Soberano Bar #26 (Bio-nós α..ι) · Filamentos Cairo + Pulso BPM · Shader biolum-reef · Cursor Soberano-Biolum">
             <span class="swatch" aria-hidden="true"></span>Biolum Reef
           </button>
         </div>
@@ -392,9 +394,9 @@
     <div class="wrap">
       <dl>
         <div><dt data-i18n="stats.s1_dt">Temas completos</dt><dd>48<span data-i18n="stats.s1_sub">23 + 25 Loja</span></dd></div>
-        <div><dt data-i18n="stats.s2_dt">Ecossistema Rust</dt><dd>24<span data-i18n="stats.s2_sub">binários · 0% Python</span></dd></div>
-        <div><dt data-i18n="stats.s3_dt">Stack residente</dt><dd>296<span data-i18n="stats.s3_sub">MB PSS · -95,7% Polkit</span></dd></div>
-        <div><dt data-i18n="stats.s4_dt">Legados aposentados</dt><dd>11+<span data-i18n="stats.s4_sub">18 apps 0 MB idle</span></dd></div>
+        <div><dt data-i18n="stats.s2_dt">Ecossistema Rust</dt><dd>25<span data-i18n="stats.s2_sub">binários · 0% Python</span></dd></div>
+        <div><dt data-i18n="stats.s3_dt">Stack residente</dt><dd>149.8<span data-i18n="stats.s3_sub">MB PSS · -49,4% vs v2.4.5</span></dd></div>
+        <div><dt data-i18n="stats.s4_dt">Legados aposentados</dt><dd>12+<span data-i18n="stats.s4_sub">18 apps 0 MB idle</span></dd></div>
       </dl>
     </div>
   </section>
@@ -441,9 +443,9 @@
             Nada é baixado nem alterado.
           </p>
           <p class="note verify" data-i18n-html="install.s2_verify">
-            <strong>Versão fixada</strong> (<code>v2.4.5</code>) no commit
-            <a href="https://github.com/ViniciusPHDU20/soberano/commit/2a61d90443dc318424a1b93ac98211f80d016588" rel="noopener">2a61d90</a>
-            · sha256 do instalador <code>94dc2c94ae0e150869f2dd020e2a9b3d9daf4890656d70e0a8f60fd36cf4cdf6</code>.
+            <strong>Versão fixada</strong> (<code>v2.5.0</code>) no commit
+            <a href="https://github.com/ViniciusPHDU20/soberano/commit/6e25d14070f73ed9e3f12565faf6780253fa95b9" rel="noopener">6e25d14</a>
+            · sha256 do instalador <code>466860c3c744352f6611c6f793ce436914dc2790399afa76b49d731d617e16d5</code>.
             Se a tag no GitHub não apontar para esse commit, o bootstrap recusa rodar.
           </p>
         </li>
@@ -466,14 +468,14 @@
         <h3 data-i18n="install.callout_h3">O que acontece no meio</h3>
         <p data-i18n-html="install.callout_p">
           O instalador abre uma interface no terminal: detecta CPU, GPU e chassi, deixa escolher
-          entre perfil <strong>Full</strong> ou <strong>Minimal</strong> e entre binários portáteis
-          ou <strong>compilação nativa</strong> para a arquitetura da máquina, configura PAM do
-          <code>soberano-lock-rs</code>, sobe os daemons headless <code>soberano-audiod</code> (2,6 MB PSS) e
-          <code>soberano-polkitd</code> (1,09 MB PSS) e — caso você já tenha outra tela de login ou bloqueio
-          (<code>SDDM</code>, <code>GDM</code>, <code>LightDM</code>, <code>Ly</code>, <code>tuigreet</code> ou
-          <code>hyprlock</code>) — <strong>avisa e pergunta</strong> se prefere manter, substituir pelo
-          <strong>Soberano Greeter 60 FPS</strong> ou substituir e remover o antigo com rollback automático.
-          Antes de mexer em qualquer configuração existente, move a antiga para <code>*.bak.&lt;timestamp&gt;</code>.
+          entre perfil <strong>Full</strong> ou <strong>Minimal</strong> e compilação portátil ou
+          <strong>nativa na CPU</strong>, configura o PAM do <code>soberano-lock-rs</code>, inicia os daemons
+          headless <code>soberano-audiod</code> (2,1–2,6 MB PSS) e <code>soberano-polkitd</code> (0,4–1,09 MB PSS)
+          e — se houver outra tela de login ou bloqueio instalada (<code>SDDM</code>, <code>GDM</code>,
+          <code>LightDM</code>, <code>Ly</code>, <code>tuigreet</code>, <code>hyprlock</code>) —
+          <strong>pergunta claramente</strong> se quer mantê-la, trocar para o <strong>Soberano Greeter 60 FPS</strong>
+          ou trocar e remover a antiga com rollback automático. Configurações existentes são salvas em backup
+          em <code>*.bak.&lt;timestamp&gt;</code>.
         </p>
       </div>
     </div>
@@ -486,7 +488,7 @@
           <p class="eyebrow" data-i18n="gallery.eyebrow">Galeria</p>
           <h2 data-i18n="gallery.h2">48 temas e todas as ferramentas</h2>
           <p class="section-lead" data-i18n-html="gallery.lead">
-            Capturas reais de sessão, sem mockup. Cada tema troca barra Wayle, dashboard,
+            Capturas reais de sessão, sem mockup. Cada tema troca barra soberano-bar-rs, dashboard,
             terminal, launcher, ícones, fonte oficial do Arch, cursor dual (<code>Hyprcursor</code> + <code>Xcursor</code>),
             shader GLSL, btop, sons Opus e as cores de todos os painéis abertos ao vivo — clique em
             <strong>Testar no site</strong> ou amplie qualquer imagem.
@@ -1016,12 +1018,12 @@
           <button type="button" data-full="assets/shots/ferramenta-hardware.webp" data-title="Telemetria (soberano-hardware-menu-rs) — CPU, RAM, disco e processos via /proc" aria-label="Ampliar: monitor de hardware soberano-hardware-menu-rs">
             <img src="assets/shots/ferramenta-hardware.webp" width="1600" height="900" loading="lazy" decoding="async" alt="soberano-hardware-menu-rs: popover GTK4 de telemetria mostrando CPU, RAM, disco e processos em tempo real.">
           </button>
-          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-hardware.t">Telemetria (soberano-hardware-menu-rs)</strong><span data-i18n-html="tool.ferramenta-hardware.s">Barra Wayle — leitura direta via /proc</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-hardware.t">Telemetria (soberano-hardware-menu-rs)</strong><span data-i18n-html="tool.ferramenta-hardware.s">Barra soberano-bar-rs — leitura direta via /proc</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
-          <button type="button" data-full="assets/shots/ferramenta-barras.webp?v=2.1.7" data-title="Barras · 26 (soberano-theme-rs) — pré-visualização Cairo ao vivo da posição, ilhas, gaps e HUD de cada preset Wayle" aria-label="Ampliar: aba Barras · 26 com pré-visualização visual no Soberano Studio">
-            <img src="assets/shots/ferramenta-barras.webp?v=2.1.7" width="1600" height="900" loading="lazy" decoding="async" alt="Aba Barras 26 do soberano-theme-rs mostrando mini-desktops vetoriais Cairo na paleta Matugen ativa para cada preset Wayle.">
+          <button type="button" data-full="assets/shots/ferramenta-barras.webp?v=2.1.7" data-title="Barras · 26 (soberano-theme-rs) — pré-visualização Cairo ao vivo da posição, ilhas, gaps e HUD de cada preset soberano-bar-rs" aria-label="Ampliar: aba Barras · 26 com pré-visualização visual no Soberano Studio">
+            <img src="assets/shots/ferramenta-barras.webp?v=2.1.7" width="1600" height="900" loading="lazy" decoding="async" alt="Aba Barras 26 do soberano-theme-rs mostrando mini-desktops vetoriais Cairo na paleta Matugen ativa para cada preset soberano-bar-rs.">
           </button>
           <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-barras.t">Studio — Barras · 26 (soberano-theme-rs)</strong><span data-i18n-html="tool.ferramenta-barras.s">Pré-visualização Cairo ao vivo por preset</span></div></figcaption>
         </figure>
@@ -1041,8 +1043,8 @@
       <p class="eyebrow" data-i18n="res.eyebrow">Ecossistema Próprio</p>
       <h2 data-i18n="res.h2">Ferramenta nativa para quase tudo — e crescendo</h2>
       <p class="section-lead" data-i18n="res.lead">
-        O Soberano evoluiu para um ecossistema Wayland completo em Rust: 24 binários próprios
-        (+ 1 shim) substituindo 11+ utilitários legados, com consumo comprovadamente menor,
+        O Soberano evoluiu para um ecossistema Wayland completo em Rust: 25 binários próprios
+        (+ 1 shim) substituindo 12+ utilitários legados, com consumo comprovadamente menor,
         0% Python e base aberta para novas ferramentas nativas.
       </p>
 
@@ -1080,13 +1082,13 @@
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="11" r="2.5"/></svg>
           </span>
-          <h3 data-i18n="res.c12_h3">Polkit 1,09 MB, Sessão S4 &amp; Alt+Tab</h3>
+          <h3 data-i18n="res.c12_h3">Polkit 0,4–1,09 MB, Sessão S4 &amp; Alt+Tab</h3>
           <p data-i18n-html="res.c12_p">
-            Arquitetura split em <code>soberano-polkitd</code> (<strong>1,09 MB PSS</strong> em idle,
-            <strong>-95,7%</strong> frente aos 25,1 MB do <code>hyprpolkitagent</code> Qt6, zero libs GTK/Qt) +
-            diálogo efêmero em 48 temas; <code>soberano-session-rs</code> (<kbd>Super</kbd> + <kbd>X</kbd>) para
+            Arquitetura split em <code>soberano-polkitd</code> (<strong>0,4–1,09 MB PSS</strong> em idle,
+            <strong>-95,7%</strong> vs os 25,1 MB do Qt6 <code>hyprpolkitagent</code>, zero libs GTK/Qt) +
+            diálogo efêmero de 48 temas; <code>soberano-session-rs</code> (<kbd>Super</kbd> + <kbd>X</kbd>) para
             Sessão/Hibernação S4 (480 KB, <code>0 MB</code> idle); e <code>soberano-switcher</code>
-            (<kbd>Alt</kbd> + <kbd>Tab</kbd>) com previews ao vivo das janelas.
+            (<kbd>Alt</kbd> + <kbd>Tab</kbd>) com prévias ao vivo das janelas.
           </p>
         </article>
 
@@ -1094,7 +1096,7 @@
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1.5"/><rect x="3" y="11" width="18" height="9" rx="2"/></svg>
           </span>
-          <h3 data-i18n="res.c1_h3">Barra Wayle &amp; 26 layouts</h3>
+          <h3 data-i18n="res.c1_h3">Barra nativa soberano-bar-rs &amp; 26 presets</h3>
           <p data-i18n-html="res.c1_p">
             Barra nativa em Rust com configuração em TOML, 26 presets de geometria com prévia
             Cairo ao vivo (topo, base, vertical, ilhas ou notch), botão de upgrade integrado e
@@ -1123,7 +1125,7 @@
           <h3 data-i18n="res.c3_h3">Soberano Audio (PipeWire)</h3>
           <p data-i18n-html="res.c3_p">
             <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> abre o control plane nativo em Rust que
-            substitui o <code>pavucontrol</code>: daemon headless de <strong>2,6 MB PSS</strong> (0 libs GTK),
+            substitui o <code>pavucontrol</code>: daemon headless de <strong>2,1–2,6 MB PSS</strong> (0 libs GTK),
             canais virtuais, microfones virtuais com mix, regras por app, perfis por dispositivo e cenas TOML.
           </p>
         </article>
@@ -1199,12 +1201,13 @@
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
           </span>
-          <h3 data-i18n="res.c9_h3">24 binários Rust &amp; consumo comprovado</h3>
+          <h3 data-i18n="res.c9_h3">25 binários Rust &amp; consumo comprovado</h3>
           <p data-i18n-html="res.c9_p">
-            Stack residente completa em <strong>296,3 MB PSS</strong> (6 processos), Polkit reduzido em
-            <strong>-95,7%</strong> (<code>25,1 → 1,09 MB PSS</code>), HUDs Cairo com <strong>-73% PSS</strong>
-            e <strong>0 FDs GPU</strong>, 18 ferramentas sob demanda em <strong>0 MB idle</strong>, zero Python
-            e validação em VMs limpas de Arch Linux e CachyOS — <a href="engenharia.html#benchmarks">ver prova com números</a>.
+            Stack residente completa de 6 processos em <strong>149,8 MB PSS</strong> (-49,4% vs v2.4.5),
+            shell <code>soberano-bar-rs</code> em Rust puro com <code>0 GPU FDs</code>, Polkit cortado em
+            <strong>-95,7%</strong> (<code>25,1 → 0,4–1,09 MB PSS</code>), HUDs Cairo em <strong>-73% PSS</strong>,
+            18 ferramentas sob demanda em <strong>0 MB idle</strong>, zero Python e QA limpo em VMs Arch/CachyOS —
+            <a href="engenharia.html#benchmarks">ver prova medida</a>.
           </p>
         </article>
       </div>
@@ -1221,19 +1224,18 @@
         <a class="flow-link" href="engenharia.html#arquitetura"><span data-i18n="flow.link">Ver arquitetura completa</span> <span aria-hidden="true">↗</span></a>
       </div>
       <p class="section-lead" data-i18n-html="flow.lead">
-        Apenas seis processos ficam residentes mantendo toda a sessão no ar (<strong>296,3 MB PSS</strong> no total:
-        Hyprland + Wayle + awww + <code>soundd-rs</code> 0,4 MB + <code>audiod</code> 2,6 MB + <code>polkitd</code>
-        <strong>1,09 MB</strong>). Todas as outras 18 ferramentas nativas (launcher, captura, lock, áudio GUI, polkit GUI,
-        sessão, overview, temas, updates) abrem instantaneamente sob demanda e devolvem 100% da RAM ao fechar.
+        Apenas seis processos ficam residentes mantendo toda a sessão no ar (<strong>149,8 MB PSS</strong> no total:
+        Hyprland + <code>soberano-bar-rs</code> + awww + <code>soundd-rs</code> 0,5 MB + <code>audiod</code> 2,1 MB + <code>polkitd</code>
+        <strong>0,4–1,09 MB</strong>). As outras 18 ferramentas nativas abrem sob demanda e devolvem 100% da RAM ao fechar.
       </p>
 
       <div class="flow-diagram-card">
         <div class="flow-diagram-bar">
-          <strong data-i18n="flow.bar_title">Diagrama do ecossistema em execução (24 binários Rust)</strong>
+          <strong data-i18n="flow.bar_title">Diagrama do ecossistema em execução (25 binários Rust)</strong>
           <span class="flow-diagram-hint" data-i18n="flow.bar_hint">passe o mouse ou clique em um bloco para destacar a etapa</span>
         </div>
         <div class="flow-diagram-scroll">
-          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama de fluxo da arquitetura Soberano v2.4.5 conectando Boot e Sessão Residente, Motor de Temas e Live Wallpaper, Utilitários Sob Demanda e Instalação Fixada com Migração Segura e Modo Autônomo">
+          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama de fluxo da arquitetura Soberano v2.5.0 conectando Boot e Sessão Residente com soberano-bar-rs, Motor de Temas e Live Wallpaper, Utilitários Sob Demanda e Instalação Fixada com Migração Segura e Modo Autônomo">
             <defs>
               <marker id="flow-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                 <path class="fn-arrow-head" d="M 0 1.2 L 9 5 L 0 8.8 z"/>
@@ -1256,17 +1258,17 @@
               <rect class="fn-box" x="16" y="20" width="258" height="196" rx="12"/>
               <rect class="fn-badge" x="28" y="34" width="150" height="20" rx="6"/>
               <text class="fn-kicker" x="36" y="48" data-i18n="flow.svg_s1_k">01 · SESSÃO ATIVA</text>
-              <text class="fn-metric" x="262" y="48" text-anchor="end" translate="no">296.3 MB PSS</text>
+              <text class="fn-metric" x="262" y="48" text-anchor="end" translate="no">149.8 MB PSS</text>
 
               <rect class="fn-inner" x="28" y="64" width="234" height="40" rx="8"/>
               <text class="fn-title" x="38" y="81" translate="no">soberano-greeter → Hyprland</text>
               <text class="fn-sub" x="38" y="96" data-i18n="flow.svg_s1_sub1">WGSL 60 FPS (fallback tuigreet)</text>
 
               <rect class="fn-inner" x="28" y="114" width="234" height="88" rx="8"/>
-              <text class="fn-sub" x="38" y="133" data-i18n="flow.svg_s1_l1">• wayle (Barra, OSD, CAVA)</text>
-              <text class="fn-sub" x="38" y="152" data-i18n="flow.svg_s1_l2">• awww + soundd-rs (0,4 MB)</text>
-              <text class="fn-sub" x="38" y="171" data-i18n="flow.svg_s1_l3">• soberano-audiod (2,6 MB PSS)</text>
-              <text class="fn-sub" x="38" y="190" data-i18n="flow.svg_s1_l4">• soberano-polkitd (1,09 MB)</text>
+              <text class="fn-sub" x="38" y="133" data-i18n="flow.svg_s1_l1">• soberano-bar-rs (Barra, OSD, CAVA)</text>
+              <text class="fn-sub" x="38" y="152" data-i18n="flow.svg_s1_l2">• awww + soundd-rs (0,8 MB)</text>
+              <text class="fn-sub" x="38" y="171" data-i18n="flow.svg_s1_l3">• soberano-audiod (2,1–2,6 MB PSS)</text>
+              <text class="fn-sub" x="38" y="190" data-i18n="flow.svg_s1_l4">• soberano-polkitd (0,4–1,09 MB)</text>
             </g>
 
             <g class="fn-node" data-flow-stage="2" tabindex="0">
@@ -1313,11 +1315,11 @@
               <rect class="fn-box" x="16" y="266" width="1088" height="146" rx="12"/>
               <rect class="fn-badge" x="32" y="280" width="260" height="20" rx="6"/>
               <text class="fn-kicker" x="40" y="294" data-i18n="flow.svg_s4_k">04 · INSTALAÇÃO, AUTÔNOMO &amp; QA</text>
-              <text class="fn-metric" x="1088" y="294" text-anchor="end" translate="no">v2.4.5 · 24 binários + 1 shim · Arch + CachyOS KVM</text>
+              <text class="fn-metric" x="1088" y="294" text-anchor="end" translate="no">v2.5.0 · 25 binários + 1 shim · Arch + CachyOS KVM</text>
 
               <rect class="fn-inner" x="32" y="310" width="246" height="84" rx="8"/>
               <text class="fn-title" x="44" y="331" translate="no">/install (COMMIT_PIN)</text>
-              <text class="fn-sub" x="44" y="351" data-i18n="flow.svg_s4_a1">Confere tag v2.4.5 no GitHub</text>
+              <text class="fn-sub" x="44" y="351" data-i18n="flow.svg_s4_a1">Confere tag v2.5.0 no GitHub</text>
               <text class="fn-sub" x="44" y="370" translate="no">install.sh (--binary | --source)</text>
 
               <line class="fn-edge-solid" x1="278" y1="352" x2="296" y2="352" marker-end="url(#flow-arr)"/>
@@ -1338,7 +1340,7 @@
 
               <rect class="fn-inner" x="842" y="310" width="246" height="84" rx="8"/>
               <text class="fn-title" x="854" y="331" translate="no">doctor + cleanup + greeter</text>
-              <text class="fn-sub" x="854" y="351" data-i18n="flow.svg_s4_d1">24 binários · migração segura</text>
+              <text class="fn-sub" x="854" y="351" data-i18n="flow.svg_s4_d1">25 binários · 0 AVX-512 · 0 Python</text>
               <text class="fn-sub" x="854" y="370" translate="no">QA KVM Arch + CachyOS + S4</text>
             </g>
           </svg>
@@ -1349,7 +1351,7 @@
         <li class="flow-stage" data-flow-stage="1">
           <div class="flow-head">
             <span class="flow-num" data-i18n="flow.st1_num">01 · Boot &amp; Sessão</span>
-            <span class="flow-metric" data-i18n="flow.st1_m">6 processos · 296,3 MB PSS</span>
+            <span class="flow-metric" data-i18n="flow.st1_m">6 processos · 149,8 MB PSS</span>
           </div>
           <h3 data-i18n="flow.st1_h3">Sessão enxuta e orientada a eventos</h3>
           <div class="flow-chain" aria-label="Pipeline de inicialização da sessão" translate="no">
@@ -1357,20 +1359,20 @@
             <span class="flow-arrow" aria-hidden="true">→</span>
             <span>Hyprland (Lua + hardware.lua)</span>
             <span class="flow-arrow" aria-hidden="true">→</span>
-            <span>wayle + awww + soundd + audiod + polkitd</span>
+            <span>soberano-bar-rs + awww + soundd + audiod + polkitd</span>
           </div>
           <p data-i18n-html="flow.st1_p">
             O login gráfico 60 FPS entrega direto para o Hyprland em Lua modular com <code>hardware.lua</code>
-            ajustado para NVIDIA, AMD, Intel ou VM e overrides isolados em <code>user_*.lua</code>. Ficam residentes
-            apenas <code>Hyprland</code>, barra <code>wayle</code>, <code>awww-daemon</code> e os daemons headless
-            em Rust: <code>soberano-soundd-rs</code> (0,4 MB PSS, 0 wakeups), <code>soberano-audiod</code>
-            (<strong>2,6 MB PSS</strong>, zero GTK) e <code>soberano-polkitd</code> (<strong>1,09 MB PSS</strong>,
-            <strong>-95,7%</strong> vs <code>hyprpolkitagent</code>).
+            adaptado ao hardware e overrides isolados em <code>user_*.lua</code>. Ficam residentes apenas
+            <code>Hyprland</code>, <code>soberano-bar-rs</code>, <code>awww-daemon</code> e três daemons Rust
+            headless: <code>soberano-soundd-rs</code> (0,5 MB PSS, 0 wakeups), <code>soberano-audiod</code>
+            (<strong>2,1–2,6 MB PSS</strong>, zero GTK) e <code>soberano-polkitd</code>
+            (<strong>0,4–1,09 MB PSS</strong>, <strong>-95,7%</strong> vs <code>hyprpolkitagent</code>).
           </p>
           <div class="flow-chips" aria-label="Componentes da etapa 1" translate="no">
             <span>soberano-greeter</span>
             <span>Hyprland Lua</span>
-            <span>wayle</span>
+            <span>soberano-bar-rs</span>
             <span>soberano-soundd-rs</span>
             <span>soberano-audiod</span>
             <span>soberano-polkitd</span>
@@ -1388,14 +1390,16 @@
             <span class="flow-arrow" aria-hidden="true">→</span>
             <span>soberano-theme-rs + wallpaper-picker-rs</span>
             <span class="flow-arrow" aria-hidden="true">→</span>
-            <span>Wayle · LWE · GTK4 · HUDs · GLSL</span>
+            <span>soberano-bar-rs · LWE · GTK4 · HUDs · GLSL</span>
           </div>
           <p data-i18n-html="flow.st2_p">
             Trocar tema, esquema (<code>scheme</code>), animações (<code>animations</code>) ou wallpaper
-            (<code>wallpaper-picker-rs</code> em modo estático, <strong>Oficina Steam</strong> online com QR Code Mobile, filtros <code>SFW</code>/<code>18+</code>/resolução, aba Inscritos e lotes HTTP/2 enxutos em RAM, ou <code>linux-wallpaperengine</code> sem janela piscando,
-            com overlay <code>v3-hardlink</code>, parser <code>PKGV</code> e shim global
-            <code>libsoberano_lwe_mouse.so</code> a 125 Hz) atualiza em bloco: 26 layouts Wayle, 48 fontes oficiais,
-            8 janelas GTK4, os 3 HUDs Cairo 2D, shaders <code>GLSL 300 es</code>, 48 cursores duais e 480 sons Opus (230 nativos + 250 da Loja).
+            (<code>wallpaper-picker-rs</code> em modo estático, <strong>Oficina Steam</strong> online com QR Code Mobile,
+            filtros <code>SFW</code>/<code>18+</code>/resolução, aba Inscritos e lotes HTTP/2 enxutos em RAM, ou
+            <code>linux-wallpaperengine</code> sem janela piscando, com overlay <code>v3-hardlink</code>, parser
+            <code>PKGV</code> e shim global <code>libsoberano_lwe_mouse.so</code> a 125 Hz) atualiza em bloco:
+            26 presets soberano-bar-rs, 48 fontes oficiais, 8 janelas GTK4, os 3 HUDs Cairo 2D, shaders
+            <code>GLSL 300 es</code>, 48 cursores duais e 480 sons Opus (230 nativos + 250 da Loja).
           </p>
           <div class="flow-chips" aria-label="Componentes da etapa 2" translate="no">
             <span>soberano-theme-rs</span>
@@ -1459,16 +1463,11 @@
             <span translate="no">soberano-sysup-rs + update + doctor</span>
           </div>
           <p data-i18n-html="flow.st4_p">
-            O instalador valida o commit fixado antes de configurar <code>--full</code> ou <code>--minimal</code>,
-            mantendo binários portáveis sem AVX-512 ou compilação otimizada para a CPU com limite anti-OOM.
-            Depois, <code>soberano-sysup-rs</code> centraliza perfis (<code>fast</code>/<code>aur</code>/<code>source</code>
-            em <code>system.conf</code>), atualização <strong>Só Soberano</strong> (sem <code>sudo</code>),
-            <strong>Atualizar Tudo</strong>, agendamento (<code>Manual</code>, <code>Auto 2h</code>,
-            <code>Diário HH:MM</code>), <strong>Modo Autônomo Headless</strong> opt-in (<code>visudo</code> sem
-            wildcards + guarda de jogos/bateria + revogação em 1 clique) e remoção segura de legados
-            (<code>soberano-cleanup-legacy.sh</code>) e migração interativa segura de tela de login/bloqueio
-            (<code>soberano-setup-greeter.sh</code>, perguntando se deseja manter, substituir ou remover SDDM/GDM/LightDM/Ly/hyprlock);
-            <code>soberano-doctor</code> audita os 24 binários, systemd e shim em Arch Linux e CachyOS.
+            O instalador valida o commit fixado antes de configurar <code>--full</code> ou <code>--minimal</code>
+            com builds portáteis x86-64 ou nativos para a CPU. O <code>soberano-sysup-rs</code> unifica perfis,
+            updates autônomos opt-in, limpeza de legados (<code>soberano-cleanup-legacy.sh</code>) e migração segura
+            e interativa de login/lockscreen (<code>soberano-setup-greeter.sh</code>); o <code>soberano-doctor</code>
+            audita todos os 25 binários, unidades systemd e o shim.
           </p>
           <div class="flow-chips" aria-label="Componentes da etapa 4" translate="no">
             <span>soberano-sysup-rs</span>
@@ -1524,12 +1523,12 @@
         <details class="faq-item">
           <summary data-i18n="faq.q1">O que é o Soberano?</summary>
           <p data-i18n-html="faq.a1">
-            É um <strong>ecossistema completo de desktop Wayland em Rust</strong> para Arch Linux e CachyOS,
-            com ferramenta nativa para quase tudo: Hyprland em Lua modular, barra Wayle, 48 temas Material You
-            (Matugen) e <strong>24 binários próprios em Rust (+ 1 shim, 0% Python)</strong> — cobrindo launcher
-            com 8 layouts/7 materiais, captura com editor vetorial e color picker, login e lockscreen 60 FPS WGSL,
-            Polkit headless de 1,09 MB PSS, gestor de áudio PipeWire, menu de sessão/S4, Alt+Tab visual e central
-            unificada de updates — sem Electron nem QML residente, e desenhado para expandir com mais ferramentas próprias.
+            É um <strong>ecossistema completo de desktop Wayland em Rust</strong> para Arch Linux e CachyOS
+            com ferramentas nativas para quase tudo: Hyprland em Lua modular, barra <code>soberano-bar-rs</code>,
+            48 temas Material You e <strong>25 binários próprios em Rust (+ 1 shim, 0% Python)</strong> cobrindo
+            launcher com 8 layouts e 7 materiais, captura vetorial + conta-gotas, login e bloqueio 60 FPS WGSL,
+            Polkit headless de 0,4–1,09 MB PSS, plano de controle de áudio PipeWire, overlay de sessão S4,
+            Alt+Tab visual e updates unificados — feito para crescer com ainda mais ferramentas nativas.
           </p>
         </details>
         <details class="faq-item">
@@ -1562,22 +1561,20 @@
           <p data-i18n-html="faq.a5">
             Sim. Em uma instalação limpa sem interface gráfica, o instalador configura os drivers de
             vídeo (NVIDIA <code>nvidia-open-dkms</code> + headers do kernel, AMD <code>mesa</code>/<code>vulkan-radeon</code>,
-            Intel ou VM), Hyprland, Wayle, PipeWire e serviços do usuário. Se você já tiver Hyprland ou
-            outros dotfiles, ele detecta automaticamente e cria backups com timestamp (<code>*.bak</code>)
-            antes de aplicar o Soberano.
+            Intel ou VM), Hyprland, soberano-bar-rs, PipeWire e serviços do usuário. Se você já tiver
+            Hyprland ou outros dotfiles, ele detecta automaticamente e cria backups com timestamp
+            (<code>*.bak</code>) antes de aplicar o Soberano.
           </p>
         </details>
         <details class="faq-item">
           <summary data-i18n="faq.q6">Qual a diferença entre os perfis --minimal e --full?</summary>
           <p data-i18n-html="faq.a6">
-            O perfil <code>--minimal</code> instala apenas o núcleo funcional do desktop (Hyprland,
-            <code>soberano-lock-rs</code>, barra Wayle, terminal Kitty, Fish, <code>soberano-launcher-rs</code>,
-            <code>soberano-shot-rs</code>, <code>soberano-polkitd</code> e gestor de áudio PipeWire),
-            sem nenhum app de usuário para você escolher os seus. O perfil <code>--full</code> entrega o
-            desktop pronto com explorador (<code>nemo</code>), navegador (<code>firefox</code>), editor,
-            <code>btop</code>, <code>fastfetch</code> e extras multimídia. Nos dois perfis,
-            a flag <code>--source</code> compila os pacotes-chave e as 24 crates Rust (24 binários + 1 shim) para a sua CPU,
-            enquanto <code>--binary</code> usa os executáveis portáveis sem AVX-512/AVX2.
+            O perfil <code>--minimal</code> instala só o núcleo enxuto do desktop (Hyprland,
+            <code>soberano-lock-rs</code>, <code>soberano-bar-rs</code>, Kitty, Fish, <code>soberano-launcher-rs</code>,
+            <code>soberano-shot-rs</code>, <code>soberano-polkitd</code> e áudio PipeWire). O <code>--full</code>
+            adiciona Nemo, Firefox, editor, <code>btop</code>, <code>fastfetch</code> e extras multimídia.
+            Nos dois perfis, <code>--source</code> compila os pacotes principais e as 25 crates Rust
+            (25 binários + 1 shim) para a sua CPU, enquanto <code>--binary</code> entrega builds portáteis x86-64.
           </p>
         </details>
         <details class="faq-item">
@@ -1594,13 +1591,13 @@
         <details class="faq-item">
           <summary data-i18n="faq.q8">Ainda precisa de pavucontrol, hyprlock, fuzzel, grim, hyprpolkitagent ou Quickshell?</summary>
           <p data-i18n-html="faq.a8">
-            Não. Mais de 11 pacotes externos foram substituídos pelo ecossistema Rust do Soberano:
-            <code>soberano-launcher-rs</code> no lugar de <code>fuzzel</code> + <code>gnome-calculator</code>,
-            <code>soberano-shot-rs</code> no lugar de <code>grim</code> + <code>slurp</code> + <code>swappy</code> + <code>hyprpicker</code>,
-            <code>soberano-polkitd</code> (<strong>1,09 MB PSS</strong>, -95,7%) no lugar de <code>hyprpolkitagent</code>,
-            <code>soberano-audiod</code> no lugar de <code>pavucontrol</code>, <code>soberano-lock-rs</code> + <code>soberano-greeter</code>
-            no lugar de <code>hyprlock</code> e <code>soberano-overview-rs</code> no lugar do Quickshell. Em instalações antigas,
-            <code>soberano-cleanup-legacy</code> só remove legados após validar o substituto Rust e conferir zero dependentes.
+            Não. Mais de 12 pacotes externos foram substituídos pelo ecossistema Rust do Soberano:
+            <code>soberano-bar-rs</code> substitui <code>wayle-bin</code>,
+            <code>soberano-launcher-rs</code> substitui <code>fuzzel</code> + <code>gnome-calculator</code>,
+            <code>soberano-shot-rs</code> substitui <code>grim</code> + <code>slurp</code> + <code>swappy</code> + <code>hyprpicker</code>,
+            <code>soberano-polkitd</code> (<strong>0,4–1,09 MB PSS</strong>, -95,7%) substitui <code>hyprpolkitagent</code>,
+            <code>soberano-audiod</code> substitui <code>pavucontrol</code>, <code>soberano-lock-rs</code> + <code>soberano-greeter</code>
+            substituem <code>hyprlock</code>, e <code>soberano-overview-rs</code> substitui o Quickshell.
           </p>
         </details>
         <details class="faq-item">
@@ -1617,7 +1614,7 @@
         <details class="faq-item">
           <summary data-i18n="faq.q10">Algo quebrou após um update ou preciso pedir suporte — como uso o soberano-doctor?</summary>
           <p data-i18n-html="faq.a10">
-            Rode <code>soberano-doctor</code> no terminal para auditar 9 domínios em ~1 segundo (Git/locks, espaço em disco, todos os 24 binários Rust + ABI <code>ldd</code>, symlinks, helpers root defasados, legados, GTK/MIME, Polkit, Wayle, zumbis do <code>awww</code> e HUDs Cairo). Use <code>soberano-doctor --fix</code> para auto-curar tudo que não exige senha, <code>soberano-doctor --fix --report</code> para também gravar um dossiê Markdown 100% local e sanitizado em <code>~/soberano-diagnostico-*.md</code> (mascara <code>$HOME</code>, tokens e senhas; zero telemetria) para anexar no Discord/GitHub, ou <code>--json</code> / <code>--quiet</code> para automação.
+            Rode <code>soberano-doctor</code> no terminal para auditar 9 domínios em ~1 segundo (Git/locks, espaço em disco, todos os 25 binários Rust + ABI <code>ldd</code>, symlinks, helpers root defasados, legados, GTK/MIME, Polkit, soberano-bar-rs, zumbis do <code>awww</code> e HUDs Cairo). Use <code>soberano-doctor --fix</code> para auto-curar tudo que não exige senha, <code>soberano-doctor --fix --report</code> para também gravar um dossiê Markdown 100% local e sanitizado em <code>~/soberano-diagnostico-*.md</code> (mascara <code>$HOME</code>, tokens e senhas; zero telemetria) para anexar no Discord/GitHub, ou <code>--json</code> / <code>--quiet</code> para automação.
           </p>
         </details>
       </div>
@@ -1714,7 +1711,7 @@
   </div>
 </dialog>
 
-<script src="assets/i18n/i18n.js?v=2.4.5" defer></script>
+<script src="assets/i18n/i18n.js?v=2.5.0" defer></script>
 <script>
 (function () {
   'use strict';
