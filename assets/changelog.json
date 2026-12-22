@@ -1,9 +1,9 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.5.1",
+  "latest": "v2.5.2",
   "first": "v1.0.0",
-  "total_releases": 58,
-  "total_commits": 293,
+  "total_releases": 59,
+  "total_commits": 294,
   "series_order": [
     "v2.5",
     "v2.4",
@@ -14,6 +14,37 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.5.2",
+      "prev": "v2.5.1",
+      "series": "v2.5",
+      "major": false,
+      "date": "2026-12-22",
+      "commit": "1a32b46",
+      "commit_full": "1a32b46d48211bd9834bffe96c60f1b8d6373ca6",
+      "title": "Soberano v2.5.2 — Durable runtime backup recovery, light-theme doctor/updater, honest native build stamp & wayle cleanup",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 3,
+        "insertions": 527,
+        "deletions": 180
+      },
+      "commits": [
+        {
+          "hash": "1a32b46",
+          "full": "1a32b46d48211bd9834bffe96c60f1b8d6373ca6",
+          "date": "2026-12-22",
+          "subject": "release(v2.5.2): durable runtime backup recovery, light-theme doctor/updater, honest native build stamp & wayle cleanup",
+          "details": [
+            "- `soberano-update.sh`: runtime/config backups moved from ephemeral `/tmp` to durable `~/.local/state/soberano/update-runtime-backup` (with `files.list` + stash hash metadata), restored and removed only after `post_pull` completes or on rebase failure; interrupted updates now recover user runtime files and stash automatically, and `soberano-bar-rs` was added to `LOCAL_BINARIES`",
+            "- Light-theme aware updater and doctor: luminance fallback from `gtk-4.0/colors.css` when the Matugen light cache marker is missing, GTK3/GTK4 prefer-dark/theme-name sync across dark/light, removal of the hardcoded `prefer-dark=1` doctor check, and accurate `GTK3/GTK4 & Nemo (dark|light)` reporting",
+            "- Native build failures are no longer swallowed: updater captures `tools/build.sh --only ... --no-sudo` output to `last-native-build.log`, skips advancing `native-build.stamp`, notifies `Atualizado com Aviso`; doctor audits `native-build.stamp` COMMIT/rustc against HEAD in partial/source modes",
+            "- Doctor `--fix` only reports FIX after verifying the repair result; wayle leftovers cleaned (zombie restart targets `soberano-bar.service`, memory dossier tracks `soberano-bar-rs`, 25 executables counted); migration 0009 installs its unit atomically and restarts the bar from background timers via a Hyprland-session fallback; static QA 10 PASS / 0 FAIL and update simulations v2.4.5→v2.5.2 / v2.5.0→v2.5.2 RC=0"
+          ]
+        }
+      ]
+    },
     {
       "tag": "v2.5.1",
       "prev": "v2.5.0",

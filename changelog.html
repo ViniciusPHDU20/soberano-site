@@ -6,7 +6,7 @@
 <title>Notas de Atualização (Changelog) — Soberano (Desktop Wayland em Rust)</title>
 <link rel="canonical" href="https://ia-soberano-games.com.br/changelog.html">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="description" content="Histórico completo e auditável de todas as 58 releases (v1.0.0 a v2.5.1) e 293 commits do ecossistema Soberano — Desktop Wayland em Rust para Arch Linux e CachyOS.">
+<meta name="description" content="Histórico completo e auditável de todas as 59 releases (v1.0.0 a v2.5.2) e 294 commits do ecossistema Soberano — Desktop Wayland em Rust para Arch Linux e CachyOS.">
 <meta name="theme-color" content="#090a0d">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
@@ -16,11 +16,11 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://ia-soberano-games.com.br/changelog.html">
 <meta property="og:title" content="Notas de Atualização (Changelog) — Soberano (Desktop Wayland em Rust)">
-<meta property="og:description" content="Linha do tempo completa das 58 releases (v1.0.0 → v2.5.1) e 293 commits do ecossistema Soberano com filtros por geração, busca instantânea e links diretos para tags e diffs no GitHub.">
+<meta property="og:description" content="Linha do tempo completa das 59 releases (v1.0.0 → v2.5.2) e 294 commits do ecossistema Soberano com filtros por geração, busca instantânea e links diretos para tags e diffs no GitHub.">
 <meta property="og:image" content="https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp">
 <link rel="icon" type="image/webp" href="assets/beastie.webp">
 <link rel="apple-touch-icon" href="assets/beastie.webp">
-<link rel="stylesheet" href="assets/app.css?v=2.5.1">
+<link rel="stylesheet" href="assets/app.css?v=2.5.2">
 <script>(function(){try{var t=localStorage.getItem('soberano-theme');if(t&&/^[a-z0-9-]+$/.test(t)&&t!=='default'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}try{var q=new URLSearchParams(location.search).get('lang'),s=q||localStorage.getItem('soberano-lang')||(navigator.languages&&navigator.languages[0])||navigator.language||'en',m=String(s).toLowerCase().replace(/_/g,'-'),l=/^pt(-|$)/.test(m)?'pt-BR':/^en(-|$)/.test(m)?'en':/^es(-|$)/.test(m)?'es':/^ru(-|$)/.test(m)?'ru':/^zh(-|$)/.test(m)?'zh-CN':/^ja(-|$)/.test(m)?'ja':/^de(-|$)/.test(m)?'de':/^fr(-|$)/.test(m)?'fr':'en';document.documentElement.lang=l;document.documentElement.setAttribute('data-lang',l);if(l!=='pt-BR')document.documentElement.setAttribute('data-i18n-pending','1');}catch(e){}})();</script>
 <style>
   .cl-hero {
@@ -502,16 +502,16 @@
       </p>
       <h1 data-i18n="cl.h1">Notas de Atualização &amp; Evolução</h1>
       <p class="lead" data-i18n="cl.lead">
-        Todas as releases públicas do Soberano extraídas diretamente das tags anotadas e commits do repositório, da v1.0.0 até a v2.5.1. Cada marco inclui contagem real de arquivos/linhas alteradas, detalhamento técnico dos commits e links diretos para a tag e o diff exato no GitHub.
+        Todas as releases públicas do Soberano extraídas diretamente das tags anotadas e commits do repositório, da v1.0.0 até a v2.5.2. Cada marco inclui contagem real de arquivos/linhas alteradas, detalhamento técnico dos commits e links diretos para a tag e o diff exato no GitHub.
       </p>
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="kpi-val" id="kpi-releases" translate="no">58</div>
+          <div class="kpi-val" id="kpi-releases" translate="no">59</div>
           <div class="kpi-lbl" data-i18n="cl.kpi1_lbl">Releases publicadas</div>
-          <div class="kpi-sub" id="kpi-range" translate="no">v1.0.0 → v2.5.1</div>
+          <div class="kpi-sub" id="kpi-range" translate="no">v1.0.0 → v2.5.2</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-val" id="kpi-commits" translate="no">293</div>
+          <div class="kpi-val" id="kpi-commits" translate="no">294</div>
           <div class="kpi-lbl" data-i18n="cl.kpi2_lbl">Commits auditados</div>
           <div class="kpi-sub" data-i18n="cl.kpi2_sub">Cada mudança rastreável por hash</div>
         </div>
@@ -521,7 +521,7 @@
           <div class="kpi-sub" data-i18n="cl.kpi3_sub">De 15 temas até 25 ferramentas Rust</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-val" id="kpi-latest" translate="no">v2.5.1</div>
+          <div class="kpi-val" id="kpi-latest" translate="no">v2.5.2</div>
           <div class="kpi-lbl" data-i18n="cl.kpi4_lbl">Versão atual fixada</div>
           <div class="kpi-sub" data-i18n="cl.kpi4_sub">Pin de commit + QA Arch &amp; CachyOS</div>
         </div>
@@ -538,7 +538,7 @@
       </p>
       <div class="gen-grid" id="gen-grid">
         <button class="gen-card" type="button" data-series="v2.5">
-          <div class="gen-top"><span class="gen-ver" translate="no">v2.5.x</span><span class="gen-cnt" data-series-count="v2.5">2 releases</span></div>
+          <div class="gen-top"><span class="gen-ver" translate="no">v2.5.x</span><span class="gen-cnt" data-series-count="v2.5">3 releases</span></div>
           <h3 data-i18n="cl.g25_t">Shell em Rust puro &amp; -49,4% de RAM na sessão</h3>
           <p data-i18n="cl.g25_d">Shell soberano-bar-rs em Rust puro substituindo wayle-bin (0 GTK4, 0 GPU FDs, 13,8–22,4 MB PSS vs 173,8 MB), paridade total com 48 temas e 26 presets de barra, notificações D-Bus e systray SNI+DBusMenu nativos, troca de tema em 328 ms, migração 0009, 25 ferramentas Rust (32,32 MiB) e sessão base de 149,8 MB PSS (-49,4%) com QA Arch 16/16 e CachyOS 18/18.</p>
         </button>
@@ -611,7 +611,7 @@
       </div>
 
       <div class="cl-timeline" id="cl-timeline">
-        <div class="cl-empty" data-i18n="cl.loading">Carregando 58 releases e 293 commits...</div>
+        <div class="cl-empty" data-i18n="cl.loading">Carregando 59 releases e 294 commits...</div>
       </div>
     </div>
   </section>
@@ -641,7 +641,7 @@
   </div>
 </footer>
 
-<script src="assets/i18n/i18n.js?v=2.5.1" defer></script>
+<script src="assets/i18n/i18n.js?v=2.5.2" defer></script>
 <script>
 (function () {
   'use strict';
@@ -973,7 +973,7 @@
     });
   }
 
-  fetch('assets/changelog.json?v=2.5.1', { credentials: 'same-origin' })
+  fetch('assets/changelog.json?v=2.5.2', { credentials: 'same-origin' })
     .then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
