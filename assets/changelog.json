@@ -1,9 +1,9 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.5.0",
+  "latest": "v2.5.1",
   "first": "v1.0.0",
-  "total_releases": 57,
-  "total_commits": 292,
+  "total_releases": 58,
+  "total_commits": 293,
   "series_order": [
     "v2.5",
     "v2.4",
@@ -14,6 +14,37 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.5.1",
+      "prev": "v2.5.0",
+      "series": "v2.5",
+      "major": true,
+      "date": "2026-12-22",
+      "commit": "7abec64",
+      "commit_full": "7abec64397e80413a49021d7170a6bb2631a71bf",
+      "title": "Soberano v2.5.1 — Light-theme launcher fix, GTK4 scheme sync & adaptive light surfaces",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 33,
+        "insertions": 235,
+        "deletions": 35
+      },
+      "commits": [
+        {
+          "hash": "7abec64",
+          "full": "7abec64397e80413a49021d7170a6bb2631a71bf",
+          "date": "2026-12-22",
+          "subject": "release(v2.5.1): light-theme launcher OLED fix, GTK4 scheme sync, adaptive surfaces & update-path QA",
+          "details": [
+            "- Fix launcher OLED material in light theme: `LauncherMaterial::Oled` now emits pure Matugen light tokens (`@window_bg_color` / `@card_bg_color`, soft shadow, accent ring) while keeping pitch-black CSS in dark mode; `soberano-theme-style` gained `apply_to_style_with_mode` plus an `is_light_theme_active()` fallback that derives light mode from `gtk-4.0/colors.css` when the cache marker is missing",
+            "- GTK4 color-scheme sync derived from the active Matugen mode across launcher, overview/switcher, hardware menu, keybinds, Studio, dashboard, polkit, session, shot and cockpit; removed hardcoded dark surfaces in HUD Aurora, Terracotta Sundial, ROG cockpit wing, overview workspace numerals and Studio OLED previews",
+            "- 16 crates / 18 portable x86-64 binaries rebuilt (all 13 `soberano-theme-style` dependents + dashboard, cockpit and theme-hud; 16 changed in commit because headless `soberano-audiod`/`soberano-polkitd` builds are bit-identical) so binary-mode clients update without a Rust toolchain; `soberano-update.sh` no longer requires a companion daemon file to change for split-binary crates, keeping binary-mode updates rebuild-free; verified v2.4.5 -> v2.5.1 and v2.5.0 -> v2.5.1 update simulations and static QA 10 PASS / 0 FAIL",
+            "- Tests: theme-style 8/8, theme-rs 29/29, theme-hud 9/9, launcher 8/8, polkit 3/3, session 1/1, shot 3/3, cockpit 1/1; verification artifacts: `/tmp/opencode/launcher_light_fixed.png`, `/tmp/opencode/overview3.png`, `/tmp/opencode/theme_studio2.png`"
+          ]
+        }
+      ]
+    },
     {
       "tag": "v2.5.0",
       "prev": "v2.4.5",
