@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-i18n-title="meta.index_title" data-i18n-desc="meta.index_desc">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -29,7 +29,7 @@
 <link rel="apple-touch-icon" href="assets/beastie.webp">
 <link rel="preload" as="image" href="assets/shots/soberano-desktop.webp" fetchpriority="high">
 <link rel="stylesheet" href="assets/app.css">
-<script>(function(){try{var t=localStorage.getItem('soberano-theme');if(t&&/^[a-z0-9-]+$/.test(t)&&t!=='default'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem('soberano-theme');if(t&&/^[a-z0-9-]+$/.test(t)&&t!=='default'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}try{var q=new URLSearchParams(location.search).get('lang'),s=q||localStorage.getItem('soberano-lang')||(navigator.languages&&navigator.languages[0])||navigator.language||'en',m=String(s).toLowerCase().replace(/_/g,'-'),l=/^pt(-|$)/.test(m)?'pt-BR':/^en(-|$)/.test(m)?'en':/^es(-|$)/.test(m)?'es':/^ru(-|$)/.test(m)?'ru':/^zh(-|$)/.test(m)?'zh-CN':/^ja(-|$)/.test(m)?'ja':/^de(-|$)/.test(m)?'de':/^fr(-|$)/.test(m)?'fr':'en';document.documentElement.lang=l;document.documentElement.setAttribute('data-lang',l);if(l!=='pt-BR')document.documentElement.setAttribute('data-i18n-pending','1');}catch(e){}})();</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -118,25 +118,42 @@
 </script>
 </head>
 <body>
-<a class="skip" href="#main">Pular para o conteúdo</a>
+<a class="skip" href="#main" data-i18n="ui.skip">Pular para o conteúdo</a>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./" aria-label="Soberano, início">
+    <a class="brand" href="./" aria-label="Soberano, início" data-i18n-attr="aria-label:ui.brand_aria">
       <img class="beastie-nav" src="assets/beastie.webp" alt="" width="28" height="31" decoding="async">
-      <span>Soberano</span>
+      <span translate="no">Soberano</span>
     </a>
-    <nav aria-label="Seções">
-      <a href="#instalar">Instalar</a>
-      <a href="#galeria">Galeria</a>
-      <a href="#recursos">Recursos</a>
-      <a href="#fluxo">Fluxo</a>
-      <a href="#atalhos">Atalhos</a>
-      <a href="#faq">Dúvidas</a>
-      <a href="#suporte">Suporte</a>
-      <a href="#apoiar">Apoiar</a>
-      <a href="engenharia.html">Engenharia</a>
-      <a class="ext" href="https://github.com/ViniciusPHDU20/soberano" rel="noopener">
+    <nav aria-label="Seções" data-i18n-attr="aria-label:ui.nav_aria">
+      <a href="#instalar" data-i18n="ui.nav_install">Instalar</a>
+      <a href="#galeria" data-i18n="ui.nav_gallery">Galeria</a>
+      <a href="#recursos" data-i18n="ui.nav_features">Recursos</a>
+      <a href="#fluxo" data-i18n="ui.nav_flow">Fluxo</a>
+      <a href="#atalhos" data-i18n="ui.nav_shortcuts">Atalhos</a>
+      <a href="#faq" data-i18n="ui.nav_faq">Dúvidas</a>
+      <a href="#suporte" data-i18n="ui.nav_support">Suporte</a>
+      <a href="#apoiar" data-i18n="ui.nav_donate">Apoiar</a>
+      <a href="engenharia.html" data-i18n="ui.nav_eng">Engenharia</a>
+      <div class="lang-switch" translate="no">
+        <button class="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Idioma">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span class="lang-code">PT</span>
+          <span class="lang-caret" aria-hidden="true">▾</span>
+        </button>
+        <ul class="lang-menu" role="listbox" aria-label="Language">
+          <li><button class="lang-opt" type="button" role="option" data-set-lang="en"><span class="lo-code">EN</span><span>English</span><span class="lo-check" aria-hidden="true">✓</span></button></li>
+          <li><button class="lang-opt" type="button" role="option" data-set-lang="pt-BR"><span class="lo-code">PT</span><span>Português (BR)</span><span class="lo-check" aria-hidden="true">✓</span></button></li>
+          <li><button class="lang-opt" type="button" role="option" data-set-lang="es"><span class="lo-code">ES</span><span>Español</span><span class="lo-check" aria-hidden="true">✓</span></button></li>
+          <li><button class="lang-opt" type="button" role="option" data-set-lang="ru"><span class="lo-code">RU</span><span>Русский</span><span class="lo-check" aria-hidden="true">✓</span></button></li>
+          <li><button class="lang-opt" type="button" role="option" data-set-lang="zh-CN"><span class="lo-code">ZH</span><span>简体中文</span><span class="lo-check" aria-hidden="true">✓</span></button></li>
+          <li><button class="lang-opt" type="button" role="option" data-set-lang="ja"><span class="lo-code">JA</span><span>日本語</span><span class="lo-check" aria-hidden="true">✓</span></button></li>
+          <li><button class="lang-opt" type="button" role="option" data-set-lang="de"><span class="lo-code">DE</span><span>Deutsch</span><span class="lo-check" aria-hidden="true">✓</span></button></li>
+          <li><button class="lang-opt" type="button" role="option" data-set-lang="fr"><span class="lo-code">FR</span><span>Français</span><span class="lo-check" aria-hidden="true">✓</span></button></li>
+        </ul>
+      </div>
+      <a class="ext" href="https://github.com/ViniciusPHDU20/soberano" rel="noopener" translate="no">
         GitHub <span aria-hidden="true">↗</span>
       </a>
     </nav>
@@ -151,53 +168,53 @@
       <div class="hero-copy">
         <p class="pill-badge">
           <span class="dot" aria-hidden="true"></span>
-          v2.3.2 · Arch Linux &amp; CachyOS · 100% Rust
+          <span data-i18n="hero.badge">v2.3.2 · Arch Linux &amp; CachyOS · 100% Rust</span>
         </p>
-        <h1>Soberano</h1>
-        <p class="lead">Desktop Wayland em Rust, pronto em um comando.</p>
-        <p class="body">
+        <h1 translate="no">Soberano</h1>
+        <p class="lead" data-i18n="hero.lead">Desktop Wayland em Rust, pronto em um comando.</p>
+        <p class="body" data-i18n="hero.body">
           Hyprland em Lua, barra Wayle, 48 temas completos (23 nativos + 25 na Loja GitHub) e
           19 binários próprios em Rust — incluindo gestor de áudio PipeWire, lockscreen nativo,
           Oficina Steam e central de updates com modo autônomo opcional. Menos de 300 MB PSS,
           zero Python, sem conta e sem telemetria.
         </p>
 
-        <div class="cmd" data-copy="curl -fsSL https://ia-soberano-games.com.br/install | bash">
+        <div class="cmd" data-copy="curl -fsSL https://ia-soberano-games.com.br/install | bash" translate="no">
           <code><span class="prompt">$</span> curl -fsSL https://ia-soberano-games.com.br/install | bash</code>
-          <button class="copy" type="button" aria-label="Copiar comando">Copiar</button>
+          <button class="copy" type="button" aria-label="Copiar comando" data-i18n="ui.copy" data-i18n-attr="aria-label:ui.copy_cmd_aria">Copiar</button>
         </div>
 
         <p class="hero-actions">
-          <span>~15 min</span>
+          <span translate="no">~15 min</span>
           <span aria-hidden="true">·</span>
-          <span>MIT</span>
+          <span translate="no">MIT</span>
           <span aria-hidden="true">·</span>
-          <a href="#instalar">como funciona</a>
+          <a href="#instalar" data-i18n="hero.how">como funciona</a>
           <span aria-hidden="true">·</span>
-          <a href="#galeria">ver temas</a>
+          <a href="#galeria" data-i18n="hero.see_themes">ver temas</a>
         </p>
       </div>
 
       <div class="hero-stage">
         <figure class="hero-shot">
-          <button class="hero-shot-btn" type="button" id="hero-zoom" data-full="assets/shots/soberano-desktop.webp" aria-label="Ampliar captura principal">
+          <button class="hero-shot-btn" type="button" id="hero-zoom" data-full="assets/shots/soberano-desktop.webp" aria-label="Ampliar captura principal" data-i18n-attr="aria-label:ui.zoom_main_aria">
             <img id="hero-img" src="assets/shots/soberano-desktop.webp" width="1600" height="900"
                  alt="Desktop Soberano: barra Wayle no topo e terminal Kitty com fastfetch mostrando hardware e software."
                  fetchpriority="high" decoding="async">
           </button>
           <figcaption>
             <span class="cap-left" id="hero-cap">CachyOS · Hyprland 0.57.2 · Wayle 0.7.1</span>
-            <span class="cap-hint">clique p/ ampliar</span>
+            <span class="cap-hint" data-i18n="ui.zoom_hint">clique p/ ampliar</span>
           </figcaption>
         </figure>
 
-        <div class="theme-bar" role="group" aria-label="Experimentar todos os 23 temas ao vivo no site">
+        <div class="theme-bar" role="group" aria-label="Experimentar todos os 23 temas ao vivo no site" data-i18n-attr="aria-label:hero.theme_bar_aria">
           <button class="theme-pill active" type="button" style="--sw:#e0a458" aria-pressed="true"
                   data-theme="default"
                   data-img="assets/shots/soberano-desktop.webp"
                   data-cap="CachyOS · Hyprland 0.57.2 · Wayle 0.7.1"
                   data-meta="<strong>Desktop padrão</strong> · clique nos 23 temas para mudar cores, bordas e estilo direto no site">
-            <span class="swatch" aria-hidden="true"></span>Desktop
+            <span class="swatch" aria-hidden="true"></span><span data-i18n="hero.pill_default">Desktop</span>
           </button>
           <button class="theme-pill" type="button" style="--sw:#88c0d0" aria-pressed="false"
                   data-theme="nordic"
@@ -363,28 +380,28 @@
         </div>
         <p class="theme-meta">
           <span id="theme-meta"><strong>Desktop padrão</strong> · clique nos 23 temas para mudar cores, bordas e estilo direto no site</span>
-          <a href="#galeria">abrir galeria completa ↓</a>
+          <a href="#galeria" data-i18n="hero.open_gallery">abrir galeria completa ↓</a>
         </p>
       </div>
     </div>
   </section>
 
-  <section class="stats" aria-label="Números do projeto">
+  <section class="stats" aria-label="Números do projeto" data-i18n-attr="aria-label:stats.aria">
     <div class="wrap">
       <dl>
-        <div><dt>Temas completos</dt><dd>48<span>23 + 25 Loja</span></dd></div>
-        <div><dt>Binários Rust</dt><dd>19<span>0% Python · 0 jq</span></dd></div>
-        <div><dt>Stack residente</dt><dd>&lt; 300<span>MB PSS (5 procs)</span></dd></div>
-        <div><dt>Instalação</dt><dd>1<span>comando</span></dd></div>
+        <div><dt data-i18n="stats.s1_dt">Temas completos</dt><dd>48<span data-i18n="stats.s1_sub">23 + 25 Loja</span></dd></div>
+        <div><dt data-i18n="stats.s2_dt">Binários Rust</dt><dd>19<span data-i18n="stats.s2_sub">0% Python · 0 jq</span></dd></div>
+        <div><dt data-i18n="stats.s3_dt">Stack residente</dt><dd>&lt; 300<span data-i18n="stats.s3_sub">MB PSS (5 procs)</span></dd></div>
+        <div><dt data-i18n="stats.s4_dt">Instalação</dt><dd>1<span data-i18n="stats.s4_sub">comando</span></dd></div>
       </dl>
     </div>
   </section>
 
   <section id="instalar" class="section">
     <div class="wrap">
-      <p class="eyebrow">Instalação</p>
-      <h2>Três passos, nenhum arquivo para editar</h2>
-      <p class="section-lead">
+      <p class="eyebrow" data-i18n="install.eyebrow">Instalação</p>
+      <h2 data-i18n="install.h2">Três passos, nenhum arquivo para editar</h2>
+      <p class="section-lead" data-i18n="install.lead">
         O instalador só roda em Arch Linux e derivados. Ele detecta CPU, GPU e chassi,
         monta o perfil de hardware e liga os serviços do usuário.
       </p>
@@ -392,13 +409,13 @@
       <ol class="steps">
         <li>
           <span class="num">01</span>
-          <h3>Tenha uma base Arch</h3>
-          <p>
+          <h3 data-i18n="install.s1_h3">Tenha uma base Arch</h3>
+          <p data-i18n-html="install.s1_p">
             Instale o Arch do jeito que você já sabe, ou use a ISO do CachyOS.
             Você precisa de rede, <code>sudo</code> e um usuário no grupo <code>wheel</code>.
             Não é preciso ter desktop — o instalador funciona direto no TTY.
           </p>
-          <p class="links">
+          <p class="links" translate="no">
             <a href="https://archlinux.org/download/" rel="noopener">Arch Linux</a>
             <span aria-hidden="true">·</span>
             <a href="https://cachyos.org/download/" rel="noopener">CachyOS</a>
@@ -407,21 +424,21 @@
 
         <li>
           <span class="num">02</span>
-          <h3>Rode o comando</h3>
-          <p>
+          <h3 data-i18n="install.s2_h3">Rode o comando</h3>
+          <p data-i18n="install.s2_p">
             Ele baixa a versão marcada, confere o terreno e entrega tudo para o instalador
             do repositório. Nenhuma lógica de instalação mora no comando.
           </p>
-          <div class="cmd" data-copy="curl -fsSL https://ia-soberano-games.com.br/install | bash">
+          <div class="cmd" data-copy="curl -fsSL https://ia-soberano-games.com.br/install | bash" translate="no">
             <code><span class="prompt">$</span> curl -fsSL https://ia-soberano-games.com.br/install | bash</code>
-            <button class="copy" type="button" aria-label="Copiar comando">Copiar</button>
+            <button class="copy" type="button" aria-label="Copiar comando" data-i18n="ui.copy" data-i18n-attr="aria-label:ui.copy_cmd_aria">Copiar</button>
           </div>
-          <p class="note">
+          <p class="note" data-i18n-html="install.s2_note">
             Funciona direto no TTY em <code>bash</code>, <code>zsh</code> e <code>fish</code> (padrão do CachyOS).
             Quer só ver o que ele faria? Use <code>curl -fsSL https://ia-soberano-games.com.br/install | bash -s -- --dry-run</code>.
             Nada é baixado nem alterado.
           </p>
-          <p class="note verify">
+          <p class="note verify" data-i18n-html="install.s2_verify">
             <strong>Versão fixada</strong> (<code>v2.3.2</code>) no commit
             <a href="https://github.com/ViniciusPHDU20/soberano/commit/bc6e154ce05b88170aa4820f58fe5c0419c16b9e" rel="noopener">bc6e154</a>
             · sha256 do instalador <code>470f7a0fa08f5336584bfe217cfdd92630cb6a733fc38a48f21867311ff0059a</code>.
@@ -431,21 +448,21 @@
 
         <li>
           <span class="num">03</span>
-          <h3>Entre no desktop</h3>
-          <p>
+          <h3 data-i18n="install.s3_h3">Entre no desktop</h3>
+          <p data-i18n="install.s3_p">
             Se você já está numa sessão gráfica, o instalador recarrega tudo ao vivo:
             wallpaper, barra e configuração do compositor.
           </p>
-          <div class="cmd" data-copy="Hyprland">
+          <div class="cmd" data-copy="Hyprland" translate="no">
             <code><span class="prompt">$</span> Hyprland</code>
-            <button class="copy" type="button" aria-label="Copiar comando">Copiar</button>
+            <button class="copy" type="button" aria-label="Copiar comando" data-i18n="ui.copy" data-i18n-attr="aria-label:ui.copy_cmd_aria">Copiar</button>
           </div>
         </li>
       </ol>
 
       <div class="callout">
-        <h3>O que acontece no meio</h3>
-        <p>
+        <h3 data-i18n="install.callout_h3">O que acontece no meio</h3>
+        <p data-i18n-html="install.callout_p">
           O instalador abre uma interface no terminal: detecta CPU, GPU e chassi, deixa escolher
           entre perfil <strong>Full</strong> ou <strong>Minimal</strong> e entre binários portáteis
           ou <strong>compilação nativa</strong> para a arquitetura da máquina, configura PAM do
@@ -462,9 +479,9 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Galeria</p>
-          <h2>48 temas e todas as ferramentas</h2>
-          <p class="section-lead">
+          <p class="eyebrow" data-i18n="gallery.eyebrow">Galeria</p>
+          <h2 data-i18n="gallery.h2">48 temas e todas as ferramentas</h2>
+          <p class="section-lead" data-i18n-html="gallery.lead">
             Capturas reais de sessão, sem mockup. Cada tema troca barra Wayle, dashboard,
             terminal, launcher, ícones, fonte oficial do Arch, cursor dual (<code>Hyprcursor</code> + <code>Xcursor</code>),
             shader GLSL, btop, sons Opus e as cores de todos os painéis abertos ao vivo — clique em
@@ -472,11 +489,11 @@
           </p>
         </div>
 
-        <div class="filter-tabs" role="tablist" aria-label="Filtrar galeria">
-          <button class="filter-tab active" type="button" role="tab" aria-selected="true" data-filter="all">Todos (62)</button>
-          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="temas">Temas (23)</button>
-          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="loja">Loja GitHub (25)</button>
-          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="ferramentas">Ferramentas (14)</button>
+        <div class="filter-tabs" role="tablist" aria-label="Filtrar galeria" data-i18n-attr="aria-label:gallery.filter_aria">
+          <button class="filter-tab active" type="button" role="tab" aria-selected="true" data-filter="all" data-i18n="gallery.tab_all">Todos (62)</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="temas" data-i18n="gallery.tab_themes">Temas (23)</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="loja" data-i18n="gallery.tab_store">Loja GitHub (25)</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="ferramentas" data-i18n="gallery.tab_tools">Ferramentas (14)</button>
         </div>
       </div>
 
@@ -486,7 +503,7 @@
             <img src="assets/shots/tema-nordic-slate.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Nordic Slate: montanhas na neblina com barra chips sóbria e dashboard nórdico.">
           </button>
           <figcaption>
-            <div class="shot-title"><strong>01 · Nordic Slate</strong><span>Chips sóbrios · Foco &amp; Código</span></div>
+            <div class="shot-title"><strong>01 · Nordic Slate</strong><span data-i18n="shot.tema-nordic-slate">Chips sóbrios · Foco &amp; Código</span></div>
             <button class="shot-apply" type="button" data-apply-theme="nordic" aria-pressed="false">Testar no site</button>
           </figcaption>
         </figure>
@@ -496,7 +513,7 @@
             <img src="assets/shots/tema-cyberpunk-glow.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Cyberpunk Glow com lâmina superior 0px, chuva neon e dashboard Cyber HUD.">
           </button>
           <figcaption>
-            <div class="shot-title"><strong>02 · Cyberpunk Glow</strong><span>Lâmina 0px · Chuva neon &amp; Cyber HUD</span></div>
+            <div class="shot-title"><strong>02 · Cyberpunk Glow</strong><span data-i18n="shot.tema-cyberpunk-glow">Lâmina 0px · Chuva neon &amp; Cyber HUD</span></div>
             <button class="shot-apply" type="button" data-apply-theme="cyberpunk" aria-pressed="false">Testar no site</button>
           </figcaption>
         </figure>
@@ -506,7 +523,7 @@
             <img src="assets/shots/tema-catppuccin-velvet.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Catppuccin Velvet com pílula aveludada pastel e dashboard suave.">
           </button>
           <figcaption>
-            <div class="shot-title"><strong>03 · Catppuccin Velvet</strong><span>Pílula aveludada · Tonal-Spot pastel</span></div>
+            <div class="shot-title"><strong>03 · Catppuccin Velvet</strong><span data-i18n="shot.tema-catppuccin-velvet">Pílula aveludada · Tonal-Spot pastel</span></div>
             <button class="shot-apply" type="button" data-apply-theme="velvet" aria-pressed="false">Testar no site</button>
           </figcaption>
         </figure>
@@ -516,7 +533,7 @@
             <img src="assets/shots/tema-japanese-minimalist.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Japanese Minimalist com barra vertical na esquerda, washi-zen e bonsai.">
           </button>
           <figcaption>
-            <div class="shot-title"><strong>04 · Japanese Minimalist</strong><span>Shoji vertical · Wabi-sabi &amp; Hanko HUD</span></div>
+            <div class="shot-title"><strong>04 · Japanese Minimalist</strong><span data-i18n="shot.tema-japanese-minimalist">Shoji vertical · Wabi-sabi &amp; Hanko HUD</span></div>
             <button class="shot-apply" type="button" data-apply-theme="zen" aria-pressed="false">Testar no site</button>
           </figcaption>
         </figure>
@@ -526,7 +543,7 @@
             <img src="assets/shots/tema-everforest-mist.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Everforest Mist com ilhas orgânicas na floresta com névoa.">
           </button>
           <figcaption>
-            <div class="shot-title"><strong>05 · Everforest Mist</strong><span>Ilhas orgânicas · Névoa &amp; repouso</span></div>
+            <div class="shot-title"><strong>05 · Everforest Mist</strong><span data-i18n="shot.tema-everforest-mist">Ilhas orgânicas · Névoa &amp; repouso</span></div>
             <button class="shot-apply" type="button" data-apply-theme="everforest" aria-pressed="false">Testar no site</button>
           </figcaption>
         </figure>
@@ -536,7 +553,7 @@
             <img src="assets/shots/tema-crimson-eclipse.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Crimson Eclipse com Corona HUD carmesim, bordas 0px e telemetria.">
           </button>
           <figcaption>
-            <div class="shot-title"><strong>06 · Crimson Eclipse</strong><span>Corona HUD 0px · Eclipse tático</span></div>
+            <div class="shot-title"><strong>06 · Crimson Eclipse</strong><span data-i18n="shot.tema-crimson-eclipse">Corona HUD 0px · Eclipse tático</span></div>
             <button class="shot-apply" type="button" data-apply-theme="eclipse" aria-pressed="false">Testar no site</button>
           </figcaption>
         </figure>
@@ -546,7 +563,7 @@
             <img src="assets/shots/tema-aurora-soundstage.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Aurora Soundstage com espectro boreal CAVA, áudio integrado e aurora verde.">
           </button>
           <figcaption>
-            <div class="shot-title"><strong>07 · Aurora Soundstage</strong><span>Estúdio CAVA · Espectro boreal &amp; áudio</span></div>
+            <div class="shot-title"><strong>07 · Aurora Soundstage</strong><span data-i18n="shot.tema-aurora-soundstage">Estúdio CAVA · Espectro boreal &amp; áudio</span></div>
             <button class="shot-apply" type="button" data-apply-theme="aurora" aria-pressed="false">Testar no site</button>
           </figcaption>
         </figure>
@@ -556,7 +573,7 @@
             <img src="assets/shots/tema-tokyo-sakura.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Tokyo Sakura com notch superior integrado, primavera japonesa e dashboard expressivo.">
           </button>
           <figcaption>
-            <div class="shot-title"><strong>08 · Tokyo Sakura</strong><span>Top-Notch Flush · Bouncy-Spring</span></div>
+            <div class="shot-title"><strong>08 · Tokyo Sakura</strong><span data-i18n="shot.tema-tokyo-sakura">Top-Notch Flush · Bouncy-Spring</span></div>
             <button class="shot-apply" type="button" data-apply-theme="sakura" aria-pressed="false">Testar no site</button>
           </figcaption>
         </figure>
@@ -566,7 +583,7 @@
             <img src="assets/shots/tema-glassmorphism-frost.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Glassmorphism Frost com barra translúcida, vale glacial e dashboard cristalino.">
           </button>
           <figcaption>
-            <div class="shot-title"><strong>09 · Glassmorphism Frost</strong><span>Vidro fosco · Blur &amp; shader frost-lens</span></div>
+            <div class="shot-title"><strong>09 · Glassmorphism Frost</strong><span data-i18n="shot.tema-glassmorphism-frost">Vidro fosco · Blur &amp; shader frost-lens</span></div>
             <button class="shot-apply" type="button" data-apply-theme="frost" aria-pressed="false">Testar no site</button>
           </figcaption>
         </figure>
@@ -576,7 +593,7 @@
             <img src="assets/shots/tema-rog-cyber-hud.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema ROG Cyber-HUD com cockpit dual-surface em cima e embaixo.">
           </button>
           <figcaption>
-            <div class="shot-title"><strong>10 · ROG Cyber-HUD</strong><span>Cockpit Dual-Surface · Armory 0px</span></div>
+            <div class="shot-title"><strong>10 · ROG Cyber-HUD</strong><span data-i18n="shot.tema-rog-cyber-hud">Cockpit Dual-Surface · Armory 0px</span></div>
             <button class="shot-apply" type="button" data-apply-theme="rog" aria-pressed="false">Testar no site</button>
           </figcaption>
         </figure>
@@ -586,7 +603,7 @@
             <img src="assets/shots/tema-swiss-editorial.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Swiss Editorial com régua editorial, grade suíça inferior e folha numérica 09.">
           </button>
           <figcaption>
-            <div class="shot-title"><strong>11 · Swiss Editorial</strong><span>Grade tipográfica · Rodapé editorial</span></div>
+            <div class="shot-title"><strong>11 · Swiss Editorial</strong><span data-i18n="shot.tema-swiss-editorial">Grade tipográfica · Rodapé editorial</span></div>
             <button class="shot-apply" type="button" data-apply-theme="swiss" aria-pressed="false">Testar no site</button>
           </figcaption>
         </figure>
@@ -596,7 +613,7 @@
             <img src="assets/shots/tema-retro-terminal.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Retro Terminal estilo Mainframe TTY com HUD monospace inferior e pixel art.">
           </button>
           <figcaption>
-            <div class="shot-title"><strong>12 · Retro Terminal</strong><span>Mainframe TTY · Shader crt-retro</span></div>
+            <div class="shot-title"><strong>12 · Retro Terminal</strong><span data-i18n="shot.tema-retro-terminal">Mainframe TTY · Shader crt-retro</span></div>
             <button class="shot-apply" type="button" data-apply-theme="retro" aria-pressed="false">Testar no site</button>
           </figcaption>
         </figure>
@@ -606,7 +623,7 @@
             <img src="assets/shots/tema-archipelago-float.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Archipelago Float com 3 ilhas flutuantes independentes no topo.">
           </button>
           <figcaption>
-            <div class="shot-title"><strong>13 · Archipelago Float</strong><span>Trio de ilhas · Espaço livre &amp; suave</span></div>
+            <div class="shot-title"><strong>13 · Archipelago Float</strong><span data-i18n="shot.tema-archipelago-float">Trio de ilhas · Espaço livre &amp; suave</span></div>
             <button class="shot-apply" type="button" data-apply-theme="archipelago" aria-pressed="false">Testar no site</button>
           </figcaption>
         </figure>
@@ -616,7 +633,7 @@
             <img src="assets/shots/tema-macos-dock.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema macOS Dock com dock inferior em cápsula compacta, ícone Command e Central de Controle.">
           </button>
           <figcaption>
-            <div class="shot-title"><strong>14 · macOS Dock</strong><span>Dock cápsula inferior + Central de Controle</span></div>
+            <div class="shot-title"><strong>14 · macOS Dock</strong><span data-i18n="shot.tema-macos-dock">Dock cápsula inferior + Central de Controle</span></div>
             <button class="shot-apply" type="button" data-apply-theme="macos" aria-pressed="false">Testar no site</button>
           </figcaption>
         </figure>
@@ -626,7 +643,7 @@
             <img src="assets/shots/tema-stealth-dark.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Stealth Dark monocromático com asas nos cantos e contraste Noir.">
           </button>
           <figcaption>
-            <div class="shot-title"><strong>15 · Stealth Dark</strong><span>Wings P&amp;B · Instant-Zero sem distrações</span></div>
+            <div class="shot-title"><strong>15 · Stealth Dark</strong><span data-i18n="shot.tema-stealth-dark">Wings P&amp;B · Instant-Zero sem distrações</span></div>
             <button class="shot-apply" type="button" data-apply-theme="stealth" aria-pressed="false">Testar no site</button>
           </figcaption>
         </figure>
@@ -636,7 +653,7 @@
             <img src="assets/shots/tema-blueprint-cyanotype.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Blueprint Cyanotype com prancha técnica SOB-016, régua CAD e carimbo inferior.">
           </button>
           <figcaption>
-            <div class="shot-title"><strong>16 · Blueprint Cyanotype</strong><span>Prancha CAD · Régua + carimbo técnico</span></div>
+            <div class="shot-title"><strong>16 · Blueprint Cyanotype</strong><span data-i18n="shot.tema-blueprint-cyanotype">Prancha CAD · Régua + carimbo técnico</span></div>
             <button class="shot-apply" type="button" data-apply-theme="blueprint" aria-pressed="false">Testar no site</button>
           </figcaption>
         </figure>
@@ -646,7 +663,7 @@
             <img src="assets/shots/tema-portal-c137.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Portal C-137 inspirado em laboratório de garagem com portal verde-tóxico, cápsulas C1..C9 e dashboard de vórtice.">
           </button>
           <figcaption>
-            <div class="shot-title"><strong>17 · Portal C-137</strong><span>Cápsulas Lab C1..C9 · Vórtice &amp; Portal Gun</span></div>
+            <div class="shot-title"><strong>17 · Portal C-137</strong><span data-i18n="shot.tema-portal-c137">Cápsulas Lab C1..C9 · Vórtice &amp; Portal Gun</span></div>
             <button class="shot-apply" type="button" data-apply-theme="portal" aria-pressed="false">Testar no site</button>
           </figcaption>
         </figure>
@@ -656,7 +673,7 @@
             <img src="assets/shots/tema-baphomet-sigil.webp?v=1.4.2" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Baphomet Sigil em 4K com ilhas góticas arqueadas, selos em cuneiforme sumério, pentagrama Cairo e Oraculum Hermeticum.">
           </button>
           <figcaption>
-            <div class="shot-title"><strong>18 · Baphomet Sigil</strong><span>Ilhas Góticas · Cuneiforme &amp; Oraculum</span></div>
+            <div class="shot-title"><strong>18 · Baphomet Sigil</strong><span data-i18n="shot.tema-baphomet-sigil">Ilhas Góticas · Cuneiforme &amp; Oraculum</span></div>
             <button class="shot-apply" type="button" data-apply-theme="baphomet" aria-pressed="false">Testar no site</button>
           </figcaption>
         </figure>
@@ -666,7 +683,7 @@
             <img src="assets/shots/tema-chronos-astrolabe.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Chronos Astrolabe em 4K com barra inferior de romanos I..IX, coroa meridiana GMST no topo e dashboard horológico Cairo.">
           </button>
           <figcaption>
-            <div class="shot-title"><strong>19 · Chronos Astrolabe</strong><span>Horologia · Romanos I..IX &amp; GMST</span></div>
+            <div class="shot-title"><strong>19 · Chronos Astrolabe</strong><span data-i18n="shot.tema-chronos-astrolabe">Horologia · Romanos I..IX &amp; GMST</span></div>
             <button class="shot-apply" type="button" data-apply-theme="chronos" aria-pressed="false">Testar no site</button>
           </figcaption>
         </figure>
@@ -676,7 +693,7 @@
             <img src="assets/shots/tema-radar-sonar.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Radar Sonar com barra tática de azimutes, escopo PPI circular em Cairo, osciloscópio inferior e batimetria abissal.">
           </button>
           <figcaption>
-            <div class="shot-title"><strong>20 · Radar Sonar</strong><span>Escopo PPI · Osciloscópio &amp; Rede</span></div>
+            <div class="shot-title"><strong>20 · Radar Sonar</strong><span data-i18n="shot.tema-radar-sonar">Escopo PPI · Osciloscópio &amp; Rede</span></div>
             <button class="shot-apply" type="button" data-apply-theme="sonar" aria-pressed="false">Testar no site</button>
           </figcaption>
         </figure>
@@ -686,7 +703,7 @@
             <img src="assets/shots/tema-origami-paper.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Origami Paper com trilho vertical à esquerda, fita dobrada geométrica na borda direita e dashboard Bauhaus com espiral áurea.">
           </button>
           <figcaption>
-            <div class="shot-title"><strong>21 · Origami Paper</strong><span>Trilho Dobrado · Fita Direita &amp; φ</span></div>
+            <div class="shot-title"><strong>21 · Origami Paper</strong><span data-i18n="shot.tema-origami-paper">Trilho Dobrado · Fita Direita &amp; φ</span></div>
             <button class="shot-apply" type="button" data-apply-theme="origami" aria-pressed="false">Testar no site</button>
           </figcaption>
         </figure>
@@ -696,7 +713,7 @@
             <img src="assets/shots/tema-synthwave-tape.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Synthwave Tape com deck Hi-Fi na base, VU-meters analógicos e carretéis giratórios no topo e dashboard de masterização.">
           </button>
           <figcaption>
-            <div class="shot-title"><strong>22 · Synthwave Tape</strong><span>Mastering Deck · VU Analógico PipeWire</span></div>
+            <div class="shot-title"><strong>22 · Synthwave Tape</strong><span data-i18n="shot.tema-synthwave-tape">Mastering Deck · VU Analógico PipeWire</span></div>
             <button class="shot-apply" type="button" data-apply-theme="tape" aria-pressed="false">Testar no site</button>
           </figcaption>
         </figure>
@@ -706,7 +723,7 @@
             <img src="assets/shots/tema-biolum-reef.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Tema Biolum Reef com barra orgânica flutuante no topo, recife de filamentos bioluminescentes na base e águas-vivas abissais.">
           </button>
           <figcaption>
-            <div class="shot-title"><strong>23 · Biolum Reef</strong><span>Bolhas Abissais · Filamentos &amp; BPM</span></div>
+            <div class="shot-title"><strong>23 · Biolum Reef</strong><span data-i18n="shot.tema-biolum-reef">Bolhas Abissais · Filamentos &amp; BPM</span></div>
             <button class="shot-apply" type="button" data-apply-theme="biolum" aria-pressed="false">Testar no site</button>
           </figcaption>
         </figure>
@@ -715,273 +732,273 @@
           <button type="button" data-full="assets/shots/loja-obsidian-pillars.webp?v=3.0" data-title="Loja · Obsidian Pillars v3.0 — Torres Duplas: trilho esquerdo 01..09 + torre direita 64px com gauges radiais CPU/RAM, espectro PipeWire e waterfall" aria-label="Ampliar: Loja Obsidian Pillars">
             <img src="assets/shots/loja-obsidian-pillars.webp?v=3.0" width="1600" height="900" loading="lazy" decoding="async" alt="Tema da Loja Obsidian Pillars com trilho basalto à esquerda e torre vertical de instrumentos 64px à direita com gauges radiais, espectro de áudio e waterfall.">
           </button>
-          <figcaption><div class="shot-title"><strong>Loja · Obsidian Pillars</strong><span>Torres Duplas · Gauges Radiais &amp; Espectro</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong><em style="font-style:normal" data-i18n="gallery.store_prefix">Loja</em> · Obsidian Pillars</strong><span data-i18n="shot.loja-obsidian-pillars">Torres Duplas · Gauges Radiais &amp; Espectro</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="loja">
           <button type="button" data-full="assets/shots/loja-kyoto-mirror.webp?v=3.0" data-title="Loja · Kyoto Mirror v3.0 — Cápsulas Assimétricas: dock central urushi (Kanji 一..九) na base + bisel vertical flutuante na direita com os 4 cantos livres" aria-label="Ampliar: Loja Kyoto Mirror">
             <img src="assets/shots/loja-kyoto-mirror.webp?v=3.0" width="1600" height="900" loading="lazy" decoding="async" alt="Tema da Loja Kyoto Mirror com dock flutuante central na base, bisel horário centralizado na borda direita e os 4 cantos da tela totalmente livres.">
           </button>
-          <figcaption><div class="shot-title"><strong>Loja · Kyoto Mirror</strong><span>Cápsulas Assimétricas · 4 Cantos Livres</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong><em style="font-style:normal" data-i18n="gallery.store_prefix">Loja</em> · Kyoto Mirror</strong><span data-i18n="shot.loja-kyoto-mirror">Cápsulas Assimétricas · 4 Cantos Livres</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="loja">
           <button type="button" data-full="assets/shots/loja-aero-cockpit.webp?v=3.0" data-title="Loja · Aero Cockpit v3.0 — Quad-Corner Viewfinder: 0 barra cheia, 4 cantos flutuantes com gráficos sparkline ao vivo de CPU e rede" aria-label="Ampliar: Loja Aero Cockpit">
             <img src="assets/shots/loja-aero-cockpit.webp?v=3.0" width="1600" height="900" loading="lazy" decoding="async" alt="Tema da Loja Aero Cockpit em arquitetura Quad-Corner Viewfinder sem barra cheia, com quatro pods flutuantes nos cantos e gráficos sparkline ao vivo.">
           </button>
-          <figcaption><div class="shot-title"><strong>Loja · Aero Cockpit</strong><span>Quad-Corner Viewfinder · 0 Barra Cheia</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong><em style="font-style:normal" data-i18n="gallery.store_prefix">Loja</em> · Aero Cockpit</strong><span data-i18n="shot.loja-aero-cockpit">Quad-Corner Viewfinder · 0 Barra Cheia</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="loja">
           <button type="button" data-full="assets/shots/loja-solaris-frame.webp?v=3.0" data-title="Loja · Solaris Frame v3.0 — Broadsheet Editorial: cabeçalho serifado flutuante (I..IX) no topo + ticker de dados com duplo sparkline na base" aria-label="Ampliar: Loja Solaris Frame">
             <img src="assets/shots/loja-solaris-frame.webp?v=3.0" width="1600" height="900" loading="lazy" decoding="async" alt="Tema da Loja Solaris Frame com cabeçalho editorial flutuante no topo, ticker de duplo sparkline na base e eclipse solar espelhado.">
           </button>
-          <figcaption><div class="shot-title"><strong>Loja · Solaris Frame</strong><span>Broadsheet · Cabeçalho Topo + Ticker Base</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong><em style="font-style:normal" data-i18n="gallery.store_prefix">Loja</em> · Solaris Frame</strong><span data-i18n="shot.loja-solaris-frame">Broadsheet · Cabeçalho Topo + Ticker Base</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="loja">
           <button type="button" data-full="assets/shots/loja-neon-gridline.webp?v=3.0" data-title="Loja · Neon Gridline v3.0 — L-Frame Industrial: barra de comando no topo (0x1..0x9) soldada à espinha vertical esquerda de 50px" aria-label="Ampliar: Loja Neon Gridline">
             <img src="assets/shots/loja-neon-gridline.webp?v=3.0" width="1600" height="900" loading="lazy" decoding="async" alt="Tema da Loja Neon Gridline em arquitetura L-Frame com barra de comando no topo unida à espinha vertical esquerda com medidores CPU/RAM e escada de workspaces.">
           </button>
-          <figcaption><div class="shot-title"><strong>Loja · Neon Gridline</strong><span>L-Frame Industrial · Topo + Espinha Esquerda</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong><em style="font-style:normal" data-i18n="gallery.store_prefix">Loja</em> · Neon Gridline</strong><span data-i18n="shot.loja-neon-gridline">L-Frame Industrial · Topo + Espinha Esquerda</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="loja">
           <button type="button" data-full="assets/shots/loja-yamanote-shinjuku.webp?v=3.2" data-title="Loja · Yamanote Shinjuku v3.2 — Tema Claro Esmalte Branco 2px · faixa ferroviária JR (1)..(9) no topo (42px) + barra 2px na base e IPAexGothic" aria-label="Ampliar: Loja Yamanote Shinjuku">
             <img src="assets/shots/loja-yamanote-shinjuku.webp?v=3.2" width="1600" height="900" loading="lazy" decoding="async" alt="Tema claro Yamanote Shinjuku com esmalte branco, contorno 2px preto, faixa de rota de estação JR no topo e barra na base.">
           </button>
-          <figcaption><div class="shot-title"><strong>Loja · Yamanote Shinjuku</strong><span>Claro · Esmalte JR + Faixa Topo</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong><em style="font-style:normal" data-i18n="gallery.store_prefix">Loja</em> · Yamanote Shinjuku</strong><span data-i18n="shot.loja-yamanote-shinjuku">Claro · Esmalte JR + Faixa Topo</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="loja">
           <button type="button" data-full="assets/shots/loja-ruled-looseleaf.webp?v=3.2" data-title="Loja · Ruled Looseleaf v3.2 — Tema Claro Papel Pautado · sombra nankin sólida nas cápsulas do topo + carimbo marginal em Layer::Bottom" aria-label="Ampliar: Loja Ruled Looseleaf">
             <img src="assets/shots/loja-ruled-looseleaf.webp?v=3.2" width="1600" height="900" loading="lazy" decoding="async" alt="Tema claro Ruled Looseleaf sobre folha pautada creme com margem carmim e carimbo em Layer::Bottom.">
           </button>
-          <figcaption><div class="shot-title"><strong>Loja · Ruled Looseleaf</strong><span>Claro · Papel Pautado &amp; Tinta</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong><em style="font-style:normal" data-i18n="gallery.store_prefix">Loja</em> · Ruled Looseleaf</strong><span data-i18n="shot.loja-ruled-looseleaf">Claro · Papel Pautado &amp; Tinta</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="loja">
           <button type="button" data-full="assets/shots/loja-teenage-field.webp?v=3.2" data-title="Loja · Teenage Field v3.2 — Alumínio Anodizado OP-1 Claro · teclas físicas na base + osciloscópio OLED em Layer::Bottom no topo direito" aria-label="Ampliar: Loja Teenage Field">
             <img src="assets/shots/loja-teenage-field.webp?v=3.2" width="1600" height="900" loading="lazy" decoding="async" alt="Tema claro Teenage Field em alumínio anodizado com encoders e mini escopo OLED em Layer::Bottom.">
           </button>
-          <figcaption><div class="shot-title"><strong>Loja · Teenage Field</strong><span>Claro · Alumínio OP-1 + OLED</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong><em style="font-style:normal" data-i18n="gallery.store_prefix">Loja</em> · Teenage Field</strong><span data-i18n="shot.loja-teenage-field">Claro · Alumínio OP-1 + OLED</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="loja">
           <button type="button" data-full="assets/shots/loja-eink-broadsheet.webp?v=3.2" data-title="Loja · E-Ink Broadsheet v3.2 — Tema Claro Carta · masthead serif (Caladea) 1px no topo + fólio editorial reservado na base (26px)" aria-label="Ampliar: Loja E-Ink Broadsheet">
             <img src="assets/shots/loja-eink-broadsheet.webp?v=3.2" width="1600" height="900" loading="lazy" decoding="async" alt="Tema claro E-Ink Broadsheet com tipografia editorial serifada, masthead 1px e rodapé fólio na base.">
           </button>
-          <figcaption><div class="shot-title"><strong>Loja · E-Ink Broadsheet</strong><span>Claro · Jornal Carta &amp; Fólio</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong><em style="font-style:normal" data-i18n="gallery.store_prefix">Loja</em> · E-Ink Broadsheet</strong><span data-i18n="shot.loja-eink-broadsheet">Claro · Jornal Carta &amp; Fólio</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="loja">
           <button type="button" data-full="assets/shots/loja-celadon-porcelain.webp?v=3.2" data-title="Loja · Celadon Porcelain v3.2 — Porcelana Jade Clara · cápsulas cerâmicas na base + carimbo hanco vermilion com kanji em IPAexGothic" aria-label="Ampliar: Loja Celadon Porcelain">
             <img src="assets/shots/loja-celadon-porcelain.webp?v=3.2" width="1600" height="900" loading="lazy" decoding="async" alt="Tema claro Celadon Porcelain com porcelana jade craquelada, ilhas na base e carimbo hanco no topo direito.">
           </button>
-          <figcaption><div class="shot-title"><strong>Loja · Celadon Porcelain</strong><span>Claro · Cerâmica Jade &amp; Hanco</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong><em style="font-style:normal" data-i18n="gallery.store_prefix">Loja</em> · Celadon Porcelain</strong><span data-i18n="shot.loja-celadon-porcelain">Claro · Cerâmica Jade &amp; Hanco</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="loja">
           <button type="button" data-full="assets/shots/loja-alpine-sunlit.webp?v=3.2" data-title="Loja · Alpine Sunlit v3.2 — Granito Alpino Sob Sol Suíço · trilho vertical à esquerda (Overpass) + bússola de altitude em Layer::Bottom" aria-label="Ampliar: Loja Alpine Sunlit">
             <img src="assets/shots/loja-alpine-sunlit.webp?v=3.2" width="1600" height="900" loading="lazy" decoding="async" alt="Tema claro Alpine Sunlit com picos suíços ensolarados, barra vertical à esquerda e bússola na base.">
           </button>
-          <figcaption><div class="shot-title"><strong>Loja · Alpine Sunlit</strong><span>Claro · Trilho Suíço + Bússola</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong><em style="font-style:normal" data-i18n="gallery.store_prefix">Loja</em> · Alpine Sunlit</strong><span data-i18n="shot.loja-alpine-sunlit">Claro · Trilho Suíço + Bússola</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="loja">
           <button type="button" data-full="assets/shots/loja-acrylic-studio-clean.webp?v=3.2" data-title="Loja · Acrylic Studio Clean v3.2 — Vidro Acrílico Fosco Claro · ilha translúcida central no topo + anéis finos em Layer::Bottom" aria-label="Ampliar: Loja Acrylic Studio Clean">
             <img src="assets/shots/loja-acrylic-studio-clean.webp?v=3.2" width="1600" height="900" loading="lazy" decoding="async" alt="Tema claro Acrylic Studio Clean com vidro acrílico fosco e anéis ultrafinos de telemetria.">
           </button>
-          <figcaption><div class="shot-title"><strong>Loja · Acrylic Studio Clean</strong><span>Claro · Acrílico &amp; Anéis</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong><em style="font-style:normal" data-i18n="gallery.store_prefix">Loja</em> · Acrylic Studio Clean</strong><span data-i18n="shot.loja-acrylic-studio-clean">Claro · Acrílico &amp; Anéis</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="loja">
           <button type="button" data-full="assets/shots/loja-city17-combine.webp?v=3.2" data-title="Loja · City 17 Citadel v3.2 — Trilho concreto brutalista na esquerda (IBM Plex Mono) + tag Overwatch em Layer::Bottom (Half-Life 2)" aria-label="Ampliar: Loja City 17 Citadel">
             <img src="assets/shots/loja-city17-combine.webp?v=3.2" width="1600" height="900" loading="lazy" decoding="async" alt="Tema da Loja City 17 Citadel inspirado em Half-Life 2 com trilho lateral esquerdo e tag Overwatch.">
           </button>
-          <figcaption><div class="shot-title"><strong>Loja · City 17 Citadel</strong><span>HL2 · Trilho Esquerdo + Tag</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong><em style="font-style:normal" data-i18n="gallery.store_prefix">Loja</em> · City 17 Citadel</strong><span data-i18n="shot.loja-city17-combine">HL2 · Trilho Esquerdo + Tag</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="loja">
           <button type="button" data-full="assets/shots/loja-aperture-overgrown.webp?v=3.2" data-title="Loja · Aperture Overgrown v3.2 — Laje oliva 0px no topo (Arimo Nerd Font) + placa 5-símbolos Test Chamber em Layer::Bottom (Portal 2)" aria-label="Ampliar: Loja Aperture Overgrown">
             <img src="assets/shots/loja-aperture-overgrown.webp?v=3.2" width="1600" height="900" loading="lazy" decoding="async" alt="Tema da Loja Aperture Overgrown inspirado em Portal 2 com barra oliva no topo e placa de câmara em Layer::Bottom.">
           </button>
-          <figcaption><div class="shot-title"><strong>Loja · Aperture Overgrown</strong><span>Portal 2 · Laje Oliva + Placa</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong><em style="font-style:normal" data-i18n="gallery.store_prefix">Loja</em> · Aperture Overgrown</strong><span data-i18n="shot.loja-aperture-overgrown">Portal 2 · Laje Oliva + Placa</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="loja">
           <button type="button" data-full="assets/shots/loja-black-mesa-hev.webp?v=3.2" data-title="Loja · Black Mesa HEV v3.2 — Asas Lambda split no topo (3270 Nerd Font) + barras Bio-Suit HEV Mk.IV em Layer::Bottom (Half-Life)" aria-label="Ampliar: Loja Black Mesa HEV">
             <img src="assets/shots/loja-black-mesa-hev.webp?v=3.2" width="1600" height="900" loading="lazy" decoding="async" alt="Tema da Loja Black Mesa HEV com asas split Lambda no topo e medidor Bio-Suit HEV na base esquerda.">
           </button>
-          <figcaption><div class="shot-title"><strong>Loja · Black Mesa HEV</strong><span>Half-Life · Asas &amp; HEV Mk.IV</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong><em style="font-style:normal" data-i18n="gallery.store_prefix">Loja</em> · Black Mesa HEV</strong><span data-i18n="shot.loja-black-mesa-hev">Half-Life · Asas &amp; HEV Mk.IV</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="loja">
           <button type="button" data-full="assets/shots/loja-counter-strike-tactical.webp?v=3.2" data-title="Loja · Counter-Strike Tactical v3.2 — Dock central A/MID/B na base (0xProto) + retícula radar em Layer::Bottom no topo esquerdo (CS2)" aria-label="Ampliar: Loja Counter-Strike Tactical">
             <img src="assets/shots/loja-counter-strike-tactical.webp?v=3.2" width="1600" height="900" loading="lazy" decoding="async" alt="Tema da Loja Counter-Strike Tactical com dock inferior A MID B e radar tático no topo esquerdo.">
           </button>
-          <figcaption><div class="shot-title"><strong>Loja · Counter-Strike Tactical</strong><span>CS2 · Dock Base + Radar</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong><em style="font-style:normal" data-i18n="gallery.store_prefix">Loja</em> · Counter-Strike Tactical</strong><span data-i18n="shot.loja-counter-strike-tactical">CS2 · Dock Base + Radar</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="loja">
           <button type="button" data-full="assets/shots/loja-dota-ancients.webp?v=3.2" data-title="Loja · Dota Ancients v3.2 — 3 ilhas no topo (Charis Serif) + medidores duais Radiant/Dire em Layer::Bottom (Dota 2)" aria-label="Ampliar: Loja Dota Ancients">
             <img src="assets/shots/loja-dota-ancients.webp?v=3.2" width="1600" height="900" loading="lazy" decoding="async" alt="Tema da Loja Dota Ancients com três ilhas superiores e orbes Radiant e Dire no canto inferior direito.">
           </button>
-          <figcaption><div class="shot-title"><strong>Loja · Dota Ancients</strong><span>Dota 2 · 3 Ilhas + Orbes</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong><em style="font-style:normal" data-i18n="gallery.store_prefix">Loja</em> · Dota Ancients</strong><span data-i18n="shot.loja-dota-ancients">Dota 2 · 3 Ilhas + Orbes</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="loja">
           <button type="button" data-full="assets/shots/loja-mannco-tf2.webp?v=3.2" data-title="Loja · Mann Co. TF2 v3.2 — Trilho latão rebitado CP1..CP5 na base (Carlito) + manômetro PSI em Layer::Bottom (TF2)" aria-label="Ampliar: Loja Mann Co. TF2">
             <img src="assets/shots/loja-mannco-tf2.webp?v=3.2" width="1600" height="900" loading="lazy" decoding="async" alt="Tema da Loja Mann Co. TF2 com barra latão na base e manômetro de pressão PSI no topo direito.">
           </button>
-          <figcaption><div class="shot-title"><strong>Loja · Mann Co. TF2</strong><span>TF2 · Latão &amp; Manômetro PSI</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong><em style="font-style:normal" data-i18n="gallery.store_prefix">Loja</em> · Mann Co. TF2</strong><span data-i18n="shot.loja-mannco-tf2">TF2 · Latão &amp; Manômetro PSI</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="loja">
           <button type="button" data-full="assets/shots/loja-cassette-80s.webp?v=3.2" data-title="Loja · Cassette Deck 80s v3.2 — Console mecânico direito (BigBlueTerm437) + faixa de transporte fita VU 28px na base" aria-label="Ampliar: Loja Cassette Deck 80s">
             <img src="assets/shots/loja-cassette-80s.webp?v=3.2" width="1600" height="900" loading="lazy" decoding="async" alt="Tema da Loja Cassette Deck 80s com console vertical direito PLAY FFWD REC e fita transportadora na base.">
           </button>
-          <figcaption><div class="shot-title"><strong>Loja · Cassette Deck 80s</strong><span>Deck Direito · Carretéis VU</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong><em style="font-style:normal" data-i18n="gallery.store_prefix">Loja</em> · Cassette Deck 80s</strong><span data-i18n="shot.loja-cassette-80s">Deck Direito · Carretéis VU</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="loja">
           <button type="button" data-full="assets/shots/loja-cyanotype-cad-pro.webp?v=3.2" data-title="Loja · Cyanotype CAD Pro v3.2 — Mesa ortográfica na base (CommitMono) + selo técnico CAD 26px reservado no topo" aria-label="Ampliar: Loja Cyanotype CAD Pro">
             <img src="assets/shots/loja-cyanotype-cad-pro.webp?v=3.2" width="1600" height="900" loading="lazy" decoding="async" alt="Tema da Loja Cyanotype CAD Pro em azul ferro com selo CAD no topo e célula ortográfica na base.">
           </button>
-          <figcaption><div class="shot-title"><strong>Loja · Cyanotype CAD Pro</strong><span>Cianotipia · Selo Topo 26px</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong><em style="font-style:normal" data-i18n="gallery.store_prefix">Loja</em> · Cyanotype CAD Pro</strong><span data-i18n="shot.loja-cyanotype-cad-pro">Cianotipia · Selo Topo 26px</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="loja">
           <button type="button" data-full="assets/shots/loja-amber-vfd-rack.webp?v=3.2" data-title="Loja · Amber VFD Rack v3.2 — Rack Hi-Fi escovado no topo (Hasklug) + analisador PipeWire VFD 28px na base" aria-label="Ampliar: Loja Amber VFD Rack">
             <img src="assets/shots/loja-amber-vfd-rack.webp?v=3.2" width="1600" height="900" loading="lazy" decoding="async" alt="Tema da Loja Amber VFD Rack com baralho Hi-Fi superior e analisador fluorescente a vácuo na base.">
           </button>
-          <figcaption><div class="shot-title"><strong>Loja · Amber VFD Rack</strong><span>Hi-Fi VFD · Analisador Base</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong><em style="font-style:normal" data-i18n="gallery.store_prefix">Loja</em> · Amber VFD Rack</strong><span data-i18n="shot.loja-amber-vfd-rack">Hi-Fi VFD · Analisador Base</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="loja">
           <button type="button" data-full="assets/shots/loja-copper-astrolabe.webp?v=3.2" data-title="Loja · Copper Astrolabe v3.2 — Cobre verdigris com asas split no topo (Hurmit) + quadrante sideral GMST em Layer::Bottom" aria-label="Ampliar: Loja Copper Astrolabe">
             <img src="assets/shots/loja-copper-astrolabe.webp?v=3.2" width="1600" height="900" loading="lazy" decoding="async" alt="Tema da Loja Copper Astrolabe em cobre oxidado, asas superiores e astrolábio em Layer::Bottom.">
           </button>
-          <figcaption><div class="shot-title"><strong>Loja · Copper Astrolabe</strong><span>Verdigris · Astrolábio Sideral</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong><em style="font-style:normal" data-i18n="gallery.store_prefix">Loja</em> · Copper Astrolabe</strong><span data-i18n="shot.loja-copper-astrolabe">Verdigris · Astrolábio Sideral</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="loja">
           <button type="button" data-full="assets/shots/loja-phosphor-matrix.webp?v=3.2" data-title="Loja · Phosphor P39 Matrix v3.2 — CRT P39 com barra ASCII na base (D2Coding) + traço vetorial sem caixa no topo direito" aria-label="Ampliar: Loja Phosphor P39 Matrix">
             <img src="assets/shots/loja-phosphor-matrix.webp?v=3.2" width="1600" height="900" loading="lazy" decoding="async" alt="Tema da Loja Phosphor P39 Matrix com curva Lissajous verde e osciloscópio P39 sem caixa.">
           </button>
-          <figcaption><div class="shot-title"><strong>Loja · Phosphor P39 Matrix</strong><span>CRT P39 · Vetorial Sem Caixa</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong><em style="font-style:normal" data-i18n="gallery.store_prefix">Loja</em> · Phosphor P39 Matrix</strong><span data-i18n="shot.loja-phosphor-matrix">CRT P39 · Vetorial Sem Caixa</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="loja">
           <button type="button" data-full="assets/shots/loja-terracotta-clay.webp?v=3.2" data-title="Loja · Terracotta Clay v3.2 — Argila queimada fosca com coluna cerâmica à esquerda (Monaspace Argon) + gnômon solar em Layer::Bottom" aria-label="Ampliar: Loja Terracotta Clay">
             <img src="assets/shots/loja-terracotta-clay.webp?v=3.2" width="1600" height="900" loading="lazy" decoding="async" alt="Tema da Loja Terracotta Clay em terracota arquitetônica com barra esquerda e gnômon solar.">
           </button>
-          <figcaption><div class="shot-title"><strong>Loja · Terracotta Clay</strong><span>Cerâmica · Coluna &amp; Gnômon</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong><em style="font-style:normal" data-i18n="gallery.store_prefix">Loja</em> · Terracotta Clay</strong><span data-i18n="shot.loja-terracotta-clay">Cerâmica · Coluna &amp; Gnômon</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="loja">
           <button type="button" data-full="assets/shots/loja-arctic-sonar.webp?v=3.2" data-title="Loja · Arctic Hydrophone v3.2 — Ponte glacial split no topo (GoMono) + fita espectral hidrofone contínua 26px na base" aria-label="Ampliar: Loja Arctic Hydrophone">
             <img src="assets/shots/loja-arctic-sonar.webp?v=3.2" width="1600" height="900" loading="lazy" decoding="async" alt="Tema da Loja Arctic Hydrophone com gelo polar iluminado, asas no topo e espectrograma na base.">
           </button>
-          <figcaption><div class="shot-title"><strong>Loja · Arctic Hydrophone</strong><span>Glacial Split · Hidrofone 26px</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong><em style="font-style:normal" data-i18n="gallery.store_prefix">Loja</em> · Arctic Hydrophone</strong><span data-i18n="shot.loja-arctic-sonar">Glacial Split · Hidrofone 26px</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
           <button type="button" data-full="assets/shots/ferramenta-audio.webp?v=2.3.1" data-title="Soberano Audio (soberano-audiod-rs) — Super + Alt + O · canais virtuais, microfones virtuais, regras por app e cenas PipeWire" aria-label="Ampliar: Soberano Audio">
             <img src="assets/shots/ferramenta-audio.webp?v=2.3.1" width="1600" height="900" loading="lazy" decoding="async" alt="Soberano Audio em Rust e GTK4 mostrando canais virtuais Principal, Jogos, Música e Discord/Voz com sliders e cenas PipeWire.">
           </button>
-          <figcaption><div class="shot-title"><strong>Soberano Audio (PipeWire)</strong><span><kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> — canais, apps &amp; cenas</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-audio.t">Soberano Audio (PipeWire)</strong><span data-i18n-html="tool.ferramenta-audio.s"><kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> — canais, apps &amp; cenas</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
           <button type="button" data-full="assets/shots/ferramenta-sysup.webp?v=2.3.1" data-title="Soberano Update (soberano-sysup-rs) — Super + Alt + U · perfis fast/aur/source, agendador e Modo Autônomo ATIVO" aria-label="Ampliar: Central de Atualizações Soberano Update">
             <img src="assets/shots/ferramenta-sysup.webp?v=2.3.1" width="1600" height="900" loading="lazy" decoding="async" alt="Central de Atualizações soberano-sysup-rs mostrando perfis de compilação, agendamento Diário 04:00, Modo Autônomo ATIVO e botões Só Soberano e Atualizar Tudo.">
           </button>
-          <figcaption><div class="shot-title"><strong>Soberano Update &amp; Autônomo</strong><span><kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>U</kbd> — perfis &amp; agendador</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-sysup.t">Soberano Update &amp; Autônomo</strong><span data-i18n-html="tool.ferramenta-sysup.s"><kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>U</kbd> — perfis &amp; agendador</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
           <button type="button" data-full="assets/shots/ferramenta-lock.webp?v=2.3.2" data-title="Soberano Lock (soberano-lock-rs) — Super + L · 23 arquiteturas vivas a 60 FPS + paralaxe wl_pointer + Wallpaper Engine" aria-label="Ampliar: Soberano Lock">
             <img src="assets/shots/ferramenta-lock.webp?v=2.3.2" width="1600" height="900" loading="lazy" decoding="async" alt="Lockscreen nativo soberano-lock-rs no tema Biolum Reef com domo de vidro fosco, blur 32-tap em disco de Vogel, anéis bioluminescentes e paleta Matugen.">
           </button>
-          <figcaption><div class="shot-title"><strong>Soberano Lock (ext-session-lock-v1)</strong><span><kbd>Super</kbd> + <kbd>L</kbd> — wgpu + glyphon + PAM</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-lock.t">Soberano Lock (ext-session-lock-v1)</strong><span data-i18n-html="tool.ferramenta-lock.s"><kbd>Super</kbd> + <kbd>L</kbd> — wgpu + glyphon + PAM</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
           <button type="button" data-full="assets/shots/ferramenta-oficina.webp?v=2.3.1" data-title="Oficina Steam integrada (wallpaper-picker-rs) — AppID 431960 · login QR Code, filtros SFW/18+, resolução e aba Inscritos" aria-label="Ampliar: Oficina Steam integrada">
             <img src="assets/shots/ferramenta-oficina.webp?v=2.3.1" width="1600" height="900" loading="lazy" decoding="async" alt="Aba Oficina Steam do wallpaper-picker-rs mostrando busca online AppID 431960, login QR Code, filtros SFW/18+ e grade de miniaturas HD.">
           </button>
-          <figcaption><div class="shot-title"><strong>Oficina Steam (AppID 431960)</strong><span>Login QR Code · filtros SFW/18+ &amp; 165 fps</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-oficina.t">Oficina Steam (AppID 431960)</strong><span data-i18n-html="tool.ferramenta-oficina.s">Login QR Code · filtros SFW/18+ &amp; 165 fps</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
           <button type="button" data-full="assets/shots/ferramenta-dashboard.webp?v=2.3.1" data-title="Dashboard Adaptativo (soberano-dashboard-rs) — emblema e layout por tema + grade 3×2 com Bloquear, Suspender e Hibernar" aria-label="Ampliar: Dashboard Adaptativo">
             <img src="assets/shots/ferramenta-dashboard.webp?v=2.3.1" width="1600" height="900" loading="lazy" decoding="async" alt="Dashboard adaptativo soberano-dashboard-rs no tema Biolum Reef com medidor Cairo, atalhos rápidos, GameMode e grade de energia 3×2 com Hibernar.">
           </button>
-          <figcaption><div class="shot-title"><strong>Dashboard Adaptativo</strong><span>Grade 3×2 · Hibernar, Dormir Híbrido &amp; Lock</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-dashboard.t">Dashboard Adaptativo</strong><span data-i18n-html="tool.ferramenta-dashboard.s">Grade 3×2 · Hibernar, Dormir Híbrido &amp; Lock</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
           <button type="button" data-full="assets/shots/soberano-overview.webp" data-title="Overview — Super + A · captura nativa das janelas" aria-label="Ampliar: overview de workspaces">
             <img src="assets/shots/soberano-overview.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Overview nativo de workspaces mostrando miniaturas das janelas abertas.">
           </button>
-          <figcaption><div class="shot-title"><strong>Overview</strong><span><kbd>Super</kbd> + <kbd>A</kbd> — captura nativa</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.soberano-overview.t">Overview</strong><span data-i18n-html="tool.soberano-overview.s"><kbd>Super</kbd> + <kbd>A</kbd> — captura nativa</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
           <button type="button" data-full="assets/shots/ferramenta-wallpapers.webp?v=2.3.1" data-title="Wallpapers (wallpaper-picker-rs) — Super + W · 201 itens estáticos + live engine + Oficina Steam" aria-label="Ampliar: seletor de wallpapers">
             <img src="assets/shots/ferramenta-wallpapers.webp?v=2.3.1" width="1600" height="900" loading="lazy" decoding="async" alt="Seletor de wallpapers wallpaper-picker-rs no tema Biolum Reef com abas Coleção e Oficina Steam, 201 itens e prévia ao vivo.">
           </button>
-          <figcaption><div class="shot-title"><strong>Wallpapers (201 itens + Live)</strong><span><kbd>Super</kbd> + <kbd>W</kbd> — awww, LWE &amp; mpvpaper</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-wallpapers.t">Wallpapers (201 itens + Live)</strong><span data-i18n-html="tool.ferramenta-wallpapers.s"><kbd>Super</kbd> + <kbd>W</kbd> — awww, LWE &amp; mpvpaper</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
           <button type="button" data-full="assets/shots/ferramenta-temas.webp?v=1.8.1" data-title="Soberano Studio (soberano-theme-rs) — Biolum Reef · 23 temas, 26 barras, aba Bloqueio · 23 e Loja · GitHub (SHA-256)" aria-label="Ampliar: Soberano Studio no tema Biolum Reef">
             <img src="assets/shots/ferramenta-temas.webp?v=1.8.1" width="1600" height="900" loading="lazy" decoding="async" alt="soberano-theme-rs (Soberano Studio) em Rust + GTK4 adaptado ao tema Biolum Reef com abas Temas, Barras, Bloqueio 23 e Loja GitHub.">
           </button>
-          <figcaption><div class="shot-title"><strong>Studio — Biolum Reef (soberano-theme-rs)</strong><span><kbd>Super</kbd> + <kbd>Ctrl</kbd> + <kbd>B</kbd> — Temas · Barras · Bloqueio · Loja</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-temas.t">Studio — Biolum Reef (soberano-theme-rs)</strong><span data-i18n-html="tool.ferramenta-temas.s"><kbd>Super</kbd> + <kbd>Ctrl</kbd> + <kbd>B</kbd> — Temas · Barras · Bloqueio · Loja</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
           <button type="button" data-full="assets/shots/ferramenta-temas-origami.webp" data-title="Soberano Studio (soberano-theme-rs) — Origami Paper · mesma janela mutada para cantos 0px, dobras e paleta terracota" aria-label="Ampliar: Soberano Studio no tema Origami Paper">
             <img src="assets/shots/ferramenta-temas-origami.webp" width="1600" height="900" loading="lazy" decoding="async" alt="soberano-theme-rs (Soberano Studio) em Rust + GTK4 adaptado ao tema Origami Paper com geometria dobrada de 0px, emblema origami e paleta Matugen terracota.">
           </button>
-          <figcaption><div class="shot-title"><strong>Studio — Origami Paper (soberano-theme-rs)</strong><span>Geometria adaptativa por tema ativo</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-temas-origami.t">Studio — Origami Paper (soberano-theme-rs)</strong><span data-i18n-html="tool.ferramenta-temas-origami.s">Geometria adaptativa por tema ativo</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
           <button type="button" data-full="assets/shots/ferramenta-monitores.webp" data-title="Monitores (display-picker-rs) — Super + M · resolução, Hz, VRR, rotação e escala" aria-label="Ampliar: gerenciador de monitores display-picker-rs">
             <img src="assets/shots/ferramenta-monitores.webp" width="1600" height="900" loading="lazy" decoding="async" alt="display-picker-rs: gerenciador nativo de monitores mostrando resoluções, 165 Hz, VRR, orientação e escala.">
           </button>
-          <figcaption><div class="shot-title"><strong>Monitores (display-picker-rs)</strong><span><kbd>Super</kbd> + <kbd>M</kbd> — Hz, VRR, rotação e escala</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-monitores.t">Monitores (display-picker-rs)</strong><span data-i18n-html="tool.ferramenta-monitores.s"><kbd>Super</kbd> + <kbd>M</kbd> — Hz, VRR, rotação e escala</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
           <button type="button" data-full="assets/shots/ferramenta-atalhos.webp?v=2.3.1" data-title="Atalhos (soberano-keybinds-rs) — Super + K · HUD GTK4 com busca em tempo real e todos os atalhos v2.3.1" aria-label="Ampliar: HUD de atalhos soberano-keybinds-rs">
             <img src="assets/shots/ferramenta-atalhos.webp?v=2.3.1" width="1600" height="900" loading="lazy" decoding="async" alt="soberano-keybinds-rs: HUD nativo de atalhos em Rust + GTK4 adaptado ao tema Biolum Reef com busca em tempo real e abas por categoria.">
           </button>
-          <figcaption><div class="shot-title"><strong>Atalhos (soberano-keybinds-rs)</strong><span><kbd>Super</kbd> + <kbd>K</kbd> — HUD GTK4 com busca</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-atalhos.t">Atalhos (soberano-keybinds-rs)</strong><span data-i18n-html="tool.ferramenta-atalhos.s"><kbd>Super</kbd> + <kbd>K</kbd> — HUD GTK4 com busca</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
           <button type="button" data-full="assets/shots/ferramenta-hardware.webp" data-title="Telemetria (soberano-hardware-menu-rs) — CPU, RAM, disco e processos via /proc" aria-label="Ampliar: monitor de hardware soberano-hardware-menu-rs">
             <img src="assets/shots/ferramenta-hardware.webp" width="1600" height="900" loading="lazy" decoding="async" alt="soberano-hardware-menu-rs: popover GTK4 de telemetria mostrando CPU, RAM, disco e processos em tempo real.">
           </button>
-          <figcaption><div class="shot-title"><strong>Telemetria (soberano-hardware-menu-rs)</strong><span>Barra Wayle — leitura direta via /proc</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-hardware.t">Telemetria (soberano-hardware-menu-rs)</strong><span data-i18n-html="tool.ferramenta-hardware.s">Barra Wayle — leitura direta via /proc</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
           <button type="button" data-full="assets/shots/ferramenta-barras.webp?v=2.1.7" data-title="Barras · 26 (soberano-theme-rs) — pré-visualização Cairo ao vivo da posição, ilhas, gaps e HUD de cada preset Wayle" aria-label="Ampliar: aba Barras · 26 com pré-visualização visual no Soberano Studio">
             <img src="assets/shots/ferramenta-barras.webp?v=2.1.7" width="1600" height="900" loading="lazy" decoding="async" alt="Aba Barras 26 do soberano-theme-rs mostrando mini-desktops vetoriais Cairo na paleta Matugen ativa para cada preset Wayle.">
           </button>
-          <figcaption><div class="shot-title"><strong>Studio — Barras · 26 (soberano-theme-rs)</strong><span>Pré-visualização Cairo ao vivo por preset</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-barras.t">Studio — Barras · 26 (soberano-theme-rs)</strong><span data-i18n-html="tool.ferramenta-barras.s">Pré-visualização Cairo ao vivo por preset</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
           <button type="button" data-full="assets/shots/ferramenta-loja.webp?v=3.2.1" data-title="Loja GitHub v3.2.1 (soberano-theme-rs) — 25 temas multi-edge exclusivos verificados por SHA-256" aria-label="Ampliar: aba Loja GitHub no Soberano Studio">
             <img src="assets/shots/ferramenta-loja.webp?v=3.2.1" width="1600" height="900" loading="lazy" decoding="async" alt="Aba Loja GitHub v3.2.1 do soberano-theme-rs com os 25 temas verificados por SHA-256, etiquetas de arquitetura e instalação direta.">
           </button>
-          <figcaption><div class="shot-title"><strong>Studio — Loja GitHub v3.2.1 (soberano-theme-rs)</strong><span>25 arquiteturas extras · SHA-256</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-loja.t">Studio — Loja GitHub v3.2.1 (soberano-theme-rs)</strong><span data-i18n-html="tool.ferramenta-loja.s">25 arquiteturas extras · SHA-256</span></div></figcaption>
         </figure>
       </div>
     </div>
@@ -989,9 +1006,9 @@
 
   <section id="recursos" class="section">
     <div class="wrap">
-      <p class="eyebrow">Recursos</p>
-      <h2>O que vem pronto no sistema</h2>
-      <p class="section-lead">
+      <p class="eyebrow" data-i18n="res.eyebrow">Recursos</p>
+      <h2 data-i18n="res.h2">O que vem pronto no sistema</h2>
+      <p class="section-lead" data-i18n="res.lead">
         Cada parte do desktop foi escrita ou integrada para rodar em código nativo, com
         atalho direto, baixo uso de RAM e zero dependência de Python ou Electron.
       </p>
@@ -1001,8 +1018,8 @@
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1.5"/><rect x="3" y="11" width="18" height="9" rx="2"/></svg>
           </span>
-          <h3>Barra Wayle &amp; 26 layouts</h3>
-          <p>
+          <h3 data-i18n="res.c1_h3">Barra Wayle &amp; 26 layouts</h3>
+          <p data-i18n-html="res.c1_p">
             Barra nativa em Rust com configuração em TOML, 26 presets de geometria com prévia
             Cairo ao vivo (topo, base, vertical, ilhas ou notch), botão de upgrade integrado e
             troca de layout sem reiniciar a sessão.
@@ -1013,8 +1030,8 @@
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18 2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 0 2.5-2.5H16a5 5 0 0 0 5-5"/></svg>
           </span>
-          <h3>48 temas completos (23 + 25 Loja)</h3>
-          <p>
+          <h3 data-i18n="res.c2_h3">48 temas completos (23 + 25 Loja)</h3>
+          <p data-i18n-html="res.c2_p">
             <kbd>Super</kbd> + <kbd>Ctrl</kbd> + <kbd>B</kbd> troca paleta Matugen (escuro ou claro),
             48 fontes oficiais do Arch, 48 cursores duais (<code>Hyprcursor</code> + <code>Xcursor</code>),
             480 sons DSP em <code>.opus</code>, shaders GLSL e pacotes da
@@ -1027,8 +1044,8 @@
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
           </span>
-          <h3>Soberano Audio (PipeWire)</h3>
-          <p>
+          <h3 data-i18n="res.c3_h3">Soberano Audio (PipeWire)</h3>
+          <p data-i18n-html="res.c3_p">
             <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> abre o control plane nativo em Rust que
             substitui o <code>pavucontrol</code>: daemon headless de <strong>2,6 MB PSS</strong> (0 libs GTK),
             canais virtuais, microfones virtuais com mix, regras por app, perfis por dispositivo e cenas TOML.
@@ -1039,8 +1056,8 @@
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
           </span>
-          <h3>Soberano Lock (Wayland nativo)</h3>
-          <p>
+          <h3 data-i18n="res.c4_h3">Soberano Lock (Wayland nativo)</h3>
+          <p data-i18n-html="res.c4_p">
             <kbd>Super</kbd> + <kbd>L</kbd> bloqueia via <code>ext-session-lock-v1</code> com
             <code>wgpu</code> + <code>glyphon</code>, <strong>23 arquiteturas vivas a 60 FPS na GPU com áudio DSP <code>.opus</code> próprio por tema</strong>
             (12 camadas WGSL com aurora + EQ, radar com blips, vórtice portal, brasas, esporos, pétalas, horizonte laser,
@@ -1054,8 +1071,8 @@
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
           </span>
-          <h3>Central de Updates &amp; Modo Autônomo</h3>
-          <p>
+          <h3 data-i18n="res.c5_h3">Central de Updates &amp; Modo Autônomo</h3>
+          <p data-i18n-html="res.c5_p">
             <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>U</kbd> (ou clique na barra) abre o
             <code>soberano-sysup-rs</code>: perfis <code>fast</code>/<code>aur</code>/<code>source</code>,
             botão <strong>Só Soberano</strong> (sem senha), agendador <code>2h</code>/<code>Diário</code> e
@@ -1067,8 +1084,8 @@
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 15-5-5-7 7"/></svg>
           </span>
-          <h3>Wallpapers, LWE 165 fps &amp; Oficina Steam</h3>
-          <p>
+          <h3 data-i18n="res.c6_h3">Wallpapers, LWE 165 fps &amp; Oficina Steam</h3>
+          <p data-i18n-html="res.c6_p">
             <kbd>Super</kbd> + <kbd>W</kbd> gerencia 201 wallpapers estáticos (<code>awww</code>),
             <code>linux-wallpaperengine</code> sem janela piscando, aba <strong>Oficina Steam</strong>
             com login por QR Code e filtros <code>SFW</code>/<code>18+</code>, além do shim
@@ -1080,8 +1097,8 @@
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
           </span>
-          <h3>Overview &amp; painéis ao vivo</h3>
-          <p>
+          <h3 data-i18n="res.c7_h3">Overview &amp; painéis ao vivo</h3>
+          <p data-i18n-html="res.c7_p">
             <kbd>Super</kbd> + <kbd>A</kbd> mostra miniaturas em tempo real via
             <code>ext-image-copy-capture</code> com arrasto entre workspaces. Todos os painéis
             persistentes (<code>audio</code>, <code>sysup</code>, <code>wallpapers</code>, <code>monitores</code>)
@@ -1093,8 +1110,8 @@
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8z"/></svg>
           </span>
-          <h3>GameMode, Input Lag &amp; Hibernação S4</h3>
-          <p>
+          <h3 data-i18n="res.c8_h3">GameMode, Input Lag &amp; Hibernação S4</h3>
+          <p data-i18n-html="res.c8_p">
             <kbd>Super</kbd> + <kbd>G</kbd> liga tearing <code>immediate</code> em jogos, reduz PipeWire
             para <code>256</code> frames, aplica clocks via <code>power-helper</code> (<code>visudo</code>) e
             restaura o Wallpaper Engine ao sair. Inclui hibernação S4 e dormir híbrido seguros para
@@ -1106,8 +1123,8 @@
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
           </span>
-          <h3>19 binários Rust &amp; QA em VM</h3>
-          <p>
+          <h3 data-i18n="res.c9_h3">19 binários Rust &amp; QA em VM</h3>
+          <p data-i18n-html="res.c9_p">
             Stack residente abaixo de <strong>300 MB PSS</strong>, zero Python, zero <code>jq</code> em
             runtime, HUDs Cairo com <strong>-73% PSS</strong> e <strong>0 FDs de GPU</strong>,
             <code>soberano-doctor</code> e validação ponta-a-ponta em VMs limpas de Arch Linux
@@ -1122,12 +1139,12 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Fluxo do projeto</p>
-          <h2>Como tudo se conecta</h2>
+          <p class="eyebrow" data-i18n="flow.eyebrow">Fluxo do projeto</p>
+          <h2 data-i18n="flow.h2">Como tudo se conecta</h2>
         </div>
-        <a class="flow-link" href="engenharia.html#arquitetura">Ver arquitetura completa <span aria-hidden="true">↗</span></a>
+        <a class="flow-link" href="engenharia.html#arquitetura"><span data-i18n="flow.link">Ver arquitetura completa</span> <span aria-hidden="true">↗</span></a>
       </div>
-      <p class="section-lead">
+      <p class="section-lead" data-i18n-html="flow.lead">
         Apenas cinco processos ficam residentes mantendo a sessão no ar (stack base em <strong>293,5 MB PSS</strong>
         + <strong>2,6 MB PSS</strong> do daemon headless <code>soberano-audiod</code>). Temas, lockscreen, GUI de
         áudio, energia, overview, menus e atualizações disparam binários nativos em Rust sob demanda e devolvem
@@ -1136,8 +1153,8 @@
 
       <div class="flow-diagram-card">
         <div class="flow-diagram-bar">
-          <strong>Diagrama do fluxo em execução (v2.3.2)</strong>
-          <span class="flow-diagram-hint">passe o mouse ou clique em um bloco para destacar a etapa</span>
+          <strong data-i18n="flow.bar_title">Diagrama do fluxo em execução (v2.3.2)</strong>
+          <span class="flow-diagram-hint" data-i18n="flow.bar_hint">passe o mouse ou clique em um bloco para destacar a etapa</span>
         </div>
         <div class="flow-diagram-scroll">
           <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama de fluxo da arquitetura Soberano v2.3.2 conectando Boot e Sessão Residente, Motor de Temas e Live Wallpaper, Utilitários Sob Demanda e Instalação Fixada com Modo Autônomo">
@@ -1148,105 +1165,105 @@
             </defs>
 
             <path class="fn-edge" data-flow-edge="1-2" d="M 274 106 L 320 106" marker-end="url(#flow-arr)"/>
-            <text class="fn-edge-lbl" x="297" y="96" text-anchor="middle">IPC</text>
+            <text class="fn-edge-lbl" x="297" y="96" text-anchor="middle" translate="no">IPC</text>
 
             <path class="fn-edge" data-flow-edge="2-3" d="M 796 106 L 842 106" marker-end="url(#flow-arr)"/>
-            <text class="fn-edge-lbl" x="819" y="96" text-anchor="middle">inotify</text>
+            <text class="fn-edge-lbl" x="819" y="96" text-anchor="middle" translate="no">inotify</text>
 
             <path class="fn-edge" data-flow-edge="1-3" d="M 180 216 L 180 238 L 975 238 L 975 222" marker-end="url(#flow-arr)"/>
-            <text class="fn-edge-lbl" x="560" y="232" text-anchor="middle">Super + A / K / M / G / L / Alt+O / Alt+U (.socket.sock)</text>
+            <text class="fn-edge-lbl" x="560" y="232" text-anchor="middle" translate="no">Super + A / K / M / G / L / Alt+O / Alt+U (.socket.sock)</text>
 
             <path class="fn-edge" data-flow-edge="4-1" d="M 110 266 L 110 222" marker-end="url(#flow-arr)"/>
-            <text class="fn-edge-lbl" x="118" y="250">boot</text>
+            <text class="fn-edge-lbl" x="118" y="250" translate="no">boot</text>
 
             <g class="fn-node" data-flow-stage="1" tabindex="0">
               <rect class="fn-box" x="16" y="20" width="258" height="196" rx="12"/>
-              <rect class="fn-badge" x="28" y="34" width="136" height="20" rx="6"/>
-              <text class="fn-kicker" x="36" y="48">01 · SESSÃO ATIVA</text>
-              <text class="fn-metric" x="262" y="48" text-anchor="end">&lt;300 MB PSS</text>
+              <rect class="fn-badge" x="28" y="34" width="150" height="20" rx="6"/>
+              <text class="fn-kicker" x="36" y="48" data-i18n="flow.svg_s1_k">01 · SESSÃO ATIVA</text>
+              <text class="fn-metric" x="262" y="48" text-anchor="end" translate="no">&lt;300 MB PSS</text>
 
               <rect class="fn-inner" x="28" y="64" width="234" height="40" rx="8"/>
-              <text class="fn-title" x="38" y="81">greetd + tuigreet → Hyprland</text>
-              <text class="fn-sub" x="38" y="96">Lua modular + hardware.lua</text>
+              <text class="fn-title" x="38" y="81" translate="no">greetd + tuigreet → Hyprland</text>
+              <text class="fn-sub" x="38" y="96" data-i18n="flow.svg_s1_sub1">Lua modular + hardware.lua</text>
 
               <rect class="fn-inner" x="28" y="114" width="234" height="88" rx="8"/>
-              <text class="fn-sub" x="38" y="133">• wayle (Barra, OSD, CAVA)</text>
-              <text class="fn-sub" x="38" y="152">• awww + soundd-rs (.socket2)</text>
-              <text class="fn-sub" x="38" y="171">• soberano-audiod (2,6 MB PSS)</text>
-              <text class="fn-sub" x="38" y="190">• wallpaper-watcher (Mute)</text>
+              <text class="fn-sub" x="38" y="133" data-i18n="flow.svg_s1_l1">• wayle (Barra, OSD, CAVA)</text>
+              <text class="fn-sub" x="38" y="152" data-i18n="flow.svg_s1_l2">• awww + soundd-rs (.socket2)</text>
+              <text class="fn-sub" x="38" y="171" data-i18n="flow.svg_s1_l3">• soberano-audiod (2,6 MB PSS)</text>
+              <text class="fn-sub" x="38" y="190" data-i18n="flow.svg_s1_l4">• wallpaper-watcher (Mute)</text>
             </g>
 
             <g class="fn-node" data-flow-stage="2" tabindex="0">
               <rect class="fn-box" x="326" y="20" width="470" height="196" rx="12"/>
-              <rect class="fn-badge" x="340" y="34" width="244" height="20" rx="6"/>
-              <text class="fn-kicker" x="348" y="48">02 · TEMAS, LIVE ENGINE &amp; SHADERS</text>
-              <text class="fn-metric" x="782" y="48" text-anchor="end">48 temas · 0 jq</text>
+              <rect class="fn-badge" x="340" y="34" width="268" height="20" rx="6"/>
+              <text class="fn-kicker" x="348" y="48" data-i18n="flow.svg_s2_k">02 · TEMAS, LIVE ENGINE &amp; SHADERS</text>
+              <text class="fn-metric" x="782" y="48" text-anchor="end" data-i18n="flow.svg_s2_m">48 temas · 0 jq</text>
 
               <rect class="fn-inner" x="340" y="64" width="214" height="84" rx="8"/>
-              <text class="fn-title" x="352" y="83">soberano-theme-rs</text>
-              <text class="fn-sub" x="352" y="102">23 temas · 26 barras · Loja (25)</text>
-              <text class="fn-sub" x="352" y="119">scheme · animations · GLSL</text>
-              <text class="fn-sub" x="352" y="136">HUDs Cairo (-73% PSS · 0 GPU)</text>
+              <text class="fn-title" x="352" y="83" translate="no">soberano-theme-rs</text>
+              <text class="fn-sub" x="352" y="102" data-i18n="flow.svg_s2_a1">23 temas · 26 barras · Loja (25)</text>
+              <text class="fn-sub" x="352" y="119" translate="no">scheme · animations · GLSL</text>
+              <text class="fn-sub" x="352" y="136" data-i18n="flow.svg_s2_a3">HUDs Cairo (-73% PSS · 0 GPU)</text>
 
               <rect class="fn-inner" x="564" y="64" width="218" height="84" rx="8"/>
-              <text class="fn-title" x="576" y="83">wallpaper-picker-rs</text>
-              <text class="fn-sub" x="576" y="102">awww + linux-wallpaperengine</text>
-              <text class="fn-sub" x="576" y="119">Overlay v3-hardlink + PKGV</text>
-              <text class="fn-sub" x="576" y="136">Oficina Steam (QR) + 165 fps</text>
+              <text class="fn-title" x="576" y="83" translate="no">wallpaper-picker-rs</text>
+              <text class="fn-sub" x="576" y="102" translate="no">awww + linux-wallpaperengine</text>
+              <text class="fn-sub" x="576" y="119" translate="no">Overlay v3-hardlink + PKGV</text>
+              <text class="fn-sub" x="576" y="136" data-i18n="flow.svg_s2_b3">Oficina Steam (QR) + 165 fps</text>
 
               <rect class="fn-inner" x="340" y="156" width="442" height="46" rx="8"/>
-              <text class="fn-sub" x="352" y="175">matugen + cursors-gen (48) + sounds-gen (480 .opus)</text>
-              <text class="fn-sub" x="352" y="192">libsoberano_lwe_mouse.so · 125 Hz + eglSwapInterval(0)</text>
+              <text class="fn-sub" x="352" y="175" translate="no">matugen + cursors-gen (48) + sounds-gen (480 .opus)</text>
+              <text class="fn-sub" x="352" y="192" translate="no">libsoberano_lwe_mouse.so · 125 Hz + eglSwapInterval(0)</text>
             </g>
 
             <g class="fn-node" data-flow-stage="3" tabindex="0">
               <rect class="fn-box" x="846" y="20" width="258" height="196" rx="12"/>
-              <rect class="fn-badge" x="858" y="34" width="132" height="20" rx="6"/>
-              <text class="fn-kicker" x="866" y="48">03 · SOB DEMANDA</text>
-              <text class="fn-metric" x="1092" y="48" text-anchor="end">0 MB idle</text>
+              <rect class="fn-badge" x="858" y="34" width="144" height="20" rx="6"/>
+              <text class="fn-kicker" x="866" y="48" data-i18n="flow.svg_s3_k">03 · SOB DEMANDA</text>
+              <text class="fn-metric" x="1092" y="48" text-anchor="end" translate="no">0 MB idle</text>
 
               <rect class="fn-inner" x="858" y="64" width="234" height="58" rx="8"/>
-              <text class="fn-title" x="868" y="83">GTK4 (ao vivo) &amp; wgpu</text>
-              <text class="fn-sub" x="868" y="102">lock · audio · sysup · overview</text>
-              <text class="fn-sub" x="868" y="116">dashboard · keybinds · display</text>
+              <text class="fn-title" x="868" y="83" data-i18n="flow.svg_s3_t1">GTK4 (ao vivo) &amp; wgpu</text>
+              <text class="fn-sub" x="868" y="102" translate="no">lock · audio · sysup · overview</text>
+              <text class="fn-sub" x="868" y="116" translate="no">dashboard · keybinds · display</text>
 
               <rect class="fn-inner" x="858" y="132" width="234" height="70" rx="8"/>
-              <text class="fn-title" x="868" y="151">soberano-power-rs</text>
-              <text class="fn-sub" x="868" y="170">--gamemode · --eco · --hibernate</text>
-              <text class="fn-sub" x="868" y="189">↳ power-helper (root visudo)</text>
+              <text class="fn-title" x="868" y="151" translate="no">soberano-power-rs</text>
+              <text class="fn-sub" x="868" y="170" translate="no">--gamemode · --eco · --hibernate</text>
+              <text class="fn-sub" x="868" y="189" translate="no">↳ power-helper (root visudo)</text>
             </g>
 
             <g class="fn-node" data-flow-stage="4" tabindex="0">
               <rect class="fn-box" x="16" y="266" width="1088" height="146" rx="12"/>
-              <rect class="fn-badge" x="32" y="280" width="236" height="20" rx="6"/>
-              <text class="fn-kicker" x="40" y="294">04 · INSTALAÇÃO, AUTÔNOMO &amp; QA</text>
-              <text class="fn-metric" x="1088" y="294" text-anchor="end">v2.3.2 · Arch (24/24) · CachyOS (26/26)</text>
+              <rect class="fn-badge" x="32" y="280" width="260" height="20" rx="6"/>
+              <text class="fn-kicker" x="40" y="294" data-i18n="flow.svg_s4_k">04 · INSTALAÇÃO, AUTÔNOMO &amp; QA</text>
+              <text class="fn-metric" x="1088" y="294" text-anchor="end" translate="no">v2.3.2 · Arch (24/24) · CachyOS (26/26)</text>
 
               <rect class="fn-inner" x="32" y="310" width="246" height="84" rx="8"/>
-              <text class="fn-title" x="44" y="331">/install (COMMIT_PIN)</text>
-              <text class="fn-sub" x="44" y="351">Confere tag v2.3.2 no GitHub</text>
-              <text class="fn-sub" x="44" y="370">install.sh (--binary | --source)</text>
+              <text class="fn-title" x="44" y="331" translate="no">/install (COMMIT_PIN)</text>
+              <text class="fn-sub" x="44" y="351" data-i18n="flow.svg_s4_a1">Confere tag v2.3.2 no GitHub</text>
+              <text class="fn-sub" x="44" y="370" translate="no">install.sh (--binary | --source)</text>
 
               <line class="fn-edge-solid" x1="278" y1="352" x2="296" y2="352" marker-end="url(#flow-arr)"/>
 
               <rect class="fn-inner" x="302" y="310" width="246" height="84" rx="8"/>
-              <text class="fn-title" x="314" y="331">soberano-sysup-rs</text>
-              <text class="fn-sub" x="314" y="351">Só Soberano (0 sudo) + Tudo</text>
-              <text class="fn-sub" x="314" y="370">Manual · Auto 2h · Diário HH:MM</text>
+              <text class="fn-title" x="314" y="331" translate="no">soberano-sysup-rs</text>
+              <text class="fn-sub" x="314" y="351" data-i18n="flow.svg_s4_b1">Só Soberano (0 sudo) + Tudo</text>
+              <text class="fn-sub" x="314" y="370" data-i18n="flow.svg_s4_b2">Manual · Auto 2h · Diário HH:MM</text>
 
               <line class="fn-edge-solid" x1="548" y1="352" x2="566" y2="352" marker-end="url(#flow-arr)"/>
 
               <rect class="fn-inner" x="572" y="310" width="246" height="84" rx="8"/>
-              <text class="fn-title" x="584" y="331">sysup-helper (opt-in)</text>
-              <text class="fn-sub" x="584" y="351">visudo 0 wildcards + runuser</text>
-              <text class="fn-sub" x="584" y="370">Adia jogos/bateria · 1 clique revoga</text>
+              <text class="fn-title" x="584" y="331" translate="no">sysup-helper (opt-in)</text>
+              <text class="fn-sub" x="584" y="351" translate="no">visudo 0 wildcards + runuser</text>
+              <text class="fn-sub" x="584" y="370" data-i18n="flow.svg_s4_c2">Adia jogos/bateria · 1 clique revoga</text>
 
               <line class="fn-edge-solid" x1="818" y1="352" x2="836" y2="352" marker-end="url(#flow-arr)"/>
 
               <rect class="fn-inner" x="842" y="310" width="246" height="84" rx="8"/>
-              <text class="fn-title" x="854" y="331">doctor + cleanup-legacy</text>
-              <text class="fn-sub" x="854" y="351">19 binários · aposentadoria segura</text>
-              <text class="fn-sub" x="854" y="370">QA KVM Arch + CachyOS + S4</text>
+              <text class="fn-title" x="854" y="331" translate="no">doctor + cleanup-legacy</text>
+              <text class="fn-sub" x="854" y="351" data-i18n="flow.svg_s4_d1">19 binários · aposentadoria segura</text>
+              <text class="fn-sub" x="854" y="370" translate="no">QA KVM Arch + CachyOS + S4</text>
             </g>
           </svg>
         </div>
@@ -1255,25 +1272,25 @@
       <ol class="flow-grid">
         <li class="flow-stage" data-flow-stage="1">
           <div class="flow-head">
-            <span class="flow-num">01 · Boot &amp; Sessão</span>
-            <span class="flow-metric">5 processos · &lt;300 MB PSS</span>
+            <span class="flow-num" data-i18n="flow.st1_num">01 · Boot &amp; Sessão</span>
+            <span class="flow-metric" data-i18n="flow.st1_m">5 processos · &lt;300 MB PSS</span>
           </div>
-          <h3>Sessão enxuta e orientada a eventos</h3>
-          <div class="flow-chain" aria-label="Pipeline de inicialização da sessão">
+          <h3 data-i18n="flow.st1_h3">Sessão enxuta e orientada a eventos</h3>
+          <div class="flow-chain" aria-label="Pipeline de inicialização da sessão" translate="no">
             <span>greetd + tuigreet</span>
             <span class="flow-arrow" aria-hidden="true">→</span>
             <span>Hyprland (Lua + hardware.lua)</span>
             <span class="flow-arrow" aria-hidden="true">→</span>
             <span>wayle + awww + soundd + audiod</span>
           </div>
-          <p>
+          <p data-i18n-html="flow.st1_p">
             O login entrega direto para o Hyprland em Lua modular com <code>hardware.lua</code> ajustado para
             NVIDIA, AMD, Intel ou VM e overrides pessoais isolados em <code>user_*.lua</code>. Ficam residentes
             apenas <code>Hyprland</code>, barra <code>wayle</code>, <code>awww-daemon</code>,
             <code>soberano-soundd-rs</code> ouvindo <code>.socket2.sock</code> por event-push (0 wakeups em idle)
             e o daemon headless <code>soberano-audiod</code> (control plane PipeWire sem GTK, <strong>2,6 MB PSS</strong>).
           </p>
-          <div class="flow-chips" aria-label="Componentes da etapa 1">
+          <div class="flow-chips" aria-label="Componentes da etapa 1" translate="no">
             <span>Hyprland Lua</span>
             <span>wayle</span>
             <span>awww-daemon</span>
@@ -1284,25 +1301,25 @@
 
         <li class="flow-stage" data-flow-stage="2">
           <div class="flow-head">
-            <span class="flow-num">02 · Identidade, Live Engine &amp; Temas</span>
-            <span class="flow-metric">0 jq · shim 125 Hz · -73% PSS</span>
+            <span class="flow-num" data-i18n="flow.st2_num">02 · Identidade, Live Engine &amp; Temas</span>
+            <span class="flow-metric" translate="no">0 jq · shim 125 Hz · -73% PSS</span>
           </div>
-          <h3>Motor visual unificado pelo wallpaper</h3>
-          <div class="flow-chain" aria-label="Pipeline de temas e wallpaper">
+          <h3 data-i18n="flow.st2_h3">Motor visual unificado pelo wallpaper</h3>
+          <div class="flow-chain" aria-label="Pipeline de temas e wallpaper" translate="no">
             <span>Super+Ctrl+B / Super+W</span>
             <span class="flow-arrow" aria-hidden="true">→</span>
             <span>soberano-theme-rs + wallpaper-picker-rs</span>
             <span class="flow-arrow" aria-hidden="true">→</span>
             <span>Wayle · LWE · GTK4 · HUDs · GLSL</span>
           </div>
-          <p>
+          <p data-i18n-html="flow.st2_p">
             Trocar tema, esquema (<code>scheme</code>), animações (<code>animations</code>) ou wallpaper
             (<code>wallpaper-picker-rs</code> em modo estático, <strong>Oficina Steam</strong> online com QR Code Mobile, filtros <code>SFW</code>/<code>18+</code>/resolução, aba Inscritos e lotes HTTP/2 enxutos em RAM, ou <code>linux-wallpaperengine</code> sem janela piscando,
             com overlay <code>v3-hardlink</code>, parser <code>PKGV</code> e shim global
             <code>libsoberano_lwe_mouse.so</code> a 125 Hz) atualiza em bloco: 26 layouts Wayle, 48 fontes oficiais,
             8 janelas GTK4, os 3 HUDs Cairo 2D, shaders <code>GLSL 300 es</code>, 48 cursores duais e 480 sons Opus (230 nativos + 250 da Loja).
           </p>
-          <div class="flow-chips" aria-label="Componentes da etapa 2">
+          <div class="flow-chips" aria-label="Componentes da etapa 2" translate="no">
             <span>soberano-theme-rs</span>
             <span>wallpaper-picker-rs</span>
             <span>soberano-wallpaper-watcher-rs</span>
@@ -1317,18 +1334,18 @@
 
         <li class="flow-stage" data-flow-stage="3">
           <div class="flow-head">
-            <span class="flow-num">03 · Jogos, Energia &amp; Controle</span>
-            <span class="flow-metric">0 MB idle · resposta &lt; 1 ms</span>
+            <span class="flow-num" data-i18n="flow.st3_num">03 · Jogos, Energia &amp; Controle</span>
+            <span class="flow-metric" data-i18n="flow.st3_m">0 MB idle · resposta &lt; 1 ms</span>
           </div>
-          <h3>Utilitários sob demanda e tuning isolado</h3>
+          <h3 data-i18n="flow.st3_h3">Utilitários sob demanda e tuning isolado</h3>
           <div class="flow-chain" aria-label="Pipeline de energia e utilitários">
-            <span>Super+G / F2 / A / M / K / Shift+Q</span>
+            <span translate="no">Super+G / F2 / A / M / K / Shift+Q</span>
             <span class="flow-arrow" aria-hidden="true">→</span>
-            <span>Binário GTK4 / CLI Rust</span>
+            <span data-i18n="flow.st3_c2">Binário GTK4 / CLI Rust</span>
             <span class="flow-arrow" aria-hidden="true">→</span>
-            <span>IPC Hyprland / helper visudo</span>
+            <span translate="no">IPC Hyprland / helper visudo</span>
           </div>
-          <p>
+          <p data-i18n-html="flow.st3_p">
             <code>soberano-power-rs</code> aplica GameMode (com teclado <code>220 ms / 45 Hz</code>, tearing <code>immediate</code> em jogos, áudio PipeWire <code>512 → 256</code> frames e restauração do Wallpaper Engine via <code>--live-restore</code>), perfis de energia, <code>--hibernate</code> / <code>--suspend-then-hibernate</code> (com swapfile adaptativo, guarda de disco cheio/S3 e blindagem NVIDIA <code>595+</code>/<code>620+</code>, Early KMS e <code>gpu_unlock</code>) e <code>--kill-active</code> sem
             <code>jq</code>, delegando escritas de CPU/GPU/kernel ao <code>/usr/local/libexec/soberano-power-helper</code>
             validado por <code>visudo</code>. No dia a dia, <code>soberano-lock-rs</code> (<code>ext-session-lock-v1</code>),
@@ -1337,7 +1354,7 @@
             <code>soberano-hardware-menu-rs</code>, <code>display-picker-rs</code> e
             <code>soberano-keybinds-rs</code> abrem na hora e liberam toda a RAM ao sair.
           </p>
-          <div class="flow-chips" aria-label="Componentes da etapa 3">
+          <div class="flow-chips" aria-label="Componentes da etapa 3" translate="no">
             <span>soberano-power-rs</span>
             <span>soberano-lock-rs</span>
             <span>soberano-audiod-rs</span>
@@ -1351,18 +1368,18 @@
 
         <li class="flow-stage" data-flow-stage="4">
           <div class="flow-head">
-            <span class="flow-num">04 · Build &amp; Manutenção</span>
-            <span class="flow-metric">Arch Linux &amp; CachyOS</span>
+            <span class="flow-num" data-i18n="flow.st4_num">04 · Build &amp; Manutenção</span>
+            <span class="flow-metric" translate="no">Arch Linux &amp; CachyOS</span>
           </div>
-          <h3>Instalação auditável e updates sem quebra</h3>
+          <h3 data-i18n="flow.st4_h3">Instalação auditável e updates sem quebra</h3>
           <div class="flow-chain" aria-label="Pipeline de instalação e atualização">
-            <span>/install (COMMIT_PIN)</span>
+            <span translate="no">/install (COMMIT_PIN)</span>
             <span class="flow-arrow" aria-hidden="true">→</span>
-            <span>--binary ou --source</span>
+            <span data-i18n="flow.st4_c2">--binary ou --source</span>
             <span class="flow-arrow" aria-hidden="true">→</span>
-            <span>soberano-sysup-rs + update + doctor</span>
+            <span translate="no">soberano-sysup-rs + update + doctor</span>
           </div>
-          <p>
+          <p data-i18n-html="flow.st4_p">
             O instalador valida o commit fixado antes de configurar <code>--full</code> ou <code>--minimal</code>,
             mantendo binários portáveis sem AVX-512 ou compilação otimizada para a CPU com limite anti-OOM.
             Depois, <code>soberano-sysup-rs</code> centraliza perfis (<code>fast</code>/<code>aur</code>/<code>source</code>
@@ -1373,7 +1390,7 @@
             (<code>soberano-cleanup-legacy.sh</code>); <code>soberano-doctor</code> audita os 19 binários, systemd e
             shim em Arch Linux e CachyOS.
           </p>
-          <div class="flow-chips" aria-label="Componentes da etapa 4">
+          <div class="flow-chips" aria-label="Componentes da etapa 4" translate="no">
             <span>soberano-sysup-rs</span>
             <span>soberano-update</span>
             <span>soberano-doctor</span>
@@ -1388,41 +1405,41 @@
 
   <section id="atalhos" class="section">
     <div class="wrap">
-      <p class="eyebrow">Atalhos</p>
-      <h2>O essencial</h2>
-      <p class="section-lead">
+      <p class="eyebrow" data-i18n="kb.eyebrow">Atalhos</p>
+      <h2 data-i18n="kb.h2">O essencial</h2>
+      <p class="section-lead" data-i18n-html="kb.lead">
         <kbd>Super</kbd> + <kbd>K</kbd> abre a lista completa na tela, gerada a partir da
         configuração atual.
       </p>
 
       <div class="shortcut-grid" role="list">
-        <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>Return</kbd></span><span class="desc">Terminal</span></div>
-        <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>D</kbd></span><span class="desc">Lançador de aplicativos</span></div>
-        <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>A</kbd></span><span class="desc">Overview de workspaces</span></div>
-        <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>W</kbd></span><span class="desc">Seletor de wallpapers</span></div>
-        <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>Ctrl</kbd><span class="plus">+</span><kbd>B</kbd></span><span class="desc">Seletor de temas</span></div>
-        <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>Alt</kbd><span class="plus">+</span><kbd>B</kbd></span><span class="desc">Esquema de cores Matugen</span></div>
-        <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>M</kbd></span><span class="desc">Monitores, resolução e Hz</span></div>
-        <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>Tab</kbd></span><span class="desc">Próximo workspace ocupado</span></div>
-        <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>S</kbd></span><span class="desc">Workspace especial</span></div>
-        <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>V</kbd></span><span class="desc">Histórico de clipboard</span></div>
-        <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>Alt</kbd><span class="plus">+</span><kbd>S</kbd></span><span class="desc">Shaders de tela</span></div>
-        <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>Alt</kbd><span class="plus">+</span><kbd>O</kbd></span><span class="desc">Gestor de áudio PipeWire</span></div>
-        <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>Alt</kbd><span class="plus">+</span><kbd>U</kbd></span><span class="desc">Central de updates &amp; Autônomo</span></div>
-        <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>G</kbd></span><span class="desc">GameMode competitivo</span></div>
-        <div class="shortcut-item" role="listitem"><span class="keys"><kbd>Super</kbd><span class="plus">+</span><kbd>L</kbd></span><span class="desc">Bloquear sessão (Soberano Lock)</span></div>
+        <div class="shortcut-item" role="listitem"><span class="keys" translate="no"><kbd>Super</kbd><span class="plus">+</span><kbd>Return</kbd></span><span class="desc" data-i18n="kb.1">Terminal</span></div>
+        <div class="shortcut-item" role="listitem"><span class="keys" translate="no"><kbd>Super</kbd><span class="plus">+</span><kbd>D</kbd></span><span class="desc" data-i18n="kb.2">Lançador de aplicativos</span></div>
+        <div class="shortcut-item" role="listitem"><span class="keys" translate="no"><kbd>Super</kbd><span class="plus">+</span><kbd>A</kbd></span><span class="desc" data-i18n="kb.3">Overview de workspaces</span></div>
+        <div class="shortcut-item" role="listitem"><span class="keys" translate="no"><kbd>Super</kbd><span class="plus">+</span><kbd>W</kbd></span><span class="desc" data-i18n="kb.4">Seletor de wallpapers</span></div>
+        <div class="shortcut-item" role="listitem"><span class="keys" translate="no"><kbd>Super</kbd><span class="plus">+</span><kbd>Ctrl</kbd><span class="plus">+</span><kbd>B</kbd></span><span class="desc" data-i18n="kb.5">Seletor de temas</span></div>
+        <div class="shortcut-item" role="listitem"><span class="keys" translate="no"><kbd>Super</kbd><span class="plus">+</span><kbd>Alt</kbd><span class="plus">+</span><kbd>B</kbd></span><span class="desc" data-i18n="kb.6">Esquema de cores Matugen</span></div>
+        <div class="shortcut-item" role="listitem"><span class="keys" translate="no"><kbd>Super</kbd><span class="plus">+</span><kbd>M</kbd></span><span class="desc" data-i18n="kb.7">Monitores, resolução e Hz</span></div>
+        <div class="shortcut-item" role="listitem"><span class="keys" translate="no"><kbd>Super</kbd><span class="plus">+</span><kbd>Tab</kbd></span><span class="desc" data-i18n="kb.8">Próximo workspace ocupado</span></div>
+        <div class="shortcut-item" role="listitem"><span class="keys" translate="no"><kbd>Super</kbd><span class="plus">+</span><kbd>S</kbd></span><span class="desc" data-i18n="kb.9">Workspace especial</span></div>
+        <div class="shortcut-item" role="listitem"><span class="keys" translate="no"><kbd>Super</kbd><span class="plus">+</span><kbd>V</kbd></span><span class="desc" data-i18n="kb.10">Histórico de clipboard</span></div>
+        <div class="shortcut-item" role="listitem"><span class="keys" translate="no"><kbd>Super</kbd><span class="plus">+</span><kbd>Alt</kbd><span class="plus">+</span><kbd>S</kbd></span><span class="desc" data-i18n="kb.11">Shaders de tela</span></div>
+        <div class="shortcut-item" role="listitem"><span class="keys" translate="no"><kbd>Super</kbd><span class="plus">+</span><kbd>Alt</kbd><span class="plus">+</span><kbd>O</kbd></span><span class="desc" data-i18n="kb.12">Gestor de áudio PipeWire</span></div>
+        <div class="shortcut-item" role="listitem"><span class="keys" translate="no"><kbd>Super</kbd><span class="plus">+</span><kbd>Alt</kbd><span class="plus">+</span><kbd>U</kbd></span><span class="desc" data-i18n="kb.13">Central de updates &amp; Autônomo</span></div>
+        <div class="shortcut-item" role="listitem"><span class="keys" translate="no"><kbd>Super</kbd><span class="plus">+</span><kbd>G</kbd></span><span class="desc" data-i18n="kb.14">GameMode competitivo</span></div>
+        <div class="shortcut-item" role="listitem"><span class="keys" translate="no"><kbd>Super</kbd><span class="plus">+</span><kbd>L</kbd></span><span class="desc" data-i18n="kb.15">Bloquear sessão (Soberano Lock)</span></div>
       </div>
     </div>
   </section>
 
   <section id="faq" class="section">
     <div class="wrap">
-      <p class="eyebrow">Dúvidas</p>
-      <h2>Perguntas frequentes</h2>
+      <p class="eyebrow" data-i18n="faq.eyebrow">Dúvidas</p>
+      <h2 data-i18n="faq.h2">Perguntas frequentes</h2>
       <div class="faq-list">
         <details class="faq-item">
-          <summary>O que é o Soberano?</summary>
-          <p>
+          <summary data-i18n="faq.q1">O que é o Soberano?</summary>
+          <p data-i18n-html="faq.a1">
             É uma arquitetura completa de desktop para Hyprland em Lua nativo sobre Wayland,
             usando barra Wayle em Rust, 23 temas com Material You (Matugen), cursores duais
             por tema e 19 binários próprios em Rust e GTK4 (0% Python) — incluindo lockscreen nativo,
@@ -1430,8 +1447,8 @@
           </p>
         </details>
         <details class="faq-item">
-          <summary>Funciona em Arch Linux puro e CachyOS?</summary>
-          <p>
+          <summary data-i18n="faq.q2">Funciona em Arch Linux puro e CachyOS?</summary>
+          <p data-i18n-html="faq.a2">
             Sim. O instalador é focado e mantido para <strong>Arch Linux</strong> e <strong>CachyOS</strong>
             (além de derivados sincronizados diretamente ao repositório oficial do Arch), oferece perfil Full ou
             Minimal com compilação nativa opcional por CPU (x86_64/ARM64), configura GPU NVIDIA, AMD ou Intel
@@ -1440,23 +1457,23 @@
           </p>
         </details>
         <details class="faq-item">
-          <summary>Como instalar sem quebrar meu sistema atual?</summary>
-          <p>
+          <summary data-i18n="faq.q3">Como instalar sem quebrar meu sistema atual?</summary>
+          <p data-i18n-html="faq.a3">
             Rode <code>curl -fsSL https://ia-soberano-games.com.br/install | bash -s -- --dry-run</code>
             para revisar o relatório de compatibilidade sem alterar nenhum arquivo. O bootstrap
             confere o commit exato da versão fixada no GitHub antes de iniciar.
           </p>
         </details>
         <details class="faq-item">
-          <summary>As atualizações sobrescrevem meus atalhos e ajustes locais?</summary>
-          <p>
+          <summary data-i18n="faq.q4">As atualizações sobrescrevem meus atalhos e ajustes locais?</summary>
+          <p data-i18n-html="faq.a4">
             Não. Suas customizações pessoais vivem em arquivos <code>user_*.lua</code> ignorados pelo
             Git, e o comando <code>soberano-update</code> cria backup local antes de aplicar migrações.
           </p>
         </details>
         <details class="faq-item">
-          <summary>Funciona tanto em Arch limpo (TTY) quanto em quem já tem Hyprland?</summary>
-          <p>
+          <summary data-i18n="faq.q5">Funciona tanto em Arch limpo (TTY) quanto em quem já tem Hyprland?</summary>
+          <p data-i18n-html="faq.a5">
             Sim. Em uma instalação limpa sem interface gráfica, o instalador configura os drivers de
             vídeo (NVIDIA <code>nvidia-open-dkms</code> + headers do kernel, AMD <code>mesa</code>/<code>vulkan-radeon</code>,
             Intel ou VM), Hyprland, Wayle, PipeWire e serviços do usuário. Se você já tiver Hyprland ou
@@ -1465,8 +1482,8 @@
           </p>
         </details>
         <details class="faq-item">
-          <summary>Qual a diferença entre os perfis --minimal e --full?</summary>
-          <p>
+          <summary data-i18n="faq.q6">Qual a diferença entre os perfis --minimal e --full?</summary>
+          <p data-i18n-html="faq.a6">
             O perfil <code>--minimal</code> instala apenas o núcleo funcional do desktop (Hyprland,
             <code>soberano-lock-rs</code>, barra Wayle, terminal Kitty, Fish, Fuzzel, gestor de áudio PipeWire, print e clipboard),
             sem nenhum app de usuário para você escolher os seus. O perfil <code>--full</code> entrega o
@@ -1477,8 +1494,8 @@
           </p>
         </details>
         <details class="faq-item">
-          <summary>O Modo Autônomo pede senha toda hora ou pode atrapalhar jogos?</summary>
-          <p>
+          <summary data-i18n="faq.q7">O Modo Autônomo pede senha toda hora ou pode atrapalhar jogos?</summary>
+          <p data-i18n-html="faq.a7">
             Não. Ele começa desligado por padrão. Se você optar por clicar em <strong>Ativar (1× senha)</strong>
             no <code>soberano-sysup-rs</code> (<kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>U</kbd>), ele pede a senha
             uma única vez para instalar o helper root endurecido (<code>/usr/local/libexec/soberano-sysup-helper</code>,
@@ -1488,8 +1505,8 @@
           </p>
         </details>
         <details class="faq-item">
-          <summary>Ainda precisa de pavucontrol, hyprlock ou Quickshell?</summary>
-          <p>
+          <summary data-i18n="faq.q8">Ainda precisa de pavucontrol, hyprlock ou Quickshell?</summary>
+          <p data-i18n-html="faq.a8">
             Não. Todos foram substituídos por binários nativos em Rust deste projeto: <code>soberano-audiod</code> +
             <code>soberano-audio</code> no lugar do <code>pavucontrol</code>, <code>soberano-lock-rs</code> no lugar
             do <code>hyprlock</code> e <code>soberano-overview-rs</code> no lugar do Quickshell. Em máquinas antigas,
@@ -1498,8 +1515,8 @@
           </p>
         </details>
         <details class="faq-item">
-          <summary>Quem já usa uma versão antiga recebe todas as novidades?</summary>
-          <p>
+          <summary data-i18n="faq.q9">Quem já usa uma versão antiga recebe todas as novidades?</summary>
+          <p data-i18n-html="faq.a9">
             Sim. O <code>soberano-update</code> (ou o timer automático) atualiza configs, scripts,
             symlinks, migrações e recompila automaticamente as ferramentas Rust alteradas. Para puxar
             também novos pacotes de sistema adicionados em versões mais recentes (como <code>pam</code>
@@ -1513,16 +1530,16 @@
 
   <section id="suporte" class="section">
     <div class="wrap">
-      <p class="eyebrow">Suporte</p>
-      <h2>Fale comigo no Discord</h2>
-      <p class="body" style="max-width:62ch;color:var(--muted);margin-bottom:1.25rem">
+      <p class="eyebrow" data-i18n="sup.eyebrow">Suporte</p>
+      <h2 data-i18n="sup.h2">Fale comigo no Discord</h2>
+      <p class="body" style="max-width:62ch;color:var(--muted);margin-bottom:1.25rem" data-i18n="sup.body">
         Para dúvidas, problemas de instalação ou suporte direto, me chame no Discord:
       </p>
-      <div class="cmd" style="max-width:520px" data-copy="yujirohanma8748">
+      <div class="cmd" style="max-width:520px" data-copy="yujirohanma8748" translate="no">
         <code><span class="prompt">DISCORD</span> @yujirohanma8748</code>
-        <button class="copy" type="button" aria-label="Copiar usuário do Discord">Copiar usuário</button>
+        <button class="copy" type="button" aria-label="Copiar usuário do Discord" data-i18n="ui.copy_user" data-i18n-attr="aria-label:ui.copy_user_aria">Copiar usuário</button>
       </div>
-      <p style="font-size:.86rem;color:var(--dim);margin-top:.65rem">
+      <p style="font-size:.86rem;color:var(--dim);margin-top:.65rem" data-i18n-html="sup.note">
         Copie o usuário acima e cole na busca do Discord, ou
         <a href="https://discord.com/app" rel="noopener">abra o Discord ↗</a>.
         Para bugs e sugestões, use também o
@@ -1533,18 +1550,18 @@
 
   <section id="apoiar" class="section">
     <div class="wrap">
-      <p class="eyebrow">Apoie o projeto</p>
-      <h2>Gostou do Soberano?</h2>
-      <p class="body" style="max-width:62ch;color:var(--muted);margin-bottom:1.25rem">
+      <p class="eyebrow" data-i18n="don.eyebrow">Apoie o projeto</p>
+      <h2 data-i18n="don.h2">Gostou do Soberano?</h2>
+      <p class="body" style="max-width:62ch;color:var(--muted);margin-bottom:1.25rem" data-i18n="don.body">
         O Soberano é 100% gratuito, aberto (licença MIT), sem anúncios e sem telemetria.
         Se o projeto facilitou seu dia a dia no Linux e você quiser apoiar a manutenção e novas
         versões, qualquer contribuição via Pix é bem-vinda:
       </p>
-      <div class="cmd" style="max-width:620px" data-copy="a14f1ac1-8132-49da-a480-7ecc656df2ff">
+      <div class="cmd" style="max-width:620px" data-copy="a14f1ac1-8132-49da-a480-7ecc656df2ff" translate="no">
         <code><span class="prompt">PIX</span> a14f1ac1-8132-49da-a480-7ecc656df2ff</code>
-        <button class="copy" type="button" aria-label="Copiar chave Pix">Copiar Pix</button>
+        <button class="copy" type="button" aria-label="Copiar chave Pix" data-i18n="ui.copy_pix" data-i18n-attr="aria-label:ui.copy_pix_aria">Copiar Pix</button>
       </div>
-      <p style="font-size:.86rem;color:var(--dim);margin-top:.65rem">
+      <p style="font-size:.86rem;color:var(--dim);margin-top:.65rem" data-i18n="don.note">
         Chave aleatória (copie e cole no app do seu banco) · Uso 100% opcional.
       </p>
     </div>
@@ -1554,35 +1571,35 @@
 
 <footer class="bottom">
   <div class="wrap">
-    <p class="foot-brand">
+    <p class="foot-brand" translate="no">
       <img class="beastie-foot" src="assets/beastie.webp" alt="Beastie" width="34" height="38" loading="lazy" decoding="async">
       Soberano
     </p>
-    <p class="foot-note">
+    <p class="foot-note" data-i18n="ui.foot_note">
       Sem telemetria. Sem conta. Sem custo.
     </p>
     <p class="foot-links">
-      <a href="https://github.com/ViniciusPHDU20/soberano" rel="noopener">Repositório</a>
+      <a href="https://github.com/ViniciusPHDU20/soberano" rel="noopener" data-i18n="ui.foot_repo">Repositório</a>
       <span aria-hidden="true">·</span>
-      <a href="https://github.com/ViniciusPHDU20/soberano/blob/main/LICENSE" rel="noopener">MIT</a>
+      <a href="https://github.com/ViniciusPHDU20/soberano/blob/main/LICENSE" rel="noopener" translate="no">MIT</a>
       <span aria-hidden="true">·</span>
-      <a href="https://github.com/ViniciusPHDU20/soberano/issues" rel="noopener">Problemas</a>
+      <a href="https://github.com/ViniciusPHDU20/soberano/issues" rel="noopener" data-i18n="ui.foot_issues">Problemas</a>
       <span aria-hidden="true">·</span>
-      <a href="#suporte">Suporte (Discord)</a>
+      <a href="#suporte" data-i18n="ui.foot_support">Suporte (Discord)</a>
       <span aria-hidden="true">·</span>
-      <a href="#instalar">Instalar</a>
+      <a href="#instalar" data-i18n="ui.foot_install">Instalar</a>
       <span aria-hidden="true">·</span>
-      <a href="engenharia.html">Engenharia &amp; Benchmarks</a>
+      <a href="engenharia.html" data-i18n="ui.foot_eng">Engenharia &amp; Benchmarks</a>
       <span aria-hidden="true">·</span>
-      <a href="#apoiar">Apoiar (Pix)</a>
+      <a href="#apoiar" data-i18n="ui.foot_donate">Apoiar (Pix)</a>
     </p>
   </div>
 </footer>
 
-<dialog id="lightbox" aria-label="Imagem ampliada">
-  <button class="lb-btn close" type="button" aria-label="Fechar">×</button>
-  <button class="lb-btn prev" type="button" aria-label="Imagem anterior">‹</button>
-  <button class="lb-btn next" type="button" aria-label="Próxima imagem">›</button>
+<dialog id="lightbox" aria-label="Imagem ampliada" data-i18n-attr="aria-label:ui.lb_aria">
+  <button class="lb-btn close" type="button" aria-label="Fechar" data-i18n-attr="aria-label:ui.lb_close">×</button>
+  <button class="lb-btn prev" type="button" aria-label="Imagem anterior" data-i18n-attr="aria-label:ui.lb_prev">‹</button>
+  <button class="lb-btn next" type="button" aria-label="Próxima imagem" data-i18n-attr="aria-label:ui.lb_next">›</button>
   <div class="lb-frame">
     <img alt="">
     <div class="lb-bar">
@@ -1592,6 +1609,7 @@
   </div>
 </dialog>
 
+<script src="assets/i18n/i18n.js" defer></script>
 <script>
 (function () {
   'use strict';
@@ -1603,10 +1621,14 @@
     btn.addEventListener('click', function () {
       var text = box.getAttribute('data-copy') || '';
       var done = function () {
-        var old = btn.textContent;
-        btn.textContent = 'Copiado ✓';
+        var i18n = window.SoberanoI18n;
+        var key = btn.getAttribute('data-i18n') || 'ui.copy';
+        btn.textContent = (i18n && i18n.t('ui.copied')) || 'Copiado ✓';
         btn.classList.add('ok');
-        setTimeout(function () { btn.textContent = old; btn.classList.remove('ok'); }, 1600);
+        setTimeout(function () {
+          btn.textContent = (i18n && i18n.t(key)) || 'Copiar';
+          btn.classList.remove('ok');
+        }, 1600);
       };
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text).then(done, function () {});
@@ -1632,11 +1654,14 @@
   var themeColorMeta = document.querySelector('meta[name="theme-color"]');
   var pills = document.querySelectorAll('.theme-pill[data-theme]');
   var applyBtns = document.querySelectorAll('.shot-apply[data-apply-theme]');
+  var activeThemeKey = 'default';
 
   function applySiteTheme(themeKey, opts) {
     var pill = document.querySelector('.theme-pill[data-theme="' + themeKey + '"]');
     if (!pill) return;
+    activeThemeKey = themeKey;
     var instant = !!(opts && opts.instant);
+    var i18n = window.SoberanoI18n;
 
     if (themeKey === 'default') {
       document.documentElement.removeAttribute('data-theme');
@@ -1657,11 +1682,13 @@
       p.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
 
+    var activeLbl = (i18n && i18n.t('ui.active_site')) || 'Ativo no site ✓';
+    var testLbl = (i18n && i18n.t('ui.test_site')) || 'Testar no site';
     applyBtns.forEach(function (b) {
       var on = b.getAttribute('data-apply-theme') === themeKey;
       b.classList.toggle('active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.textContent = on ? 'Ativo no site ✓' : 'Testar no site';
+      b.textContent = on ? activeLbl : testLbl;
     });
 
     if (themeColorMeta) {
@@ -1670,10 +1697,10 @@
     }
 
     var src = pill.getAttribute('data-img');
-    var cap = pill.getAttribute('data-cap');
-    var metaHtml = pill.getAttribute('data-meta');
+    var cap = (i18n && i18n.t('theme.' + themeKey + '.cap')) || pill.getAttribute('data-cap');
+    var metaHtml = (i18n && i18n.t('theme.' + themeKey + '.meta')) || pill.getAttribute('data-meta');
 
-    if (heroImg && src) {
+    if (heroImg && src && !(opts && opts.textOnly)) {
       if (instant) {
         heroImg.src = src;
         heroImg.alt = cap || heroImg.alt;
@@ -1706,6 +1733,10 @@
     btn.addEventListener('click', function () {
       applySiteTheme(btn.getAttribute('data-apply-theme'));
     });
+  });
+
+  window.addEventListener('soberano:lang', function () {
+    applySiteTheme(activeThemeKey, { persist: false, instant: true, textOnly: true });
   });
 
   // Restaura tema salvo ao voltar de engenharia.html ou recarregar a página
@@ -1769,13 +1800,18 @@
   if (dlg && big && typeof dlg.showModal === 'function') {
     document.querySelectorAll('.shot button[data-full]').forEach(function (b) {
       b.addEventListener('click', function () {
+        var isPt = !window.SoberanoI18n || window.SoberanoI18n.getLang() === 'pt-BR';
         var visibleBtns = Array.prototype.slice.call(
           document.querySelectorAll('.gallery .shot:not(.hidden) button[data-full]')
         );
         currentList = visibleBtns.map(function (el) {
+          var fig = el.closest('.shot');
+          var tEl = fig ? fig.querySelector('.shot-title strong') : null;
+          var sEl = fig ? fig.querySelector('.shot-title span') : null;
+          var locTitle = (tEl ? tEl.textContent.trim() : '') + (sEl ? ' — ' + sEl.textContent.trim() : '');
           return {
             src: el.getAttribute('data-full'),
-            title: el.getAttribute('data-title') || el.querySelector('img').alt,
+            title: isPt ? (el.getAttribute('data-title') || locTitle) : (locTitle || el.getAttribute('data-title')),
             alt: el.querySelector('img').alt
           };
         });
