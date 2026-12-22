@@ -20,7 +20,7 @@
 <meta property="og:image" content="https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp">
 <link rel="icon" type="image/webp" href="assets/beastie.webp">
 <link rel="apple-touch-icon" href="assets/beastie.webp">
-<link rel="stylesheet" href="assets/app.css?v=2.4.4">
+<link rel="stylesheet" href="assets/app.css?v=2.4.5">
 <script>(function(){try{var t=localStorage.getItem('soberano-theme');if(t&&/^[a-z0-9-]+$/.test(t)&&t!=='default'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}try{var q=new URLSearchParams(location.search).get('lang'),s=q||localStorage.getItem('soberano-lang')||(navigator.languages&&navigator.languages[0])||navigator.language||'en',m=String(s).toLowerCase().replace(/_/g,'-'),l=/^pt(-|$)/.test(m)?'pt-BR':/^en(-|$)/.test(m)?'en':/^es(-|$)/.test(m)?'es':/^ru(-|$)/.test(m)?'ru':/^zh(-|$)/.test(m)?'zh-CN':/^ja(-|$)/.test(m)?'ja':/^de(-|$)/.test(m)?'de':/^fr(-|$)/.test(m)?'fr':'en';document.documentElement.lang=l;document.documentElement.setAttribute('data-lang',l);if(l!=='pt-BR')document.documentElement.setAttribute('data-i18n-pending','1');}catch(e){}})();</script>
 <style>
   .eng-hero {
@@ -248,6 +248,7 @@
       <a href="./#atalhos" data-i18n="ui.nav_shortcuts">Atalhos</a>
       <a href="./#suporte" data-i18n="ui.nav_support">Suporte</a>
       <a class="active keep-mobile" href="engenharia.html" aria-current="page" data-i18n="ui.nav_eng">Engenharia</a>
+      <a href="changelog.html" data-i18n="ui.nav_changelog">Notas</a>
       <div class="lang-switch" translate="no">
         <button class="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Idioma">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -898,6 +899,8 @@
     <p class="foot-links">
       <a href="./" data-i18n="ui.foot_home">Início</a>
       <span aria-hidden="true">·</span>
+      <a href="changelog.html" data-i18n="ui.foot_changelog">Notas de Versão</a>
+      <span aria-hidden="true">·</span>
       <a href="https://github.com/ViniciusPHDU20/soberano" rel="noopener" data-i18n="ui.foot_repo">Repositório</a>
       <span aria-hidden="true">·</span>
       <a href="https://github.com/ViniciusPHDU20/soberano/blob/main/bench/run.sh" rel="noopener" translate="no">bench/run.sh</a>
@@ -909,7 +912,7 @@
   </div>
 </footer>
 
-<script src="assets/i18n/i18n.js?v=2.4.4" defer></script>
+<script src="assets/i18n/i18n.js?v=2.4.5" defer></script>
 <script>
 (function () {
   'use strict';

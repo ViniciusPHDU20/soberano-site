@@ -1,0 +1,3673 @@
+{
+  "repo": "ViniciusPHDU20/soberano",
+  "latest": "v2.4.5",
+  "first": "v1.0.0",
+  "total_releases": 56,
+  "total_commits": 291,
+  "series_order": [
+    "v2.4",
+    "v2.3",
+    "v2.2",
+    "v2.1",
+    "v2.0",
+    "v1.x"
+  ],
+  "releases": [
+    {
+      "tag": "v2.4.5",
+      "prev": "v2.4.4",
+      "series": "v2.4",
+      "major": true,
+      "date": "2026-12-22",
+      "commit": "2a61d90",
+      "commit_full": "2a61d90443dc318424a1b93ac98211f80d016588",
+      "title": "Soberano v2.4.5 — Native Rust build stamp, strict pacman -Qdtq orphan cleanup (GUI/CLI/Auto), and autonomous mode Rust sync",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 9,
+        "insertions": 701,
+        "deletions": 38
+      },
+      "commits": [
+        {
+          "hash": "2a61d90",
+          "full": "2a61d90443dc318424a1b93ac98211f80d016588",
+          "date": "2026-12-22",
+          "subject": "release(v2.4.5): smart native Rust build stamp, strict orphan cleanup and autonomous mode alignment",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v2.4.4",
+      "prev": "v2.4.3",
+      "series": "v2.4",
+      "major": true,
+      "date": "2026-12-22",
+      "commit": "d4b9269",
+      "commit_full": "d4b926963a449a019d14f5f42a4e3849c3d65c02",
+      "title": "Soberano v2.4.4 — reformed v2.4 installer with --partial mode, hardened migrations (0008 + --mark-baseline), and doctor migration checks",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 7,
+        "insertions": 244,
+        "deletions": 55
+      },
+      "commits": [
+        {
+          "hash": "d4b9269",
+          "full": "d4b926963a449a019d14f5f42a4e3849c3d65c02",
+          "date": "2026-12-22",
+          "subject": "release(v2.4.4): installer v2.4 copy & partial build mode, migration 0008, baseline stamping, and doctor migration audit",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v2.4.3",
+      "prev": "v2.4.2",
+      "series": "v2.4",
+      "major": true,
+      "date": "2026-12-22",
+      "commit": "39d4219",
+      "commit_full": "39d4219c1dcb18aee3edcafcb4b90e3a952b337c",
+      "title": "Soberano v2.4.3 — forensic 9-domain soberano-doctor + full 8-language GitHub & site documentation",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 10,
+        "insertions": 564,
+        "deletions": 61
+      },
+      "commits": [
+        {
+          "hash": "39d4219",
+          "full": "39d4219c1dcb18aee3edcafcb4b90e3a952b337c",
+          "date": "2026-12-22",
+          "subject": "release(v2.4.3): forensic 9-domain soberano-doctor (--json/--quiet/ldd ABI/live PSS dossier) and 8-language docs",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v2.4.2",
+      "prev": "v2.4.1",
+      "series": "v2.4",
+      "major": false,
+      "date": "2026-12-22",
+      "commit": "31c35d4",
+      "commit_full": "31c35d4ac9b7c6ca06fc3e8c1aaf3d9484831071",
+      "title": "Soberano v2.4.2 — soberano-doctor 24-tool + polkit + root-helper drift checks + legacy & greeter diagnostics",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 2,
+        "insertions": 120,
+        "deletions": 11
+      },
+      "commits": [
+        {
+          "hash": "31c35d4",
+          "full": "31c35d4ac9b7c6ca06fc3e8c1aaf3d9484831071",
+          "date": "2026-12-22",
+          "subject": "release(v2.4.2): update soberano-doctor for all 24 Rust tools, polkit/root-helper drift checks, and sysup helper update notice",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v2.4.1",
+      "prev": "v2.4.0",
+      "series": "v2.4",
+      "major": true,
+      "date": "2026-12-22",
+      "commit": "9de5648",
+      "commit_full": "9de5648609295308146706c6cb679d59776d1d36",
+      "title": "Soberano v2.4.1 — safe retirement of all 12 replaced legacy packages in autonomous and interactive updaters (Arch 26/26 PASS, CachyOS 28/28 PASS)",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 9,
+        "insertions": 486,
+        "deletions": 42
+      },
+      "commits": [
+        {
+          "hash": "9de5648",
+          "full": "9de5648609295308146706c6cb679d59776d1d36",
+          "date": "2026-12-22",
+          "subject": "release(v2.4.1): safe legacy package retirement in autonomous and interactive updaters",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v2.4.0",
+      "prev": "v2.3.2",
+      "series": "v2.4",
+      "major": true,
+      "date": "2026-12-22",
+      "commit": "d42555f",
+      "commit_full": "d42555f15ed8be4f6e7bdb226ec8f1e59d66d0bb",
+      "title": "Soberano v2.4.0 — Native Rust Wayland Ecosystem (24 binaries + 1 shim)",
+      "notes": [],
+      "stats": {
+        "commits": 2,
+        "files": 88,
+        "insertions": 19871,
+        "deletions": 561
+      },
+      "commits": [
+        {
+          "hash": "d42555f",
+          "full": "d42555f15ed8be4f6e7bdb226ec8f1e59d66d0bb",
+          "date": "2026-12-22",
+          "subject": "release(v2.4.0): native Rust Wayland ecosystem (24 binaries, 8-layout launcher, shot, 1.09MB polkitd, session, greeter & safe DM migration)",
+          "details": [
+            "- New native crates: soberano-launcher-rs (8 structural layouts + 7 materials, visual clipboard, scientific calc, --dmenu), soberano-shot-rs (frozen screencopy + Cairo editor + 11x11 loupe), soberano-polkitd + soberano-polkit-rs (1.09 MB PSS headless = -95.7% vs hyprpolkitagent), soberano-session-rs (S4/power overlay), soberano-switcher (visual MRU Alt+Tab), and soberano-greeter (60 FPS WGSL greetd login engine)",
+            "- Studio 5th tab (Menu · 8) with live Cairo previews + Enable at Login in Lock · 23",
+            "- Safe DM/lockscreen upgrade migration (soberano-setup-greeter.sh) with explicit keep/replace/remove prompt, --check gate, automatic rollback & permanent tuigreet fallback",
+            "- Eliminated awww-daemon <defunct> race across boot & GameMode OFF",
+            "- Certified on clean Arch Linux (25/25 PASS) and CachyOS (27/27 PASS) KVM VMs"
+          ]
+        },
+        {
+          "hash": "5f20ad0",
+          "full": "5f20ad0e83aba0ca8daee20f0bc65102e81adc3a",
+          "date": "2026-12-21",
+          "subject": "docs(i18n): make US English default README and add 8-language docs",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v2.3.2",
+      "prev": "v2.3.1",
+      "series": "v2.3",
+      "major": true,
+      "date": "2026-12-21",
+      "commit": "bc6e154",
+      "commit_full": "bc6e154ce05b88170aa4820f58fe5c0419c16b9e",
+      "title": "Soberano v2.3.2 — 60 FPS GPU-animated Lockscreen (23 DNA layouts + 12 WGSL layers + wl_pointer parallax + per-theme DSP lock/key/error/open audio + Bloqueio 23 Studio tab + Wallpaper Engine sync)",
+      "notes": [],
+      "stats": {
+        "commits": 5,
+        "files": 44,
+        "insertions": 5492,
+        "deletions": 193
+      },
+      "commits": [
+        {
+          "hash": "bc6e154",
+          "full": "bc6e154ce05b88170aa4820f58fe5c0419c16b9e",
+          "date": "2026-12-21",
+          "subject": "feat(lock,sounds): add 23 unique per-theme keystroke DSP sounds (key.opus) with debounce",
+          "details": []
+        },
+        {
+          "hash": "ed3f400",
+          "full": "ed3f4008eb817664d283a6f6693ba8c938d79116",
+          "date": "2026-12-21",
+          "subject": "feat(lock,studio): per-theme DSP audio, sharpened 23-theme DNA chrome & 1:1 Cairo lock previews",
+          "details": []
+        },
+        {
+          "hash": "36ad9d6",
+          "full": "36ad9d638178bdc0d634bd5377484f62d0e6a550",
+          "date": "2026-12-21",
+          "subject": "feat(lock,studio): 60fps WGSL reactivity across all 23 themes + Lockscreen picker tab",
+          "details": []
+        },
+        {
+          "hash": "503893d",
+          "full": "503893d1ef489261365be38416f1534ada67742d",
+          "date": "2026-12-21",
+          "subject": "feat(lock): add per-theme WGSL procedural GPU animations, 380ms entrance windup & keystroke pulse",
+          "details": []
+        },
+        {
+          "hash": "efcdc67",
+          "full": "efcdc67207192bb7bd55e4ba9a7b193af417c111",
+          "date": "2026-12-21",
+          "subject": "feat(lock): 23 theme-morphing lockscreen layouts/materials, Vogel 32-tap blur & automatic Wallpaper Engine video/scene sync",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v2.3.1",
+      "prev": "v2.3.0",
+      "series": "v2.3",
+      "major": true,
+      "date": "2026-12-21",
+      "commit": "1cb9391",
+      "commit_full": "1cb9391326dd6e2464267cbe0aadec24d6cfff26",
+      "title": "Soberano v2.3.1: Modo Autônomo Headless opt-in, hot-reload ao vivo nos painéis GTK4, capturas reais em VM e revamp do site/README",
+      "notes": [],
+      "stats": {
+        "commits": 3,
+        "files": 32,
+        "insertions": 2519,
+        "deletions": 199
+      },
+      "commits": [
+        {
+          "hash": "1cb9391",
+          "full": "1cb9391326dd6e2464267cbe0aadec24d6cfff26",
+          "date": "2026-12-21",
+          "subject": "docs(readme): refresh showcase screenshots, quick demo tour & v2.3.1 autonomous updater docs",
+          "details": []
+        },
+        {
+          "hash": "c7aec99",
+          "full": "c7aec99ae6a5c9ca166c67bcf6e874c295ade150",
+          "date": "2026-12-21",
+          "subject": "fix(sysup,ui): check sudoers via sudo -n -l for non-root status & live directory-inotify theme reload across GTK4 panels",
+          "details": []
+        },
+        {
+          "hash": "0239dd6",
+          "full": "0239dd61f5f6e603abbbe06220746927c7ffdd59",
+          "date": "2026-12-21",
+          "subject": "feat(sysup): opt-in autonomous headless updater with hardened visudo helper, gaming/battery guards & Super+Alt+U",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v2.3.0",
+      "prev": "v2.2.3",
+      "series": "v2.3",
+      "major": true,
+      "date": "2026-12-21",
+      "commit": "a55c232",
+      "commit_full": "a55c232d79ddde6590e193b63f4e4e468f7b4bb7",
+      "title": "Soberano v2.3.0: soberano-lock-rs, soberano-audiod Phases 0-3, unified sysup scheduler/profiles, 48-theme parity, safe legacy cleanup & 165fps EGL pacing",
+      "notes": [],
+      "stats": {
+        "commits": 19,
+        "files": 72,
+        "insertions": 24533,
+        "deletions": 335
+      },
+      "commits": [
+        {
+          "hash": "a55c232",
+          "full": "a55c232d79ddde6590e193b63f4e4e468f7b4bb7",
+          "date": "2026-12-21",
+          "subject": "fix(qa): store VM overlay on /var/tmp and verify audiod/lock/legacy live",
+          "details": []
+        },
+        {
+          "hash": "31d8caf",
+          "full": "31d8caf5b5e9499204f5063df1f0823d10ea6db0",
+          "date": "2026-12-21",
+          "subject": "feat(suite): unify sysup scheduler/profiles, 48-theme parity, lock/audio hardening & safe legacy cleanup",
+          "details": []
+        },
+        {
+          "hash": "52432f8",
+          "full": "52432f85cefa373f743360231dacffa1aeedeb9b",
+          "date": "2026-12-21",
+          "subject": "feat(audio): virtual mic, device profiles and app rule overrides (phase 3)",
+          "details": [
+            "Adds Audio/Source/Virtual microphones with monitor.passthrough and channel-volumes, source mixing (physical sources or channel monitors), automatic sink/source profiles, app rules with priority/enabled, persistent manual overrides, opt-in remember-last-channel, richer state.changed/profile.applied events, CLI/IPC surface and watch --json. Includes FakeBackend and isolated PipeWire integration coverage."
+          ]
+        },
+        {
+          "hash": "faf8306",
+          "full": "faf83063c53dedee873c1cef50b0b58d5ae8ae74",
+          "date": "2026-12-21",
+          "subject": "fix(soundd): opt theme sounds out of WirePlumber stream-restore",
+          "details": [
+            "- pass -P '{\"application.name\":\"soberano-soundd\",\"state.restore-props\":\"false\"}'",
+            "to pw-play (both the --volume path and the older-flag retry)",
+            "- a stray mute on a transient generic pw-play stream used to persist in",
+            "~/.local/state/wireplumber/stream-properties and silence every theme sound;",
+            "the dedicated name + restore opt-out keeps each sound unmuted and lets the",
+            "sound.conf volume always win",
+            "- verified end-to-end on the HDMI monitor capture: --ctl test theme and",
+            "--play notify audible, --ctl volume 80/55 respected"
+          ]
+        },
+        {
+          "hash": "313fe6d",
+          "full": "313fe6d30e6e87b825d11eb511fa3e116113055e",
+          "date": "2026-12-21",
+          "subject": "perf(audio): headless daemon split, fewer threads and GUI polling removal",
+          "details": [
+            "- second bin soberano-audiod built --no-default-features (no GTK4/GLib/EGL",
+            "in ldd); systemd runs it, soberano-audio stays on the GTK GUI binary",
+            "- tokio current_thread for daemon/CLI: 34 -> 2-3 threads, PSS 33.9 -> ~4.0 MB",
+            "- snapshot.get RPC: status+devices+streams+scenes in one call (p50 0.07 ms)",
+            "- GUI: single persistent RPC worker (one thread/runtime) instead of a new",
+            "thread+runtime per RPC; async-channel + MainContext::spawn_local pump",
+            "replaces the 40 ms polling timer (0.03% CPU idle)",
+            "- fader guard narrowed to 350 ms quiet window so external CLI changes are",
+            "not swallowed for 2 s after a drag",
+            "- wait_for_channel_node polls 2 ms for the first 40 ms (registry cycle)",
+            "- build.sh/install/update/unit updated for the two binaries; docs and counts"
+          ]
+        },
+        {
+          "hash": "5ea7a6f",
+          "full": "5ea7a6f183c5bc1781022d1633c50179fd679a9f",
+          "date": "2026-12-21",
+          "subject": "docs(tools): index lock/audiod and refresh suite counts",
+          "details": [
+            "- add soberano-lock-rs to the tools index (Super+L / Ctrl+Alt+L / PAM / Wayle)",
+            "- root README: list soberano-lock-rs and soberano-audiod-rs, 20 crates / 18 binaries",
+            "- resident processes now include soberano-audiod (5 total)",
+            "- counts updated in the repository tree section"
+          ]
+        },
+        {
+          "hash": "e59e4f5",
+          "full": "e59e4f553b26a53766b75c81c3a29a0b9797a6bd",
+          "date": "2026-12-20",
+          "subject": "fix(audio): stop Principal fader from sticking during drag",
+          "details": [
+            "- devices signature used by header/channels excluded volume/mute/state so",
+            "volume changes no longer rebuild channel cards mid-drag (destroying GtkScale)",
+            "- coalesce fader RPCs (~60 ms, latest value) and guard local pending value for",
+            "350 ms / until confirmed (2 s expiry) so snapshots cannot yank the thumb",
+            "- serialize GUI refreshes (in-flight gate) to avoid out-of-order apply_data",
+            "- single-instance presents the existing window instead of creating another",
+            "- ellipsize header status so 877px tiled window keeps save/mute buttons visible",
+            "- tests: device UI signature ignores volume; pending guard behaviour (14 lib + 10 integration)"
+          ]
+        },
+        {
+          "hash": "6715a3f",
+          "full": "6715a3f087e9e594572ed44b2daffef630fc5dea",
+          "date": "2026-12-20",
+          "subject": "feat(audio): polish GUI and user-facing names",
+          "details": [
+            "- default channel display name Mix -> Principal (id mix kept for compatibility);",
+            "builtin scene, seed and live scene updated; node description 'Soberano — Principal'",
+            "- GUI: friendly device labels (HDMI · VG270 (GA104), fifine Microphone · USB),",
+            "two-line channel cards, target dropdown 'Automático', Mudo buttons, tooltips",
+            "with technical details, media_name fallback for unnamed streams",
+            "- channel/scene creation: single display-name field, automatic ASCII slug with",
+            "collision suffix; scene duplicate names 'X (cópia)'",
+            "- header: 'Cena: <nome>', Start button only when offline, primary save/load style,",
+            "Mixer/Cenas tabs, active scene badge and pluralized metadata",
+            "- CLI: 'Cena ativa: <nome>' and 'Aplicativos:'",
+            "- tests: slugify/unique_slug, friendly sink labels, plural count (12 unit + 10 integration)",
+            "- rebuilt portable binary"
+          ]
+        },
+        {
+          "hash": "c1b22cb",
+          "full": "c1b22cb976a264ccfd0e1a2aeeabc8fe5b942b3c",
+          "date": "2026-12-20",
+          "subject": "feat(audio): soberano-audio replaces pavucontrol click targets",
+          "details": [
+            "- wayle tape module (live config, uncommitted): left-click opens soberano-audio",
+            "- install.sh: drop pavucontrol from the package list (optional emergency tool only)",
+            "- windowrules: remove dead org.pulseaudio.pavucontrol float rule",
+            "- cockpit bar: double-click on volume spawns soberano-audio via $HOME/.local/bin",
+            "(systemd user PATH has no ~/.local/bin); rebuilt portable binary",
+            "- audiod docs/plan updated: pavucontrol no longer a dependency; Wayle volume",
+            "module untouched"
+          ]
+        },
+        {
+          "hash": "8adf1be",
+          "full": "8adf1bedc7951fb48f9dc337e99299b49b8aa0d8",
+          "date": "2026-12-20",
+          "subject": "fix(audio): real-machine fixes — stale default sink, channel-mode auto target, GUI present",
+          "details": [
+            "- coordinator: current_default_sink() prefers effective default.audio.sink when it",
+            "resolves to a known node; WirePlumber keeps a stale configured default of an",
+            "unplugged device, which left last_hardware_sink null and could restore the wrong",
+            "physical sink (highest priority) when leaving channel mode",
+            "- coordinator: resolve_target_node(\"auto\") falls back to last_hardware_sink before",
+            "max-priority physical sink, so channel-default mode routes back to the previous",
+            "hardware output instead of a higher-priority mic/headset sink",
+            "- gui: call window.present(); GTK4 does not map ApplicationWindow automatically",
+            "(process stayed alive with no visible window; caught on the live session)",
+            "- fake backend test hooks set_default_sinks/add_physical_sink; integration tests",
+            "stale_configured_sink_does_not_hide_hardware_default and",
+            "channel_mode_auto_target_prefers_last_hardware_sink (9 unit + 10 integration)",
+            "- docs: real-machine validation notes + rollback; README test counts",
+            "- scripts/soberano-audiod-rs rebuilt portable"
+          ]
+        },
+        {
+          "hash": "c03e294",
+          "full": "c03e294b3a548e097c276e7e6d0136b08730e83d",
+          "date": "2026-12-20",
+          "subject": "fix(audio): clean scene TOML volume, require clang for bindgen; validate headless in VM",
+          "details": [
+            "- model: ChannelConfig.volume serializes via serialize_volume (3 decimals) so",
+            "toml 0.8 no longer writes 0.4000000059604645; unit test scene_volume_serializes_cleanly",
+            "- build.sh: require clang/libclang for soberano-audiod-rs (pipewire-sys bindgen)",
+            "- README/spike-notes: clang build dep + headless VM validation (Arch overlay,",
+            "PipeWire 1.6.12, WirePlumber 0.5.19): build from source, cargo tests 9+8,",
+            "clippy, isolated PW 3/3, live E2E 21/21, systemd unit enable/restart/stop,",
+            "channel-default scene, GUI via gtk4-broadwayd HTTP 200",
+            "- scripts/soberano-audiod-rs rebuilt portable (0 AVX-512)"
+          ]
+        },
+        {
+          "hash": "3688edd",
+          "full": "3688edd626f24f0b52fe3a8dce0d98b27e88cccd",
+          "date": "2026-12-20",
+          "subject": "feat(audio): native PipeWire audio manager soberano-audiod-rs (daemon, CLI, IPC, GTK4)",
+          "details": [
+            "- novo crate tools/soberano-audiod-rs (MIT): control plane sobre PipeWire/WirePlumber",
+            "com canais virtuais adapter/null-audio-sink, rotas por link-factory, regras de app",
+            "via metadata target.node, volume/mute por Props SPA, cenas TOML e estado atomico",
+            "- daemon tokio + JSON-RPC 2.0 em Unix socket (0600, SO_PEERCRED, events.subscribe)",
+            "- CLI completa (--json, --socket) e GUI GTK4 com soberano-theme-style",
+            "- backend FakeBackend + testes unitarios/integracao e teste PipeWire isolado (#[ignore])",
+            "- systemd user unit, build.sh (pkgconf/libpipewire + symlinks), install.sh (seed de",
+            "config/cena + enable), soberano-update.sh (LOCAL_BINARIES + restart), bind Super+Alt+O",
+            "- docs: README.md, docs/spike-notes.md (topologia, latencia extra 0 ms mediana) e PLAN.md"
+          ]
+        },
+        {
+          "hash": "6bd647d",
+          "full": "6bd647d610a560905c17900e8b18add15cb26a75",
+          "date": "2026-12-20",
+          "subject": "docs(audio): add soberano-audiod plan after pipeweaver/cross/orion study",
+          "details": []
+        },
+        {
+          "hash": "5843f72",
+          "full": "5843f7257562b327eab8d1f7582833d0c463a583",
+          "date": "2026-12-20",
+          "subject": "docs(lock): record that only agy pushes; everything stays local for now",
+          "details": []
+        },
+        {
+          "hash": "26bed37",
+          "full": "26bed37a75b3c8f273bc41c976b74ad3d7cb5be6",
+          "date": "2026-12-20",
+          "subject": "docs(lock): add AGENTS.md handoff for continuing the crate and themes",
+          "details": [
+            "Covers ground rules (MIT/originality, fail-closed, never run in the live",
+            "session), file map, build/test commands, nested Hyprland test recipe, known",
+            "pitfalls (PATH, PAM, wgpu/glyphon pin), theme layering, and the next tasks:",
+            "lock.toml for the 25 external themes, built-in theme override layer, layout",
+            "presets/effects, native video decode."
+          ]
+        },
+        {
+          "hash": "84a7d76",
+          "full": "84a7d76110f9b10efa0eb5d0f9fd47cf3a1f3124",
+          "date": "2026-12-20",
+          "subject": "fix(lock): call soberano-lock-rs by absolute path in binds and Wayle",
+          "details": [
+            "Hyprland's PATH does not include ~/.local/bin, so `command -v soberano-lock`",
+            "failed inside the Super+L bind and fell back to the missing hyprlock. Use",
+            "$HOME/dotfiles/scripts/soberano-lock-rs directly in binds.lua and the Wayle",
+            "dashboard lock command."
+          ]
+        },
+        {
+          "hash": "549b574",
+          "full": "549b574428c40132bd508328caea93379371ff07",
+          "date": "2026-12-20",
+          "subject": "feat(lock): native Rust lockscreen soberano-lock-rs (ext-session-lock-v1, wgpu, Matugen)",
+          "details": [
+            "- novo crate tools/soberano-lock-rs: sctk 0.21 ext-session-lock-v1, render wgpu 30 +",
+            "glyphon 0.12, PAM 0.8 em thread, tema TOML em camadas (defaults < <tema>/lock.toml",
+            "< config do usuario) resolvido pelos caches Matugen/tema ativo do Soberano",
+            "- fundo imagem/video (ffmpeg pipe)/cor com blur 25-tap, dim, grayscale e tint no shader",
+            "- autenticacao PAM (default vlock; install.sh instala /etc/pam.d/soberano-lock)",
+            "- bind Super+L/Ctrl+Alt+L e lock do Wayle preferem soberano-lock com fallback hyprlock",
+            "- build.sh: ALL_CRATES + checagem pam/pkgconf + symlink soberano-lock"
+          ]
+        },
+        {
+          "hash": "23bc7fa",
+          "full": "23bc7fa7544cc1b2375da66bbb0d83f5a7f95d69",
+          "date": "2026-12-16",
+          "subject": "fix(wallpaper): disable blocking NVIDIA EGL swap to reach full 165 fps",
+          "details": []
+        },
+        {
+          "hash": "fb9ca49",
+          "full": "fb9ca49a4e1efcda45c0999678fb415db20ac366",
+          "date": "2026-12-16",
+          "subject": "fix(wallpaper): real audio automute, mpvpaper parity and native Hz chip",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v2.2.3",
+      "prev": "v2.2.2",
+      "series": "v2.2",
+      "major": true,
+      "date": "2026-12-16",
+      "commit": "8ab8d09",
+      "commit_full": "8ab8d0935665b1173571d333391a7ec990912a0d",
+      "title": "Release v2.2.3: Steam Workshop browser, QR Mobile auth, multi-filters, SSR 1-RTT & HQ thumbs",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 14,
+        "insertions": 4424,
+        "deletions": 42
+      },
+      "commits": [
+        {
+          "hash": "8ab8d09",
+          "full": "8ab8d0935665b1173571d333391a7ec990912a0d",
+          "date": "2026-12-16",
+          "subject": "feat(wallpaper,qa): v2.2.3 Steam Workshop QR, multi-filters, SSR 1-RTT & HQ thumbs",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v2.2.2",
+      "prev": "v2.2.1",
+      "series": "v2.2",
+      "major": false,
+      "date": "2026-12-16",
+      "commit": "c7da162",
+      "commit_full": "c7da16234db9468a71b047cf128a4eefffcabbec",
+      "title": "Soberano v2.2.2: compact S4 swapfile, low-disk guard, Btrfs swap replacement and end-to-end KVM S4 QA",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 8,
+        "insertions": 215,
+        "deletions": 69
+      },
+      "commits": [
+        {
+          "hash": "c7da162",
+          "full": "c7da16234db9468a71b047cf128a4eefffcabbec",
+          "date": "2026-12-16",
+          "subject": "feat(power,qa): v2.2.2 compact S4 swapfile, low-disk guard, Btrfs swap replacement and end-to-end KVM S4 QA",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v2.2.1",
+      "prev": "v2.2.0",
+      "series": "v2.2",
+      "major": false,
+      "date": "2026-12-16",
+      "commit": "d3dc7a2",
+      "commit_full": "d3dc7a2463e2582362494c55aef64880397e7134",
+      "title": "Soberano v2.2.1: S4 hibernation safety guard for NVIDIA 595+/620+, Early KMS and gpu_unlock",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 7,
+        "insertions": 214,
+        "deletions": 40
+      },
+      "commits": [
+        {
+          "hash": "d3dc7a2",
+          "full": "d3dc7a2463e2582362494c55aef64880397e7134",
+          "date": "2026-12-16",
+          "subject": "fix(power): v2.2.1 S4 hibernation guard for NVIDIA 595+/620+, Early KMS and gpu_unlock",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v2.2.0",
+      "prev": "v2.1.9",
+      "series": "v2.2",
+      "major": true,
+      "date": "2026-12-15",
+      "commit": "14ef588",
+      "commit_full": "14ef58813644a92eb4d331d2a9673d4f25e0fa65",
+      "title": "Soberano v2.2.0: minimum input latency, PipeWire tuning, LWE GameMode restore & multi-hardware hibernation",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 20,
+        "insertions": 1389,
+        "deletions": 43
+      },
+      "commits": [
+        {
+          "hash": "14ef588",
+          "full": "14ef58813644a92eb4d331d2a9673d4f25e0fa65",
+          "date": "2026-12-15",
+          "subject": "v2.2.0: minimum input latency, PipeWire tuning, LWE GameMode restore & multi-hardware hibernation",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v2.1.9",
+      "prev": "v2.1.8",
+      "series": "v2.1",
+      "major": false,
+      "date": "2026-12-15",
+      "commit": "a044bb2",
+      "commit_full": "a044bb207eec9699781a759b1565a29e0a0aadcb",
+      "title": "Soberano v2.1.9: standardize Store/Dashboard symbolic emblems & integrate Nemo/GTK3-4 Matugen theming",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 13,
+        "insertions": 518,
+        "deletions": 45
+      },
+      "commits": [
+        {
+          "hash": "a044bb2",
+          "full": "a044bb207eec9699781a759b1565a29e0a0aadcb",
+          "date": "2026-12-15",
+          "subject": "v2.1.9: standardize Store/Dashboard symbolic emblems & integrate Nemo/GTK3-4 Matugen theming",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v2.1.8",
+      "prev": "v2.1.7",
+      "series": "v2.1",
+      "major": false,
+      "date": "2026-12-15",
+      "commit": "4ae9355",
+      "commit_full": "4ae9355ef3312c88b91eba7a8dca6df132433d36",
+      "title": "Soberano v2.1.8 — Store theme upgrades & ext-safe soberano-update",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 10,
+        "insertions": 344,
+        "deletions": 50
+      },
+      "commits": [
+        {
+          "hash": "4ae9355",
+          "full": "4ae9355ef3312c88b91eba7a8dca6df132433d36",
+          "date": "2026-12-15",
+          "subject": "feat(store): v2.1.8 Store theme upgrades & ext-safe soberano-update",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v2.1.7",
+      "prev": "v2.1.6",
+      "series": "v2.1",
+      "major": true,
+      "date": "2026-12-15",
+      "commit": "4d54132",
+      "commit_full": "4d54132d3db41ff19c9ba860769308780c98ab39",
+      "title": "Release v2.1.7: Barras 26 live Cairo previews, discreet universal upgrade button & site metrics sync",
+      "notes": [],
+      "stats": {
+        "commits": 3,
+        "files": 15,
+        "insertions": 1176,
+        "deletions": 23
+      },
+      "commits": [
+        {
+          "hash": "4d54132",
+          "full": "4d54132d3db41ff19c9ba860769308780c98ab39",
+          "date": "2026-12-15",
+          "subject": "feat(wayle,cockpit): add discreet upgrade button across all 26 presets & Cockpit bar (v2.1.7)",
+          "details": []
+        },
+        {
+          "hash": "7922f12",
+          "full": "7922f12e730c134783a8e45f90b52bc30be57618",
+          "date": "2026-12-15",
+          "subject": "docs(screenshots): add live 1600x900 Barras 26 preview & Store v3.2.0 captures",
+          "details": []
+        },
+        {
+          "hash": "00af0be",
+          "full": "00af0be9c9d66ec7cfbf82d3310d717a95c36165",
+          "date": "2026-12-15",
+          "subject": "feat(theme-studio): add live Cairo visual previews for all 26 Wayle bar presets (v2.1.7)",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v2.1.6",
+      "prev": "v2.1.5",
+      "series": "v2.1",
+      "major": false,
+      "date": "2026-12-15",
+      "commit": "0364ca0",
+      "commit_full": "0364ca0bb47b93ab7132c0826bc9cb2d456345df",
+      "title": "fix(hud): render Celadon Hanco kanji with IPAexGothic and sharpen Terracotta header glyph",
+      "notes": [],
+      "stats": {
+        "commits": 2,
+        "files": 19,
+        "insertions": 2012,
+        "deletions": 1621
+      },
+      "commits": [
+        {
+          "hash": "0364ca0",
+          "full": "0364ca0bb47b93ab7132c0826bc9cb2d456345df",
+          "date": "2026-12-15",
+          "subject": "fix(hud): render Celadon Hanco kanji with IPAexGothic and sharpen Terracotta header glyph",
+          "details": []
+        },
+        {
+          "hash": "36350bb",
+          "full": "36350bb8602aafc18bd1dec43b930a972ccd04b8",
+          "date": "2026-12-15",
+          "subject": "feat(v2.1.6): 48/48 Arch fonts & cursors, light Matugen polarity, and Layer::Bottom HUD hygiene",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v2.1.5",
+      "prev": "v2.1.4",
+      "series": "v2.1",
+      "major": false,
+      "date": "2026-12-15",
+      "commit": "f85aee3",
+      "commit_full": "f85aee32b04aa1cb55c9aa70a875539481c9edfb",
+      "title": "Soberano v2.1.5 — Fix Wayle netstat/volume accent icons, add 20 Store themes support & ext: lookup",
+      "notes": [],
+      "stats": {
+        "commits": 4,
+        "files": 32,
+        "insertions": 2715,
+        "deletions": 81
+      },
+      "commits": [
+        {
+          "hash": "f85aee3",
+          "full": "f85aee32b04aa1cb55c9aa70a875539481c9edfb",
+          "date": "2026-12-15",
+          "subject": "feat(themes,wayle): v2.1.5 — fix bar netstat/volume accent icons, add 20 Store HUD/cursor specs & ext: exact lookup",
+          "details": []
+        },
+        {
+          "hash": "3ad5917",
+          "full": "3ad5917a3883aac18695e812ba2bd3d2c1d0309d",
+          "date": "2026-12-15",
+          "subject": "fix(sound): supervise soberano-soundd-rs via systemd user service & resolve short sound_slug aliases",
+          "details": []
+        },
+        {
+          "hash": "4b2c7a4",
+          "full": "4b2c7a41d63cc509e07f159303169697cdbc3c23",
+          "date": "2026-12-15",
+          "subject": "fix(session): eliminate wayle awww-daemon zombie & move boot HUD restore to soberano-theme-rs",
+          "details": []
+        },
+        {
+          "hash": "47599e2",
+          "full": "47599e233aa830942e1b0f7cf2bd0c72e737b5ba",
+          "date": "2026-12-15",
+          "subject": "docs(install): scope documented support to Arch Linux & CachyOS",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v2.1.4",
+      "prev": "v2.1.3",
+      "series": "v2.1",
+      "major": true,
+      "date": "2026-12-15",
+      "commit": "450b3d5",
+      "commit_full": "450b3d567d6f6a030b869a738a69ca01e38fe904",
+      "title": "Soberano v2.1.4 — Live Wallpaper Engine 125 Hz shim, v3-hardlink shader overlay, PKGV, zero jq em keybinds e QA Arch/CachyOS",
+      "notes": [],
+      "stats": {
+        "commits": 6,
+        "files": 32,
+        "insertions": 4716,
+        "deletions": 1135
+      },
+      "commits": [
+        {
+          "hash": "450b3d5",
+          "full": "450b3d567d6f6a030b869a738a69ca01e38fe904",
+          "date": "2026-12-15",
+          "subject": "feat(rust): migrate scheme, animations, sound CLI & kill-active to Rust; docs & Mermaid flow for v2.1.4",
+          "details": []
+        },
+        {
+          "hash": "69a435b",
+          "full": "69a435b3774f3bff24d7c0368f286cdb5a9260d1",
+          "date": "2026-12-15",
+          "subject": "fix(update): preserve libsoberano_lwe_mouse.so updates and verify shim health in doctor/QA",
+          "details": []
+        },
+        {
+          "hash": "ddc4b16",
+          "full": "ddc4b168885e152bafcb9bc1b1bfb91d906cf30e",
+          "date": "2026-12-15",
+          "subject": "fix(wallpaper-picker-rs): deduplicate Workshop symlinks, fast PKGV capability mapping, and patch _rt_FullDepthBuffer",
+          "details": []
+        },
+        {
+          "hash": "9ec59f6",
+          "full": "9ec59f68b0d2c9354609ce9323fffa6b2cb2534d",
+          "date": "2026-12-14",
+          "subject": "fix(livewallpaper): Rust Hyprland global cursor shim for WaylandMouseInput::position() (125Hz)",
+          "details": []
+        },
+        {
+          "hash": "b7b1584",
+          "full": "b7b1584f0e7e1512ebc0e0331a833929e6f28ec0",
+          "date": "2026-12-14",
+          "subject": "feat(livewallpaper): hardlink shader compat overlay (fixes genericparticle/mouse trails) and per-scene project.json properties UI",
+          "details": []
+        },
+        {
+          "hash": "f2d89cb",
+          "full": "f2d89cb34192a5eaf11910794026be91af6a158f",
+          "date": "2026-12-14",
+          "subject": "fix(livewallpaper): zero-window instant transition, async palette sync, and full Workshop compatibility",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v2.1.3",
+      "prev": "v2.1.2",
+      "series": "v2.1",
+      "major": true,
+      "date": "2026-12-14",
+      "commit": "5209998",
+      "commit_full": "520999831e1c8b20adc63b6f9e5c4814b053f859",
+      "title": "Soberano v2.1.3 — substituicao atomica contra ETXTBUSY, retomada transacional no updater e soberano-doctor (--fix/--report)",
+      "notes": [],
+      "stats": {
+        "commits": 2,
+        "files": 4,
+        "insertions": 398,
+        "deletions": 5
+      },
+      "commits": [
+        {
+          "hash": "5209998",
+          "full": "520999831e1c8b20adc63b6f9e5c4814b053f859",
+          "date": "2026-12-14",
+          "subject": "feat(update): soberano-doctor (--fix/--report) e retomada transacional no auto-updater",
+          "details": []
+        },
+        {
+          "hash": "1d605a3",
+          "full": "1d605a358f90ba6290cd6f76f06258da33328ffa",
+          "date": "2026-12-14",
+          "subject": "fix(update): substituicao atomica via rename para evitar ETXTBUSY em binarios em execucao",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v2.1.2",
+      "prev": "v2.1.1",
+      "series": "v2.1",
+      "major": false,
+      "date": "2026-12-14",
+      "commit": "c8a770b",
+      "commit_full": "c8a770bbcf2652aea93fa9cf8245a922972f9549",
+      "title": "Soberano v2.1.2 — live wallpaper real-frame palette, GameMode live restore, GTK3/Nemo dark, Wayle icon contrast & autoupdate timeout",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 37,
+        "insertions": 896,
+        "deletions": 257
+      },
+      "commits": [
+        {
+          "hash": "c8a770b",
+          "full": "c8a770bbcf2652aea93fa9cf8245a922972f9549",
+          "date": "2026-12-14",
+          "subject": "fix(desktop): live wallpaper palette, GameMode restore, GTK3/Nemo dark, Wayle icon contrast & autoupdate timeout",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v2.1.1",
+      "prev": "v2.1.0",
+      "series": "v2.1",
+      "major": true,
+      "date": "2026-12-14",
+      "commit": "3922ace",
+      "commit_full": "3922acebbe4be11ca05f1c4708eedeac54efa5bd",
+      "title": "Soberano v2.1.1 — HUDs Cairo sem pilha GPU (-73% PSS em NVIDIA/AMD/Intel/VM), soundd event-driven, overview zero-poll, --if-broken em --binary e 0% python3",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 32,
+        "insertions": 386,
+        "deletions": 403
+      },
+      "commits": [
+        {
+          "hash": "3922ace",
+          "full": "3922acebbe4be11ca05f1c4708eedeac54efa5bd",
+          "date": "2026-12-14",
+          "subject": "perf(rust): zero-GPU-driver Cairo HUDs (-73% PSS), event-driven soundd & zero-poll overview (v2.1.1)",
+          "details": [
+            "- Force GSK_RENDERER=cairo + GDK_DISABLE=vulkan,gl,dmabuf and clear",
+            "__GLX_VENDOR_LIBRARY_NAME on pure-Cairo persistent HUD/bar units",
+            "(soberano-draft-ruler-rs, soberano-theme-hud-rs, soberano-cockpit-bar-rs)",
+            "and unset __GLX_VENDOR_LIBRARY_NAME in wayle.service.d/override.conf.",
+            "Prevents libGLX.so.0 ELF constructor / Mesa DRI / Vulkan driver loads across",
+            "NVIDIA, AMD, Intel & VMs (soberano-draft-ruler-rs PSS 101.1 -> 27.0 MB,",
+            "RSS 158.5 -> 57.5 MB, 0 GPU FDs; XWayland gaming env stays untouched).",
+            "- Migrate soberano-soundd-rs from 10 Hz .socket.sock polling to event-push",
+            "on Hyprland .socket2.sock (open/close/workspace/urgent -> error) + add",
+            "pure-Rust --bench-ipc subcommand replacing Python in bench/run.sh.",
+            "- Eliminate idle 30/120/200 ms timers in soberano-overview-rs via direct",
+            "glib::MainContext::invoke for toggle and preview frames; bump idle",
+            "config-recheck timeout in soberano-wallpaper-watcher-rs from 500 ms to 4 s.",
+            "- Replace inline python3 in scripts/soberano-update.sh with pure awk,",
+            "remove stray personal scripts/strike from dotfiles, add TTY-guarded",
+            "soberano-power-rs --install-helper for existing v2.0.x upgrades, and"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "v2.1.0",
+      "prev": "v2.0.2",
+      "series": "v2.1",
+      "major": true,
+      "date": "2026-12-14",
+      "commit": "e5f4a35",
+      "commit_full": "e5f4a35fe2001d54041b92200f175e0c6f5ce1a0",
+      "title": "Soberano v2.1.0 — 16 ferramentas nativas em Rust, 0% Python, helper root endurecido de energia e engines unificados de wallpaper e shaders",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 37,
+        "insertions": 4878,
+        "deletions": 2978
+      },
+      "commits": [
+        {
+          "hash": "e5f4a35",
+          "full": "e5f4a35fe2001d54041b92200f175e0c6f5ce1a0",
+          "date": "2026-12-14",
+          "subject": "feat(rust): 16 native tools, 0% Python, hardened power helper & unified wallpaper/shader engines (v2.1.0)",
+          "details": [
+            "- Add soberano-power-rs (tool #15, zero-deps): unifies GameMode Extreme and",
+            "power profiles (eco/balanced/compute) with native flock, direct /sys &",
+            "/proc tuning, and hardened root-owned /usr/local/libexec/soberano-power-helper",
+            "plus wildcard-free /etc/sudoers.d/50-soberano-power validated by visudo.",
+            "Removes scripts/soberano-hw-lib.sh; keeps GameMode.sh and",
+            "soberano-power-profile.sh as thin wrappers.",
+            "- Add soberano-sounds-gen-rs (tool #16, zero-deps): parallel pure-Rust DSP",
+            "synthesizer porting all 23 theme acoustic models x 10 events to pipe WAV",
+            "directly into ffmpeg (loudnorm + Opus 48 kHz mono 32 kbps) in ~0.51s.",
+            "Removes scripts/soberano-sounds-dsp.py (0 Python files in scripts/ & tools/).",
+            "- Consolidate WallpaperSelect.sh and soberano-livewallpaper.sh into native",
+            "wallpaper-picker-rs CLI & actions module (zero jq/awk/subshell overhead;",
+            "direct Rust pactl parsing; soberano-wallpaper-watcher-rs calls Rust directly).",
+            "- Consolidate config/hypr/scripts/shader-manager.sh (toggle, toggle-vibrance,",
+            "toggle-night, menu, status, list) into soberano-theme-rs shader.",
+            "- Extend tools/qa-vm.sh with zero-Python static gate and live VM verification"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "v2.0.2",
+      "prev": "v2.0.1",
+      "series": "v2.0",
+      "major": false,
+      "date": "2026-12-14",
+      "commit": "835cc40",
+      "commit_full": "835cc4023cbc26c377a456ab66d078ac98ef5579",
+      "title": "Soberano v2.0.2 — GameMode non-interactive sudo, Workshop auto-cache, CachyOS jack2/greetd fixes & dual Arch+CachyOS QA",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 13,
+        "insertions": 605,
+        "deletions": 168
+      },
+      "commits": [
+        {
+          "hash": "835cc40",
+          "full": "835cc4023cbc26c377a456ab66d078ac98ef5579",
+          "date": "2026-12-14",
+          "subject": "fix(v2.0.2): harden GameMode/sudo, Workshop cache, CachyOS jack2/greetd, and dual Arch+CachyOS VM QA",
+          "details": [
+            "- scripts/soberano-hw-lib.sh, scripts/GameMode.sh, scripts/soberano-power-profile.sh:",
+            "never invoke interactive sudo from keybind scripts (timeout 5 sudo -n sh -s,",
+            "prevents SIGTTIN hang and pam_faillock lockout), restore/strip desktop before",
+            "hardware tuning, add flock -n guard + notification retry, report skipped root",
+            "tuning transparently, guard sob_amd_gpu_ok with explicit if, honest exit code",
+            "in sob_set_platform_profile.",
+            "- tools/wallpaper-picker-rs (and portable x86-64 scripts/wallpaper-picker-rs):",
+            "auto-invalidate manifest cache via soberano_wallpapers_manifest.sig covering",
+            "static wallpapers, depth-2 Steam Workshop (431960), libraryfolders.vdf,",
+            "Wallpaper Animator and installed engine binaries; add --refresh-cache CLI and",
+            "unit tests; replace >15-char pgrep -x linux-wallpaperengine with pidof/pgrep -f.",
+            "- scripts/soberano-livewallpaper.sh & scripts/soberano-update.sh:",
+            "replace >15-char pgrep/pkill -x (linux-wallpaperengine, soberano-soundd-rs)",
+            "with pidof / anchored pgrep -f.",
+            "- install.sh:",
+            "guard conflicting providers via pacman -T (jack for CachyOS jack2 vs"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "v2.0.1",
+      "prev": "v2.0.0",
+      "series": "v2.0",
+      "major": false,
+      "date": "2026-12-14",
+      "commit": "9d8ed81",
+      "commit_full": "9d8ed81b37d09a2d2e7d5c6bef8717b4f947da01",
+      "title": "Soberano v2.0.1 — restore 11 swapped wallpapers, drop duplicates, zero Clippy warnings, 15-crate CI tests & min_soberano support",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 54,
+        "insertions": 82,
+        "deletions": 17
+      },
+      "commits": [
+        {
+          "hash": "9d8ed81",
+          "full": "9d8ed81b37d09a2d2e7d5c6bef8717b4f947da01",
+          "date": "2026-12-14",
+          "subject": "fix(v2.0.1): restore 11 swapped wallpapers, drop Dynamic-Wallpapers duplicates, zero Clippy warnings, test all 15 crates in CI & add min_soberano support",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v2.0.0",
+      "prev": "v1.9.2",
+      "series": "v2.0",
+      "major": true,
+      "date": "2026-12-09",
+      "commit": "cc8d489",
+      "commit_full": "cc8d489b6a7a72e5b4ebcd9657454bf97c119660",
+      "title": "Soberano v2.0.0 — 28 unique Arch fonts, 100% original Store audio/cursors/emblems/animations",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 24,
+        "insertions": 555,
+        "deletions": 75
+      },
+      "commits": [
+        {
+          "hash": "cc8d489",
+          "full": "cc8d489b6a7a72e5b4ebcd9657454bf97c119660",
+          "date": "2026-12-09",
+          "subject": "feat(v2.0.0): 28 unique theme fonts, bundled Store DSP sounds, 5 Store vector cursors, SVG emblems & declarative animations",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v1.9.2",
+      "prev": "v1.9.1",
+      "series": "v1.x",
+      "major": false,
+      "date": "2026-12-09",
+      "commit": "4693c8b",
+      "commit_full": "4693c8bad0b1393d37b705d60497ab0776ed4de1",
+      "title": "Soberano v1.9.2 — Repository Renamed to ViniciusPHDU20/soberano",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 2,
+        "insertions": 3,
+        "deletions": 3
+      },
+      "commits": [
+        {
+          "hash": "4693c8b",
+          "full": "4693c8bad0b1393d37b705d60497ab0776ed4de1",
+          "date": "2026-12-09",
+          "subject": "docs(repo): update repository URLs to ViniciusPHDU20/soberano (v1.9.2)",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v1.9.1",
+      "prev": "v1.9.0",
+      "series": "v1.x",
+      "major": false,
+      "date": "2026-12-09",
+      "commit": "3f17649",
+      "commit_full": "3f17649bb46ae11baa3a6de38fa3be8e54fd0424",
+      "title": "Soberano v1.9.1 — Brand Update: Soberano (Desktop Wayland em Rust)",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 18,
+        "insertions": 35,
+        "deletions": 35
+      },
+      "commits": [
+        {
+          "hash": "3f17649",
+          "full": "3f17649bb46ae11baa3a6de38fa3be8e54fd0424",
+          "date": "2026-12-09",
+          "subject": "chore(brand): rebrand to Soberano (Desktop Wayland em Rust) with zero path breakage (v1.9.1)",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v1.9.0",
+      "prev": "v1.8.1",
+      "series": "v1.x",
+      "major": true,
+      "date": "2026-12-09",
+      "commit": "b1b510a",
+      "commit_full": "b1b510ae8cc38731bce17fa579f42e39b3906166",
+      "title": "Soberano Dotfiles v1.9.0 — Anti-Reskin Theme Engine & 5 New Cairo Multi-Edge HUD Instruments",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 9,
+        "insertions": 1440,
+        "deletions": 63
+      },
+      "commits": [
+        {
+          "hash": "b1b510a",
+          "full": "b1b510ae8cc38731bce17fa579f42e39b3906166",
+          "date": "2026-12-09",
+          "subject": "feat(store+hud): unlock [wayle.bar]/[wayle.modules]/hud_mode & add 5 original Cairo HUD architectures (v1.9.0)",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v1.8.1",
+      "prev": "v1.8.0",
+      "series": "v1.x",
+      "major": false,
+      "date": "2026-12-09",
+      "commit": "2799ab1",
+      "commit_full": "2799ab1ce2c9db0c8ae87b581ad87cd3e32a2a8a",
+      "title": "Soberano Dotfiles v1.8.1 — External GLSL Shader Persistence & Live 5-Theme GitHub Store",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 8,
+        "insertions": 54,
+        "deletions": 21
+      },
+      "commits": [
+        {
+          "hash": "2799ab1",
+          "full": "2799ab1ce2c9db0c8ae87b581ad87cd3e32a2a8a",
+          "date": "2026-12-09",
+          "subject": "fix(store): preserve adaptive external .glsl shaders across hyprctl reload & normalize matugen_scheme",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v1.8.0",
+      "prev": "v1.7.0",
+      "series": "v1.x",
+      "major": true,
+      "date": "2026-12-08",
+      "commit": "2f46607",
+      "commit_full": "2f4660789ed6ff64520a2ed2346f4b00975eb32b",
+      "title": "Soberano Dotfiles v1.8.0 — Declarative External Themes, GitHub Store Tab (SHA-256 Verified), Shared Cargo Target & Instant Async Wallpaper Cold-Start",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 21,
+        "insertions": 2698,
+        "deletions": 98
+      },
+      "commits": [
+        {
+          "hash": "2f46607",
+          "full": "2f4660789ed6ff64520a2ed2346f4b00975eb32b",
+          "date": "2026-12-08",
+          "subject": "feat(store): add GitHub Theme Store, declarative theme.toml engine, shared CARGO_TARGET_DIR and async wallpaper thumbnails",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v1.7.0",
+      "prev": "v1.6.1",
+      "series": "v1.x",
+      "major": true,
+      "date": "2026-12-08",
+      "commit": "d03b9a0",
+      "commit_full": "d03b9a0f71cff9f3fc73c02d7630e6a7cf6f9c5f",
+      "title": "Soberano Dotfiles v1.7.0 — Universal 23-Theme Adaptive Morphing across the entire Rust + GTK4 suite (soberano-theme-style)",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 32,
+        "insertions": 1163,
+        "deletions": 234
+      },
+      "commits": [
+        {
+          "hash": "d03b9a0",
+          "full": "d03b9a0f71cff9f3fc73c02d7630e6a7cf6f9c5f",
+          "date": "2026-12-08",
+          "subject": "feat(gtk4-suite): add shared 23-theme adaptive morphing (soberano-theme-style) across all 6 remaining GTK4 Rust tools",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v1.6.1",
+      "prev": "v1.6.0",
+      "series": "v1.x",
+      "major": false,
+      "date": "2026-12-08",
+      "commit": "bfeda00",
+      "commit_full": "bfeda00687741c76f7864f719f637b3863282578",
+      "title": "Soberano Dotfiles v1.6.1 — Complete soberano-theme-rs lifecycle wiring, GTK4 SearchEntry focus polish, awk volume curve & synced 23-theme README",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 16,
+        "insertions": 82,
+        "deletions": 37
+      },
+      "commits": [
+        {
+          "hash": "bfeda00",
+          "full": "bfeda00687741c76f7864f719f637b3863282578",
+          "date": "2026-12-08",
+          "subject": "fix(suite): wire soberano-theme-rs across install/update/bench, polish SearchEntry outlines, remove livewallpaper python3 and sync README",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v1.6.0",
+      "prev": "v1.5.0",
+      "series": "v1.x",
+      "major": true,
+      "date": "2026-12-08",
+      "commit": "ea6e1b7",
+      "commit_full": "ea6e1b7e5c1837b22656131a7df2ec0610824613",
+      "title": "Soberano Dotfiles v1.6.0 — soberano-theme-rs (#14): Zero-Python Theme Engine & 23-Theme Adaptive GTK4 Studio",
+      "notes": [],
+      "stats": {
+        "commits": 2,
+        "files": 15,
+        "insertions": 4550,
+        "deletions": 2406
+      },
+      "commits": [
+        {
+          "hash": "ea6e1b7",
+          "full": "ea6e1b7e5c1837b22656131a7df2ec0610824613",
+          "date": "2026-12-08",
+          "subject": "feat(theme-studio): adapt Soberano Studio geometry, textures and emblem to all 23 themes",
+          "details": []
+        },
+        {
+          "hash": "e6438f4",
+          "full": "e6438f44e25edcfc145436a16b57881f80df2c1c",
+          "date": "2026-12-08",
+          "subject": "feat(rust): add soberano-theme-rs (#14) — zero-Python theme/preset engine & GTK4 visual studio",
+          "details": [
+            "Replace 2,428 lines of Bash and inline Python in WayleBarPresetSelect.sh",
+            "and soberano-theme.sh with native Rust tool #14 (scripts/soberano-theme-rs,",
+            "651 KB portable x86-64 baseline, 0 AVX-512):",
+            "- Typed Rust specs for all 23 unified Theme Bundles and 26 Wayle Bar Presets",
+            "with compile-time Rounding/BarLocation enums and unit-tested Wayle 0.7.1",
+            "invariants (no systray inside bar groups, no invalid rounding values).",
+            "- Pure-Rust TOML/INI/Kitty config updater and adaptive GLSL shader palette",
+            "injector (zero python3/awk/sed on theme switching).",
+            "- Native GTK4 + gtk4-layer-shell visual Soberano Studio (Super + Ctrl + B)",
+            "with cached async 264x132 wallpaper thumbnails, live search, 23 Themes and",
+            "26 Wayle Bar Presets tabs, and cgroup-isolated systemd-run apply.",
+            "- Backward-compatible shims in scripts/soberano-theme.sh and",
+            "scripts/WayleBarPresetSelect.sh plus LOCAL_BINARIES and build.sh wiring.",
+            "- Verified end-to-end on clean Arch KVM VM (tools/qa-vm.sh: 16/16 PASS,",
+            "0 FAIL across all 23 themes, live wallpaper adaptation, and GTK4 UI shot)."
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "v1.5.0",
+      "prev": "v1.4.9",
+      "series": "v1.x",
+      "major": true,
+      "date": "2026-12-08",
+      "commit": "d1dabe7",
+      "commit_full": "d1dabe715850e930c28f37584ad2af8d67239ebc",
+      "title": "Soberano Dotfiles v1.5.0 — 23 Adaptive Themes (+5 Rust-First Creative Bundles)",
+      "notes": [],
+      "stats": {
+        "commits": 2,
+        "files": 104,
+        "insertions": 3671,
+        "deletions": 76
+      },
+      "commits": [
+        {
+          "hash": "d1dabe7",
+          "full": "d1dabe715850e930c28f37584ad2af8d67239ebc",
+          "date": "2026-12-08",
+          "subject": "fix(release): resilient pacman sync, dashboard 1..=23 ID range, and HUD visual polish",
+          "details": [
+            "- Sync pacman databases (-Syu with -Syyu retry helper) before package installs",
+            "in install.sh so clean Arch/VM installs never abort on stale mirror 404s.",
+            "- Raise read_active_theme_id() filter in soberano-dashboard-rs from 1..=18 to",
+            "1..=23 so Themes 19..23 load their dedicated Cairo dashboards instead of",
+            "falling back to Nordic Slate.",
+            "- Refine Chronos top HUD vertical spacing and Biolum Reef filament capsule",
+            "separation, verified via real 1920x1080 clean-VM screenshots.",
+            "- Extend tools/qa-vm.sh with 1920x1080 virtio-vga mode, live HUD/Dashboard",
+            "verification on Themes 19..23, and optional --screenshots capture (16/16 PASS)."
+          ]
+        },
+        {
+          "hash": "8322282",
+          "full": "8322282f498363de05d99c2d17def0321ede6bf1",
+          "date": "2026-12-08",
+          "subject": "feat(themes): add 5 Rust-powered adaptive creative themes (19-23)",
+          "details": [
+            "Add Themes 19..23 (Wayle Presets 22..26): Chronos Astrolabe, Radar Sonar,",
+            "Origami Paper, Synthwave Tape, and Biolum Reef — built Rust-first and",
+            "100% wallpaper-adaptive across the entire Soberano stack:",
+            "- Shared pure-Rust telemetry/math module creative_fx.rs (Swatch .beats,",
+            "GMST sidereal meridian, /proc/net/dev RX/TX, Golden Ratio window",
+            "aspect math, analog VU ballistics/dBFS, abyssal bio-pulse) + unit tests.",
+            "- 5 bespoke Cairo HUDs & live --watch telemetry daemons in soberano-theme-hud-rs",
+            "(including right-edge vertical Origami ribbon & PipeWire VU Tape deck).",
+            "- 5 bespoke GTK4 Dashboard archetypes & live Cairo canvases in soberano-dashboard-rs",
+            "(plus converted PortalLab & OccultSanctum borders to 100% Matugen).",
+            "- 5 procedural dual Hyprcursor+Xcursor packs in soberano-cursors-gen-rs.",
+            "- 5 zero-hardcoded-color Wayle SCSS styles, 10 symbolic SVG icons,",
+            "5 #version 300 es adaptive GLSL shaders, 5 Lua animation curves,",
+            "50 procedural DSP Opus sound effects, and 5 original 4K WebP wallpapers.",
+            "- Verified end-to-end on disposable clean Arch KVM VM (tools/qa-vm.sh:",
+            "14/14 PASS, 0 FAIL across all 23 themes and live wallpaper adaptation)."
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "v1.4.9",
+      "prev": "v1.4.8",
+      "series": "v1.x",
+      "major": false,
+      "date": "2026-12-08",
+      "commit": "99f227a",
+      "commit_full": "99f227afefc022f9bcda9fd99aaa3b6ad3aeb378",
+      "title": "Release v1.4.9: 100% wallpaper-adaptive Matugen colors across all 18 themes (Wayle, HUDs, Dashboard, GLSL shaders) + automated tools/qa-vm.sh",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 24,
+        "insertions": 725,
+        "deletions": 247
+      },
+      "commits": [
+        {
+          "hash": "99f227a",
+          "full": "99f227afefc022f9bcda9fd99aaa3b6ad3aeb378",
+          "date": "2026-12-08",
+          "subject": "feat(themes,qa): make all 18 themes dynamically adapt colors to wallpaper and add automated clean-VM QA harness",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v1.4.8",
+      "prev": "v1.4.7",
+      "series": "v1.x",
+      "major": false,
+      "date": "2026-12-07",
+      "commit": "e8ecc41",
+      "commit_full": "e8ecc419201209f67dfa41562ad66f5e549e1470",
+      "title": "Release v1.4.8: prevent empty systray from collapsing bar-group islands across 8 Wayle presets (fixes Tokyo Sakura & macOS Dock)",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 1,
+        "insertions": 13,
+        "deletions": 8
+      },
+      "commits": [
+        {
+          "hash": "e8ecc41",
+          "full": "e8ecc419201209f67dfa41562ad66f5e549e1470",
+          "date": "2026-12-07",
+          "subject": "fix(wayle): keep systray outside bar-group capsules so empty tray never collapses Theme 8/14 bars in Wayle 0.7.1",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v1.4.7",
+      "prev": "v1.4.6",
+      "series": "v1.x",
+      "major": false,
+      "date": "2026-12-07",
+      "commit": "307d850",
+      "commit_full": "307d85061bbe88c5ce94e3616108a9da41b33890",
+      "title": "Release v1.4.7: upgrade crt-retro, monochrome, night-warm, soft-bloom and vibrance shaders to GLSL #version 300 es",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 5,
+        "insertions": 37,
+        "deletions": 27
+      },
+      "commits": [
+        {
+          "hash": "307d850",
+          "full": "307d85061bbe88c5ce94e3616108a9da41b33890",
+          "date": "2026-12-07",
+          "subject": "fix(shaders): upgrade 5 legacy fragment shaders to #version 300 es for strict OpenGL ES / Hyprland 0.57+",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v1.4.6",
+      "prev": "v1.4.5",
+      "series": "v1.x",
+      "major": false,
+      "date": "2026-12-07",
+      "commit": "1341312",
+      "commit_full": "1341312ef8b9e8cdcef266aa6780122c0b622933",
+      "title": "Release v1.4.6: escape wayle.service cgroup via systemd-run --user --scope so theme/wallpaper/gamemode actions finish intact",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 2,
+        "insertions": 17,
+        "deletions": 1
+      },
+      "commits": [
+        {
+          "hash": "1341312",
+          "full": "1341312ef8b9e8cdcef266aa6780122c0b622933",
+          "date": "2026-12-07",
+          "subject": "fix(dashboard): isolate launched actions in transient systemd user scope to survive wayle.service restart",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v1.4.5",
+      "prev": "v1.4.4",
+      "series": "v1.x",
+      "major": false,
+      "date": "2026-12-07",
+      "commit": "112782b",
+      "commit_full": "112782b7d3c629758b8784f5d84bd4744aa8e3b1",
+      "title": "Release v1.4.5: fuzzel-git ABI auto-repair for libresvg mismatches and unified theme bundle selection on install",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 1,
+        "insertions": 58,
+        "deletions": 41
+      },
+      "commits": [
+        {
+          "hash": "112782b",
+          "full": "112782b7d3c629758b8784f5d84bd4744aa8e3b1",
+          "date": "2026-12-07",
+          "subject": "fix(install): auto-rebuild fuzzel-git on upstream resvg ABI mismatch and apply cohesive Soberano theme bundle",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v1.4.4",
+      "prev": "v1.4.3",
+      "series": "v1.x",
+      "major": false,
+      "date": "2026-12-07",
+      "commit": "0e1a9bb",
+      "commit_full": "0e1a9bb8b330b153883331866924f39c809709b2",
+      "title": "Release v1.4.4: make Wallpaper Engine opt-in by default and eliminate ghfast.top slow mirror bottleneck",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 2,
+        "insertions": 9,
+        "deletions": 10
+      },
+      "commits": [
+        {
+          "hash": "0e1a9bb",
+          "full": "0e1a9bb8b330b153883331866924f39c809709b2",
+          "date": "2026-12-07",
+          "subject": "fix(install): opt-in live wallpaper and replace ghfast.top v3-bin mirror with upstream linux-wallpaperengine-git",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v1.4.3",
+      "prev": "v1.4.2",
+      "series": "v1.x",
+      "major": false,
+      "date": "2026-12-07",
+      "commit": "d6c43ca",
+      "commit_full": "d6c43cac17f2f2fbe5aeea38d47cfdb1301a1454",
+      "title": "Release v1.4.3: clean-install greetd+tuigreet, headless systemd safety, SSH terminfo fallback, VM/NVIDIA cursor & Preset 21 rounding fixes",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 4,
+        "insertions": 108,
+        "deletions": 21
+      },
+      "commits": [
+        {
+          "hash": "d6c43ca",
+          "full": "d6c43cac17f2f2fbe5aeea38d47cfdb1301a1454",
+          "date": "2026-12-07",
+          "subject": "fix(install,wayle,hypr): prevent headless wayle zombie, add clean-install greetd+tuigreet, fix VM/NVIDIA cursor & Preset 21 rounding",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v1.4.2",
+      "prev": "v1.4.1",
+      "series": "v1.x",
+      "major": false,
+      "date": "2026-12-07",
+      "commit": "b5232e6",
+      "commit_full": "b5232e6f84ac20cf2cb91ccefdb2ffacd60161a5",
+      "title": "Soberano v1.4.2 — Baphomet 4K + Oraculum Hermeticum + Gothic Arch Cuneiform Bar",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 22,
+        "insertions": 866,
+        "deletions": 314
+      },
+      "commits": [
+        {
+          "hash": "b5232e6",
+          "full": "b5232e6f84ac20cf2cb91ccefdb2ffacd60161a5",
+          "date": "2026-12-07",
+          "subject": "feat(baphomet): 4K obsidian astrolabe wallpaper, Oraculum Hermeticum, gothic arches & Sumerian cuneiform",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v1.4.1",
+      "prev": "v1.4.0",
+      "series": "v1.x",
+      "major": false,
+      "date": "2026-12-07",
+      "commit": "816c4cd",
+      "commit_full": "816c4cdede3a37f8aba5f8ded179b777778045ac",
+      "title": "Soberano v1.4.1 — 18 structurally distinct themes + 13 clippy-clean Rust crates",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 34,
+        "insertions": 922,
+        "deletions": 748
+      },
+      "commits": [
+        {
+          "hash": "816c4cd",
+          "full": "816c4cdede3a37f8aba5f8ded179b777778045ac",
+          "date": "2026-12-07",
+          "subject": "feat(themes): give all 18 themes distinct dashboard, bar, HUD, and cursor identities",
+          "details": [
+            "- Refactor soberano-dashboard-rs into 18 distinct DashArchetype layouts (1:1 for themes 1..18), separating the 4 legacy shared groups (1/5, 2/10, 3/8/14, 9/13), moving Portal C-137 to an asymmetric garage workbench with vertical glowing glass fluid vial, and moving Baphomet Sigil to an obsidian occult altar centered medallion.",
+            "- Redesign HudMode::Portal (3 detached rounded lab capsules) and HudMode::Baphomet (flat 90-degree obsidian steles with diamond finials on a gold baseline), eliminating shared trapezoids.",
+            "- Separate WayleBarPresetSelect Presets 20 & 21 and SCSS styles into asymmetric Portal workbench pills vs. continuous edge-to-edge Gothic obsidian altar cornice.",
+            "- Redesign PointerStyle::Portal (emitter nozzle + vortex core) and PointerStyle::Baphomet (slender obsidian athame dagger + brass guard).",
+            "- Fix all remaining clippy lints across all 13 Rust crates (clippy -D warnings clean), harden display-picker refresh sort with total_cmp, update tools/README.md, rebuild portable x86-64 binaries (avx512=0), regenerate 18 cursor sets, re-capture 9 verified WebP screenshots, and sync Wayle icons."
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "v1.4.0",
+      "prev": "v1.3.0",
+      "series": "v1.x",
+      "major": true,
+      "date": "2026-12-07",
+      "commit": "9a6b7ef",
+      "commit_full": "9a6b7ef74fbd4a8d1caa9cf7c77d6668eca5294a",
+      "title": "Release v1.4.0: 18 complete theme bundles (Portal C-137 & Baphomet Sigil), 21 Wayle presets, 18 dual Rust cursor packs, 180 DSP sounds",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 74,
+        "insertions": 1600,
+        "deletions": 195
+      },
+      "commits": [
+        {
+          "hash": "9a6b7ef",
+          "full": "9a6b7ef74fbd4a8d1caa9cf7c77d6668eca5294a",
+          "date": "2026-12-07",
+          "subject": "feat(themes): add Portal C-137 (#17) and Baphomet Sigil (#18) full 9-layer theme bundles",
+          "details": [
+            "- Add Theme 17 (Portal C-137 / Preset 20): garage lab 16:9 WebP wallpaper, C1..C9 dimensional capsules (_portal.scss), PortalLab Cairo vortex dashboard archetype, split Portal Gun HUD & custom-portal watch stream, Soberano-Portal dual cursor, portal-c137.frag shader, 7. Portal-Warp animation, and FM/shimmer DSP sound pack.",
+            "- Add Theme 18 (Baphomet Sigil / Preset 21): esoteric gothic sanctum 16:9 WebP wallpaper, Roman numeral I..IX grimoire bar (_baphomet.scss), OccultSanctum inverted-pentagram Cairo dashboard archetype, split altar HUD & custom-baphomet watch stream, Soberano-Baphomet athame dual cursor, baphomet-sigil.frag grimoire shader, 8. Ritual-Flame animation, and bronze bell/tritone DSP sound pack.",
+            "- Rebuild all 5 updated Rust binaries with portable x86-64 baseline (avx512=0), add migration 0006, fix 15-char TASK_COMM_LEN matching in bench/run.sh, and update README gallery to 18 live captures."
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "v1.3.0",
+      "prev": "v1.2.4",
+      "series": "v1.x",
+      "major": true,
+      "date": "2026-12-05",
+      "commit": "6cdeff8",
+      "commit_full": "6cdeff876ce60166324732bd83a65078c6a42204",
+      "title": "Release v1.3.0: Blueprint Cyanotype, 16-theme dual Rust cursors, DSP sounds, portable binaries, 16-theme gallery",
+      "notes": [],
+      "stats": {
+        "commits": 5,
+        "files": 341,
+        "insertions": 16091,
+        "deletions": 3519
+      },
+      "commits": [
+        {
+          "hash": "6cdeff8",
+          "full": "6cdeff876ce60166324732bd83a65078c6a42204",
+          "date": "2026-12-05",
+          "subject": "chore(bench): include all 13 Rust binaries in bench/run.sh",
+          "details": []
+        },
+        {
+          "hash": "97466f1",
+          "full": "97466f1e11d6a78f0fdda50dcda56f2c0e36f191",
+          "date": "2026-12-05",
+          "subject": "feat(cursors,docs): native Rust dual cursor generator and 16-theme gallery",
+          "details": [
+            "- Replace soberano-cursors-gen.py with native Rust tool (tools/soberano-cursors-gen-rs -> scripts/soberano-cursors-gen-rs) using librsvg + Cairo + pure-Rust flate2 to build 16 dual Hyprcursor (.hlc) + Xcursor packs in ~24 ms.",
+            "- Integrate dynamic cursor theme switching into soberano-theme.sh, autostart.lua, hyprland.lua, install.sh, soberano-update.sh, and migration 0005-theme-cursors.sh.",
+            "- Refresh hero/theme-picker screenshots and expand README.md gallery with live 1600x900 WebP captures across all 16 theme bundles."
+          ]
+        },
+        {
+          "hash": "defe9ef",
+          "full": "defe9effb34a6d345234c4b277b2e1f389ee3345",
+          "date": "2026-12-05",
+          "subject": "feat: add Blueprint theme, multi-layer icons/HUDs, DSP sounds, and hardened upgrade pipeline",
+          "details": [
+            "- Add Blueprint Cyanotype bundle (theme #16, preset 19, Plotter-Draft curve, GLSL shader, wallpaper, CAD bar)",
+            "- Redesign 16 Wayle theme emblems + 28 custom cm-mod-* icons and add shared _icons_depth.scss layer",
+            "- Refactor soberano-dashboard-rs into 11 theme-distinct layouts, 32px volumetric SVG emblems, interactive toggles, shader switch, and separated button icon sockets",
+            "- Add soberano-draft-ruler-rs (CAD ruler & watch-geo) and soberano-theme-hud-rs (themed HUDs + live PipeWire Aurora FFT spectrum)",
+            "- Upgrade DSP sound synthesis via soberano-sounds-dsp.py across all 160 theme .opus packs",
+            "- Add 6 per-theme GLSL shaders and 16 Wayle SCSS bar stylesheets",
+            "- Harden soberano-update.sh upgrade order (build -> symlinks -> wayle icons import -> preset -> reloads), preserve contrast/emblem/fuzzel state, add migration 0004",
+            "- Add --portable x86-64 baseline flag in tools/build.sh (zero AVX-512 SIGILL on client CPUs), remove unused dep in display-picker-rs, ignore .last_shader, track Cargo.lock files, and remove dead legacy scripts"
+          ]
+        },
+        {
+          "hash": "defdb19",
+          "full": "defdb193daae3d8278247ebc5d117f5c475bce5d",
+          "date": "2026-12-03",
+          "subject": "chore: remove legacy Python/HTML fallbacks and add .gitattributes",
+          "details": []
+        },
+        {
+          "hash": "c955b63",
+          "full": "c955b63a635ccfe916425d98167e33cd8212b457",
+          "date": "2026-12-02",
+          "subject": "ci: add GitHub Actions workflow for shell, Lua, portability and Arch Rust checks",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v1.2.4",
+      "prev": "v1.2.3",
+      "series": "v1.x",
+      "major": false,
+      "date": "2026-12-02",
+      "commit": "d6b100a",
+      "commit_full": "d6b100ab617a89a528585838cb8a7c30efe6de76",
+      "title": "Release v1.2.4: Portability, GPU driver & UX audit fixes",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 15,
+        "insertions": 205,
+        "deletions": 57
+      },
+      "commits": [
+        {
+          "hash": "d6b100a",
+          "full": "d6b100ab617a89a528585838cb8a7c30efe6de76",
+          "date": "2026-12-02",
+          "subject": "fix(install,configs): harden multi-distro portability, GPU drivers, multilib, hyprlock and polkit",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v1.2.3",
+      "prev": "v1.2.2",
+      "series": "v1.x",
+      "major": false,
+      "date": "2026-12-02",
+      "commit": "c7fbf82",
+      "commit_full": "c7fbf823738a803fc18f65235a0867acae0b8413",
+      "title": "v1.2.3: trava ABI pkgver para derivados Arch e remocao opcional de apps GUI do CachyOS",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 2,
+        "insertions": 50,
+        "deletions": 11
+      },
+      "commits": [
+        {
+          "hash": "c7fbf82",
+          "full": "c7fbf823738a803fc18f65235a0867acae0b8413",
+          "date": "2026-12-02",
+          "subject": "feat(install,sysup): ABI pkgver guard for Arch derivatives and optional CachyOS GUI cleanup",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v1.2.2",
+      "prev": "v1.2.1",
+      "series": "v1.x",
+      "major": false,
+      "date": "2026-12-02",
+      "commit": "74b8393",
+      "commit_full": "74b83936fc0a2a8df7fc75f6823e444497c87b2c",
+      "title": "v1.2.2: alinhar pkgrel do PKGBUILD com sufixo do repositorio (CachyOS/derivados)",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 1,
+        "insertions": 17,
+        "deletions": 0
+      },
+      "commits": [
+        {
+          "hash": "74b8393",
+          "full": "74b83936fc0a2a8df7fc75f6823e444497c87b2c",
+          "date": "2026-12-02",
+          "subject": "fix(sysup): align Arch PKGBUILD pkgrel with distro repo suffix (CachyOS/Manjaro)",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v1.2.1",
+      "prev": "v1.2.0",
+      "series": "v1.x",
+      "major": false,
+      "date": "2026-12-02",
+      "commit": "8b3bcec",
+      "commit_full": "8b3bcec58e8df3145563f276090b17fed647b2d0",
+      "title": "v1.2.1: detecção de instalação prévia, Hyprland existente e backup de symlinks externos",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 1,
+        "insertions": 85,
+        "deletions": 6
+      },
+      "commits": [
+        {
+          "hash": "8b3bcec",
+          "full": "8b3bcec58e8df3145563f276090b17fed647b2d0",
+          "date": "2026-12-02",
+          "subject": "feat(install): detectar Soberano/Hyprland existente e fazer backup de symlinks externos",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v1.2.0",
+      "prev": "v1.1.3",
+      "series": "v1.x",
+      "major": true,
+      "date": "2026-12-02",
+      "commit": "b9c4191",
+      "commit_full": "b9c41918483884b6ca54664f64d33dd49f73404e",
+      "title": "v1.2.0: modo minimal, compilacao multi-CPU nativa e atualizador soberano-sysup-rs",
+      "notes": [],
+      "stats": {
+        "commits": 2,
+        "files": 15,
+        "insertions": 1639,
+        "deletions": 155
+      },
+      "commits": [
+        {
+          "hash": "b9c4191",
+          "full": "b9c41918483884b6ca54664f64d33dd49f73404e",
+          "date": "2026-12-02",
+          "subject": "fix(sysup): non-interactive Arch PKGBUILDs, pre-sync -Syu, and heavy build exclusions",
+          "details": []
+        },
+        {
+          "hash": "5f51fce",
+          "full": "5f51fcece7f5618e34766f91ac6b9ab7342702aa",
+          "date": "2026-12-02",
+          "subject": "feat(minimal,sysup): adicionar modo minimal, compilação multi-CPU e atualizador soberano-sysup-rs",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v1.1.3",
+      "prev": "v1.1.2",
+      "series": "v1.x",
+      "major": false,
+      "date": "2026-12-02",
+      "commit": "9cfbc64",
+      "commit_full": "9cfbc641a601fdf2c7b5faa521cd0fdad5756b24",
+      "title": "Soberano v1.1.3: 15 temas redesenhados, 15 emblemas SVG e dashboard adaptativo soberano-dashboard-rs",
+      "notes": [],
+      "stats": {
+        "commits": 4,
+        "files": 30,
+        "insertions": 1652,
+        "deletions": 253
+      },
+      "commits": [
+        {
+          "hash": "9cfbc64",
+          "full": "9cfbc641a601fdf2c7b5faa521cd0fdad5756b24",
+          "date": "2026-12-02",
+          "subject": "fix(macos-dock): suavizar cantos squircle da dock, janelas e limitar styling.rounding para evitar deformação",
+          "details": []
+        },
+        {
+          "hash": "1526c56",
+          "full": "1526c56dae841db5907ee7e6c9e1ddd17ff9b11a",
+          "date": "2026-12-02",
+          "subject": "feat(dashboard): criar 15 emblemas SVG por tema e dashboard adaptativo soberano-dashboard-rs",
+          "details": []
+        },
+        {
+          "hash": "6651e5d",
+          "full": "6651e5df867c64d4d76c30fb6740054638cbab47",
+          "date": "2026-12-02",
+          "subject": "style(macos-dock): compactar cápsula da dock inferior e ajustar wallpaper/ícones macOS",
+          "details": []
+        },
+        {
+          "hash": "9803032",
+          "full": "980303212d1ab771dce2f5553a489d2148c1b920",
+          "date": "2026-12-02",
+          "subject": "feat(themes): rediseñar os 15 bundles com identidades, wallpapers, barras e blurs distintos",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v1.1.2",
+      "prev": "v1.1.1",
+      "series": "v1.x",
+      "major": false,
+      "date": "2026-12-02",
+      "commit": "ad76bfa",
+      "commit_full": "ad76bfa8036e4de1a8a682f7a664da1639b7134d",
+      "title": "Soberano v1.1.2: 8 ferramentas nativas em Rust (soberano-keybinds-rs, soberano-hardware-menu-rs e soberano-wallpaper-watcher-rs)",
+      "notes": [],
+      "stats": {
+        "commits": 2,
+        "files": 21,
+        "insertions": 2110,
+        "deletions": 28
+      },
+      "commits": [
+        {
+          "hash": "ad76bfa",
+          "full": "ad76bfa8036e4de1a8a682f7a664da1639b7134d",
+          "date": "2026-12-02",
+          "subject": "feat(rust): rewrite keybinds HUD, hardware popover and wallpaper watcher in Rust",
+          "details": []
+        },
+        {
+          "hash": "0f751a8",
+          "full": "0f751a8c8ce4f7f1a19d9c233953f0be885f1112",
+          "date": "2026-12-02",
+          "subject": "docs: atualizar README.md e tools/README.md para v1.1.1 (soundd-rs, bench, loudnorm, atalhos e LOCAL_BINARIES)",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v1.1.1",
+      "prev": "v1.1.0",
+      "series": "v1.x",
+      "major": false,
+      "date": "2026-12-02",
+      "commit": "bd2cb9f",
+      "commit_full": "bd2cb9fe2b4b71f0d3803f9d53c80f4b1110bb2e",
+      "title": "Soberano v1.1.1: dashboard Beastie sincronizado, HUD atualizado, systray em todos layouts e correções do wallpaper-picker-rs",
+      "notes": [],
+      "stats": {
+        "commits": 4,
+        "files": 10,
+        "insertions": 385,
+        "deletions": 79
+      },
+      "commits": [
+        {
+          "hash": "bd2cb9f",
+          "full": "bd2cb9fe2b4b71f0d3803f9d53c80f4b1110bb2e",
+          "date": "2026-12-02",
+          "subject": "fix(dashboard,hud): versionar ícones Beastie do dashboard, corrigir schema rounding e sincronizar HUD de atalhos",
+          "details": []
+        },
+        {
+          "hash": "d662442",
+          "full": "d66244246195dc66a64a061a92e13d69b5d335de",
+          "date": "2026-12-02",
+          "subject": "fix(wallpaper-picker): corrigir coordenadas de lazy-load na rolagem e decodificação via Pixbuf",
+          "details": []
+        },
+        {
+          "hash": "cc48d4d",
+          "full": "cc48d4d61c654427c770711f6d6e0fcecbf1be1b",
+          "date": "2026-12-02",
+          "subject": "fix(wallpaper): restaurar fallback .png -> .webp e corrigir preview 4K WebP no wallpaper-picker-rs",
+          "details": []
+        },
+        {
+          "hash": "c393bb4",
+          "full": "c393bb4736104f484203113e9454a99687c59d8d",
+          "date": "2026-12-02",
+          "subject": "feat(wayle): incluir systray discreto em todos os 18 layouts de barra",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v1.1.0",
+      "prev": "v1.0.0",
+      "series": "v1.x",
+      "major": true,
+      "date": "2026-12-02",
+      "commit": "627571f",
+      "commit_full": "627571f776b21826fb40dbb4a26cdbd7c03151d8",
+      "title": "Soberano v1.1.0: soberano-soundd-rs em Rust, linker rápido mold/lld, loudnorm nos sons e bench/run.sh",
+      "notes": [],
+      "stats": {
+        "commits": 1,
+        "files": 159,
+        "insertions": 731,
+        "deletions": 16
+      },
+      "commits": [
+        {
+          "hash": "627571f",
+          "full": "627571f776b21826fb40dbb4a26cdbd7c03151d8",
+          "date": "2026-12-02",
+          "subject": "perf(tools,sounds): linker rápido mold/lld, soberano-soundd-rs em Rust, loudnorm nos sons e bench/run.sh",
+          "details": []
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.0",
+      "prev": null,
+      "series": "v1.x",
+      "major": true,
+      "date": "2026-12-02",
+      "commit": "6f7cbe1",
+      "commit_full": "6f7cbe1a1f16c17e03b83bdb029e61b0c2f8bc4e",
+      "title": "Soberano v1.0.0 — primeiro release público",
+      "notes": [
+        "Hyprland em Lua, barra Wayle, Matugen, 15 temas e 193 wallpapers.",
+        "Ferramentas nativas em Rust compiladas para a CPU do cliente.",
+        "Código sob MIT; wallpapers de terceiros fora da licença.",
+        "Instalação: bash <(curl -fsSL https://ia-soberano-games.com.br/install)"
+      ],
+      "stats": {
+        "commits": 185,
+        "files": 2,
+        "insertions": 3,
+        "deletions": 3
+      },
+      "commits": [
+        {
+          "hash": "6f7cbe1",
+          "full": "6f7cbe1a1f16c17e03b83bdb029e61b0c2f8bc4e",
+          "date": "2026-12-02",
+          "subject": "docs(screenshots): remover 'KoolDots Ver' da captura principal",
+          "details": [
+            "A imagem do desktop mostrava a linha 'KoolDots Ver : v' do config de",
+            "fastfetch herdado. A linha foi substituída por 'Sessão : wayland', que é",
+            "o que o config atual imprime, com a mesma fonte, cor e alinhamento de",
+            "coluna do restante do bloco."
+          ]
+        },
+        {
+          "hash": "9747e46",
+          "full": "9747e467c14cc40db72b1925b8281795db6dfdf9",
+          "date": "2026-12-02",
+          "subject": "chore: remover material herdado do KoolDots/JaKooLit",
+          "details": [
+            "O repositório estava licenciado MIT carregando código e configs GPL-3.0",
+            "de terceiros:",
+            "- scripts/keybinds_parser.py: cabeçalho KoolDots, 48% das linhas úteis",
+            "idênticas ao parser do JaKooLit. Era código morto — nada importava.",
+            "- config/fastfetch/: 12 arquivos byte-idênticos ao KoolDots (confirmado",
+            "por diff contra o upstream), incluindo os seis kooldots-*.jsonc e os",
+            "logos de distro. Reescrito um config.jsonc próprio, no mesmo layout de",
+            "caixas, com as chaves alinhadas e 'Sessão' no lugar de 'KoolDots Ver'.",
+            "- README: Wayle é projeto upstream (wayle-rs/wayle), dito com todas as",
+            "letras na seção 'Por que Rust'."
+          ]
+        },
+        {
+          "hash": "d31e9bb",
+          "full": "d31e9bb3baf9ccfdce10e75638939076ef5ca5b8",
+          "date": "2026-12-02",
+          "subject": "docs(license): MIT no código, wallpapers fora da licença",
+          "details": [
+            "Sem LICENSE o repositório era 'todos os direitos reservados', o que",
+            "contradiz o README e trava qualquer reuso. MIT cobre scripts, ferramentas",
+            "Rust e configs; as imagens em wallpapers/ seguem de terceiros."
+          ]
+        },
+        {
+          "hash": "849edd4",
+          "full": "849edd481741993f70607051175069ec5566b96a",
+          "date": "2026-12-02",
+          "subject": "fix: instalação limpa em outro HOME e manifesto de wallpapers obsoleto",
+          "details": [
+            "- install.sh reescreve os caminhos absolutos do mantenedor no",
+            "config.toml do Wayle e cai no primeiro wallpaper da coleção quando o",
+            "caminho apontado não existe (instalação nova em outro $HOME)",
+            "- wallpaper-picker-rs valida o manifesto em cache contra o disco: se",
+            "algum wallpaper listado sumiu, ele rescaneia em vez de abrir com",
+            "entradas que não aplicam nada (acontecia após a recompressão WebP)",
+            "- fish_variables deixa de versionar fish_user_paths com o HOME do",
+            "mantenedor; config.fish já define $HOME/.local/bin e $HOME/.cargo/bin"
+          ]
+        },
+        {
+          "hash": "d7a9639",
+          "full": "d7a96391374513202d3d2b2b07f03c4116f02f82",
+          "date": "2026-12-02",
+          "subject": "assets(wallpapers): recompress the collection to WebP 3840",
+          "details": [
+            "- 223 images: 1,37 GiB -> 110 MiB (92% smaller), same 193 wallpapers",
+            "- PNG/JPEG -> WebP q85, capped at 3840x2160, never upscaled",
+            "- references in soberano-theme.sh, MatugenSchemeSelect.sh and",
+            "wayle/config.toml now point to .webp",
+            "- history rewritten with git filter-repo: wallpapers are no longer",
+            "present in any previous commit, so the clone is no longer 1,2 GiB"
+          ]
+        },
+        {
+          "hash": "7c634e3",
+          "full": "7c634e3f69ff1d9b1b8faa1a022e3903ab0685c4",
+          "date": "2026-12-01",
+          "subject": "chore: ignorar hardware.lua gerado e limpar target/ após build",
+          "details": [
+            "- config/hypr/config/hardware.lua sai do versionamento (é gerado pelo",
+            "install.sh por máquina; init.lua já o carrega com pcall)",
+            "- tools/build.sh ganha --clean: remove target/ do crate após copiar o",
+            "binário, evitando ~3,4 GB esquecidos na máquina do cliente",
+            "- install.sh chama build.sh --force --clean"
+          ]
+        },
+        {
+          "hash": "beaf57a",
+          "full": "beaf57a66f9e9a557bc3dff066ed55e678f72ef7",
+          "date": "2026-12-01",
+          "subject": "perf(tools): idle-exit the overview daemon and load thumbnails on demand",
+          "details": [
+            "The overview held 79 MB of PSS while closed. It now quits after",
+            "SOBERANO_OVERVIEW_IDLE seconds hidden (default 120, 0 disables) and the",
+            "launcher cold-starts it in ~330 ms on the next toggle.",
+            "The wallpaper picker realized all 193 cards with a 500x281 texture each,",
+            "~108 MB of private memory. Cards now load their thumbnail only within",
+            "half a viewport of the scroll position and release it when they leave.",
+            "Measured: picker 175 MB -> 78 MB private (292 -> 158 MB PSS), overview",
+            "unchanged at 38 MB private while open and 0 when idle.",
+            "Docs: replace the 15-25 MB Wayle claim with the measured 56 MB private /",
+            "154 MB PSS, and record the numbers in tools/README.md."
+          ]
+        },
+        {
+          "hash": "f2a187c",
+          "full": "f2a187c16369adc05ed248619ca9e6a4a2fb3984",
+          "date": "2026-12-01",
+          "subject": "docs(tools): index the native suite and document the missing crates",
+          "details": [
+            "Add tools/README.md as the suite index (trigger, binary, build flags and",
+            "artifact policy) plus crate READMEs for soberano-overview-rs and",
+            "soberano-cockpit-bar-rs. Link the index from the main README."
+          ]
+        },
+        {
+          "hash": "6bdffec",
+          "full": "6bdffecaf2ba7e89ca970d1dd3b75c744965db29",
+          "date": "2026-12-01",
+          "subject": "docs(tools): give each native crate its own README",
+          "details": [
+            "Move the crate-level docs that lived only in the old tool branches into",
+            "the tree, pointing the build step at tools/build.sh and the portable",
+            "artifact fallback instead of a bare cargo build."
+          ]
+        },
+        {
+          "hash": "abf693d",
+          "full": "abf693d97065d348b4ef3c507c3f2d54e67f20a1",
+          "date": "2026-12-01",
+          "subject": "docs(readme): real screenshots and refreshed architecture notes",
+          "details": [
+            "Replace the old gallery with captures from a live session: overview with",
+            "live previews, six theme bundles, theme/wallpaper pickers and the keybind",
+            "HUD. Images are WebP (1.5 MB total, down from 3.2 MB of JPEG).",
+            "Document the native overview (Super + A), the Rust crate, the migrations",
+            "and the tool list, and add the missing shortcuts."
+          ]
+        },
+        {
+          "hash": "f4f266c",
+          "full": "f4f266c98ddf1109f9336ad63c6676f708d34093",
+          "date": "2026-12-01",
+          "subject": "fix(update): recover the unmerged tree left by pre-runtime-protection updaters",
+          "details": [
+            "An updater older than 65b6840 stashes the Matugen-generated files, pulls a",
+            "main where those files changed, and its stash pop conflicts. It then says",
+            "\"updated successfully\" and exits with UU entries in the index. From that",
+            "point every pull fails, so the machine can never receive the fixes.",
+            "Before fetching, detect an unmerged index, copy the touched files plus the",
+            "working-tree and stash patches to ~/.local/state/soberano/backups, reset to",
+            "HEAD so the desktop leaves the conflict markers behind, and keep the stash",
+            "intact. The next cycle then pulls and runs the migrations normally."
+          ]
+        },
+        {
+          "hash": "ac07a83",
+          "full": "ac07a833d79a87ff5b25c2a87e627656153b142b",
+          "date": "2026-12-01",
+          "subject": "fix(update): back up every user_*.lua override, not only binds/rules/variables",
+          "details": []
+        },
+        {
+          "hash": "ba271fd",
+          "full": "ba271fde05c8481430ffab504046815afc4ef566",
+          "date": "2026-12-01",
+          "subject": "feat(update): versioned migrations, edit backups and a config gate",
+          "details": [
+            "Every client machine, however old the build, now gets a repeatable path:",
+            "- migrations/NNNN-*.sh run once per machine, in order, even when there is",
+            "nothing to pull. The marker is written only after a migration exits 0, so",
+            "a failure stops the queue and the next run retries. `soberano-migrate`",
+            "exposes --list, --dry-run and --retry for manual use. 0001/0002/0003",
+            "retire the Quickshell process, config link and QML cache, and prune",
+            "dangling links into the repo.",
+            "- tracked edits (plus the gitignored user_*.lua overrides) are copied with a",
+            "patch to ~/.local/state/soberano/backups/<date>/ before any stash or",
+            "reset; the conflict notice points at the copy.",
+            "- after a Hyprland reload, `hyprctl configerrors` is checked. A rejected",
+            "config raises a critical notice with the previous commit, the backup and",
+            "the rollback command.",
+            "- when the pull itself changes soberano-update.sh, the new file is re-exec'd",
+            "with --resume=<pre-pull HEAD> so the tail, including new migrations, runs",
+            "on the fresh logic in the same cycle."
+          ]
+        },
+        {
+          "hash": "a45bf16",
+          "full": "a45bf16c3c158a65e6198713468e42af3f5d46c1",
+          "date": "2026-12-01",
+          "subject": "feat(update): offer the Quickshell removal on the update button",
+          "details": [
+            "The bar's update button usually runs when nothing is behind, so an offer",
+            "placed only after a pull would never appear. Factor it into",
+            "offer_quickshell_retirement() and call it on both the \"up to date\" exit",
+            "and the post-update path:",
+            "- with a TTY the cleanup script asks inline;",
+            "- from the bar (no TTY) a kitty window carries the question;",
+            "- the systemd timer runs with --background and never opens UI.",
+            "The cleanup script writes the hinted/offered markers once the question is",
+            "answered, so nothing asks twice; the launcher keeps the one-time toast as",
+            "the fallback for machines still on an old updater."
+          ]
+        },
+        {
+          "hash": "48e5a62",
+          "full": "48e5a62e46ae70988fe6f03fbe428b489df56ab7",
+          "date": "2026-12-01",
+          "subject": "chore(build): ignore sidecar target dirs",
+          "details": []
+        },
+        {
+          "hash": "2d5728c",
+          "full": "2d5728cbd09f4c7c87512cfdcde2ba5d539d5217",
+          "date": "2026-12-01",
+          "subject": "feat(overview): make the Quickshell package removable",
+          "details": [
+            "The dotfiles stopped referencing qs, but the package stayed behind. Ship",
+            "a cleanup path that works for every install age:",
+            "- soberano-cleanup-quickshell removes the package only when pacman reports",
+            "no reverse dependencies and qs is not running; --dry-run and --yes cover",
+            "scripted use.",
+            "- the launcher exposes the command, hints once that the package is now",
+            "optional and drops the orphan ~/.config/quickshell link, so machines",
+            "still on an old updater get the message too.",
+            "- install.sh offers the removal interactively and checks the overview",
+            "binary for CPU compatibility like the other crates.",
+            "- the updater keeps the cleanup command linked in ~/.local/bin."
+          ]
+        },
+        {
+          "hash": "e19f19b",
+          "full": "e19f19b7337ccbf948e7df177617ea289d0247f7",
+          "date": "2026-12-01",
+          "subject": "feat(overview): retire the QML shell and let the swap heal itself",
+          "details": [
+            "config/quickshell leaves the tree now that Super + A has pointed at the",
+            "native overlay since the previous commit. Old installations still need a",
+            "clean path through the migration:",
+            "- OverviewToggle.sh becomes a three-line bridge, so a machine that pulls",
+            "this while the old bind is still loaded keeps opening the overview.",
+            "- the launcher restarts a daemon older than its binary, rebuilds locally",
+            "when the published artifact cannot execute (SIGILL/loader error), and",
+            "removes the orphan ~/.config/quickshell link.",
+            "- the committed binary is built for x86-64-v2 instead of native, so",
+            "machines without AVX-512 run it without a rebuild.",
+            "- the updater treats the overview binary as local, rebuilds the crate when",
+            "the exec test fails, kills the stale daemon after a swap, stops qs when",
+            "its config disappears and prunes dangling config links."
+          ]
+        },
+        {
+          "hash": "822fcd8",
+          "full": "822fcd815e1ad88fd154e18a5d52db6bd19c7e2f",
+          "date": "2026-12-01",
+          "subject": "feat(overview): hand Super + A to the native overlay",
+          "details": [
+            "The GTK4 grid now covers what the QML did, so the bind moves to",
+            "soberano-overview.sh and quickshell leaves the install and sync lists.",
+            "The old launcher and its config stay in the tree until the purge is",
+            "confirmed."
+          ]
+        },
+        {
+          "hash": "5860ca0",
+          "full": "5860ca0c786ea2be6b226db539b7fa83aa30d983",
+          "date": "2026-12-01",
+          "subject": "feat(overview): draw live window previews on the workspace grid",
+          "details": [
+            "Capture each toplevel through ext-image-copy-capture on a dedicated",
+            "Wayland connection, so windows from hidden workspaces still render.",
+            "The frame is rotated back, box-filtered to the card size and handed to",
+            "GTK as a MemoryTexture; a 700 ms refresh keeps previews live while the",
+            "overlay is open.",
+            "The grid now mirrors the QML: hover/pressed scrims, outline on the",
+            "focused workspace, stacked previews (pinned, floating, focus history),",
+            "left click focuses, middle click closes, drag moves between workspaces",
+            "and snapping back when dropped on the same card. Keyboard navigation",
+            "and the Matugen palette are unchanged."
+          ]
+        },
+        {
+          "hash": "ab38d54",
+          "full": "ab38d54ef734ebe7b007bf4743a46d2b43b21b90",
+          "date": "2026-12-01",
+          "subject": "feat(overview): add the native GTK4 layer-shell overview crate",
+          "details": [
+            "First slice of the Quickshell replacement: a resident GTK4 overlay that reads",
+            "workspaces and clients straight from the Hyprland IPC socket, paints the 5x2",
+            "grid with the Matugen palette and toggles through a Unix socket.",
+            "Measured on DP-2: 80 MB PSS against 195 MB for the Quickshell overview.",
+            "Live window previews are not here yet."
+          ]
+        },
+        {
+          "hash": "8f3dc02",
+          "full": "8f3dc02a180fd4cc2319cc1f599a191a018532ad",
+          "date": "2026-12-01",
+          "subject": "style(overview): round the grid, breathe the spacing, frame the active workspace",
+          "details": [
+            "Tiles went from near-square to 14px corners with a hairline outline, the panel",
+            "from 10 to 14px of padding and 10px gutters, and previews from 3px to 12px.",
+            "The active workspace now sits above its window previews and tints primary."
+          ]
+        },
+        {
+          "hash": "d740dc5",
+          "full": "d740dc5f6d1e3ea90f0b67373df810be8c11673f",
+          "date": "2026-12-01",
+          "subject": "fix(overview): make the neutral palette the fallback, not the violet theme",
+          "details": [
+            "With the Matugen palette applied at runtime, the old literals only survive as",
+            "the fallback for a missing or unreadable cache. Point them at the neutral M3",
+            "set the repository already uses, so a cold start never flashes violet."
+          ]
+        },
+        {
+          "hash": "52142ec",
+          "full": "52142ec5919b2fdd8c5e2f560b6bc36ec6efe960",
+          "date": "2026-12-01",
+          "subject": "fix(overview): pull the Matugen palette instead of a fixed purple",
+          "details": [
+            "The Quickshell overview carried its own hardcoded Material 3 palette, so it",
+            "stayed violet under every theme. It now reads the Wayle matugen cache on open",
+            "and reapplies it whenever the file is reloaded."
+          ]
+        },
+        {
+          "hash": "da56e49",
+          "full": "da56e4961328bbc6e93c561fa1e77b1fa91c59ad",
+          "date": "2026-12-01",
+          "subject": "docs(readme): align bar preset count and surface the cockpit bar",
+          "details": []
+        },
+        {
+          "hash": "0ff59fe",
+          "full": "0ff59fe9bb14d80487637762db56623fa132fa97",
+          "date": "2026-12-01",
+          "subject": "fix(theme): give wayle and matugen one neutral fallback",
+          "details": []
+        },
+        {
+          "hash": "65167bc",
+          "full": "65167bc79a91a265eb132f58608ccb10118f7120",
+          "date": "2026-12-01",
+          "subject": "fix(theme): keep matugen faithful to monochrome wallpapers",
+          "details": []
+        },
+        {
+          "hash": "4d2a448",
+          "full": "4d2a44857dec4796a431ec70c62665418a5945be",
+          "date": "2026-12-01",
+          "subject": "feat(sound): the theme's own signature at login",
+          "details": [
+            "The pack had a voice for every action except the one moment the machine",
+            "introduces itself. The boot now plays the active bundle's signature once,",
+            "after the audio server answers.",
+            "`boot` resolves to `boot.opus` if a bundle ever ships one and falls back to",
+            "`theme.opus`, so the login identity costs zero new assets today and can grow",
+            "a dedicated chime later without touching the player. It obeys the same",
+            "master switch and volume as everything else: `off` means silence at login",
+            "too, and `soberano-sounds test boot` auditions it.",
+            "The helper waits for pactl/pw-cli to answer instead of firing into a dead",
+            "socket, then gives the default route a second to settle. A Hyprland reload",
+            "does not re-run the start handler, so the chime plays once per session, not",
+            "once per config edit.",
+            "Verified: boot resolves to swiss-editorial/theme.opus at 0.55, off blocks it",
+            "without a stamp, the helper takes ~1.0 s when PipeWire is already up, all 11",
+            "events exit 0, reload does not retrigger, configerrors empty, pack still 150",
+            "files / 136 KB."
+          ]
+        },
+        {
+          "hash": "198f5aa",
+          "full": "198f5aa98fd739a405de7dcea105966018609d7a",
+          "date": "2026-12-01",
+          "subject": "feat(sound): one place to turn the interaction sounds down or off",
+          "details": [
+            "The pack had no user-facing control: the only way to change the level was",
+            "an environment variable on the daemon's command line, and there was no way",
+            "to turn it off at all without editing scripts.",
+            "So:",
+            "Super + Alt + M        fuzzel menu (volume presets, on/off, test, reset)",
+            "soberano-sounds        the same control from a terminal",
+            "Preferences live in ~/.config/soberano/sound.conf and are read by",
+            "soberano-sound.sh with a native bash read — no fork per event, the parser",
+            "tolerates spaces around the key and trailing comments. Volume is 0-100 and",
+            "maps to the player's 0.00-1.00 scale; SOBERANO_SOUND_VOLUME still wins for",
+            "a one-off override from a terminal. The switch is checked before the",
+            "fullscreen guard, so \"off\" costs nothing and silences every event.",
+            "The theme fanfare now goes through the same path, so it obeys the configured",
+            "volume and works with the Opus pack instead of calling pw-play directly.",
+            "Verified: volume 0/55/100 map to 0.00/0.55/1.00, env override 0.90 wins,",
+            "off blocks all ten events without creating a stamp, toggle round-trips,"
+          ]
+        },
+        {
+          "hash": "8a631cb",
+          "full": "8a631cbc4bbb178011f852e0eaacc3cf00d81d43",
+          "date": "2026-12-01",
+          "subject": "fix(update): deliver the sound daemon on the update button",
+          "details": [
+            "The pull brought the files, but the daemon is not a systemd unit: an",
+            "existing install kept whatever code was already in memory, and a machine",
+            "that had never started it got nothing until the next login. The update now",
+            "restarts it when scripts/soberano-sound* or sounds/ changed, and starts it",
+            "when absent — leaving a healthy daemon untouched.",
+            "Also derives the sound slug from the last applied bundle when the sound",
+            "state file does not exist yet, instead of defaulting every pre-existing",
+            "install to Nordic Slate until the next theme switch.",
+            "Verified: absent -> starts, code changed -> new pid, unrelated change ->",
+            "same pid, and id 7 -> aurora-soundstage, invalid id -> nordic-slate."
+          ]
+        },
+        {
+          "hash": "bcb298d",
+          "full": "bcb298d2c796c92e3710c8a5ccda0aee71b1646d",
+          "date": "2026-12-01",
+          "subject": "perf(sound): tighten the poll to 100 ms",
+          "details": [
+            "150 ms was the worst-case delay between an event and the blip; at 6,7 Hz the",
+            "average was ~75 ms. Doubling the rate costs 0,08% of a core and cuts the",
+            "worst case to ~100 ms, which is where a UI sound stops feeling late.",
+            "Measured on one pinned core: 0,15% of a core at rest, 1,5 ms/s of wakeups."
+          ]
+        },
+        {
+          "hash": "b104012",
+          "full": "b104012433f573897ca42c4f0cc571238c688792",
+          "date": "2026-12-01",
+          "subject": "fix(sound): empty workspace was read as fullscreen; daemon reads the socket",
+          "details": [
+            "Two things the last pass got wrong, both caught by finally testing a",
+            "workspace switch for real.",
+            "1. Guard. With no active window `hyprctl -j activewindow` returns `{}`, so",
+            "the fullscreen grep produced an empty string and `\"\" != \"0\"` silenced",
+            "every ambient event. Switching to an empty workspace — the most common",
+            "switch there is — made no sound. Absence of a window is not fullscreen.",
+            "2. Polling cost. The daemon spawned two `hyprctl` processes per tick. It now",
+            "talks to the compositor command socket directly: one connect, one write,",
+            "one read, no fork. Same events, 0.15 s tick instead of 0.25 s, and",
+            "0.07% of a core instead of 0.2%. Falls back to `hyprctl` when the socket",
+            "is missing, so an older build degrades instead of dying. Socket is",
+            "re-resolved if the compositor restarts.",
+            "Playback is now a cascade — pw-play with volume, pw-play plain (covers a",
+            "build that rejects the flag), paplay, paplay plain, ffplay — so a libsndfile",
+            "without Opus still plays the pack. One fork, whole chain in background.",
+            "Verified end to end: open, close, workspace (empty and occupied), notify,"
+          ]
+        },
+        {
+          "hash": "e794653",
+          "full": "e79465371558182aa430bb1611e350338af25a34",
+          "date": "2026-11-30",
+          "subject": "perf(sound): pack goes Opus mono 32k, 848 KB -> 136 KB",
+          "details": [
+            "Every file was paying more for its Vorbis codebook header than for its",
+            "samples: a 26 ms volume blip weighed 4.5 kB, 1.4 Mbps effective. Opus puts",
+            "~250 B of header in front of the payload instead of ~3.7 kB, and the",
+            "material is sub-second mono, so stereo was buying nothing.",
+            "- generator: mono through the sox chain, libopus at 32 kbps, .opus out",
+            "- stereo -> mono, 48 kHz kept (device native, no resample at playback)",
+            "- playback path, theme fanfare and README follow the new extension",
+            "Verified: 150/150 play, all 15 pack fingerprints still unique, all 10",
+            "events still hold 15 distinct spectra each."
+          ]
+        },
+        {
+          "hash": "0a8d095",
+          "full": "0a8d09595b85391b8c094bb9489ca58051c6cdf2",
+          "date": "2026-11-30",
+          "subject": "chore(theme): regenerate bundle output after switching to Japanese Minimalist",
+          "details": [
+            "Colors, contrast, gaps, animations, monitor rules, kitty/btop/fuzzel/wayle",
+            "theming and icon theme — all emitted by the bundle switch, none hand-edited."
+          ]
+        },
+        {
+          "hash": "dc26374",
+          "full": "dc26374ed5a9ddac418a74a21e6a405be1522e0e",
+          "date": "2026-11-30",
+          "subject": "feat(sound): per-theme interactive sound pack and event daemon",
+          "details": [
+            "Each of the 15 bundles now carries its own 10-event sound set, synthesized",
+            "from that bundle's harmonic ratios, envelope and tone. A temple bell, a",
+            "driven square and a slow pad differ by their partials, not by pitch: the",
+            "same event never sounds the same across two themes. 150 files, 48 kHz,",
+            "1.3 MB, zero clipping.",
+            "- soberano-sounds-gen.sh: parametric sox generator. Per-theme wave,",
+            "partials, attack, drive and reverb; headroom staged before every filter",
+            "and stage so nothing clips on the way in.",
+            "- soberano-sound.sh: single play path. Resolves the active bundle from",
+            "state, debounces per event, honours a mute flag, and only suppresses",
+            "ambient events over fullscreen — volume, mute, screenshot, lock and",
+            "theme always answer because the user pressed the key.",
+            "- soberano-soundd.py: poller instead of socket2. Hyprland 0.57 no longer",
+            "writes the legacy event stream, and hl.on handlers do not rebind on",
+            "reload, so the daemon diffs Hyprland state at 4 Hz: 0.2% CPU, 15 MB.",
+            "Also watches org.freedesktop.Notifications.Notify on the session bus."
+          ]
+        },
+        {
+          "hash": "9a97c1f",
+          "full": "9a97c1fa9e886c30c9e9732102aefd413b2d2152",
+          "date": "2026-11-30",
+          "subject": "feat(themes): expand curated theme suite to 8 profiles and fix Matugen contrast/ANSI legibility",
+          "details": [
+            "- Expand soberano-theme.sh from 4 to 8 cohesive themes (Nordic Slate, Cyberpunk Glow, Catppuccin Velvet, Japanese Minimalist, Everforest Mist, Crimson Eclipse, Aurora Soundstage, Tokyo Sakura) syncing wallpaper, Wayle layout, Matugen scheme/contrast, Hyprland animations, Kitty opacity and GLSL shaders",
+            "- Fix unreadable dark ANSI colors in kitty-colors.conf template by using contrast-guaranteed MD3 tokens and syncing matugen-contrast default to 0.0 (instead of -0.45)",
+            "- Add --source-color-index 0 to non-interactive matugen calls in WallpaperSelect.sh, MatugenSchemeSelect.sh and soberano-livewallpaper.sh",
+            "- Refine cyberpunk.frag and soft-bloom.frag shaders to keep UI/code text sharp while preserving glow/neon feel",
+            "- Preserve runtime animations.lua and kitty.conf in soberano-update.sh"
+          ]
+        },
+        {
+          "hash": "d51249e",
+          "full": "d51249edcb3efe2290f8573671f5cf943267090f",
+          "date": "2026-11-30",
+          "subject": "fix(compositor,wayle): eliminate bar flicker, disable terminal swallowing and trim idle overhead",
+          "details": [
+            "- Disable misc:enable_swallow so GUI windows launched from terminal AI sessions do not trap the parent terminal",
+            "- Stop Wayle layer-shell blur/alpha flicker (disable blur/blur_popups/anim on wayle layer_rule and set GSK_RENDERER=gl + TOKIO_WORKER_THREADS=4 drop-in)",
+            "- Replace bash polling modules (custom-cpu/ram/storage) with native Rust Wayle modules in config.toml and WayleBarPresetSelect.sh, and set cava to 30 FPS",
+            "- Reduce Hyprland blur passes (4 -> 2), enable active_opacity=1.0, enable direct_scanout=2 and align hardware cursors (no_hardware_cursors=false)",
+            "- Remove idle qs overview from autostart (kept on-demand via Super+A) and support untracked config.user_autostart",
+            "- Sync systemd user drop-ins in install.sh and soberano-update.sh, fix monitor detection in MatugenSchemeSelect.sh and shortcut hints in install.sh"
+          ]
+        },
+        {
+          "hash": "65b6840",
+          "full": "65b68409f30cc66e20aa1d48e209612c21c6a92c",
+          "date": "2026-11-24",
+          "subject": "feat(updater): harden auto-upgrade pipeline, incremental builds and user overrides",
+          "details": [
+            "- Add optional gitignored user_variables/user_rules/user_binds Lua overrides in hyprland.lua",
+            "- Document keybinding customization and unified tools/ layout in README.md",
+            "- Resolve real script paths via readlink -f / realpath so ~/.local/bin symlinks work",
+            "- Harden soberano-update.sh with flock lock, runtime backup/merge, symlink & systemd unit sync, selective Rust rebuilds, and targeted service reload",
+            "- Add --force / --if-stale / --only / --no-sudo modes to tools/build.sh",
+            "- Guard install.sh binary ISA check against GUI hang and sync power-profile link"
+          ]
+        },
+        {
+          "hash": "60cb0f9",
+          "full": "60cb0f99d4dd9ec6662f5612f6e57484a028cf5a",
+          "date": "2026-11-21",
+          "subject": "fix(power): resolve governor per cpufreq driver and restore clocks per core",
+          "details": [
+            "- Add scripts/soberano-hw-lib.sh: shared probe + batched root writers used by",
+            "the power engine and GameMode",
+            "- Governor policy now depends on the driver: on acpi-cpufreq / intel_cpufreq",
+            "\"powersave\" is a static frequency floor, so balanced resolves to",
+            "schedutil -> ondemand -> conservative instead of pinning the CPU at minimum",
+            "- Frequency ceilings and floors are written per core from that core's own",
+            "cpuinfo_min/max_freq; hybrid P/E CPUs no longer keep a stale clamp on the",
+            "E-cores after switching profiles (EINVAL was silently swallowed)",
+            "- Snapshot the original ceilings in $XDG_RUNTIME_DIR/soberano-power/cpu-limits",
+            "and restore from it, so balanced returns to the exact pre-eco state",
+            "- EPP writes only where the driver exposes the knob; intel_pstate no_turbo is",
+            "handled as the inverted boost knob",
+            "- GPU limits come from the hardware (clocks.min/max.graphics, min/max power",
+            "limit) instead of hardcoded 210/450 MHz",
+            "- GameMode restores the profile underneath it: eco stays eco after a round trip",
+            "- Add --probe and --dry-run to the power engine for audit without side effects"
+          ]
+        },
+        {
+          "hash": "f2be19d",
+          "full": "f2be19d84608104c1b402c94669d8a7eeac7e598",
+          "date": "2026-11-21",
+          "subject": "docs(readme): detail prerequisites, dry-run mode and sync real keybindings table",
+          "details": [
+            "- Explicitly state Arch/CachyOS prerequisites (git and base-devel)",
+            "- Detail dry-run testing and definitive installation steps",
+            "- Fix mismatched shortcuts (Super+Enter for Kitty, Super+Q for close)",
+            "- Document Swappy (Super+Shift+S) for 60% keyboards and power profile shortcuts"
+          ]
+        },
+        {
+          "hash": "14b7280",
+          "full": "14b728041db26f2c33f39f20abd46b3dcf7f98ae",
+          "date": "2026-11-21",
+          "subject": "feat(power): universalize hardware power profiles and gamemode for multi-cpu and multi-gpu",
+          "details": [
+            "- Probe sysfs cpuinfo_min_freq and cpuinfo_max_freq dynamically on any Intel/AMD CPU",
+            "- Query NVIDIA power limits and boost clocks dynamically via nvidia-smi",
+            "- Add Linux sysfs DPM support for AMD Radeon GPUs (power_dpm_force_performance_level)",
+            "- Render dynamic CPU model name, threads and frequencies in desktop notifications"
+          ]
+        },
+        {
+          "hash": "168efef",
+          "full": "168efef716102708ad6f1329ed0bc3846b84adf9",
+          "date": "2026-11-21",
+          "subject": "feat(core): elevate hardware compatibility to 95%+, integrate swappy and 60% keybindings",
+          "details": [
+            "- Add swappy annotation tool integration and scripts/ScreenShot.sh",
+            "- Rebind region screenshot to SUPER + SHIFT + S for 60% keyboards",
+            "- Remap scratchpad window move to SUPER + CONTROL + S",
+            "- Universalize monitor configuration in monitors.lua and wayle/config.toml (name = '*')",
+            "- Eliminate hardcoded user paths in fish configs, wayle and README",
+            "- Add multi-user dynamic path sanitization and CPU instruction validation in install.sh",
+            "- Update Wayle bar layout and Hyprland HUD documentation"
+          ]
+        },
+        {
+          "hash": "ad23d12",
+          "full": "ad23d1260c1e3f73a8d2f3b592802ae9dbc4dfb6",
+          "date": "2026-11-15",
+          "subject": "feat(wallpaper-picker): integrate Wallpaper Animator IA tab, native CPU target flags and mpvpaper color sync",
+          "details": []
+        },
+        {
+          "hash": "dc637d7",
+          "full": "dc637d786c74ce2140e8ad1ed136fdb0ece99bea",
+          "date": "2026-11-14",
+          "subject": "fix(binds): restore SUPER + SHIFT + Q force-kill via KillActiveProcess.sh",
+          "details": []
+        },
+        {
+          "hash": "5d4cd24",
+          "full": "5d4cd2403d07060189a59d5ee19c3f7e8a790725",
+          "date": "2026-11-05",
+          "subject": "fix(updater): check rev-list HEAD..origin/main count and prevent stale stash pop conflicts",
+          "details": []
+        },
+        {
+          "hash": "a739323",
+          "full": "a73932398e1a859dd16d4b1c5935dd753a1216da",
+          "date": "2026-11-02",
+          "subject": "fix(strike): clamp token ceiling to 1024 and enforce repeat penalty",
+          "details": []
+        },
+        {
+          "hash": "2f27c63",
+          "full": "2f27c635ba82f5abf2c4260054246edaf350a550",
+          "date": "2026-11-02",
+          "subject": "fix(strike): auto-sanitize URLs to hostnames and add dig fallback",
+          "details": []
+        },
+        {
+          "hash": "bad391f",
+          "full": "bad391fcd8de6d365234e58607bd22f897d35cd3",
+          "date": "2026-11-02",
+          "subject": "feat(scripts): add strike dual-agent orchestrator (qwen3-coder + deephat)",
+          "details": []
+        },
+        {
+          "hash": "5a74a14",
+          "full": "5a74a143f6af1c0e307a8defc720670060ad4462",
+          "date": "2026-11-01",
+          "subject": "fix(binds): restore Super+P for hyprpicker, move power menu to Super+Shift+P and Super+F2",
+          "details": []
+        },
+        {
+          "hash": "6bc4ded",
+          "full": "6bc4ded519a95b55923f54d814eeb96467bd6239",
+          "date": "2026-11-01",
+          "subject": "style(wayle): sync active bar styling and dynamic gaps",
+          "details": []
+        },
+        {
+          "hash": "f6ccfc8",
+          "full": "f6ccfc82c0abf24fdcd3adea120eb453c0c6e22b",
+          "date": "2026-11-01",
+          "subject": "feat(power): multi-profile power engine (Eco 0.61GHz, Balanced, Compute, Game) with Fuzzel menu",
+          "details": []
+        },
+        {
+          "hash": "e3dfeea",
+          "full": "e3dfeea984f4effefddc1195430c5629c7f120b1",
+          "date": "2026-11-01",
+          "subject": "fix(apps): set FILE_MANAGER to nemo for Meta+E",
+          "details": []
+        },
+        {
+          "hash": "fed3d91",
+          "full": "fed3d9172a7a87c933acf9790679f8c77900f640",
+          "date": "2026-11-01",
+          "subject": "fix(system): persistent DP-2 workspaces 1-10, wayle min-count 9, extreme GameMode and display stabilization",
+          "details": []
+        },
+        {
+          "hash": "ede1e63",
+          "full": "ede1e6381659cc6663739d341f990222d0c8b8e5",
+          "date": "2026-10-24",
+          "subject": "feat(display-picker-rs): add screen rotation (transform), power disable toggle, and adaptive sync (VRR)",
+          "details": []
+        },
+        {
+          "hash": "cef23ce",
+          "full": "cef23ce94c7d43d047f41d6d8674b3601af75081",
+          "date": "2026-10-24",
+          "subject": "fix(display-picker): independent multi-monitor control, real-time Lua eval and multi-display persistence",
+          "details": []
+        },
+        {
+          "hash": "4fd28f1",
+          "full": "4fd28f10cea0807d6c62210f95522e03d1c17e2e",
+          "date": "2026-10-22",
+          "subject": "feat(cockpit-bar): add interactive calendar and notifications popups",
+          "details": []
+        },
+        {
+          "hash": "64037bb",
+          "full": "64037bb5d369ad52e150fbdf4763c9d39554482f",
+          "date": "2026-10-22",
+          "subject": "fix(cockpit-bar): harmonize bottom blocks with matugen card colors and clean dividers",
+          "details": []
+        },
+        {
+          "hash": "af81d48",
+          "full": "af81d486899966d7a12de05f547dee8d0fc882ab",
+          "date": "2026-10-22",
+          "subject": "tune(cockpit-bar): increase bottom islands height to 28px with 13px font",
+          "details": []
+        },
+        {
+          "hash": "bcb8425",
+          "full": "bcb84255030c2de931070b51bc76ae9c4938e3ce",
+          "date": "2026-10-22",
+          "subject": "fix(preset18): compact bottom islands and reduce dead float margins",
+          "details": []
+        },
+        {
+          "hash": "235f998",
+          "full": "235f99869ae99795503410128eff7f04d83d025d",
+          "date": "2026-10-22",
+          "subject": "feat(preset18): reposition tactical islands into 4 corners layout",
+          "details": []
+        },
+        {
+          "hash": "a0c467d",
+          "full": "a0c467de459fcd689bf4d5162f8c8e25e43826d8",
+          "date": "2026-10-22",
+          "subject": "feat(wayle): implement Preset 18 Cockpit Split Dual-Surface (Blocks 1&2 top, Blocks 3&4 bottom)",
+          "details": []
+        },
+        {
+          "hash": "58b20ef",
+          "full": "58b20ef2a310cacb5d4776effa41e5a2de937ae1",
+          "date": "2026-10-22",
+          "subject": "feat(wayle): implement Preset 17 Tactical Cyber-Blocks (4 square islands with apps & systray)",
+          "details": []
+        },
+        {
+          "hash": "eab5455",
+          "full": "eab54555cc4f9a0344015a1766603cd157fb7661",
+          "date": "2026-10-22",
+          "subject": "feat(wayle): implement Preset 16 Floating Archipelago (3 disconnected islands)",
+          "details": []
+        },
+        {
+          "hash": "bbb6e29",
+          "full": "bbb6e2951df1dd68b9fc8902167b9ce91c03aa0c",
+          "date": "2026-10-22",
+          "subject": "fix(wayle): refine Preset 11 into a slim vertical icon blade",
+          "details": []
+        },
+        {
+          "hash": "64b919b",
+          "full": "64b919b68f6adcac3acc03dfda9bb323144eb7a7",
+          "date": "2026-10-22",
+          "subject": "feat(wayle): implement 5 new creative and non-repetitive bar presets (11 to 15)",
+          "details": []
+        },
+        {
+          "hash": "77265e9",
+          "full": "77265e942712a2014405ffee7d4e1fd5a7c98c8e",
+          "date": "2026-10-22",
+          "subject": "feat(ui): dynamically adapt wallpaper picker and HUD when Wallpaper Engine is absent",
+          "details": []
+        },
+        {
+          "hash": "6158e5d",
+          "full": "6158e5dbc4bf72ac0ad7d52ee0f3d0d528cdad4d",
+          "date": "2026-10-21",
+          "subject": "feat(installer): make Wallpaper Engine optional during installation",
+          "details": []
+        },
+        {
+          "hash": "327f49e",
+          "full": "327f49ef1f58fb4ed988f09c1eaa7797574cb0c9",
+          "date": "2026-10-21",
+          "subject": "feat(livewallpaper): enable high-res matugen dynamic color synchronization for all live wallpapers",
+          "details": []
+        },
+        {
+          "hash": "03da1fa",
+          "full": "03da1fa993ac31af404315ad6d5e47383467ef27",
+          "date": "2026-10-21",
+          "subject": "feat(thumbnails): add high-res synthesizer and eliminate low-res palette GIF previews",
+          "details": []
+        },
+        {
+          "hash": "b221c97",
+          "full": "b221c975fc3240696d0e554371b21fcd6faf1440",
+          "date": "2026-10-21",
+          "subject": "fix(livewallpaper): separate runtime mute from persistent config and enable autonomous desktop unmute",
+          "details": []
+        },
+        {
+          "hash": "3187b78",
+          "full": "3187b7840302e6de04d7b81d1f59ced20e467c02",
+          "date": "2026-10-21",
+          "subject": "feat(livewallpaper): add Hyprland focus audio watcher, mpv studio debanding, and clamp border scaling",
+          "details": []
+        },
+        {
+          "hash": "e536413",
+          "full": "e536413607bb7a05ddc07456742aeef4f21f21b1",
+          "date": "2026-10-21",
+          "subject": "feat(wallpaper-picker): add live category filters, badges, and audio reactivity property overrides",
+          "details": []
+        },
+        {
+          "hash": "05a8ed6",
+          "full": "05a8ed63368f50599e2ca7e68d66140aeb680481",
+          "date": "2026-10-21",
+          "subject": "feat(wallpaper-picker): extract high-res 16:9 video thumbnails via ffmpeg, implement perceptual audio curve, and auto-reload on settings change",
+          "details": []
+        },
+        {
+          "hash": "5b926b5",
+          "full": "5b926b5d796600a78d99f45d75257cd09524a29f",
+          "date": "2026-10-21",
+          "subject": "feat(wallpaper-picker): enable realtime audio volume and mute via pipewire, auto-reload engine on physics and fx changes",
+          "details": []
+        },
+        {
+          "hash": "2efe673",
+          "full": "2efe67335de3c7a87ebb03fb38f860b4e42a7e06",
+          "date": "2026-10-21",
+          "subject": "fix(livewallpaper): isolate awww service and reset failed transient unit on apply, bind Super+Shift+W to instant fuzzel video picker",
+          "details": []
+        },
+        {
+          "hash": "8f600d8",
+          "full": "8f600d89e2a64900504dd933788ce0645c5afb8f",
+          "date": "2026-10-21",
+          "subject": "fix(theme): eliminate race condition between wayle and awww, persist shaders across hypr reload, and stabilize picker daemon",
+          "details": []
+        },
+        {
+          "hash": "ce4812b",
+          "full": "ce4812be3b442306ac41b6638b60cf20e8924033",
+          "date": "2026-10-21",
+          "subject": "fix(perf): eliminate 105 pgrep subprocesses and separate static wallpapers from Steam video wallpapers",
+          "details": []
+        },
+        {
+          "hash": "511c8bf",
+          "full": "511c8bf3b4ea2a7d28bb9739f766e102968f5c00",
+          "date": "2026-10-21",
+          "subject": "fix(livewallpaper): isolate daemon with systemd, enable audio noautomute, and optimize studio launch to 25ms",
+          "details": []
+        },
+        {
+          "hash": "9d79261",
+          "full": "9d79261f869b84448d91ee20fc5c0534595d3147",
+          "date": "2026-10-21",
+          "subject": "feat(gui): dedicated Wallpaper Engine settings dashboard in Rust studio",
+          "details": []
+        },
+        {
+          "hash": "4f5136e",
+          "full": "4f5136ed29b0393215dd38822f391a8a9c7d0a0d",
+          "date": "2026-10-21",
+          "subject": "feat(rust): integrate Steam live wallpapers into wallpaper-picker-rs",
+          "details": []
+        },
+        {
+          "hash": "5b4f1cd",
+          "full": "5b4f1cd4bce13d4825f31394e1cde1f724666cc7",
+          "date": "2026-10-21",
+          "subject": "feat(wallpaper): integrate linux-wallpaperengine with Matugen and GameMode",
+          "details": []
+        },
+        {
+          "hash": "c7c37e5",
+          "full": "c7c37e507cccb82ac03844bf2400601359930241",
+          "date": "2026-10-21",
+          "subject": "chore(hyprland): remove Radmin VPN window rule",
+          "details": []
+        },
+        {
+          "hash": "d0d9059",
+          "full": "d0d9059ab5d4666bbeb2e45a85d99c29e406db4c",
+          "date": "2026-10-20",
+          "subject": "feat(hyprland): add float window rule for Radmin VPN GUI",
+          "details": []
+        },
+        {
+          "hash": "7d3c25b",
+          "full": "7d3c25b342ecf7f687fe4e1c03aae1e0baa191b2",
+          "date": "2026-10-20",
+          "subject": "docs: add comprehensive architectural section on Rust superiority (Wayle & native tools)",
+          "details": []
+        },
+        {
+          "hash": "e02f956",
+          "full": "e02f9568a3d1ae986d9b32e79a621683ffdf09c7",
+          "date": "2026-10-20",
+          "subject": "docs: update Super+M to Rust display manager and Super+H to keybinds HUD",
+          "details": []
+        },
+        {
+          "hash": "4bd9aaf",
+          "full": "4bd9aaf6a03a6c989f296dab63fdb0537ca346dd",
+          "date": "2026-10-20",
+          "subject": "chore: purge remaining legacy Noctalia mentions and rename HUD to Soberano Linux",
+          "details": []
+        },
+        {
+          "hash": "8e9a0cc",
+          "full": "8e9a0cc53a627070e352ae2c7761143b677b9283",
+          "date": "2026-10-20",
+          "subject": "fix(display-picker): prevent auto-closing on focus change and detach launch from hardware menu",
+          "details": []
+        },
+        {
+          "hash": "38cad3a",
+          "full": "38cad3ac3f08d9a3b10d8e0cc7534cdbac56eec8",
+          "date": "2026-10-20",
+          "subject": "fix(ui): eliminate display-picker mouse drag latency with WindowHandle and align hardware popover flush with top bar",
+          "details": []
+        },
+        {
+          "hash": "d457026",
+          "full": "d4570261f6aab6147e56c0df08ae9200e5d27087",
+          "date": "2026-10-20",
+          "subject": "fix(ui): eliminate mouse drag latency in display picker and add autohide click-outside to hardware menu",
+          "details": []
+        },
+        {
+          "hash": "54b8003",
+          "full": "54b800372bd35464fdd327c7199877a76dc2ed55",
+          "date": "2026-10-20",
+          "subject": "style(hardware-menu): remove close button and tuck menu directly adjacent to top bar",
+          "details": []
+        },
+        {
+          "hash": "d8a0fb6",
+          "full": "d8a0fb638ad40dad8c811447f89cc24485ff2e37",
+          "date": "2026-10-20",
+          "subject": "fix(hardware-menu): lock fixed position and close strictly on toggle click like native dropdowns",
+          "details": []
+        },
+        {
+          "hash": "92a7134",
+          "full": "92a7134ab566c1ec22a30d071a9bdc9ebc8cbe81",
+          "date": "2026-10-20",
+          "subject": "fix(hardware-menu): fix GTK3 CSS property parsing crash and explicit python runner",
+          "details": []
+        },
+        {
+          "hash": "5ff3659",
+          "full": "5ff36593bfc7cfe735b4e999135afc2145304308",
+          "date": "2026-10-20",
+          "subject": "fix(wayle): eliminate hover tooltips and replicate native popover dropdown on click",
+          "details": []
+        },
+        {
+          "hash": "4904671",
+          "full": "490467150b037925c07307a2ae3b1403301ab3f4",
+          "date": "2026-10-20",
+          "subject": "build: update precompiled native binaries for wallpaper-picker and display-picker",
+          "details": []
+        },
+        {
+          "hash": "da92880",
+          "full": "da928807679316d027b9591931bf0556bb7cd47b",
+          "date": "2026-10-20",
+          "subject": "feat(install): add native client-side tool compilation and update hooks",
+          "details": []
+        },
+        {
+          "hash": "f0ef62c",
+          "full": "f0ef62c22ccb436b5533aeee2c939925a9ef3cd4",
+          "date": "2026-10-20",
+          "subject": "feat(ui): add smooth cursor dragging to display picker and hardware dropdown",
+          "details": []
+        },
+        {
+          "hash": "347bc1b",
+          "full": "347bc1ba1b4b75fdd8db1f6893eac9427f2f6547",
+          "date": "2026-10-20",
+          "subject": "feat(display): add native Rust GTK4 layer-shell display & refresh rate picker (Super + M)",
+          "details": []
+        },
+        {
+          "hash": "050a7bf",
+          "full": "050a7bf8630ac2126d7e8af472861bed0a4defb2",
+          "date": "2026-10-20",
+          "subject": "feat(display): add native Super+M monitor manager HUD and polish hardware control dropdown",
+          "details": []
+        },
+        {
+          "hash": "dd868fd",
+          "full": "dd868fd985129f0055d4bf0bf308cdc76fe19b79",
+          "date": "2026-10-20",
+          "subject": "feat: replace btop with native gtk layer-shell dropdown menu and polish update button",
+          "details": []
+        },
+        {
+          "hash": "9d32768",
+          "full": "9d32768af9a2acabb2bbfee2956bce5aa6681dce",
+          "date": "2026-10-20",
+          "subject": "feat(wayle): add native hover tooltip cards for CPU, RAM and Storage hardware modules",
+          "details": []
+        },
+        {
+          "hash": "a5fd6d4",
+          "full": "a5fd6d4138420990df6fd496a098b5c3396b3a76",
+          "date": "2026-10-20",
+          "subject": "feat: universal PC hardware compatibility, hardware quick-monitor popover and subtle updates button across all 10 presets",
+          "details": []
+        },
+        {
+          "hash": "f4c112c",
+          "full": "f4c112ce6c68506e7e3cd8fb2bb99e7433f45fb3",
+          "date": "2026-10-20",
+          "subject": "fix(themes): remove screenshot mockups from wallpapers and link authentic wallpapers to soberano-theme",
+          "details": []
+        },
+        {
+          "hash": "142c7ca",
+          "full": "142c7ca2653c5bc0594a714d679a40144fc9f1cf",
+          "date": "2026-10-20",
+          "subject": "feat(themes): add curated wallpapers/Themes and soberano-theme master switcher",
+          "details": []
+        },
+        {
+          "hash": "c977476",
+          "full": "c977476098d6eedc50fd34b0060c803c66a01946",
+          "date": "2026-10-20",
+          "subject": "feat: add desktop showcase gallery, auto-updater engine and systemd sync timer",
+          "details": []
+        },
+        {
+          "hash": "986db9d",
+          "full": "986db9d7249ed3d99724f969ae0c0db1b9bc0399",
+          "date": "2026-10-20",
+          "subject": "feat(installer): add CPU microarchitecture detection, native CFLAGS/MAKEFLAGS and makepkg auto-optimization",
+          "details": []
+        },
+        {
+          "hash": "12ce26a",
+          "full": "12ce26a4ec13215158321ff9205a55dbff02e02d",
+          "date": "2026-10-20",
+          "subject": "fix(installer): center bottom prompt instruction in dialog message box",
+          "details": []
+        },
+        {
+          "hash": "801bd1c",
+          "full": "801bd1c9f9afc9fd9769837f8f1b4b088125da83",
+          "date": "2026-10-20",
+          "subject": "fix(installer): use printf expansion and cr-wrap to guarantee discrete lines in dialog",
+          "details": []
+        },
+        {
+          "hash": "e52dcef",
+          "full": "e52dcef1fc31c64f1c371cc7026f27fc59157583",
+          "date": "2026-10-20",
+          "subject": "fix(installer): calibrate all dialog boxes for standard 80x24 terminal and prevent line wrapping",
+          "details": []
+        },
+        {
+          "hash": "0b82fa1",
+          "full": "0b82fa1b466e9d9fe9848b77a39cf52cef408bcd",
+          "date": "2026-10-20",
+          "subject": "fix(installer): sanitize GPU names and eliminate dialog text line wraps",
+          "details": []
+        },
+        {
+          "hash": "cbe3371",
+          "full": "cbe3371dfcf322304a597b96b89398aaefe6e6a2",
+          "date": "2026-10-20",
+          "subject": "fix(installer): isolate AMD/ATI detection with regex word boundaries and format dual-GPU display",
+          "details": []
+        },
+        {
+          "hash": "f94def4",
+          "full": "f94def41a25c8790382fa959c29fdf9719b6dffe",
+          "date": "2026-10-20",
+          "subject": "fix(installer): implement high-contrast dark theme for dialog and eliminate low-contrast purple",
+          "details": []
+        },
+        {
+          "hash": "5402363",
+          "full": "5402363e54fcf34216b60ff1ab3774158426bf2c",
+          "date": "2026-10-20",
+          "subject": "feat(installer): add interactive simulation mode (--dry-run / --test)",
+          "details": []
+        },
+        {
+          "hash": "d4f5c06",
+          "full": "d4f5c0655a8ddfdbc6650e91a539c871399ca7fb",
+          "date": "2026-10-20",
+          "subject": "feat(installer): integrate Gentoo-style dialog TUI menu system with hardware probe",
+          "details": []
+        },
+        {
+          "hash": "764ccde",
+          "full": "764ccdea64c49b13947543ab218ef6c2cf6fbe91",
+          "date": "2026-10-20",
+          "subject": "feat(installer): universal hardware-probing installer for Minimal & Post-Install Arch",
+          "details": []
+        },
+        {
+          "hash": "4a3c328",
+          "full": "4a3c328cb00bf0550e1692f3b692e4a39f14768e",
+          "date": "2026-10-20",
+          "subject": "feat(wayle): integrate system tray (systray) into Stealth Zen preset",
+          "details": []
+        },
+        {
+          "hash": "8e55ff5",
+          "full": "8e55ff574125e7a75d3aeaf205732dc99eca607b",
+          "date": "2026-10-20",
+          "subject": "feat(wayle): add active app window-title to Stealth Zen preset",
+          "details": []
+        },
+        {
+          "hash": "9a3d90a",
+          "full": "9a3d90ab78270df0afe25497a16e9e8a80159367",
+          "date": "2026-10-20",
+          "subject": "feat(hyprland): integrate dynamic window gaps and corner rounding per bar layout",
+          "details": []
+        },
+        {
+          "hash": "1814ca8",
+          "full": "1814ca81c150d6f28d6e3301a0b765690575b39f",
+          "date": "2026-10-20",
+          "subject": "revert(minecraft): remove copilot HUD and daemon",
+          "details": []
+        },
+        {
+          "hash": "a26d24f",
+          "full": "a26d24f940b25b9b34e5ed5d923556182a41dcfc",
+          "date": "2026-10-20",
+          "subject": "feat(minecraft): add stealth copilot HUD on Super + M",
+          "details": []
+        },
+        {
+          "hash": "541c46f",
+          "full": "541c46fa4d687d7839294eaf1273b352e1306f42",
+          "date": "2026-10-20",
+          "subject": "fix(theming): synchronize matugen execution and eliminate race conditions on wallpaper change",
+          "details": []
+        },
+        {
+          "hash": "5950e70",
+          "full": "5950e70b18e9bef16119b775885bb8f7c951b5ce",
+          "date": "2026-10-20",
+          "subject": "fix(wayle): clear runtime overrides, restart service, and add distinct module architecture per preset",
+          "details": []
+        },
+        {
+          "hash": "81ec156",
+          "full": "81ec156383c25942a888d15c8cd3f4c7ffa78933",
+          "date": "2026-10-20",
+          "subject": "feat(wayle): expand bar presets with 5 revolutionary geometric layouts",
+          "details": []
+        },
+        {
+          "hash": "5583141",
+          "full": "5583141f85a4f05bf4d3220ebafa0cf0654e0819",
+          "date": "2026-10-20",
+          "subject": "chore: ignore runtime shader state and backup files",
+          "details": []
+        },
+        {
+          "hash": "1f34aa2",
+          "full": "1f34aa2a96e400c85ea78a4aa3db4e1ef7526367",
+          "date": "2026-10-20",
+          "subject": "refactor(wallpaper-picker): optimize clippy lints and binary size",
+          "details": []
+        },
+        {
+          "hash": "0a97d75",
+          "full": "0a97d7561e337ab5cee0864e83f450a778e3b432",
+          "date": "2026-10-20",
+          "subject": "feat(wallpaper-picker): integrate dynamic Matugen system palette with GTK4 CSS",
+          "details": []
+        },
+        {
+          "hash": "82d7b20",
+          "full": "82d7b2069a67e99df466279092e1363676e830e0",
+          "date": "2026-10-20",
+          "subject": "fix(wallpaper): expand hero preview to 440x248 using GtkPicture with ContentFit::Cover",
+          "details": []
+        },
+        {
+          "hash": "d7caea4",
+          "full": "d7caea4b4445472a3bb1af01db2a74f62f7f0a6a",
+          "date": "2026-10-20",
+          "subject": "feat(wallpaper): redesign into two-stage Cinema Studio Gallery with hero preview and category filter chips",
+          "details": []
+        },
+        {
+          "hash": "b36614b",
+          "full": "b36614bbedc5e32de7ca7a616f6b6c5ef417db96",
+          "date": "2026-10-20",
+          "subject": "feat(wallpaper): dynamic Matugen color tokens and modern glassmorphism UI",
+          "details": []
+        },
+        {
+          "hash": "c10a24e",
+          "full": "c10a24e44787eacea96d40ac0374b53101ff84b4",
+          "date": "2026-10-20",
+          "subject": "fix(wallpaper): capture Esc key in capture phase and ensure instant exit",
+          "details": []
+        },
+        {
+          "hash": "c66bd17",
+          "full": "c66bd17ce5097bad1a369868908536be664f437b",
+          "date": "2026-10-20",
+          "subject": "feat(wallpaper): implement native Rust GTK4-layer-shell animated wallpaper picker",
+          "details": []
+        },
+        {
+          "hash": "9499242",
+          "full": "9499242bfe3f14b119c8ef364362971cc90408ff",
+          "date": "2026-10-20",
+          "subject": "feat(theming): harmonize all bar icons with accent and boost saturation via vibrant scheme",
+          "details": []
+        },
+        {
+          "hash": "d635d39",
+          "full": "d635d39634c53f4340d23d956293efdf1f36ece2",
+          "date": "2026-10-20",
+          "subject": "fix(wayle): use imported cm-beastie-symbolic icon for dashboard button",
+          "details": []
+        },
+        {
+          "hash": "d9ea27a",
+          "full": "d9ea27a7bce63021bd5b64a68fb666e5d2f3a22b",
+          "date": "2026-10-20",
+          "subject": "feat(wayle): change dashboard icon to FreeBSD logo",
+          "details": []
+        },
+        {
+          "hash": "777b367",
+          "full": "777b367c841f71a99c6c0196262929198ec4590f",
+          "date": "2026-10-20",
+          "subject": "feat(hyprland): add native GLSL post-processing screen shaders suite",
+          "details": []
+        },
+        {
+          "hash": "b483c36",
+          "full": "b483c36a571841dac4536efa0e98f06a7044ad02",
+          "date": "2026-10-19",
+          "subject": "fix(binds): pass HL.Window userdata directly and cycle all open windows on Alt+Tab",
+          "details": []
+        },
+        {
+          "hash": "8810432",
+          "full": "881043299a9235616e0881fd831f272ead9f9527",
+          "date": "2026-10-19",
+          "subject": "feat(binds): wrap-around cycling for occupied workspaces (Super+Tab) and windows (Alt+Tab) in native Lua",
+          "details": []
+        },
+        {
+          "hash": "5172f5a",
+          "full": "5172f5a52db28a2fc723572c27f59a9e73706861",
+          "date": "2026-10-19",
+          "subject": "feat(binds): bind Super+Tab and Super+Shift+Tab to cycle workspaces (m+1 / m-1)",
+          "details": []
+        },
+        {
+          "hash": "4478ae5",
+          "full": "4478ae55589d7d2255d70bd6295be2ff7d55010f",
+          "date": "2026-10-19",
+          "subject": "fix(wayle): use native rem spacing units (0.3-0.5) instead of pixel values for slim bar geometry",
+          "details": []
+        },
+        {
+          "hash": "d262a7a",
+          "full": "d262a7a59bef77e7306e4081fef882dd3ac6e0b9",
+          "date": "2026-10-19",
+          "subject": "feat(soberano): rebuild clean dotfiles from scratch with Wayle + Matugen + Fuzzel + Hyprland Lua",
+          "details": []
+        },
+        {
+          "hash": "6dc9514",
+          "full": "6dc951426493edea77ce85cd38548028e4876153",
+          "date": "2026-10-19",
+          "subject": "feat(port): complete 1:1 port of JaKooLit Hyprland-Dots v2.3.27.7 to native Wayle (47 layouts + 50 styles + Wallust + full Lua ecosystem)",
+          "details": []
+        },
+        {
+          "hash": "d059ce1",
+          "full": "d059ce1ec410a6e42a3ecf82aa6e23e287f3aef0",
+          "date": "2026-10-19",
+          "subject": "feat(wayle): port complete JaKooLit ecosystem (Layouts + Styles + Cava visualizer + Rofi selectors)",
+          "details": []
+        },
+        {
+          "hash": "559ff6c",
+          "full": "559ff6c17032fdf8c7ce3ad356e59fd2bc3b3a61",
+          "date": "2026-10-19",
+          "subject": "chore(purge): complete purge of deprecated Noctalia configs and scripts",
+          "details": []
+        },
+        {
+          "hash": "dcfa13b",
+          "full": "dcfa13b6ae569bf116e4b225bbd3dfd710515192",
+          "date": "2026-10-19",
+          "subject": "feat(wayle): integrate JaKooLit community themes into Wayle with zero-latency selector",
+          "details": []
+        },
+        {
+          "hash": "cd5e46d",
+          "full": "cd5e46db9af76244a079378d4b7a797e8be9fba0",
+          "date": "2026-10-19",
+          "subject": "refactor(desktop): substituir noctalia por wayle em rust, atualizar binds e layer rules",
+          "details": []
+        },
+        {
+          "hash": "0e79372",
+          "full": "0e793728721e382ba298f65891308263841308e0",
+          "date": "2026-10-16",
+          "subject": "fix(noctalia): point discord-voice plugin binary to official discord",
+          "details": []
+        },
+        {
+          "hash": "7979d5b",
+          "full": "7979d5b636ccd4c58d4a049a025dd592c5cf7a7e",
+          "date": "2026-10-16",
+          "subject": "feat(noctalia): add discord-voice community plugin integration with vesktop support",
+          "details": []
+        },
+        {
+          "hash": "c531359",
+          "full": "c531359cae84d25b87a234f915409d9cb8bfcc3b",
+          "date": "2026-10-16",
+          "subject": "feat(noctalia): modular control center styling engine & theme synchronization",
+          "details": []
+        },
+        {
+          "hash": "e873cb5",
+          "full": "e873cb5a6578c2173a055c22a1f64d391796fd74",
+          "date": "2026-10-16",
+          "subject": "feat(gamemode): aggressive low-latency tuning with CPU performance governor and GPU boost",
+          "details": []
+        },
+        {
+          "hash": "845c316",
+          "full": "845c31624ab3abb644f729ba7d1bd36abbcaf148",
+          "date": "2026-10-14",
+          "subject": "chore: clean repository, add pycache to gitignore, and sync final theme configs",
+          "details": []
+        },
+        {
+          "hash": "145dc95",
+          "full": "145dc95fd2306b727d028658fc189061ff069693",
+          "date": "2026-10-14",
+          "subject": "fix(hud): enforce dynamic system palette injection directly into DOM to eliminate CSS cascade and caching override",
+          "details": []
+        },
+        {
+          "hash": "351a821",
+          "full": "351a8212801fe7f1e300e6180ed9331201b96092",
+          "date": "2026-10-14",
+          "subject": "feat(hud): dynamic system theme synchronization across Noctalia styles and wallpaper palettes",
+          "details": []
+        },
+        {
+          "hash": "c91ab16",
+          "full": "c91ab169d8455010852a26a202196a1da7dfa961",
+          "date": "2026-10-14",
+          "subject": "fix(hud): resolve disappearing text and rendering glitches using PyQt6 QtWebEngine on Wayland",
+          "details": []
+        },
+        {
+          "hash": "0dccb7a",
+          "full": "0dccb7a1dd22f8082aff9d85822d7bfbca6e8f73",
+          "date": "2026-10-14",
+          "subject": "fix(hud): resolve Wayland DMA-BUF renderer crash to ensure HUD remains open",
+          "details": []
+        },
+        {
+          "hash": "93ba676",
+          "full": "93ba676f68ae1e7982b94373a7aceb5f70ab14aa",
+          "date": "2026-10-14",
+          "subject": "feat(hyprland): implement ultra-lightweight WebKitGTK glass HUD keybindings matching Tauri architecture",
+          "details": []
+        },
+        {
+          "hash": "66fb5bb",
+          "full": "66fb5bb55fe15f5adacc1c462d310036c8d2812e",
+          "date": "2026-10-14",
+          "subject": "feat(hyprland): restore authentic JaKooLit Super + Shift + K keybinds search HUD via native dmenu",
+          "details": []
+        },
+        {
+          "hash": "9ac2a9f",
+          "full": "9ac2a9f7d7ea5de964bbd4e7785f1e7289ef82dd",
+          "date": "2026-10-14",
+          "subject": "fix(hyprland): remove unsupported dimaround field from cheat-sheet window rule",
+          "details": []
+        },
+        {
+          "hash": "1aa18de",
+          "full": "1aa18de3606d7f824da26d9dca5430fe435d8ae5",
+          "date": "2026-10-14",
+          "subject": "feat(hyprland): implement modern glass floating HUD keybindings cheat-sheet",
+          "details": []
+        },
+        {
+          "hash": "a6af8f6",
+          "full": "a6af8f68b617f78c24f4b55834a122e02b46ff7a",
+          "date": "2026-10-14",
+          "subject": "feat(hyprland): implement JaKooLit animation profiles system with Super + Alt + A",
+          "details": []
+        },
+        {
+          "hash": "08d6545",
+          "full": "08d6545062869ba5d20edc4a2dcd325c03fa074d",
+          "date": "2026-10-14",
+          "subject": "feat(noctalia): implement unified orthogonal composer for combinable styles and layouts",
+          "details": []
+        },
+        {
+          "hash": "98aed23",
+          "full": "98aed23aa8096912305bf0fab3d0c4872f496f69",
+          "date": "2026-10-14",
+          "subject": "fix(glass): remove border outline for pure floating icons",
+          "details": []
+        },
+        {
+          "hash": "d67353f",
+          "full": "d67353fcae015b74dd383a6ac02345231b256e7a",
+          "date": "2026-10-14",
+          "subject": "fix(glass): eliminate all opaque capsule backgrounds for 100% crystal glass",
+          "details": []
+        },
+        {
+          "hash": "163cef9",
+          "full": "163cef9a53687ae3d550a923310b958d02a900d1",
+          "date": "2026-10-14",
+          "subject": "feat(noctalia): implement JaKooLit bar layouts system with Super + Ctrl + B",
+          "details": []
+        },
+        {
+          "hash": "c61e07e",
+          "full": "c61e07e6020691747aa77e00871f47df4be7ee1f",
+          "date": "2026-10-14",
+          "subject": "feat(noctalia): complete JaKooLit styles ecosystem with authentic palettes, borders and capsules",
+          "details": []
+        },
+        {
+          "hash": "30e2987",
+          "full": "30e29874be1af20dd1c89015f2db1e6055f17947",
+          "date": "2026-10-14",
+          "subject": "feat(styles): inject true vibrant JaKooLit hex colors and bold borders",
+          "details": []
+        },
+        {
+          "hash": "734fdb5",
+          "full": "734fdb5996bd767ff63147f3450619ef2c6e36fa",
+          "date": "2026-10-14",
+          "subject": "feat(styles): finalize Super+Alt+B dedicated bar styles collection",
+          "details": []
+        },
+        {
+          "hash": "65d3f9d",
+          "full": "65d3f9de601b22b96b94b54a40483e666b57469d",
+          "date": "2026-10-14",
+          "subject": "feat(presets): add JaKooLit Kool-Chroma-Spectrum with full app icons and hardware metrics",
+          "details": []
+        },
+        {
+          "hash": "5f67c23",
+          "full": "5f67c23b1eb5648597948b387733bb291a391fb0",
+          "date": "2026-10-14",
+          "subject": "feat(presets): overhaul presets with distinct floating islands, cyberpunk borders, bottom dock and numbered workspaces",
+          "details": []
+        },
+        {
+          "hash": "f9336fa",
+          "full": "f9336fa793447864f26ec52f370e0f6024f18c6e",
+          "date": "2026-10-14",
+          "subject": "fix(selector): sync wallpaper and instant visual themes on preset selection",
+          "details": []
+        },
+        {
+          "hash": "c924155",
+          "full": "c9241558de85259c771056f202b864197a69d330",
+          "date": "2026-10-14",
+          "subject": "feat(noctalia): port JaKooLit theme engine and add interactive selector (Super+Alt+B)",
+          "details": []
+        },
+        {
+          "hash": "c7aa594",
+          "full": "c7aa594745f453849db24c7173552b5f59d8e09d",
+          "date": "2026-10-14",
+          "subject": "fix(noctalia): disable bright hover flash and harmonize workspace pill indicators",
+          "details": []
+        },
+        {
+          "hash": "344b43a",
+          "full": "344b43a70da0069b8e35cd91013c847fca44f055",
+          "date": "2026-10-14",
+          "subject": "fix(noctalia): bind session and sysmon/temp widget colors to dynamic secondary theme",
+          "details": []
+        },
+        {
+          "hash": "32bc102",
+          "full": "32bc102c0cbe839d9f4b60e429d7ceb04543c1a8",
+          "date": "2026-10-14",
+          "subject": "fix(hypr): enable 10 workspaces and direct Super+1..0 workspace switching",
+          "details": []
+        },
+        {
+          "hash": "ceb74f5",
+          "full": "ceb74f5ac2165eccbfe3766e21f909be5ba53edc",
+          "date": "2026-10-14",
+          "subject": "feat(theme): apply Nordic Slate Minimalist theme and floating bar geometry",
+          "details": []
+        },
+        {
+          "hash": "3a7d2f0",
+          "full": "3a7d2f0555802ce972a30546c6387ec1f1a01e99",
+          "date": "2026-10-13",
+          "subject": "chore(branding): rename repository to soberano-dotfiles",
+          "details": []
+        },
+        {
+          "hash": "b9ec817",
+          "full": "b9ec81790c72d7c931506c2825fdd78389e2df12",
+          "date": "2026-10-11",
+          "subject": "fix(hypr): route games to workspace 10 so they appear cleanly in overview grid",
+          "details": []
+        },
+        {
+          "hash": "b263549",
+          "full": "b263549f42772996927822e3cff31cbd3eda57c3",
+          "date": "2026-10-11",
+          "subject": "fix(overview,hypr): fix negative workspace calculation on named workspaces and place Battle.net on workspace 1",
+          "details": []
+        },
+        {
+          "hash": "e226098",
+          "full": "e226098ba91d9cb2a7b5f5e8d42dd1860e899e97",
+          "date": "2026-10-11",
+          "subject": "feat(system): add NVMe swap setup script and systemd-oomd prevention",
+          "details": []
+        },
+        {
+          "hash": "a30238c",
+          "full": "a30238c4c45f6aa54aa41ea4bf99bb971ea3e135",
+          "date": "2026-10-11",
+          "subject": "fix(hypr): route Overwatch to gaming workspace fullscreen",
+          "details": []
+        },
+        {
+          "hash": "306cecb",
+          "full": "306cecb32c5c2e0e54fbfcaa9d81ffbd0f47cbdf",
+          "date": "2026-10-11",
+          "subject": "feat(theme): dynamic theme reactive sync from wallpaper via Lua IPC without reloads",
+          "details": []
+        },
+        {
+          "hash": "fd82169",
+          "full": "fd82169f0f15611042882d5471f65dd003fd98b1",
+          "date": "2026-10-11",
+          "subject": "feat(theming): implement dynamic wallpaper reactive theme system for Hyprland borders and desktop",
+          "details": []
+        },
+        {
+          "hash": "f293615",
+          "full": "f293615e25b973dda01664674f0bfe10ddc42e51",
+          "date": "2026-10-11",
+          "subject": "fix(windowrules): ensure Battle.net launcher opens on workspace 1",
+          "details": []
+        },
+        {
+          "hash": "7b5e19d",
+          "full": "7b5e19d4ed23185bafafcb3e3de94b884a7b4184",
+          "date": "2026-10-11",
+          "subject": "feat(overview): integrate JaKooLit Quickshell overview with drag-and-drop on Super+A",
+          "details": []
+        },
+        {
+          "hash": "85f49a6",
+          "full": "85f49a637b8c884734dc581b38d343496b3fb9a2",
+          "date": "2026-10-11",
+          "subject": "feat(wallpapers): sync upscale collection from Sovereign-Wallpaper-Bank",
+          "details": []
+        },
+        {
+          "hash": "42c1d1c",
+          "full": "42c1d1cdd4e6edaeb17d58a8dcc7d1f206d9f930",
+          "date": "2026-10-11",
+          "subject": "feat(binds): map full JaKooLit keybinds layout (Super+D, Super+Space, Super+B, Super+W, Super+V, Ctrl+Alt+L/Delete)",
+          "details": []
+        },
+        {
+          "hash": "89212a2",
+          "full": "89212a20a7b08ea8510a46ea0ecc8f8bfa50c46e",
+          "date": "2026-10-11",
+          "subject": "feat(binds): add JaKooLit GameMode (Super+G/F1) and random wallpaper (Super+Alt+W)",
+          "details": []
+        },
+        {
+          "hash": "3565fa5",
+          "full": "3565fa554bc1cc74480ebbddf620e65375d2d483",
+          "date": "2026-10-11",
+          "subject": "feat: initial commit with SnyX dotfiles (CachyOS Zen 5 + JaKooLit assets)",
+          "details": []
+        }
+      ]
+    }
+  ]
+}

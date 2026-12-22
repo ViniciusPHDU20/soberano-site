@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="pt-BR" data-i18n-title="meta.cl_title" data-i18n-desc="meta.cl_desc">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas de Atualização (Changelog) — Soberano (Desktop Wayland em Rust)</title>
+<link rel="canonical" href="https://ia-soberano-games.com.br/changelog.html">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="description" content="Histórico completo e auditável de todas as 56 releases (v1.0.0 a v2.4.5) e 291 commits do ecossistema Soberano — Desktop Wayland em Rust para Arch Linux e CachyOS.">
+<meta name="theme-color" content="#090a0d">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Soberano">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://ia-soberano-games.com.br/changelog.html">
+<meta property="og:title" content="Notas de Atualização (Changelog) — Soberano (Desktop Wayland em Rust)">
+<meta property="og:description" content="Linha do tempo completa das 56 releases (v1.0.0 → v2.4.5) e 291 commits do ecossistema Soberano com filtros por geração, busca instantânea e links diretos para tags e diffs no GitHub.">
+<meta property="og:image" content="https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp">
+<link rel="icon" type="image/webp" href="assets/beastie.webp">
+<link rel="apple-touch-icon" href="assets/beastie.webp">
+<link rel="stylesheet" href="assets/app.css?v=2.4.5">
+<script>(function(){try{var t=localStorage.getItem('soberano-theme');if(t&&/^[a-z0-9-]+$/.test(t)&&t!=='default'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}try{var q=new URLSearchParams(location.search).get('lang'),s=q||localStorage.getItem('soberano-lang')||(navigator.languages&&navigator.languages[0])||navigator.language||'en',m=String(s).toLowerCase().replace(/_/g,'-'),l=/^pt(-|$)/.test(m)?'pt-BR':/^en(-|$)/.test(m)?'en':/^es(-|$)/.test(m)?'es':/^ru(-|$)/.test(m)?'ru':/^zh(-|$)/.test(m)?'zh-CN':/^ja(-|$)/.test(m)?'ja':/^de(-|$)/.test(m)?'de':/^fr(-|$)/.test(m)?'fr':'en';document.documentElement.lang=l;document.documentElement.setAttribute('data-lang',l);if(l!=='pt-BR')document.documentElement.setAttribute('data-i18n-pending','1');}catch(e){}})();</script>
+<style>
+  .cl-hero {
+    padding: clamp(3.2rem, 7vw, 5.2rem) 0 clamp(2rem, 4vw, 3rem);
+    border-bottom: 1px solid var(--line-soft);
+    background:
+      radial-gradient(56% 68% at 20% 18%, rgba(var(--accent-rgb), .14), transparent 70%),
+      radial-gradient(44% 58% at 84% 24%, rgba(var(--glow-2-rgb), .09), transparent 72%);
+  }
+  .cl-hero h1 {
+    font-size: clamp(2.1rem, 5vw, 3.3rem);
+    line-height: 1.08;
+    letter-spacing: -.03em;
+    margin: .6rem 0 1rem;
+  }
+  .cl-hero .lead {
+    max-width: 72ch;
+    color: var(--muted);
+    font-size: 1.08rem;
+    margin: 0 0 1.6rem;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1.8rem;
+  }
+  .kpi-card {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.15rem 1.3rem;
+  }
+  .kpi-val {
+    font-family: var(--mono);
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -.02em;
+    line-height: 1.15;
+  }
+  .kpi-lbl {
+    font-size: .88rem;
+    color: var(--text);
+    font-weight: 600;
+    margin-top: .35rem;
+  }
+  .kpi-sub {
+    font-size: .8rem;
+    color: var(--muted);
+    margin-top: .2rem;
+  }
+  .cl-sec {
+    padding: clamp(2.4rem, 5vw, 3.8rem) 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .cl-sec h2 {
+    font-size: clamp(1.4rem, 3vw, 1.95rem);
+    letter-spacing: -.02em;
+    margin: .35rem 0 .6rem;
+  }
+  .cl-sec .sec-intro {
+    max-width: 72ch;
+    color: var(--muted);
+    margin: 0 0 1.5rem;
+  }
+  .gen-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1rem;
+  }
+  .gen-card {
+    appearance: none;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.3rem;
+    cursor: pointer;
+    transition: border-color .18s ease, transform .18s ease, background .18s ease;
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+  }
+  .gen-card:hover,
+  .gen-card:focus-visible {
+    border-color: rgba(var(--accent-rgb), .65);
+    transform: translateY(-2px);
+    outline: none;
+  }
+  .gen-card.active {
+    border-color: var(--accent);
+    background: rgba(var(--accent-rgb), .08);
+  }
+  .gen-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+  }
+  .gen-ver {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: .92rem;
+    color: var(--accent);
+    background: rgba(var(--accent-rgb), .12);
+    border: 1px solid rgba(var(--accent-rgb), .32);
+    border-radius: 999px;
+    padding: .16rem .65rem;
+  }
+  .gen-cnt {
+    font-family: var(--mono);
+    font-size: .76rem;
+    color: var(--muted);
+  }
+  .gen-card h3 {
+    margin: .15rem 0 0;
+    font-size: 1rem;
+    letter-spacing: -.01em;
+    color: var(--text);
+  }
+  .gen-card p {
+    margin: 0;
+    font-size: .86rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .cl-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: 1.2rem;
+  }
+  .cl-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+    flex: 1 1 auto;
+  }
+  .cl-pill {
+    appearance: none;
+    font-family: var(--mono);
+    font-size: .8rem;
+    color: var(--muted);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: .38rem .78rem;
+    cursor: pointer;
+    transition: border-color .15s ease, color .15s ease, background .15s ease;
+  }
+  .cl-pill:hover {
+    color: var(--text);
+    border-color: rgba(var(--accent-rgb), .45);
+  }
+  .cl-pill.active {
+    color: var(--accent);
+    background: rgba(var(--accent-rgb), .12);
+    border-color: rgba(var(--accent-rgb), .55);
+    font-weight: 600;
+  }
+  .cl-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .55rem;
+    width: 100%;
+  }
+  .cl-search {
+    flex: 1 1 280px;
+    min-width: 220px;
+    font-family: var(--sans);
+    font-size: .92rem;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm, 10px);
+    padding: .62rem .9rem;
+    outline: none;
+    transition: border-color .15s ease;
+  }
+  .cl-search:focus {
+    border-color: var(--accent);
+  }
+  .cl-search::placeholder {
+    color: var(--muted);
+  }
+  .cl-btn {
+    appearance: none;
+    font-family: var(--mono);
+    font-size: .78rem;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm, 10px);
+    padding: .56rem .85rem;
+    cursor: pointer;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .cl-btn:hover {
+    border-color: rgba(var(--accent-rgb), .55);
+    background: rgba(var(--accent-rgb), .08);
+  }
+  .cl-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    font-family: var(--mono);
+    font-size: .8rem;
+    color: var(--muted);
+    margin: .6rem 0 1.25rem;
+  }
+  .cl-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: .9rem;
+  }
+  .rel-card {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color .16s ease;
+  }
+  .rel-card.is-major {
+    border-color: rgba(var(--accent-rgb), .38);
+  }
+  .rel-card[open] {
+    border-color: rgba(var(--accent-rgb), .55);
+  }
+  .rel-summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 1.05rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+  }
+  .rel-summary::-webkit-details-marker { display: none; }
+  .rel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .45rem .6rem;
+  }
+  .rel-tag {
+    font-family: var(--mono);
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: rgba(var(--accent-rgb), .12);
+    border: 1px solid rgba(var(--accent-rgb), .38);
+    border-radius: 999px;
+    padding: .15rem .68rem;
+    text-decoration: none;
+  }
+  .rel-badge {
+    font-family: var(--mono);
+    font-size: .7rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    border-radius: 999px;
+    padding: .12rem .52rem;
+    border: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .rel-badge.latest {
+    color: var(--accent);
+    border-color: rgba(var(--accent-rgb), .48);
+    background: rgba(var(--accent-rgb), .1);
+  }
+  .rel-badge.major {
+    color: var(--text);
+    border-color: rgba(var(--accent-rgb), .28);
+    background: rgba(255, 255, 255, .04);
+  }
+  .rel-date {
+    font-family: var(--mono);
+    font-size: .78rem;
+    color: var(--muted);
+  }
+  .rel-stats {
+    font-family: var(--mono);
+    font-size: .76rem;
+    color: var(--muted);
+    margin-left: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    align-items: center;
+  }
+  .stat-ins { color: #7ee0a8; }
+  .stat-del { color: #ff9c9c; }
+  .rel-title {
+    font-size: .98rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.4;
+  }
+  .rel-caret {
+    font-family: var(--mono);
+    font-size: .76rem;
+    color: var(--muted);
+    transition: transform .15s ease;
+  }
+  .rel-card[open] .rel-caret {
+    color: var(--accent);
+  }
+  .rel-body {
+    border-top: 1px solid var(--line-soft);
+    padding: 1rem 1.25rem 1.2rem;
+    background: rgba(0, 0, 0, .14);
+    display: flex;
+    flex-direction: column;
+    gap: .9rem;
+  }
+  .rel-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55rem;
+    align-items: center;
+  }
+  .rel-link {
+    font-family: var(--mono);
+    font-size: .78rem;
+    color: var(--accent);
+    text-decoration: none;
+    border: 1px solid rgba(var(--accent-rgb), .32);
+    background: rgba(var(--accent-rgb), .07);
+    border-radius: 999px;
+    padding: .22rem .68rem;
+  }
+  .rel-link:hover {
+    background: rgba(var(--accent-rgb), .16);
+  }
+  .rel-notes {
+    margin: 0;
+    padding-left: 1.15rem;
+    color: var(--text);
+    font-size: .88rem;
+    line-height: 1.5;
+  }
+  .rel-notes li { margin-bottom: .3rem; }
+  .commit-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+  }
+  .commit-item {
+    background: var(--panel);
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    padding: .7rem .85rem;
+  }
+  .commit-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .45rem .55rem;
+  }
+  .commit-hash {
+    font-family: var(--mono);
+    font-size: .78rem;
+    color: var(--accent);
+    text-decoration: none;
+    background: rgba(var(--accent-rgb), .08);
+    border: 1px solid rgba(var(--accent-rgb), .24);
+    border-radius: 6px;
+    padding: .08rem .42rem;
+    flex-shrink: 0;
+  }
+  .commit-hash:hover { text-decoration: underline; }
+  .commit-type {
+    font-family: var(--mono);
+    font-size: .7rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    border-radius: 5px;
+    padding: .08rem .4rem;
+    background: rgba(255, 255, 255, .06);
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .commit-type.t-feat, .commit-type.t-release { color: var(--accent); background: rgba(var(--accent-rgb), .12); }
+  .commit-type.t-fix { color: #ffcf86; background: rgba(255, 207, 134, .12); }
+  .commit-type.t-perf { color: #82e6b0; background: rgba(130, 230, 176, .12); }
+  .commit-subj {
+    font-size: .88rem;
+    color: var(--text);
+    line-height: 1.42;
+    word-break: break-word;
+  }
+  .commit-details {
+    margin: .48rem 0 0;
+    padding: .45rem 0 0 1.15rem;
+    border-top: 1px dashed var(--line-soft);
+    color: var(--muted);
+    font-size: .82rem;
+    line-height: 1.48;
+  }
+  .commit-details li {
+    margin-bottom: .22rem;
+    word-break: break-word;
+  }
+  .cl-empty {
+    text-align: center;
+    padding: 2.5rem 1.2rem;
+    color: var(--muted);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .top nav a.active {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  @media (max-width: 920px) {
+    .top nav a.keep-mobile { display: inline-flex; }
+    .rel-stats { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="ui.skip">Pular para o conteúdo</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Soberano, início" data-i18n-attr="aria-label:ui.brand_aria">
+      <img class="beastie-nav" src="assets/beastie.webp" alt="" width="28" height="31" decoding="async">
+      <span translate="no">Soberano</span>
+    </a>
+    <nav aria-label="Seções" data-i18n-attr="aria-label:ui.nav_aria">
+      <a href="./#instalar" data-i18n="ui.nav_install">Instalar</a>
+      <a href="./#galeria" data-i18n="ui.nav_gallery">Galeria</a>
+      <a href="./#recursos" data-i18n="ui.nav_features">Recursos</a>
+      <a href="./#atalhos" data-i18n="ui.nav_shortcuts">Atalhos</a>
+      <a href="./#suporte" data-i18n="ui.nav_support">Suporte</a>
+      <a href="engenharia.html" data-i18n="ui.nav_eng">Engenharia</a>
+      <a class="active keep-mobile" href="changelog.html" aria-current="page" data-i18n="ui.nav_changelog">Notas</a>
+      <div class="lang-switch" translate="no">
+        <button class="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Idioma">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span class="lang-code">PT</span>
+          <svg class="lang-caret" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg>
+        </button>
+        <ul class="lang-menu" role="listbox" aria-label="Language" hidden>
+          <li><button class="lang-opt" type="button" role="option" data-set-lang="en"><span class="lo-code">EN</span><span>English</span><span class="lo-check" aria-hidden="true">✓</span></button></li>
+          <li><button class="lang-opt" type="button" role="option" data-set-lang="pt-BR"><span class="lo-code">PT</span><span>Português (BR)</span><span class="lo-check" aria-hidden="true">✓</span></button></li>
+          <li><button class="lang-opt" type="button" role="option" data-set-lang="es"><span class="lo-code">ES</span><span>Español</span><span class="lo-check" aria-hidden="true">✓</span></button></li>
+          <li><button class="lang-opt" type="button" role="option" data-set-lang="ru"><span class="lo-code">RU</span><span>Русский</span><span class="lo-check" aria-hidden="true">✓</span></button></li>
+          <li><button class="lang-opt" type="button" role="option" data-set-lang="zh-CN"><span class="lo-code">ZH</span><span>简体中文</span><span class="lo-check" aria-hidden="true">✓</span></button></li>
+          <li><button class="lang-opt" type="button" role="option" data-set-lang="ja"><span class="lo-code">JA</span><span>日本語</span><span class="lo-check" aria-hidden="true">✓</span></button></li>
+          <li><button class="lang-opt" type="button" role="option" data-set-lang="de"><span class="lo-code">DE</span><span>Deutsch</span><span class="lo-check" aria-hidden="true">✓</span></button></li>
+          <li><button class="lang-opt" type="button" role="option" data-set-lang="fr"><span class="lo-code">FR</span><span>Français</span><span class="lo-check" aria-hidden="true">✓</span></button></li>
+        </ul>
+      </div>
+      <a class="ext" href="https://github.com/ViniciusPHDU20/soberano" rel="noopener" translate="no">
+        GitHub <span aria-hidden="true">↗</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="cl-hero">
+    <div class="wrap">
+      <p class="pill-badge">
+        <span class="dot" aria-hidden="true"></span>
+        <span data-i18n="cl.badge">Histórico Completo · 100% Auditável no Git</span>
+      </p>
+      <h1 data-i18n="cl.h1">Notas de Atualização &amp; Evolução</h1>
+      <p class="lead" data-i18n="cl.lead">
+        Todas as releases públicas do Soberano extraídas diretamente das tags anotadas e commits do repositório, da v1.0.0 até a v2.4.5. Cada marco inclui contagem real de arquivos/linhas alteradas, detalhamento técnico dos commits e links diretos para a tag e o diff exato no GitHub.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val" id="kpi-releases" translate="no">56</div>
+          <div class="kpi-lbl" data-i18n="cl.kpi1_lbl">Releases publicadas</div>
+          <div class="kpi-sub" id="kpi-range" translate="no">v1.0.0 → v2.4.5</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val" id="kpi-commits" translate="no">291</div>
+          <div class="kpi-lbl" data-i18n="cl.kpi2_lbl">Commits auditados</div>
+          <div class="kpi-sub" data-i18n="cl.kpi2_sub">Cada mudança rastreável por hash</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val" translate="no">6</div>
+          <div class="kpi-lbl" data-i18n="cl.kpi3_lbl">Gerações arquiteturais</div>
+          <div class="kpi-sub" data-i18n="cl.kpi3_sub">De 15 temas até 24 ferramentas Rust</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val" id="kpi-latest" translate="no">v2.4.5</div>
+          <div class="kpi-lbl" data-i18n="cl.kpi4_lbl">Versão atual fixada</div>
+          <div class="kpi-sub" data-i18n="cl.kpi4_sub">Pin de commit + QA Arch &amp; CachyOS</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cl-sec" id="geracoes">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="cl.gen_eye">01 · Linha Evolutiva por Geração</p>
+      <h2 data-i18n="cl.gen_h2">Os 6 grandes saltos do ecossistema Soberano</h2>
+      <p class="sec-intro" data-i18n="cl.gen_intro">
+        Clique em qualquer geração abaixo para filtrar instantaneamente a linha do tempo detalhada de releases e commits.
+      </p>
+      <div class="gen-grid" id="gen-grid">
+        <button class="gen-card" type="button" data-series="v2.4">
+          <div class="gen-top"><span class="gen-ver" translate="no">v2.4.x</span><span class="gen-cnt" data-series-count="v2.4">6 releases</span></div>
+          <h3 data-i18n="cl.g24_t">Ecossistema 24 Tools, Doctor Forense &amp; Órfãos</h3>
+          <p data-i18n="cl.g24_d">Launcher em 8 layouts, Screenshot/Editor vetorial, Polkit em 1,09 MB PSS (-95,7%), Session/S4, Greeter nativo com migração segura, soberano-doctor em 9 domínios, aposentadoria dos 12 legados, limpeza pacman -Qdtq e carimbo nativo Rust.</p>
+        </button>
+        <button class="gen-card" type="button" data-series="v2.3">
+          <div class="gen-top"><span class="gen-ver" translate="no">v2.3.x</span><span class="gen-cnt" data-series-count="v2.3">3 releases</span></div>
+          <h3 data-i18n="cl.g23_t">Lockscreen 60 FPS WGSL, Áudio PipeWire &amp; Autônomo</h3>
+          <p data-i18n="cl.g23_d">Bloqueio animado em GPU a 60 FPS com 23 layouts DNA, paralaxe e áudio DSP, daemon soberano-audiod, Modo Autônomo Headless opt-in endurecido, hot-reload nos painéis GTK4 e site em 8 idiomas.</p>
+        </button>
+        <button class="gen-card" type="button" data-series="v2.2">
+          <div class="gen-top"><span class="gen-ver" translate="no">v2.2.x</span><span class="gen-cnt" data-series-count="v2.2">4 releases</span></div>
+          <h3 data-i18n="cl.g22_t">Oficina Steam Integrada, Hibernação S4 &amp; Latência Mínima</h3>
+          <p data-i18n="cl.g22_d">Navegador nativo Steam Workshop com login QR Mobile, filtros 18+ e SSR 1-RTT, hibernação S4 validada ponta-a-ponta em KVM (Btrfs/GRUB + guarda NVIDIA) e tuning de latência PipeWire/input.</p>
+        </button>
+        <button class="gen-card" type="button" data-series="v2.1">
+          <div class="gen-top"><span class="gen-ver" translate="no">v2.1.x</span><span class="gen-cnt" data-series-count="v2.1">10 releases</span></div>
+          <h3 data-i18n="cl.g21_t">100% Rust (0% Python), Cairo 0 GPU FDs &amp; 26 Barras</h3>
+          <p data-i18n="cl.g21_d">Zero Python no sistema, HUDs Cairo sem pilha GPU (-73% PSS), soundd event-driven, shim 125 Hz para Wallpaper Engine, 26 presets de barra com preview Cairo ao vivo, atualizações atômicas e loja de 25 temas.</p>
+        </button>
+        <button class="gen-card" type="button" data-series="v2.0">
+          <div class="gen-top"><span class="gen-ver" translate="no">v2.0.x</span><span class="gen-cnt" data-series-count="v2.0">3 releases</span></div>
+          <h3 data-i18n="cl.g20_t">Identidade Soberano, 28 Fontes &amp; QA Arch + CachyOS</h3>
+          <p data-i18n="cl.g20_d">28 fontes distintas no Arch, pacotes originais de som/cursores/emblemas, CI de 15 crates sem avisos Clippy, GameMode sem sudo interativo e validação dupla Arch + CachyOS em KVM.</p>
+        </button>
+        <button class="gen-card" type="button" data-series="v1.x">
+          <div class="gen-top"><span class="gen-ver" translate="no">v1.0 → v1.9</span><span class="gen-cnt" data-series-count="v1.x">30 releases</span></div>
+          <h3 data-i18n="cl.g1x_t">Fundação Hyprland Lua, 23 Temas &amp; Loja GitHub</h3>
+          <p data-i18n="cl.g1x_d">Primeiro release público v1.0.0, motor anti-reskin de 23 temas nativos 100% adaptáveis via Matugen, shaders GLSL #version 300 es, Studio GTK4, Loja GitHub verificada por SHA-256 e harness qa-vm.sh.</p>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="cl-sec" id="releases">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="cl.rel_eye">02 · Histórico Completo de Releases</p>
+      <h2 data-i18n="cl.rel_h2">Todas as versões, commits e diffs</h2>
+      <p class="sec-intro" data-i18n="cl.rel_intro">
+        Filtre por geração, destaque apenas os marcos principais ou busque por qualquer ferramenta, bug, recurso ou hash de commit. Clique em qualquer cartão para abrir a lista completa de commits daquela versão.
+      </p>
+
+      <div class="cl-toolbar">
+        <div class="cl-filters" id="cl-filters" role="group" aria-label="Filtros de versão">
+          <button class="cl-pill active" type="button" data-filter="all" data-i18n="cl.f_all">Todas</button>
+          <button class="cl-pill" type="button" data-filter="major" data-i18n="cl.f_major">Marcos principais</button>
+          <button class="cl-pill" type="button" data-filter="v2.4" translate="no">v2.4</button>
+          <button class="cl-pill" type="button" data-filter="v2.3" translate="no">v2.3</button>
+          <button class="cl-pill" type="button" data-filter="v2.2" translate="no">v2.2</button>
+          <button class="cl-pill" type="button" data-filter="v2.1" translate="no">v2.1</button>
+          <button class="cl-pill" type="button" data-filter="v2.0" translate="no">v2.0</button>
+          <button class="cl-pill" type="button" data-filter="v1.x" translate="no">v1.x</button>
+        </div>
+        <div class="cl-controls">
+          <input class="cl-search" id="cl-search" type="search" autocomplete="off" spellcheck="false"
+            placeholder="Buscar por versão, ferramenta, recurso ou hash (ex.: doctor, lock, S4, Steam, polkit, órfãos)..."
+            data-i18n-attr="placeholder:cl.search_ph">
+          <button class="cl-btn" id="btn-expand-all" type="button" data-i18n="cl.expand_all">Expandir tudo</button>
+          <button class="cl-btn" id="btn-collapse-all" type="button" data-i18n="cl.collapse_all">Recolher tudo</button>
+        </div>
+      </div>
+
+      <div class="cl-meta-bar">
+        <span id="cl-count">Carregando histórico...</span>
+        <span data-i18n="cl.source_note">Fonte: git tags + git log de ViniciusPHDU20/soberano</span>
+      </div>
+
+      <div class="cl-timeline" id="cl-timeline">
+        <div class="cl-empty" data-i18n="cl.loading">Carregando 56 releases e 291 commits...</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <p class="foot-brand" translate="no">
+      <img class="beastie-foot" src="assets/beastie.webp" alt="Beastie" width="34" height="38" loading="lazy" decoding="async">
+      Soberano
+    </p>
+    <p class="foot-note" data-i18n="ui.foot_note">
+      Sem telemetria. Sem conta. Sem custo.
+    </p>
+    <p class="foot-links">
+      <a href="./" data-i18n="ui.foot_home">Início</a>
+      <span aria-hidden="true">·</span>
+      <a href="engenharia.html" data-i18n="ui.foot_eng">Engenharia &amp; Benchmarks</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/ViniciusPHDU20/soberano/tags" rel="noopener" data-i18n="cl.foot_tags">Tags no GitHub</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/ViniciusPHDU20/soberano/blob/main/LICENSE" rel="noopener" translate="no">MIT</a>
+      <span aria-hidden="true">·</span>
+      <a href="./#suporte" data-i18n="ui.foot_support">Suporte (Discord)</a>
+    </p>
+  </div>
+</footer>
+
+<script src="assets/i18n/i18n.js?v=2.4.5" defer></script>
+<script>
+(function () {
+  'use strict';
+
+  var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  function syncThemeColor() {
+    if (!themeColorMeta) return;
+    var bgVal = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+    if (bgVal) themeColorMeta.setAttribute('content', bgVal);
+  }
+  syncThemeColor();
+
+  var DATA = null;
+  var state = { filter: 'all', query: '' };
+  var timelineEl = document.getElementById('cl-timeline');
+  var countEl = document.getElementById('cl-count');
+  var searchEl = document.getElementById('cl-search');
+
+  function tr(key, fallback) {
+    if (window.SoberanoI18n && typeof window.SoberanoI18n.t === 'function') {
+      var val = window.SoberanoI18n.t(key, '');
+      if (val) return val;
+    }
+    return fallback;
+  }
+
+  function detectCommitType(subject) {
+    var m = /^([a-zA-Z]+)(?:\([^)]+\))?:/.exec(subject || '');
+    if (!m) return '';
+    var k = m[1].toLowerCase();
+    if (k === 'feat' || k === 'fix' || k === 'perf' || k === 'release' || k === 'docs' || k === 'refactor' || k === 'chore' || k === 'ci' || k === 'style' || k === 'test') {
+      return k;
+    }
+    return '';
+  }
+
+  function matchesQuery(rel, q) {
+    if (!q) return true;
+    var hay = (rel.tag + ' ' + rel.commit + ' ' + rel.date + ' ' + rel.title + ' ' + (rel.notes || []).join(' ')).toLowerCase();
+    if (hay.indexOf(q) !== -1) return true;
+    var commits = rel.commits || [];
+    for (var i = 0; i < commits.length; i++) {
+      var c = commits[i];
+      var ch = (c.hash + ' ' + c.subject + ' ' + (c.details || []).join(' ')).toLowerCase();
+      if (ch.indexOf(q) !== -1) return true;
+    }
+    return false;
+  }
+
+  function updateGenCounts() {
+    if (!DATA) return;
+    var counts = {};
+    DATA.releases.forEach(function (r) {
+      counts[r.series] = (counts[r.series] || 0) + 1;
+    });
+    var word = tr('cl.releases_word', 'releases');
+    document.querySelectorAll('[data-series-count]').forEach(function (el) {
+      var s = el.getAttribute('data-series-count');
+      el.textContent = (counts[s] || 0) + ' ' + word;
+    });
+    var kpiRel = document.getElementById('kpi-releases');
+    var kpiCom = document.getElementById('kpi-commits');
+    var kpiLat = document.getElementById('kpi-latest');
+    var kpiRng = document.getElementById('kpi-range');
+    if (kpiRel) kpiRel.textContent = String(DATA.total_releases);
+    if (kpiCom) kpiCom.textContent = String(DATA.total_commits);
+    if (kpiLat) kpiLat.textContent = DATA.latest;
+    if (kpiRng) kpiRng.textContent = DATA.first + ' → ' + DATA.latest;
+  }
+
+  function render() {
+    if (!DATA || !timelineEl) return;
+    var q = state.query.trim().toLowerCase();
+    var filtered = DATA.releases.filter(function (rel) {
+      if (state.filter === 'major' && !rel.major) return false;
+      if (state.filter !== 'all' && state.filter !== 'major' && rel.series !== state.filter) return false;
+      return matchesQuery(rel, q);
+    });
+
+    var shownCommits = filtered.reduce(function (acc, r) { return acc + (r.stats ? r.stats.commits : 0); }, 0);
+    if (countEl) {
+      var tpl = tr('cl.showing_tpl', 'Mostrando {shown} de {total} releases · {commits} commits');
+      countEl.textContent = tpl
+        .replace('{shown}', String(filtered.length))
+        .replace('{total}', String(DATA.total_releases))
+        .replace('{commits}', String(shownCommits));
+    }
+
+    timelineEl.textContent = '';
+    if (!filtered.length) {
+      var empty = document.createElement('div');
+      empty.className = 'cl-empty';
+      empty.textContent = tr('cl.empty', 'Nenhuma release encontrada para este filtro ou termo de busca.');
+      timelineEl.appendChild(empty);
+      return;
+    }
+
+    var repoUrl = 'https://github.com/' + DATA.repo;
+    var lblLatest = tr('cl.badge_latest', 'Atual');
+    var lblMajor = tr('cl.badge_major', 'Marco');
+    var lblCommits = tr('cl.commits_word', 'commits');
+    var lblCommit = tr('cl.commit_word', 'commit');
+    var lblFiles = tr('cl.files_word', 'arquivos');
+    var lblTag = tr('cl.link_tag', 'Ver Tag no GitHub ↗');
+    var lblCommitLink = tr('cl.link_commit', 'Commit');
+    var lblDiff = tr('cl.link_diff', 'Diff completo');
+
+    var frag = document.createDocumentFragment();
+    filtered.forEach(function (rel, idx) {
+      var details = document.createElement('details');
+      details.className = 'rel-card' + (rel.major ? ' is-major' : '');
+      details.id = rel.tag;
+      if (idx < 6 || q.length > 0) details.open = true;
+
+      var summary = document.createElement('summary');
+      summary.className = 'rel-summary';
+
+      var head = document.createElement('div');
+      head.className = 'rel-head';
+
+      var tagSpan = document.createElement('span');
+      tagSpan.className = 'rel-tag';
+      tagSpan.setAttribute('translate', 'no');
+      tagSpan.textContent = rel.tag;
+      head.appendChild(tagSpan);
+
+      if (rel.tag === DATA.latest) {
+        var bLat = document.createElement('span');
+        bLat.className = 'rel-badge latest';
+        bLat.textContent = lblLatest;
+        head.appendChild(bLat);
+      } else if (rel.major) {
+        var bMaj = document.createElement('span');
+        bMaj.className = 'rel-badge major';
+        bMaj.textContent = lblMajor;
+        head.appendChild(bMaj);
+      }
+
+      var dateSpan = document.createElement('span');
+      dateSpan.className = 'rel-date';
+      dateSpan.setAttribute('translate', 'no');
+      dateSpan.textContent = rel.date + ' · ' + rel.commit;
+      head.appendChild(dateSpan);
+
+      var stats = document.createElement('div');
+      stats.className = 'rel-stats';
+      stats.setAttribute('translate', 'no');
+      var cCount = rel.stats ? rel.stats.commits : 0;
+      var sCom = document.createElement('span');
+      sCom.textContent = cCount + ' ' + (cCount === 1 ? lblCommit : lblCommits);
+      stats.appendChild(sCom);
+      if (rel.stats && rel.stats.files > 0) {
+        var sFil = document.createElement('span');
+        sFil.textContent = '· ' + rel.stats.files + ' ' + lblFiles;
+        stats.appendChild(sFil);
+      }
+      if (rel.stats && (rel.stats.insertions > 0 || rel.stats.deletions > 0)) {
+        var sIns = document.createElement('span');
+        sIns.className = 'stat-ins';
+        sIns.textContent = '+' + rel.stats.insertions;
+        stats.appendChild(sIns);
+        var sDel = document.createElement('span');
+        sDel.className = 'stat-del';
+        sDel.textContent = '-' + rel.stats.deletions;
+        stats.appendChild(sDel);
+      }
+      var caret = document.createElement('span');
+      caret.className = 'rel-caret';
+      caret.setAttribute('aria-hidden', 'true');
+      caret.textContent = '▾';
+      stats.appendChild(caret);
+      head.appendChild(stats);
+
+      var titleDiv = document.createElement('div');
+      titleDiv.className = 'rel-title';
+      titleDiv.textContent = rel.title;
+
+      summary.appendChild(head);
+      summary.appendChild(titleDiv);
+      details.appendChild(summary);
+
+      var body = document.createElement('div');
+      body.className = 'rel-body';
+
+      var links = document.createElement('div');
+      links.className = 'rel-links';
+
+      var aTag = document.createElement('a');
+      aTag.className = 'rel-link';
+      aTag.href = repoUrl + '/releases/tag/' + encodeURIComponent(rel.tag);
+      aTag.rel = 'noopener';
+      aTag.target = '_blank';
+      aTag.textContent = lblTag;
+      links.appendChild(aTag);
+
+      var aCommit = document.createElement('a');
+      aCommit.className = 'rel-link';
+      aCommit.href = repoUrl + '/commit/' + encodeURIComponent(rel.commit_full);
+      aCommit.rel = 'noopener';
+      aCommit.target = '_blank';
+      aCommit.setAttribute('translate', 'no');
+      aCommit.textContent = lblCommitLink + ' ' + rel.commit + ' ↗';
+      links.appendChild(aCommit);
+
+      if (rel.prev) {
+        var aDiff = document.createElement('a');
+        aDiff.className = 'rel-link';
+        aDiff.href = repoUrl + '/compare/' + encodeURIComponent(rel.prev) + '...' + encodeURIComponent(rel.tag);
+        aDiff.rel = 'noopener';
+        aDiff.target = '_blank';
+        aDiff.setAttribute('translate', 'no');
+        aDiff.textContent = lblDiff + ' (' + rel.prev + '…' + rel.tag + ') ↗';
+        links.appendChild(aDiff);
+      }
+      body.appendChild(links);
+
+      if (rel.notes && rel.notes.length > 0) {
+        var ulNotes = document.createElement('ul');
+        ulNotes.className = 'rel-notes';
+        rel.notes.forEach(function (n) {
+          var li = document.createElement('li');
+          li.textContent = n.replace(/^[-*•]\s*/, '');
+          ulNotes.appendChild(li);
+        });
+        body.appendChild(ulNotes);
+      }
+
+      if (rel.commits && rel.commits.length > 0) {
+        var ulCom = document.createElement('ul');
+        ulCom.className = 'commit-list';
+        rel.commits.forEach(function (c) {
+          var li = document.createElement('li');
+          li.className = 'commit-item';
+
+          var top = document.createElement('div');
+          top.className = 'commit-top';
+
+          var aH = document.createElement('a');
+          aH.className = 'commit-hash';
+          aH.href = repoUrl + '/commit/' + encodeURIComponent(c.full);
+          aH.rel = 'noopener';
+          aH.target = '_blank';
+          aH.setAttribute('translate', 'no');
+          aH.textContent = c.hash;
+          top.appendChild(aH);
+
+          var cType = detectCommitType(c.subject);
+          if (cType) {
+            var spT = document.createElement('span');
+            spT.className = 'commit-type t-' + cType;
+            spT.setAttribute('translate', 'no');
+            spT.textContent = cType;
+            top.appendChild(spT);
+          }
+
+          var spS = document.createElement('span');
+          spS.className = 'commit-subj';
+          spS.textContent = c.subject;
+          top.appendChild(spS);
+
+          li.appendChild(top);
+
+          if (c.details && c.details.length > 0) {
+            var ulD = document.createElement('ul');
+            ulD.className = 'commit-details';
+            c.details.forEach(function (dl) {
+              var dli = document.createElement('li');
+              dli.textContent = dl.replace(/^[-*•]\s*/, '');
+              ulD.appendChild(dli);
+            });
+            li.appendChild(ulD);
+          }
+          ulCom.appendChild(li);
+        });
+        body.appendChild(ulCom);
+      }
+
+      details.appendChild(body);
+      frag.appendChild(details);
+    });
+    timelineEl.appendChild(frag);
+  }
+
+  function setFilter(nextFilter, scrollToList) {
+    state.filter = nextFilter;
+    document.querySelectorAll('#cl-filters .cl-pill').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-filter') === nextFilter);
+    });
+    document.querySelectorAll('#gen-grid .gen-card').forEach(function (c) {
+      c.classList.toggle('active', c.getAttribute('data-series') === nextFilter);
+    });
+    render();
+    if (scrollToList) {
+      var target = document.getElementById('releases');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  document.querySelectorAll('#cl-filters .cl-pill').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      setFilter(btn.getAttribute('data-filter') || 'all', false);
+    });
+  });
+
+  document.querySelectorAll('#gen-grid .gen-card').forEach(function (card) {
+    card.addEventListener('click', function () {
+      var s = card.getAttribute('data-series') || 'all';
+      setFilter(state.filter === s ? 'all' : s, true);
+    });
+  });
+
+  if (searchEl) {
+    searchEl.addEventListener('input', function () {
+      state.query = searchEl.value || '';
+      render();
+    });
+  }
+
+  var btnExp = document.getElementById('btn-expand-all');
+  if (btnExp) {
+    btnExp.addEventListener('click', function () {
+      document.querySelectorAll('#cl-timeline details.rel-card').forEach(function (d) { d.open = true; });
+    });
+  }
+  var btnCol = document.getElementById('btn-collapse-all');
+  if (btnCol) {
+    btnCol.addEventListener('click', function () {
+      document.querySelectorAll('#cl-timeline details.rel-card').forEach(function (d) { d.open = false; });
+    });
+  }
+
+  fetch('assets/changelog.json?v=2.4.5', { credentials: 'same-origin' })
+    .then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
+    .then(function (json) {
+      DATA = json;
+      updateGenCounts();
+      render();
+      if (location.hash && /^#v[0-9]+\.[0-9]+\.[0-9]+$/.test(location.hash)) {
+        var el = document.getElementById(location.hash.slice(1));
+        if (el) {
+          el.open = true;
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    })
+    .catch(function () {
+      if (timelineEl) {
+        timelineEl.textContent = '';
+        var err = document.createElement('div');
+        err.className = 'cl-empty';
+        err.textContent = tr('cl.error', 'Não foi possível carregar assets/changelog.json.');
+        timelineEl.appendChild(err);
+      }
+    });
+
+  if (window.SoberanoI18n && typeof window.SoberanoI18n.onChange === 'function') {
+    window.SoberanoI18n.onChange(function () {
+      updateGenCounts();
+      render();
+    });
+  } else {
+    window.addEventListener('DOMContentLoaded', function () {
+      if (window.SoberanoI18n && typeof window.SoberanoI18n.onChange === 'function') {
+        window.SoberanoI18n.onChange(function () {
+          updateGenCounts();
+          render();
+        });
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

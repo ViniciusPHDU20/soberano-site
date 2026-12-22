@@ -55,6 +55,7 @@ Opções repassadas ao instalador:
   --minimal        Perfil leve (apenas base Hyprland, barra e terminal)
   --full           Perfil completo com extras e suíte multimídia
   --source         Compila ferramentas Rust e pacotes-chave para a CPU local
+  --partial        Repo rápido + compila as 24 ferramentas Rust na CPU local
   --binary         Usa pacotes binários padrão do repositório (mais rápido)
   --no-live        Não instala o Wallpaper Engine
   --live           Instala o Wallpaper Engine
