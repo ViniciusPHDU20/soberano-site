@@ -1,10 +1,11 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.5.2",
+  "latest": "v2.6.0",
   "first": "v1.0.0",
-  "total_releases": 59,
-  "total_commits": 294,
+  "total_releases": 60,
+  "total_commits": 311,
   "series_order": [
+    "v2.6",
     "v2.5",
     "v2.4",
     "v2.3",
@@ -14,6 +15,180 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.6.0",
+      "prev": "v2.5.2",
+      "series": "v2.6",
+      "major": true,
+      "date": "2026-12-23",
+      "commit": "444d3ac",
+      "commit_full": "444d3ac95ccb51d5c9be7b1e851d960a5f03bea8",
+      "title": "Soberano v2.6.0 — Atrium Bar, 25 Bespoke Store Dashboards, Light/Dark Variants, Restored Default Shaders & Meta Tap Dashboard",
+      "notes": [
+        "Ships 5 updated portable x86-64 binaries (0 AVX-512): soberano-bar-rs, soberano-dashboard-rs, soberano-theme-rs, wallpaper-picker-rs, and soberano-keybinds-rs.",
+        "Re-enables subtle original screen shaders by default across all 23 official and 25 Store themes while preserving light/dark polarity variants and CLI validation.",
+        "Standalone Meta/Super tap (SUPER_L release) now toggles soberano-dashboard-rs, and retired Super + Z (wayle panel settings) is freed."
+      ],
+      "stats": {
+        "commits": 17,
+        "files": 134,
+        "insertions": 9380,
+        "deletions": 187
+      },
+      "commits": [
+        {
+          "hash": "444d3ac",
+          "full": "444d3ac95ccb51d5c9be7b1e851d960a5f03bea8",
+          "date": "2026-12-23",
+          "subject": "release(v2.6.0): restore default shaders, ship 5 portable bins, Meta tap dashboard & free Super+Z",
+          "bullets": [
+            "- Re-enable theme screen shaders by default across all 23 official and 25 Store themes (using the restored subtle original shaders; fallback to off if a Store .glsl is absent), keeping light/dark variants and CLI variant validation intact",
+            "- Rebuild and publish portable x86-64 binaries (0 AVX-512) for soberano-bar-rs (Atrium), soberano-dashboard-rs (24 bespoke Store dashboards + Acrylic Atrium + bar clearance), soberano-theme-rs (variants + default shaders + CLI fix), wallpaper-picker-rs (auto light/dark polarity), and soberano-keybinds-rs",
+            "- Bind standalone Meta/Super release (SUPER + SUPER_L) to toggle soberano-dashboard-rs and document it in the Keybinds HUD",
+            "- Remove retired Super + Z (wayle panel settings) bind and HUD entry"
+          ]
+        },
+        {
+          "hash": "c5ca385",
+          "full": "c5ca385ca5e895339fc415582963759e1fb79230",
+          "date": "2026-12-23",
+          "subject": "fix(theme-rs): validate explicit variant on every direct theme apply",
+          "bullets": []
+        },
+        {
+          "hash": "a3fee63",
+          "full": "a3fee63b1fe763932db2703fd97e8f43484bf82a",
+          "date": "2026-12-23",
+          "subject": "revert(hypr): restore original base screen shaders from before the rework",
+          "bullets": []
+        },
+        {
+          "hash": "1e8c03b",
+          "full": "1e8c03bec898b7fd797e6c785bfc66e3fa3bcf13",
+          "date": "2026-12-23",
+          "subject": "feat(theme-rs): light/dark variants for all Store and official themes",
+          "bullets": []
+        },
+        {
+          "hash": "8f45e21",
+          "full": "8f45e21edf27f23c6cdd81b2722db6253321b32a",
+          "date": "2026-12-23",
+          "subject": "feat(theme): apply themes with screen shader off by default",
+          "bullets": [
+            "Official and Store themes now always land with the shader disabled",
+            "(DEFAULT_THEME_SHADER = \"off\") instead of automatically activating their",
+            "suggested shader; opt-in continues via `soberano-theme-rs shader <nome>`",
+            "(menu/toggle/base or absolute .glsl paths). Notification reports the",
+            "disabled default, Studio cards stop advertising an auto-active shader,",
+            "and the unused ExternalTheme::shader_for metadata helper is annotated.",
+            "Kept shader suggestions in metadata for compatibility."
+          ]
+        },
+        {
+          "hash": "c6e1091",
+          "full": "c6e10919371163d34f42caa036ca948c6bb5a294",
+          "date": "2026-12-23",
+          "subject": "fix(hypr): soften the 19 base screen shaders into subtle, readable accents",
+          "bullets": [
+            "Tone down the 13 reworked base shaders and the 6 legacy ones (crt-retro,",
+            "cyberpunk, monochrome, night-warm, stealth-noir, vibrance) so they enhance",
+            "without blocking content: gentler grading/vignettes, thinner lines, smaller",
+            "motifs and lower overlay alphas (chart mean diff now 1.5-4.5% vs 2.9-21.4%;",
+            "desktop 0.7-3.3%). All remain #version 300 es, no time uniform, adaptive",
+            "SOBERANO_ACCENT/HIGHLIGHT where applicable; verified via offline GLES3",
+            "runner (23/23 compile, 0 errors)."
+          ]
+        },
+        {
+          "hash": "05bdd33",
+          "full": "05bdd337aaa9034a5fdce985e640bb2a6f16c500",
+          "date": "2026-12-23",
+          "subject": "fix(hypr): rework the 13 faint base screen shaders into visible thematic GLSL ES 3.00 effects",
+          "bullets": [
+            "Every previously near-invisible base shader now carries a distinct, measurable",
+            "theme effect (blueprint grid+frame, swiss grid+crop marks, astrolabe arcs,",
+            "origami folds, radar sweep, bloom+bokeh, synthwave sun+floor grid, washi paper",
+            "+enso+bamboo, portal vortex+rail, heptagram grimoire, frost ferns, eclipse",
+            "corona, bioluminescent reef), staying adaptive via SOBERANO_ACCENT/HIGHLIGHT,",
+            "no time uniform, damage-only redraw. Verified offline through the GLES3 runner",
+            "(0 compile errors; mean diff 2.9-21.4% chart / 1.6-13.4% desktop)."
+          ]
+        },
+        {
+          "hash": "43cbb50",
+          "full": "43cbb50ed23265c867e3c4d9d394e3623107f624",
+          "date": "2026-12-23",
+          "subject": "feat(theme-studio): bespoke live preview thumbnails for all 23 official themes",
+          "bullets": []
+        },
+        {
+          "hash": "e02246a",
+          "full": "e02246ac4ad5c125ff08363585eadc88b7d73a52",
+          "date": "2026-12-23",
+          "subject": "feat(dashboard): declarative profile engine + 24 bespoke Store dashboards",
+          "bullets": []
+        },
+        {
+          "hash": "5276ae7",
+          "full": "5276ae7e31dcbe124e6b49ead9b3582bb75abfab",
+          "date": "2026-12-23",
+          "subject": "feat(dashboard): Acrylic Atrium tríptico profile via external theme manifest",
+          "bullets": []
+        },
+        {
+          "hash": "4ce6987",
+          "full": "4ce6987576f1b2ded5dd96d8f712acba2c97e6ad",
+          "date": "2026-12-23",
+          "subject": "fix(dashboard): anchor every popup clear of the active bar edge",
+          "bullets": []
+        },
+        {
+          "hash": "f797ed9",
+          "full": "f797ed99c5b7ec78f3250e5f2cd32ed3c5aacc45",
+          "date": "2026-12-23",
+          "subject": "feat(theme): optional [dark] variant (light/dark toggle) + Acrylic Studio Clean v3.1.0 pilot",
+          "bullets": []
+        },
+        {
+          "hash": "0408d98",
+          "full": "0408d98c0ab430dde6a8ce892075b69074ef3e66",
+          "date": "2026-12-23",
+          "subject": "feat(theme): fold Atrium into Acrylic Studio Clean v3.0.0 and drop duplicate card",
+          "bullets": []
+        },
+        {
+          "hash": "2943e2c",
+          "full": "2943e2cb1e4826fea3411101619d445bf0b50ad5",
+          "date": "2026-12-23",
+          "subject": "feat(bar): add Atrium three-glass-islands theme and native Control Center",
+          "bullets": []
+        },
+        {
+          "hash": "0cdf864",
+          "full": "0cdf864cae4f8c5661c48149f8094d4fd7f1ce93",
+          "date": "2026-12-22",
+          "subject": "fix(desktop): auto light/dark palette polarity on manual wallpaper change",
+          "bullets": []
+        },
+        {
+          "hash": "79a22a0",
+          "full": "79a22a06f8abdbb5704e185ee253bf076a0e1d91",
+          "date": "2026-12-22",
+          "subject": "fix(desktop): live wallpaper palette sync with valid matugen --prefer",
+          "bullets": [
+            "Matugen 4.x rejects '--prefer dominant' (valid: darkness, lightness, saturation, less-saturation, value, closest-to-fallback). Both sync_live_palette_async and matugen_would_fallback_black used the invalid value, so Wallpaper Engine/live wallpaper changes silently failed before rendering templates or JSON and left bar/GTK/HUD/shader on the previous palette.",
+            "Centralize the preference in MATUGEN_PREFER (saturation, matching the static wallpaper path and theme engine) and add a regression test asserting a valid matugen 4.x token."
+          ]
+        },
+        {
+          "hash": "db12e69",
+          "full": "db12e69a5339c2f44fb4303d22b8270269a0a8f3",
+          "date": "2026-12-22",
+          "subject": "fix(bench): probe soberano-bar-rs instead of retired wayle and refresh suite total to 32.37 MiB",
+          "bullets": []
+        }
+      ]
+    },
     {
       "tag": "v2.5.2",
       "prev": "v2.5.1",
