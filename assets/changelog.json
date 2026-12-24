@@ -1,9 +1,9 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.6.0",
+  "latest": "v2.6.1",
   "first": "v1.0.0",
-  "total_releases": 60,
-  "total_commits": 311,
+  "total_releases": 61,
+  "total_commits": 312,
   "series_order": [
     "v2.6",
     "v2.5",
@@ -15,6 +15,42 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.6.1",
+      "prev": "v2.6.0",
+      "series": "v2.6",
+      "major": true,
+      "date": "2026-12-24",
+      "commit": "d1c16a7",
+      "commit_full": "d1c16a74b1f66bfc856d57a5a7a4e4d5a528d487",
+      "title": "Soberano v2.6.1 — Live wallpaper playlist/rules, instant Auto-Mute resume & safe live reload on update",
+      "notes": [
+        "Adds live wallpaper playlist with automatic rotation, 60-second try-on and per-app pause/keep/mute rules, with safe defaults for legacy configs.",
+        "Makes the watcher own fullscreen/maximized/auto-mute pauses and fixes Auto-Mute resume by resolving PipeWire stream ownership, ordering mute/SIGSTOP, bounding pactl calls and reacting instantly to pactl events.",
+        "Reloads the active live wallpaper automatically after picker/watcher/shim updates; ships updated portable x86-64 baseline binaries (0 AVX-512) for wallpaper-picker-rs and soberano-wallpaper-watcher-rs."
+      ],
+      "stats": {
+        "commits": 1,
+        "files": 9,
+        "insertions": 2337,
+        "deletions": 121
+      },
+      "commits": [
+        {
+          "hash": "d1c16a7",
+          "full": "d1c16a74b1f66bfc856d57a5a7a4e4d5a528d487",
+          "date": "2026-12-24",
+          "subject": "release(v2.6.1): live wallpaper playlist/rules, instant auto-mute resume & safe live reload on update",
+          "details": [
+            "- Add playlist, auto-rotation worker (`soberano-playlist-rotate`), 60s try-on (`--live-try`) and per-app pause/keep/mute rules to the live wallpaper picker + watcher",
+            "- Make the watcher own fullscreen/maximized/auto-mute pauses: LWE runs with `--no-fullscreen-pause`, engines freeze via SIGSTOP/SIGCONT, and `automute_pause`/`maximized_pause` default on for legacy configs",
+            "- Fix Auto-Mute resume: resolve PipeWire stream ownership via `pactl list clients` + engine PIDs (scene videos labeled `mpv` stay wallpaper-owned), order pause (mute then SIGSTOP) and resume (SIGCONT then unmute), bound `pactl` calls with timeouts, reconcile `/proc` state each tick and wake instantly with `pactl subscribe`",
+            "- Update `soberano-update.sh` to reload an active live wallpaper after picker/watcher/shim updates so running engine + supervisor pick up the new binaries without user action",
+            "- Rebuild portable x86-64 baseline binaries (0 AVX-512) for wallpaper-picker-rs and soberano-wallpaper-watcher-rs; update tool docs"
+          ]
+        }
+      ]
+    },
     {
       "tag": "v2.6.0",
       "prev": "v2.5.2",
