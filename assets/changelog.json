@@ -1,9 +1,9 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.6.1",
+  "latest": "v2.6.2",
   "first": "v1.0.0",
-  "total_releases": 61,
-  "total_commits": 312,
+  "total_releases": 62,
+  "total_commits": 313,
   "series_order": [
     "v2.6",
     "v2.5",
@@ -15,6 +15,44 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.6.2",
+      "prev": "v2.6.1",
+      "series": "v2.6",
+      "major": true,
+      "date": "2026-12-24",
+      "commit": "88642f3",
+      "commit_full": "88642f33895d0780bf289ac7bbd9fd0eb9512ef8",
+      "title": "Soberano v2.6.2 — Audio recovery: no -22 virtual nodes, hardware fail-safe, persisted targets & auto-heal on update",
+      "notes": [
+        "Fixes virtual channel/mic nodes stuck in PipeWire error state (`start node error -22`) by disabling `node.always-process`, which forced `want_driver` before format negotiation.",
+        "Adds a hardware-agnostic fail-safe: streams/defaults pinned to failed or unrouted channels, or to dangling persisted `target.object`/`target.node` metadata, fall back to the physical sink (USB/HDMI/DP/Intel/AMD/NVIDIA), clear dead targets while preserving healthy routes, and self-heal failed nodes with a cooldown.",
+        "Update recovery: `soberano-update.sh` detects PipeWire via systemd/socket/process and restarts audiod when changed, disabled or running an old inode; new `0010-audiod-recovery.sh` re-enables disabled/failed/degraded services on already-affected systems; ships portable x86-64 baseline binaries (0 AVX-512) for `soberano-audiod` and `soberano-audiod-rs`.",
+        "Also fixes the stale root power-helper notice to compare helper content once per revision and makes `soberano-doctor` report degraded audio."
+      ],
+      "stats": {
+        "commits": 1,
+        "files": 12,
+        "insertions": 1399,
+        "deletions": 281
+      },
+      "commits": [
+        {
+          "hash": "88642f3",
+          "full": "88642f33895d0780bf289ac7bbd9fd0eb9512ef8",
+          "date": "2026-12-24",
+          "subject": "release(v2.6.2): corrige áudio (-22, alvos persistidos, fail-safe) e recupera o daemon no update",
+          "details": [
+            "- Fix `start node error -22` (`-EINVAL`): remove `node.always-process=true` from channel and microphone adapters so adapters no longer start as driver before format negotiation",
+            "- Track both WirePlumber `target.object` (`object.serial`) and `target.node` metadata keys; `move_stream` writes both and `clear_stream_target` clears both to stop persisted dead routes without touching healthy ones",
+            "- Coordinator fail-safe: `channel_usable()` requires an alive, routed channel; failed/unrouted channels or dangling metadata targets move streams to the physical hardware fallback and revert channel-mode default to hardware; failed virtual nodes self-heal with grace/cooldown; `status --json` exposes `degraded`/`failed`",
+            "- `soberano-update.sh`: compare power-helper content (`cmp -s`) with stale-marker per revision; detect PipeWire through user unit, socket or process and restart `soberano-audiod` on changed audio files, disabled/inactive service or old binary inode",
+            "- Add `migrations/0010-audiod-recovery.sh` to re-enable/reset/restart affected audio daemons even when already on the latest commit; teach `soberano-doctor.sh` to flag degraded audio",
+            "- Ship portable x86-64 baseline binaries (0 AVX-512, no GTK link on daemon) for `soberano-audiod` and `soberano-audiod-rs`; add fake-backend, real PipeWire integration and isolated WirePlumber restore/fallback tests"
+          ]
+        }
+      ]
+    },
     {
       "tag": "v2.6.1",
       "prev": "v2.6.0",
