@@ -1,10 +1,11 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.8.0",
+  "latest": "v2.9.0",
   "first": "v1.0.0",
-  "total_releases": 64,
-  "total_commits": 317,
+  "total_releases": 65,
+  "total_commits": 318,
   "series_order": [
+    "v2.9",
     "v2.8",
     "v2.7",
     "v2.6",
@@ -17,6 +18,44 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.9.0",
+      "prev": "v2.8.0",
+      "series": "v2.9",
+      "major": true,
+      "date": "2026-12-26",
+      "commit": "7da60af",
+      "commit_full": "7da60afa4eaf4973a3f20a0ba97c5274a1eb570c",
+      "title": "Soberano v2.9.0 — Soberano Steam (Rust + GTK4, 0% CEF), Full Store, 16-Worker CDN, 8 Matugen Materials & Smart Opt-In",
+      "notes": [
+        "Introduces Soberano Steam (`soberano-steam-rs`, 3.87 MiB portable x86-64, 129–159 MB PSS vs ~800 MB official client, 0% Chromium/CEF): complete native Linux Steam Store (199k+ titles, BRL pricing, filters, 430 localized tags, screenshots lightbox, hardware-accelerated HD trailers via `mpv`/`gst-play-1.0`, Steam Reviews, live ProtonDB, live player counts, editions, clickable DLCs, requirements, news and global achievements).",
+        "Instant offline library discovery (all installed + owned account titles in ~36 ms CPU via binary `appcache/appinfo.vdf`, `packageinfo.vdf`, `localconfig.vdf` and `librarycache/*.json`) paired with live Steam CM WebSocket/Protobuf sync (QR Code / credentials auth, `Player.GetOwnedGames#1`, `CMsgClientLicenseList`, Steam Family Sharing, live friends/chat and Steam Cloud).",
+        "16-worker parallel async Steam CDN downloader with `spawn_blocking` AES-256 / Zstd / LZMA / ZIP / SHA-1 chunk decoding, lock-free `pwrite64`, SHA-1 resume and multi-drive library selection.",
+        "4 live structural layouts (`Classic`, `Showcase`, `Compact`, `Shelf`) and 8 100%-Matugen surface materials (`auto`, `deck-oled`, `prism-glass`, `cyber-hud`, `carbon-forge`, `editorial-paper`, `phosphor-crt`, `matte-studio`) synchronized in real time (~800 ms hot-reload) with the new `Steam · 8` tab in Soberano Studio (`soberano-theme-rs`).",
+        "On-demand silent Steam bridge with automatic `steam_api` detection (`steam_api64.dll` / `libsteam_api.so`), real `/proc` game lifecycle tracking and automatic `steam -shutdown` upon game exit (0 MB idle; only when Soberano Steam started Steam itself), plus zero-annoyance Option A opt-in persisted in `~/.config/soberano/features.conf` across `install.sh`, `soberano-update.sh`, `soberano-doctor.sh`, `tools/build.sh` and Studio."
+      ],
+      "stats": {
+        "commits": 1,
+        "files": 25,
+        "insertions": 18174,
+        "deletions": 6
+      },
+      "commits": [
+        {
+          "hash": "7da60af",
+          "full": "7da60afa4eaf4973a3f20a0ba97c5274a1eb570c",
+          "date": "2026-12-26",
+          "subject": "release(v2.9.0): add Soberano Steam native Rust client (0% CEF), Store, parallel CDN, 8 Matugen materials & opt-in integration",
+          "details": [
+            "- Build complete native Rust + GTK4 Steam client (`tools/soberano-steam-rs`) with 0% Chromium/CEF, full Store explorer & app page, instant binary VDF offline library + CM WebSocket/Protobuf sync, 16-worker parallel CDN downloader, custom collections & artwork",
+            "- Add 4 structural layouts + 8 Matugen-adaptive materials to `soberano-theme-style` and new `Steam · 8` tab with Cairo previews and 1-click opt-in toggle to `soberano-theme-rs`",
+            "- Add `steam_api` detection and on-demand silent Steam bridge with `/proc` PID tracking and safe automatic `steam -shutdown` on game exit",
+            "- Add `scripts/soberano-steam-feature.sh` and integrate one-time persistent opt-in (`~/.config/soberano/features.conf`) into `install.sh`, `tools/build.sh`, `soberano-update.sh` and `soberano-doctor.sh`",
+            "- Verified with 58/58 Rust unit tests, portable x86-64 builds (0 unprotected AVX-512), `soberano-doctor.sh` (29 OK, 0 FAIL), and `1920×1080` visual QA inside a clean `-cpu Nehalem` KVM VM"
+          ]
+        }
+      ]
+    },
     {
       "tag": "v2.8.0",
       "prev": "v2.7.0",

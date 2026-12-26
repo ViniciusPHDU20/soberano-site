@@ -581,11 +581,11 @@
 
       <div class="flow-diagram-card" style="margin-bottom:1.6rem">
         <div class="flow-diagram-bar">
-          <strong data-i18n="eng.diag_title">Diagrama técnico do ecossistema v2.8.0 (6 residentes · 18 efêmeros · 25 binários + 1 shim)</strong>
+          <strong data-i18n="eng.diag_title">Diagrama técnico do ecossistema v2.9.0 (6 residentes · 19 efêmeros · 26 binários + 1 shim)</strong>
           <span class="flow-diagram-hint" data-i18n="eng.diag_hint">arquitetura real de IPC, memória e ciclo de vida dos processos</span>
         </div>
         <div class="flow-diagram-scroll">
-          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama técnico da arquitetura do ecossistema Soberano v2.8.0 com 6 processos residentes em 149,8 MB PSS, shell soberano-bar-rs em Rust puro, motor visual de 48 temas e Menu 20 layouts, 18 ferramentas sob demanda em 0 MB idle e esteira de build, migração segura de DM e QA em KVM">
+          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama técnico da arquitetura do ecossistema Soberano v2.9.0 com 6 processos residentes em 149,8 MB PSS, shell soberano-bar-rs em Rust puro, motor visual de 48 temas, Menu 20 layouts e Soberano Steam 0% CEF, 19 ferramentas sob demanda em 0 MB idle e esteira de build, migração segura de DM e QA em KVM">
             <defs>
               <marker id="eng-flow-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                 <path class="fn-arrow-head" d="M 0 1.2 L 9 5 L 0 8.8 z"/>
@@ -628,9 +628,9 @@
               <text class="fn-metric" x="782" y="48" text-anchor="end" data-i18n="flow.svg_s2_m">48 temas · 0 jq</text>
 
               <rect class="fn-inner" x="340" y="64" width="214" height="84" rx="8"/>
-              <text class="fn-title" x="352" y="83" translate="no">soberano-theme-rs (5 abas)</text>
+              <text class="fn-title" x="352" y="83" translate="no">soberano-theme-rs (6 abas)</text>
               <text class="fn-sub" x="352" y="102" data-i18n="flow.svg_s2_a1">48 temas · 26 barras · Menu · 20</text>
-              <text class="fn-sub" x="352" y="119" translate="no">Lock · 23 · Store SHA-256 · GLSL</text>
+              <text class="fn-sub" x="352" y="119" translate="no">Lock · 23 · Steam · 8 · Store SHA</text>
               <text class="fn-sub" x="352" y="136" data-i18n="flow.svg_s2_a3">HUDs Cairo (-73% PSS · 0 GPU)</text>
 
               <rect class="fn-inner" x="564" y="64" width="218" height="84" rx="8"/>
@@ -651,9 +651,9 @@
               <text class="fn-metric" x="1092" y="48" text-anchor="end" translate="no">0 MB idle</text>
 
               <rect class="fn-inner" x="858" y="64" width="234" height="58" rx="8"/>
-              <text class="fn-title" x="868" y="83" data-i18n="flow.svg_s3_t1">18 apps GTK4 &amp; wgpu</text>
+              <text class="fn-title" x="868" y="83" data-i18n="flow.svg_s3_t1">19 apps GTK4 &amp; wgpu</text>
               <text class="fn-sub" x="868" y="102" translate="no">launcher · shot · session · lock</text>
-              <text class="fn-sub" x="868" y="116" translate="no">polkit-rs · audio · sysup · overview</text>
+              <text class="fn-sub" x="868" y="116" translate="no">polkit · audio · sysup · steam</text>
 
               <rect class="fn-inner" x="858" y="132" width="234" height="70" rx="8"/>
               <text class="fn-title" x="868" y="151" translate="no">soberano-power-rs</text>
@@ -665,11 +665,11 @@
               <rect class="fn-box" x="16" y="266" width="1088" height="146" rx="12"/>
               <rect class="fn-badge" x="32" y="280" width="286" height="20" rx="6"/>
               <text class="fn-kicker" x="40" y="294" data-i18n="flow.svg_s4_k">04 · INSTALAÇÃO, MIGRAÇÃO &amp; QA</text>
-              <text class="fn-metric" x="1088" y="294" text-anchor="end" translate="no">v2.8.0 · 25 binários + 1 shim · Arch + CachyOS KVM</text>
+              <text class="fn-metric" x="1088" y="294" text-anchor="end" translate="no">v2.9.0 · 26 binários + 1 shim · Arch + CachyOS KVM</text>
 
               <rect class="fn-inner" x="32" y="310" width="246" height="84" rx="8"/>
               <text class="fn-title" x="44" y="331" translate="no">/install (COMMIT_PIN)</text>
-              <text class="fn-sub" x="44" y="351" data-i18n="flow.svg_s4_a1">Confere tag v2.8.0 no GitHub</text>
+              <text class="fn-sub" x="44" y="351" data-i18n="flow.svg_s4_a1">Confere tag v2.9.0 no GitHub</text>
               <text class="fn-sub" x="44" y="370" translate="no">install.sh (--binary | --source)</text>
 
               <line class="fn-edge-solid" x1="278" y1="352" x2="296" y2="352" marker-end="url(#eng-flow-arr)"/>
@@ -731,7 +731,7 @@
   <section class="eng-sec" id="catalogo">
     <div class="wrap">
       <p class="eyebrow" data-i18n="eng.cat_eye">03 · Mapa Completo do Ecossistema (Guia Técnico &amp; Conteúdo)</p>
-      <h2 data-i18n="eng.cat_h2">Todas as 25 ferramentas Rust + 1 shim explicadas em detalhe</h2>
+      <h2 data-i18n="eng.cat_h2">Todas as 26 ferramentas Rust + 1 shim explicadas em detalhe</h2>
       <p class="sec-intro" data-i18n="eng.cat_intro">
         Referência técnica completa de cada binário nativo do Soberano — o que ele faz, qual ferramenta
         externa aposentou, quais protocolos Wayland/Linux utiliza e qual ganho real de memória ou latência
@@ -776,7 +776,7 @@
           <h3 data-i18n="eng.cat3_h3">Login 60 FPS, Temas, HUDs Cairo &amp; Live Engine</h3>
           <ul>
             <li data-i18n-html="eng.cat3_l1"><strong><code>soberano-lock-rs</code> + <code>soberano-greeter</code> (9.796 KB · <code>Super+L</code> / boot <code>greetd</code>):</strong> motor único <code>wgpu</code> + <code>glyphon</code> cobrindo bloqueio (<code>ext-session-lock-v1</code>) e login gráfico (<code>wlr-layer-shell</code>) com <strong>23 arquiteturas WGSL a 60 FPS</strong>, paralaxe 3D <code>wl_pointer</code>, blur 32-tap Vogel, áudio DSP <code>.opus</code> por tema, integração Wallpaper Engine, PAM fail-closed e fallback permanente <code>tuigreet</code>. Aposenta <code>hyprlock</code> + <code>sddm</code>.</li>
-            <li data-i18n-html="eng.cat3_l2"><strong><code>soberano-theme-rs</code> (1.255 KB · <code>Super+Ctrl+B</code>):</strong> motor dos 48 temas (23 nativos + 25 Loja GitHub SHA-256), 26 presets soberano-bar-rs, shaders <code>GLSL 300 es</code>, esquemas Matugen e animações — zero <code>jq</code>. Inclui o <strong>Soberano Studio de 5 abas</strong> (<code>Temas</code>, <code>Barras · 26</code>, <code>Menu · 20</code>, <code>Bloqueio · 23</code> com <code>Ativar no Login</code> e <code>Loja</code>).</li>
+            <li data-i18n-html="eng.cat3_l2"><strong><code>soberano-theme-rs</code> (1.355 KB · <code>Super+Ctrl+B</code>):</strong> motor dos 48 temas (23 nativos + 25 Loja GitHub SHA-256), 26 presets soberano-bar-rs, shaders <code>GLSL 300 es</code>, esquemas Matugen e animações — zero <code>jq</code>. Inclui o <strong>Soberano Studio de 6 abas</strong> (<code>Temas</code>, <code>Barras · 26</code>, <code>Menu · 20</code>, <code>Bloqueio · 23</code> com <code>Ativar no Login</code>, <code>Steam · 8</code> com opt-in no menu e <code>Loja</code>).</li>
             <li data-i18n-html="eng.cat3_l3"><strong><code>wallpaper-picker-rs</code> (1.529 KB · <code>Super+W</code>) + <code>libsoberano_lwe_mouse.so</code> (382 KB):</strong> cofre de 201 wallpapers (<code>awww</code>), <strong>Oficina Steam</strong> integrada (QR Code + filtros <code>SFW/18+</code> + HTTP/2 1-round-trip), <code>linux-wallpaperengine</code> sem flash (<code>v3-hardlink</code> + <code>PKGV</code>) e shim <code>LD_PRELOAD</code> <code>125 Hz</code> + <code>eglSwapInterval(0)</code> cravando <strong>165 fps</strong>.</li>
             <li data-i18n-html="eng.cat3_l4"><strong><code>soberano-theme-hud-rs</code> (714 KB), <code>soberano-cockpit-bar-rs</code> (522 KB), <code>soberano-draft-ruler-rs</code> (480 KB), <code>soberano-dashboard-rs</code> (898 KB) &amp; <code>soberano-cursors-gen-rs</code> (596 KB):</strong> os 3 HUDs em Cairo 2D puro (<strong>-73% PSS</strong>, <code>0</code> FDs GPU), dashboard adaptativo grade <code>3×2</code> (Hibernar/Híbrido) e compilador paralelo dos 48 cursores duais (<code>Hyprcursor</code> + <code>Xcursor</code>).</li>
           </ul>
@@ -784,14 +784,15 @@
 
         <div class="tech-card">
           <div class="tool-meta">
-            <span class="tool-pill" data-i18n="eng.cat4_p1">3 binários + lib interna</span>
-            <span class="tool-pill" data-i18n="eng.cat4_p2">Zero sudo em keybinds · visudo</span>
+            <span class="tool-pill" data-i18n="eng.cat4_p1">4 binários + lib interna</span>
+            <span class="tool-pill" data-i18n="eng.cat4_p2">Zero sudo em keybinds · visudo · 0% CEF</span>
           </div>
-          <h3 data-i18n="eng.cat4_h3">Hardware, Updates, Energia &amp; Paridade Visual</h3>
+          <h3 data-i18n="eng.cat4_h3">Hardware, Updates, Energia &amp; Soberano Steam</h3>
           <ul>
             <li data-i18n-html="eng.cat4_l1"><strong><code>soberano-sysup-rs</code> (741 KB · <code>Super+Alt+U</code>):</strong> central unificada de updates com perfis <code>fast</code>/<code>aur</code>/<code>source</code> em <code>system.conf</code>, modo <strong>Só Soberano</strong> sem senha, pré-voo automático <code>--preflight</code>, agendador systemd e <strong>Modo Autônomo Headless</strong> opt-in (<code>visudo</code> sem wildcards, guarda de jogos/bateria/disco e revogação em 1 clique).</li>
             <li data-i18n-html="eng.cat4_l2"><strong><code>soberano-power-rs</code> (545 KB · <code>Super+G/F2/Shift+Q</code>):</strong> GameMode (tearing <code>immediate</code> + PipeWire <code>256</code> frames + <code>--live-restore</code>), perfis <code>eco/balanced/compute</code> por driver e núcleo, hibernação S4 adaptativa multi-bootloader (Limine/GRUB/systemd-boot/Btrfs/ZRAM/NVIDIA) e <code>power-helper</code> root com 6 ações literais.</li>
             <li data-i18n-html="eng.cat4_l3"><strong><code>display-picker-rs</code> (662 KB · <code>Super+M</code>):</strong> gerenciador gráfico de monitores, resolução, Hz, VRR, rotação e escala com arrasto 1:1 acelerado por GPU (<code>gtk4::WindowHandle</code>).</li>
+            <li data-i18n-html="eng.cat4_l5"><strong><code>soberano-steam-rs</code> (4.060 KB · opt-in em <code>features.conf</code>):</strong> cliente Steam Linux nativo em Rust + GTK4 (<strong>0% Chromium/CEF</strong>, <strong>129–159 MB PSS</strong> vs ~800 MB da Steam oficial), Loja Steam completa (199k+ jogos, BRL, trailers HD via <code>mpv</code>, ProtonDB, jogadores ao vivo, DLCs), biblioteca offline instantânea via <code>appinfo.vdf</code>/<code>packageinfo.vdf</code> + sync CM WebSocket/Protobuf (QR Code + Family Sharing), motor de download paralelo CDN 16-workers (<code>AES-256</code> + <code>Zstd</code>/<code>LZMA</code> + <code>pwrite64</code> + <code>SHA-1</code>), <strong>4 layouts + 8 materiais 100% Matugen</strong> em hot-reload ao vivo e Ponte Steam sob demanda com detecção de <code>steam_api</code> + auto-shutdown via <code>/proc</code> (0 MB em repouso).</li>
             <li data-i18n-html="eng.cat4_l4"><strong><code>soberano-theme-style</code> (crate lib estática) &amp; <code>soberano-setup-greeter.sh</code>:</strong> biblioteca compartilhada que dá identidade consistente dos 48 temas a todas as janelas GTK4 com hot-reload ao vivo via <code>gio::FileMonitor</code>; e migrador seguro de tela de login/bloqueio com escolha explícita (manter, substituir ou remover) e rollback automático.</li>
           </ul>
         </div>
@@ -805,7 +806,7 @@
       <h2 data-i18n="eng.s3_h2">Compilação nativa segura em Arch Linux e CachyOS</h2>
       <p class="sec-intro" data-i18n-html="eng.s3_intro">
         Quem escolhe o modo <code>--source</code> (ou usa o <code>soberano-sysup</code>) compila os
-        pacotes críticos do desktop e as 25 crates Rust (25 binários + 1 shim) para a microarquitetura exata da CPU, com
+        pacotes críticos do desktop e as 25 crates núcleo (+ <code>soberano-steam-rs</code> quando ativado em <code>features.conf</code>) para a microarquitetura exata da CPU, com
         proteções contra OOM, prompts travados e quebra de ABI; no modo <code>--binary</code>, os binários
         pré-compilados usam baseline portável (<code>x86-64</code> sem AVX2/AVX-512). Perfis
         (<code>fast</code>/<code>aur</code>/<code>source</code>) e agendamento (<code>Manual</code>,

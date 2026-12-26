@@ -174,6 +174,22 @@
       <image:loc>https://ia-soberano-games.com.br/assets/shots/ferramenta-hardware.webp</image:loc>
       <image:title>Monitor de hardware soberano-hardware-menu-rs</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/ferramenta-steam.webp</image:loc>
+      <image:title>Soberano Steam — cliente Linux nativo em Rust + GTK4 (0% CEF) no material Cyber HUD</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/steam-deck-oled.webp</image:loc>
+      <image:title>Soberano Steam — layout Vitrine Big Picture + material Deck OLED 100% Matugen</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/steam-studio.webp</image:loc>
+      <image:title>Soberano Studio — aba Steam 8 com 8 materiais Matugen, hot-reload ao vivo e opt-in no menu</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/steam-customize-light.webp</image:loc>
+      <image:title>Soberano Steam — aba Personalizar em Origami Paper claro com auto-shutdown da Steam silenciosa</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ia-soberano-games.com.br/engenharia.html</loc>

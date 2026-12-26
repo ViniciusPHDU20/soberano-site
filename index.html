@@ -6,7 +6,7 @@
 <title>Soberano — Desktop Wayland em Rust para Arch Linux e CachyOS</title>
 <link rel="canonical" href="https://ia-soberano-games.com.br/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="description" content="Soberano: Ecossistema Desktop Wayland em Rust para Arch Linux e CachyOS — 25 binários próprios em Rust (+ 1 shim, 0% Python), shell soberano-bar-rs em Rust puro (0 GTK4, 0 GPU FDs), 48 temas (23 + 25 Loja), launcher com 20 layouts e 11 materiais, captura vetorial + conta-gotas, login/lockscreen 60 FPS WGSL, Polkit headless (0,4–1,09 MB PSS, -95,7%), áudio PipeWire, Oficina Steam e stack residente em 149,8 MB PSS.">
+<meta name="description" content="Soberano: Ecossistema Desktop Wayland em Rust para Arch Linux e CachyOS — 26 binários próprios em Rust (+ 1 shim, 0% Python), shell soberano-bar-rs em Rust puro (0 GTK4, 0 GPU FDs), 48 temas (23 + 25 Loja), launcher com 20 layouts e 11 materiais, Soberano Steam nativo (0% CEF, Loja + CDN 16x + 8 materiais Matugen), captura vetorial + conta-gotas, login/lockscreen 60 FPS WGSL, Polkit headless (0,4–1,09 MB PSS, -95,7%), áudio PipeWire, Oficina Steam e stack residente em 149,8 MB PSS.">
 <meta name="theme-color" content="#090a0d">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://ia-soberano-games.com.br/">
 <meta property="og:title" content="Soberano — Desktop Wayland em Rust para Arch Linux e CachyOS">
-<meta property="og:description" content="Ecossistema Desktop Wayland em Rust para Arch Linux e CachyOS: 25 binários nativos próprios (shell soberano-bar-rs, launcher 20 layouts, captura vetorial, greeter/lock 60 FPS, Polkit 0,4–1,09 MB, áudio PipeWire, central autônoma), 48 temas, 12+ legados aposentados e 149,8 MB PSS.">
+<meta property="og:description" content="Ecossistema Desktop Wayland em Rust para Arch Linux e CachyOS: 26 binários nativos próprios (shell soberano-bar-rs, launcher 20 layouts, Soberano Steam 0% CEF, captura vetorial, greeter/lock 60 FPS, Polkit 0,4–1,09 MB, áudio PipeWire, central autônoma), 48 temas, 12+ legados aposentados e 149,8 MB PSS.">
 <meta property="og:image" content="https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="900">
@@ -39,7 +39,7 @@
       "name": "Soberano",
       "applicationCategory": "DesktopEnvironment",
       "operatingSystem": "Arch Linux, CachyOS, Linux (Wayland / Hyprland)",
-      "softwareVersion": "2.5.0",
+      "softwareVersion": "2.9.0",
       "license": "https://opensource.org/licenses/MIT",
       "url": "https://ia-soberano-games.com.br/",
       "downloadUrl": "https://ia-soberano-games.com.br/install",
@@ -52,7 +52,7 @@
       },
       "image": "https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp",
       "screenshot": "https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp",
-      "description": "Ecossistema Desktop Wayland em Rust para Arch Linux e CachyOS: Hyprland em Lua, shell soberano-bar-rs em Rust puro (0 GTK4, 0 GPU FDs, 13,8–22,4 MB PSS), 48 temas completos (23 nativos + 25 na Loja GitHub verificados por SHA-256) e 25 binários próprios em Rust (+ 1 shim, 0% Python): launcher com 20 layouts e 11 materiais, captura + editor vetorial + color picker, login e lockscreen 60 FPS WGSL, Polkit headless de 0,4–1,09 MB PSS (-95,7%), control plane PipeWire, menu de sessão/S4, Alt+Tab ao vivo, central de updates autônoma e Oficina Steam — 12+ pacotes legados aposentados e stack residente em 149,8 MB PSS.",
+      "description": "Ecossistema Desktop Wayland em Rust para Arch Linux e CachyOS: Hyprland em Lua, shell soberano-bar-rs em Rust puro (0 GTK4, 0 GPU FDs, 13,8–22,4 MB PSS), 48 temas completos (23 nativos + 25 na Loja GitHub verificados por SHA-256) e 26 binários próprios em Rust (+ 1 shim, 0% Python): launcher com 20 layouts e 11 materiais, Soberano Steam nativo opcional (0% CEF, Loja completa, CDN paralelo 16x, 4 layouts, 8 materiais Matugen e ponte sob demanda com auto-shutdown), captura + editor vetorial + color picker, login e lockscreen 60 FPS WGSL, Polkit headless de 0,4–1,09 MB PSS (-95,7%), control plane PipeWire, menu de sessão/S4, Alt+Tab ao vivo, central de updates autônoma e Oficina Steam — 12+ pacotes legados aposentados e stack residente em 149,8 MB PSS.",
       "inLanguage": "pt-BR",
       "offers": {
         "@type": "Offer",
@@ -443,9 +443,9 @@
             Nada é baixado nem alterado.
           </p>
           <p class="note verify" data-i18n-html="install.s2_verify">
-            <strong>Versão fixada</strong> (<code>v2.8.0</code>) no commit
-            <a href="https://github.com/ViniciusPHDU20/soberano/commit/a480474bf30bf8263b7d92bb706c428b899cbe48" rel="noopener">a480474</a>
-            · sha256 do instalador <code>a3bd63e1ab8ee735b1a4b6ec0c2fe181a076b1d3c2f618e58c8d4b25f4aa151e</code>.
+            <strong>Versão fixada</strong> (<code>v2.9.0</code>) no commit
+            <a href="https://github.com/ViniciusPHDU20/soberano/commit/7da60afa4eaf4973a3f20a0ba97c5274a1eb570c" rel="noopener">7da60af</a>
+            · sha256 do instalador <code>bee869a0397d79a6b814a99ac3e3e99127dd3022cdbe90caea44052f81851f83</code>.
             Se a tag no GitHub não apontar para esse commit, o bootstrap recusa rodar.
           </p>
         </li>
@@ -486,7 +486,7 @@
       <div class="section-head">
         <div>
           <p class="eyebrow" data-i18n="gallery.eyebrow">Galeria</p>
-          <h2 data-i18n="gallery.h2">48 temas, 13 menus e todas as ferramentas</h2>
+          <h2 data-i18n="gallery.h2">48 temas, 20 menus e todas as ferramentas</h2>
           <p class="section-lead" data-i18n-html="gallery.lead">
             Capturas reais de sessão, sem mockup. Cada tema troca barra soberano-bar-rs, dashboard,
             terminal, launcher, ícones, fonte oficial do Arch, cursor dual (<code>Hyprcursor</code> + <code>Xcursor</code>),
@@ -496,11 +496,11 @@
         </div>
 
         <div class="filter-tabs" role="tablist" aria-label="Filtrar galeria" data-i18n-attr="aria-label:gallery.filter_aria">
-          <button class="filter-tab active" type="button" role="tab" aria-selected="true" data-filter="all" data-i18n="gallery.tab_all">Todos (77)</button>
+          <button class="filter-tab active" type="button" role="tab" aria-selected="true" data-filter="all" data-i18n="gallery.tab_all">Todos (88)</button>
           <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="temas" data-i18n="gallery.tab_themes">Temas (23)</button>
           <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="loja" data-i18n="gallery.tab_store">Loja GitHub (25)</button>
           <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="menu" data-i18n="gallery.tab_menu">Soberano Menu (20)</button>
-          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="ferramentas" data-i18n="gallery.tab_tools">Ferramentas (16)</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="ferramentas" data-i18n="gallery.tab_tools">Ferramentas (20)</button>
         </div>
       </div>
 
@@ -1051,6 +1051,34 @@
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
+          <button type="button" data-full="assets/shots/ferramenta-steam.webp?v=2.9.0" data-title="Soberano Steam (soberano-steam-rs) — Cliente Steam Nativo em Rust + GTK4 (0% CEF, ~140 MB PSS) com Loja completa, CDN paralelo 16x, Proton e Ponte Steam Auto-Close" aria-label="Ampliar: Soberano Steam no layout Compacto Hacker + Cyber HUD">
+            <img src="assets/shots/ferramenta-steam.webp?v=2.9.0" width="1600" height="900" loading="lazy" decoding="async" alt="Soberano Steam em Rust e GTK4 sem Chromium exibindo biblioteca multi-disco, selo Ponte Steam Auto-Close, Steamworks IPC, Proton, notícias e conquistas globais em material Cyber HUD.">
+          </button>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-steam.t">Soberano Steam (0% CEF · Rust)</strong><span data-i18n-html="tool.ferramenta-steam.s">Loja completa · CDN 16x · Auto-Close</span></div></figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="ferramentas">
+          <button type="button" data-full="assets/shots/steam-deck-oled.webp?v=2.9.0" data-title="Soberano Steam — Vitrine / Big Picture + Deck OLED — hot-reload ao vivo sincronizado com o tema Matugen ativo (158,7 MB PSS)" aria-label="Ampliar: Soberano Steam no modo Vitrine Deck OLED">
+            <img src="assets/shots/steam-deck-oled.webp?v=2.9.0" width="1600" height="900" loading="lazy" decoding="async" alt="Soberano Steam no layout Vitrine Big Picture com material Deck OLED 100% Matugen mostrando grade de capas verticais em alta definição.">
+          </button>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.steam-deck-oled.t">Soberano Steam — Vitrine Deck OLED</strong><span data-i18n-html="tool.steam-deck-oled.s">4 layouts &amp; 8 materiais 100% Matugen</span></div></figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="ferramentas">
+          <button type="button" data-full="assets/shots/steam-studio.webp?v=2.9.0" data-title="Studio — Steam · 8 (soberano-theme-rs) — pré-visualização vetorial Cairo dos 4 layouts, 8 materiais Matugen, hot-reload ao vivo e opt-in em 1 clique no menu" aria-label="Ampliar: aba Steam 8 no Soberano Studio">
+            <img src="assets/shots/steam-studio.webp?v=2.9.0" width="1600" height="900" loading="lazy" decoding="async" alt="Aba Steam 8 do Soberano Studio mostrando os 8 materiais Matugen, escalas de capas, opacidade e botão No Menu ON para ativar ou remover o Soberano Steam.">
+          </button>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.steam-studio.t">Studio — Steam · 8 (soberano-theme-rs)</strong><span data-i18n-html="tool.steam-studio.s">Opt-in 1 clique · hot-reload ao vivo</span></div></figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="ferramentas">
+          <button type="button" data-full="assets/shots/steam-customize-light.webp?v=2.9.0" data-title="Soberano Steam — Personalizar (Origami Paper Claro) — 4 layouts, 8 materiais Matugen, coleções personalizadas e auto-shutdown da Steam silenciosa" aria-label="Ampliar: aba Personalizar do Soberano Steam em tema claro">
+            <img src="assets/shots/steam-customize-light.webp?v=2.9.0" width="1600" height="900" loading="lazy" decoding="async" alt="Aba Personalizar do Soberano Steam adaptado ao tema claro Origami Paper com seleção de layouts, 8 materiais, coleções e opção de auto-shutdown da Steam silenciosa.">
+          </button>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.steam-customize-light.t">Soberano Steam — Personalizar (Claro)</strong><span data-i18n-html="tool.steam-customize-light.s">Coleções, artes &amp; auto-shutdown 0 MB</span></div></figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="ferramentas">
           <button type="button" data-full="assets/shots/ferramenta-menu.webp?v=2.7.0" data-title="Studio — Menu · 20 (soberano-theme-rs) — seletor visual Cairo dos 20 layouts do Soberano Menu e 11 materiais adaptáveis" aria-label="Ampliar: aba Menu 20 no Soberano Studio">
             <img src="assets/shots/ferramenta-menu.webp?v=2.7.0" width="1600" height="900" loading="lazy" decoding="async" alt="Aba Menu 20 do Soberano Studio mostrando os 20 layouts estruturais do soberano-launcher-rs e as 11 opções de material em pré-visualização Cairo.">
           </button>
@@ -1359,11 +1387,11 @@
 
       <div class="flow-diagram-card">
         <div class="flow-diagram-bar">
-          <strong data-i18n="flow.bar_title">Diagrama do ecossistema em execução (25 binários Rust)</strong>
+          <strong data-i18n="flow.bar_title">Diagrama do ecossistema em execução (26 binários Rust)</strong>
           <span class="flow-diagram-hint" data-i18n="flow.bar_hint">passe o mouse ou clique em um bloco para destacar a etapa</span>
         </div>
         <div class="flow-diagram-scroll">
-          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama de fluxo da arquitetura Soberano v2.8.0 conectando Boot e Sessão Residente com soberano-bar-rs, Motor de Temas e Live Wallpaper, Utilitários Sob Demanda e Instalação Fixada com Migração Segura e Modo Autônomo">
+          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama de fluxo da arquitetura Soberano v2.9.0 conectando Boot e Sessão Residente com soberano-bar-rs, Motor de Temas e Live Wallpaper, Utilitários Sob Demanda com Soberano Steam 0% CEF e Instalação Fixada com Migração Segura e Modo Autônomo">
             <defs>
               <marker id="flow-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                 <path class="fn-arrow-head" d="M 0 1.2 L 9 5 L 0 8.8 z"/>
@@ -1406,9 +1434,9 @@
               <text class="fn-metric" x="782" y="48" text-anchor="end" data-i18n="flow.svg_s2_m">48 temas · 0 jq</text>
 
               <rect class="fn-inner" x="340" y="64" width="214" height="84" rx="8"/>
-              <text class="fn-title" x="352" y="83" translate="no">soberano-theme-rs (5 abas)</text>
+              <text class="fn-title" x="352" y="83" translate="no">soberano-theme-rs (6 abas)</text>
               <text class="fn-sub" x="352" y="102" data-i18n="flow.svg_s2_a1">48 temas · 26 barras · Menu · 20</text>
-              <text class="fn-sub" x="352" y="119" translate="no">Lock · 23 · Store SHA-256 · GLSL</text>
+              <text class="fn-sub" x="352" y="119" translate="no">Lock · 23 · Steam · 8 · Store SHA</text>
               <text class="fn-sub" x="352" y="136" data-i18n="flow.svg_s2_a3">HUDs Cairo (-73% PSS · 0 GPU)</text>
 
               <rect class="fn-inner" x="564" y="64" width="218" height="84" rx="8"/>
@@ -1429,9 +1457,9 @@
               <text class="fn-metric" x="1092" y="48" text-anchor="end" translate="no">0 MB idle</text>
 
               <rect class="fn-inner" x="858" y="64" width="234" height="58" rx="8"/>
-              <text class="fn-title" x="868" y="83" data-i18n="flow.svg_s3_t1">18 apps GTK4 &amp; wgpu</text>
+              <text class="fn-title" x="868" y="83" data-i18n="flow.svg_s3_t1">19 apps GTK4 &amp; wgpu</text>
               <text class="fn-sub" x="868" y="102" translate="no">launcher · shot · session · lock</text>
-              <text class="fn-sub" x="868" y="116" translate="no">polkit-rs · audio · sysup · overview</text>
+              <text class="fn-sub" x="868" y="116" translate="no">polkit · audio · sysup · steam</text>
 
               <rect class="fn-inner" x="858" y="132" width="234" height="70" rx="8"/>
               <text class="fn-title" x="868" y="151" translate="no">soberano-power-rs</text>
@@ -1443,11 +1471,11 @@
               <rect class="fn-box" x="16" y="266" width="1088" height="146" rx="12"/>
               <rect class="fn-badge" x="32" y="280" width="260" height="20" rx="6"/>
               <text class="fn-kicker" x="40" y="294" data-i18n="flow.svg_s4_k">04 · INSTALAÇÃO, AUTÔNOMO &amp; QA</text>
-              <text class="fn-metric" x="1088" y="294" text-anchor="end" translate="no">v2.8.0 · 25 binários + 1 shim · Arch + CachyOS KVM</text>
+              <text class="fn-metric" x="1088" y="294" text-anchor="end" translate="no">v2.9.0 · 26 binários + 1 shim · Arch + CachyOS KVM</text>
 
               <rect class="fn-inner" x="32" y="310" width="246" height="84" rx="8"/>
               <text class="fn-title" x="44" y="331" translate="no">/install (COMMIT_PIN)</text>
-              <text class="fn-sub" x="44" y="351" data-i18n="flow.svg_s4_a1">Confere tag v2.8.0 no GitHub</text>
+              <text class="fn-sub" x="44" y="351" data-i18n="flow.svg_s4_a1">Confere tag v2.9.0 no GitHub</text>
               <text class="fn-sub" x="44" y="370" translate="no">install.sh (--binary | --source)</text>
 
               <line class="fn-edge-solid" x1="278" y1="352" x2="296" y2="352" marker-end="url(#flow-arr)"/>

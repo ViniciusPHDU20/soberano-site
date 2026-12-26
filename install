@@ -15,10 +15,10 @@
 set -euo pipefail
 
 main() {
-TAG_PADRAO="v2.8.0"
+TAG_PADRAO="v2.9.0"
 # Commit publicado de TAG_PADRAO. Se a tag for movida no servidor, o bootstrap
 # recusa rodar: o que executa tem que ser exatamente o que foi auditado.
-COMMIT_PIN="a480474bf30bf8263b7d92bb706c428b899cbe48"
+COMMIT_PIN="7da60afa4eaf4973a3f20a0ba97c5274a1eb570c"
 TAG="${SOBERANO_TAG:-$TAG_PADRAO}"
 REPO="ViniciusPHDU20/soberano"
 BRANCH="main"
@@ -55,10 +55,12 @@ Opções repassadas ao instalador:
   --minimal        Perfil leve (apenas base Hyprland, barra e terminal)
   --full           Perfil completo com extras e suíte multimídia
   --source         Compila ferramentas Rust e pacotes-chave para a CPU local
-  --partial        Repo rápido + compila as 25 ferramentas Rust na CPU local
+  --partial        Repo rápido + compila a suíte Rust na CPU local
   --binary         Usa pacotes binários padrão do repositório (mais rápido)
   --no-live        Não instala o Wallpaper Engine
   --live           Instala o Wallpaper Engine
+  --with-soberano-steam  Ativa o cliente nativo Soberano Steam (opcional, 0% CEF)
+  --no-soberano-steam    Não ativa o Soberano Steam no menu (salvo em features.conf)
   --clean-cachyos  Remove apps GUI redundantes do CachyOS (mantém base/kernel)
 
 Variáveis de ambiente:
