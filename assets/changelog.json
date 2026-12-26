@@ -1,9 +1,9 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.9.0",
+  "latest": "v2.9.1",
   "first": "v1.0.0",
-  "total_releases": 65,
-  "total_commits": 318,
+  "total_releases": 66,
+  "total_commits": 319,
   "series_order": [
     "v2.9",
     "v2.8",
@@ -18,6 +18,41 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.9.1",
+      "prev": "v2.9.0",
+      "series": "v2.9",
+      "major": false,
+      "date": "2026-12-26",
+      "commit": "54abd09",
+      "commit_full": "54abd09e209d61b8ac6afaa6e82d638ca9430248",
+      "title": "Soberano v2.9.1 — Soberano Steam single-instance guard, headless --watch-bridge auto-shutdown & full 8-README/QA sync",
+      "notes": [
+        "Adds POSIX `flock` (`$XDG_RUNTIME_DIR/soberano-steam.lock`) + Hyprland `focuswindow` + GTK4 `activate` single-instance guard to `soberano-steam-rs`, ensuring re-launching raises the open window with `1` process and `1` window instead of spawning a duplicate.",
+        "Adds headless zero-GTK `soberano-steam-rs --watch-bridge <appid>` handoff (`10.0 MB PSS` measured on Nehalem VM) spawned automatically on GUI close or CLI `--launch` when a `SteamSilentBridge` game is active, safely calling `steam -shutdown` after exit unless another Steam game (`SteamAppId`/`SteamGameId`) is still running.",
+        "Syncs all 8 GitHub READMEs (`README.md` + `docs/i18n/README.*.md`) with Soberano Steam highlights & WebP previews, updates `install.sh` version/suite labels (`v2.9`), adds `soberano-steam-feature` symlink check to `soberano-doctor.sh`, and adds persistent Option A opt-in + `--scan` regression checks to `tools/qa-vm.sh`."
+      ],
+      "stats": {
+        "commits": 1,
+        "files": 17,
+        "insertions": 370,
+        "deletions": 69
+      },
+      "commits": [
+        {
+          "hash": "54abd09",
+          "full": "54abd09e209d61b8ac6afaa6e82d638ca9430248",
+          "date": "2026-12-26",
+          "subject": "release(v2.9.1): harden Soberano Steam single-instance + headless --watch-bridge, sync 8 READMEs, install.sh, doctor & VM QA",
+          "details": [
+            "- Add POSIX flock + Hyprland focuswindow + GTK4 activate single-instance guard in `tools/soberano-steam-rs/src/ui.rs` (verified `SINGLE_WINDOW_COUNT=1 PROC_COUNT=1` on Nehalem VM)",
+            "- Add zero-GTK `--watch-bridge` headless auto-shutdown handoff and `is_any_steam_game_running()` guard in `src/runner.rs` + `src/main.rs` (15/15 tests PASS, verified clean exit & 10.0 MB PSS on Nehalem VM)",
+            "- Sync all 8 READMEs (`README.md` + 7 `docs/i18n/README.*.md`) with `v2.9.0`/`v2.9.1` Soberano Steam docs & screenshots",
+            "- Update `install.sh` labels (`v2.9`), add `soberano-steam-feature` link verification to `scripts/soberano-doctor.sh`, and add Steam opt-in + `--scan` checks to `tools/qa-vm.sh`"
+          ]
+        }
+      ]
+    },
     {
       "tag": "v2.9.0",
       "prev": "v2.8.0",

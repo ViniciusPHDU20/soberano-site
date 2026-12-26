@@ -6,7 +6,7 @@
 <title>Engenharia &amp; Benchmarks — Soberano (Desktop Wayland em Rust)</title>
 <link rel="canonical" href="https://ia-soberano-games.com.br/engenharia.html">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="description" content="Arquitetura técnica, prova de redução de consumo e benchmarks reais reproduzíveis do ecossistema Soberano (149,8 MB PSS em 6 processos residentes, shell soberano-bar-rs em Rust puro com 13,8–22,4 MB PSS e 0 GTK4 / 0 GPU FDs, soberano-polkitd em 0,4–1,09 MB PSS = -95,7% vs hyprpolkitagent, 25 binários Rust + 1 shim, 18 ferramentas em 0 MB idle, 12+ legados aposentados, 0% Python).">
+<meta name="description" content="Arquitetura técnica, prova de redução de consumo e benchmarks reais reproduzíveis do ecossistema Soberano (149,8 MB PSS em 6 processos residentes, shell soberano-bar-rs em Rust puro com 13,8–22,4 MB PSS e 0 GTK4 / 0 GPU FDs, soberano-polkitd em 0,4–1,09 MB PSS = -95,7% vs hyprpolkitagent, 26 binários Rust + 1 shim, 18 ferramentas em 0 MB idle, 12+ legados aposentados, 0% Python).">
 <meta name="theme-color" content="#090a0d">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://ia-soberano-games.com.br/engenharia.html">
 <meta property="og:title" content="Engenharia &amp; Benchmarks — Soberano (Desktop Wayland em Rust)">
-<meta property="og:description" content="Ecossistema Wayland em Rust com prova de redução de consumo: 149,8 MB PSS total (6 procs), shell soberano-bar-rs em Rust puro (13,8–22,4 MB PSS, 0 GTK4, 0 GPU FDs), -95,7% no Polkit (25,1 → 0,4–1,09 MB PSS), 25 binários Rust + 1 shim (0% Python), 18 apps sob demanda em 0 MB idle e 12+ legados aposentados.">
+<meta property="og:description" content="Ecossistema Wayland em Rust com prova de redução de consumo: 149,8 MB PSS total (6 procs), shell soberano-bar-rs em Rust puro (13,8–22,4 MB PSS, 0 GTK4, 0 GPU FDs), -95,7% no Polkit (25,1 → 0,4–1,09 MB PSS), 26 binários Rust + 1 shim (0% Python), 18 apps sob demanda em 0 MB idle e 12+ legados aposentados.">
 <meta property="og:image" content="https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp">
 <link rel="icon" type="image/webp" href="assets/beastie.webp">
 <link rel="apple-touch-icon" href="assets/beastie.webp">
@@ -283,7 +283,7 @@
       </p>
       <h1 data-i18n="eng.h1">Engenharia do Ecossistema Soberano</h1>
       <p class="lead" data-i18n="eng.lead">
-        Números medidos em sessão real via <code>/proc/&lt;pid&gt;/smaps_rollup</code>, 25 binários próprios em Rust
+        Números medidos em sessão real via <code>/proc/&lt;pid&gt;/smaps_rollup</code>, 26 binários próprios em Rust
         (+ 1 shim, 25 crates, zero Python) substituindo 12+ ferramentas externas com redução de consumo comprovada.
       </p>
 
@@ -300,7 +300,7 @@
         </div>
         <div class="kpi-card">
           <div class="kpi-val" translate="no">32.89 MiB</div>
-          <div class="kpi-lbl" data-i18n="eng.k3_lbl">25 binários Rust + 1 shim</div>
+          <div class="kpi-lbl" data-i18n="eng.k3_lbl">26 binários Rust + 1 shim</div>
           <div class="kpi-sub" data-i18n="eng.k3_sub">25 crates LTO + strip · aposenta 12+ pacotes legados · 0% Python · 0 jq em runtime</div>
         </div>
         <div class="kpi-card">
@@ -478,7 +478,7 @@
             Substituímos <strong>12+ pacotes de terceiros</strong> (<code>wayle-bin</code>, <code>fuzzel</code>, <code>gnome-calculator</code>,
             <code>grim</code>, <code>slurp</code>, <code>swappy</code>, <code>hyprpicker</code>,
             <code>hyprpolkitagent</code>, <code>sddm</code>, <code>hyprlock</code>, <code>pavucontrol</code>,
-            <code>quickshell</code>) por <strong>25 binários nativos em Rust + 1 shim</strong>, com migração segura de
+            <code>quickshell</code>) por <strong>26 binários nativos em Rust + 1 shim</strong>, com migração segura de
             tela de login/bloqueio (rollback automático + <code>tuigreet</code>) e validação ponta-a-ponta em VMs limpas:
           </p>
           <ul>
@@ -581,11 +581,11 @@
 
       <div class="flow-diagram-card" style="margin-bottom:1.6rem">
         <div class="flow-diagram-bar">
-          <strong data-i18n="eng.diag_title">Diagrama técnico do ecossistema v2.9.0 (6 residentes · 19 efêmeros · 26 binários + 1 shim)</strong>
+          <strong data-i18n="eng.diag_title">Diagrama técnico do ecossistema v2.9.1 (6 residentes · 19 efêmeros · 26 binários + 1 shim)</strong>
           <span class="flow-diagram-hint" data-i18n="eng.diag_hint">arquitetura real de IPC, memória e ciclo de vida dos processos</span>
         </div>
         <div class="flow-diagram-scroll">
-          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama técnico da arquitetura do ecossistema Soberano v2.9.0 com 6 processos residentes em 149,8 MB PSS, shell soberano-bar-rs em Rust puro, motor visual de 48 temas, Menu 20 layouts e Soberano Steam 0% CEF, 19 ferramentas sob demanda em 0 MB idle e esteira de build, migração segura de DM e QA em KVM">
+          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama técnico da arquitetura do ecossistema Soberano v2.9.1 com 6 processos residentes em 149,8 MB PSS, shell soberano-bar-rs em Rust puro, motor visual de 48 temas, Menu 20 layouts e Soberano Steam 0% CEF, 19 ferramentas sob demanda em 0 MB idle e esteira de build, migração segura de DM e QA em KVM">
             <defs>
               <marker id="eng-flow-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                 <path class="fn-arrow-head" d="M 0 1.2 L 9 5 L 0 8.8 z"/>
@@ -665,11 +665,11 @@
               <rect class="fn-box" x="16" y="266" width="1088" height="146" rx="12"/>
               <rect class="fn-badge" x="32" y="280" width="286" height="20" rx="6"/>
               <text class="fn-kicker" x="40" y="294" data-i18n="flow.svg_s4_k">04 · INSTALAÇÃO, MIGRAÇÃO &amp; QA</text>
-              <text class="fn-metric" x="1088" y="294" text-anchor="end" translate="no">v2.9.0 · 26 binários + 1 shim · Arch + CachyOS KVM</text>
+              <text class="fn-metric" x="1088" y="294" text-anchor="end" translate="no">v2.9.1 · 26 binários + 1 shim · Arch + CachyOS KVM</text>
 
               <rect class="fn-inner" x="32" y="310" width="246" height="84" rx="8"/>
               <text class="fn-title" x="44" y="331" translate="no">/install (COMMIT_PIN)</text>
-              <text class="fn-sub" x="44" y="351" data-i18n="flow.svg_s4_a1">Confere tag v2.9.0 no GitHub</text>
+              <text class="fn-sub" x="44" y="351" data-i18n="flow.svg_s4_a1">Confere tag v2.9.1 no GitHub</text>
               <text class="fn-sub" x="44" y="370" translate="no">install.sh (--binary | --source)</text>
 
               <line class="fn-edge-solid" x1="278" y1="352" x2="296" y2="352" marker-end="url(#eng-flow-arr)"/>
@@ -690,7 +690,7 @@
 
               <rect class="fn-inner" x="842" y="310" width="246" height="84" rx="8"/>
               <text class="fn-title" x="854" y="331" translate="no">doctor + cleanup + qa-vm</text>
-              <text class="fn-sub" x="854" y="351" data-i18n="flow.svg_s4_d1">25 binários · 0 AVX-512 · 0 Python</text>
+              <text class="fn-sub" x="854" y="351" data-i18n="flow.svg_s4_d1">26 binários · 0 AVX-512 · 0 Python</text>
               <text class="fn-sub" x="854" y="370" translate="no">QA KVM Arch + CachyOS + S4</text>
             </g>
           </svg>
@@ -792,7 +792,7 @@
             <li data-i18n-html="eng.cat4_l1"><strong><code>soberano-sysup-rs</code> (741 KB · <code>Super+Alt+U</code>):</strong> central unificada de updates com perfis <code>fast</code>/<code>aur</code>/<code>source</code> em <code>system.conf</code>, modo <strong>Só Soberano</strong> sem senha, pré-voo automático <code>--preflight</code>, agendador systemd e <strong>Modo Autônomo Headless</strong> opt-in (<code>visudo</code> sem wildcards, guarda de jogos/bateria/disco e revogação em 1 clique).</li>
             <li data-i18n-html="eng.cat4_l2"><strong><code>soberano-power-rs</code> (545 KB · <code>Super+G/F2/Shift+Q</code>):</strong> GameMode (tearing <code>immediate</code> + PipeWire <code>256</code> frames + <code>--live-restore</code>), perfis <code>eco/balanced/compute</code> por driver e núcleo, hibernação S4 adaptativa multi-bootloader (Limine/GRUB/systemd-boot/Btrfs/ZRAM/NVIDIA) e <code>power-helper</code> root com 6 ações literais.</li>
             <li data-i18n-html="eng.cat4_l3"><strong><code>display-picker-rs</code> (662 KB · <code>Super+M</code>):</strong> gerenciador gráfico de monitores, resolução, Hz, VRR, rotação e escala com arrasto 1:1 acelerado por GPU (<code>gtk4::WindowHandle</code>).</li>
-            <li data-i18n-html="eng.cat4_l5"><strong><code>soberano-steam-rs</code> (4.060 KB · opt-in em <code>features.conf</code>):</strong> cliente Steam Linux nativo em Rust + GTK4 (<strong>0% Chromium/CEF</strong>, <strong>129–159 MB PSS</strong> vs ~800 MB da Steam oficial), Loja Steam completa (199k+ jogos, BRL, trailers HD via <code>mpv</code>, ProtonDB, jogadores ao vivo, DLCs), biblioteca offline instantânea via <code>appinfo.vdf</code>/<code>packageinfo.vdf</code> + sync CM WebSocket/Protobuf (QR Code + Family Sharing), motor de download paralelo CDN 16-workers (<code>AES-256</code> + <code>Zstd</code>/<code>LZMA</code> + <code>pwrite64</code> + <code>SHA-1</code>), <strong>4 layouts + 8 materiais 100% Matugen</strong> em hot-reload ao vivo e Ponte Steam sob demanda com detecção de <code>steam_api</code> + auto-shutdown via <code>/proc</code> (0 MB em repouso).</li>
+            <li data-i18n-html="eng.cat4_l5"><strong><code>soberano-steam-rs</code> (4.070 KB · opt-in em <code>features.conf</code>):</strong> cliente Steam Linux nativo em Rust + GTK4 (<strong>0% Chromium/CEF</strong>, <strong>129–159 MB PSS</strong> vs ~800 MB da Steam oficial), Loja Steam completa (199k+ jogos, BRL, trailers HD via <code>mpv</code>, ProtonDB, jogadores ao vivo, DLCs), biblioteca offline instantânea via <code>appinfo.vdf</code>/<code>packageinfo.vdf</code> + sync CM WebSocket/Protobuf (QR Code + Family Sharing), motor de download paralelo CDN 16-workers (<code>AES-256</code> + <code>Zstd</code>/<code>LZMA</code> + <code>pwrite64</code> + <code>SHA-1</code>), <strong>4 layouts + 8 materiais 100% Matugen</strong> em hot-reload ao vivo e Ponte Steam sob demanda com detecção de <code>steam_api</code> + auto-shutdown via <code>/proc</code> (0 MB em repouso).</li>
             <li data-i18n-html="eng.cat4_l4"><strong><code>soberano-theme-style</code> (crate lib estática) &amp; <code>soberano-setup-greeter.sh</code>:</strong> biblioteca compartilhada que dá identidade consistente dos 48 temas a todas as janelas GTK4 com hot-reload ao vivo via <code>gio::FileMonitor</code>; e migrador seguro de tela de login/bloqueio com escolha explícita (manter, substituir ou remover) e rollback automático.</li>
           </ul>
         </div>
@@ -887,7 +887,7 @@
         <div class="tech-card">
           <h3 data-i18n="eng.doc2_h3">O que ele audita (9 domínios forenses)</h3>
           <ul>
-            <li data-i18n-html="eng.doc2_l1"><strong>Binários &amp; ABI (<code>ldd</code>):</strong> testa os 25 binários Rust na CPU local, varre bibliotecas <code>.so</code> ausentes após updates rolling do Arch/CachyOS, valida o shim <code>libsoberano_lwe_mouse.so</code> e executa <code>soberano-lock-rs --check</code>.</li>
+            <li data-i18n-html="eng.doc2_l1"><strong>Binários &amp; ABI (<code>ldd</code>):</strong> testa os 26 binários Rust na CPU local, varre bibliotecas <code>.so</code> ausentes após updates rolling do Arch/CachyOS, valida o shim <code>libsoberano_lwe_mouse.so</code> e executa <code>soberano-lock-rs --check</code>.</li>
             <li data-i18n-html="eng.doc2_l2"><strong>Sessão Wayland ao vivo:</strong> checa <code>hyprctl configerrors</code>, shader <code>#version 300 es</code>, <code>soberano-bar-rs</code>, <code>awww-daemon</code> (com detector de processos zumbis <code>&lt;defunct&gt;</code>), <code>soberano-soundd-rs</code>, IPC do <code>soberano-audiod</code>, <code>soberano-polkit.service</code>, portal de tela e <code>0 GPU FDs</code> nos HUDs Cairo.</li>
             <li data-i18n-html="eng.doc2_l3"><strong>Helpers root &amp; higiene:</strong> detecta por <code>cmp -s</code> cópias root defasadas (<code>soberano-power-helper</code>, <code>soberano-sysup-helper</code>, <code>soberano-greeter</code>), falhas no último ciclo autônomo, espaço livre em disco, locks órfãos de <code>pacman</code>/Git e os 12 pacotes legados removíveis com segurança.</li>
             <li data-i18n-html="eng.doc2_l4"><strong>Privacidade absoluta:</strong> 100% local e voluntário — nenhum dado sai da máquina a menos que o usuário anexe manualmente o arquivo <code>~/soberano-diagnostico-*.md</code> no Discord ou GitHub Issues.</li>

@@ -39,7 +39,7 @@
       "name": "Soberano",
       "applicationCategory": "DesktopEnvironment",
       "operatingSystem": "Arch Linux, CachyOS, Linux (Wayland / Hyprland)",
-      "softwareVersion": "2.9.0",
+      "softwareVersion": "2.9.1",
       "license": "https://opensource.org/licenses/MIT",
       "url": "https://ia-soberano-games.com.br/",
       "downloadUrl": "https://ia-soberano-games.com.br/install",
@@ -68,7 +68,7 @@
           "name": "O que é o Soberano?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "É um ecossistema próprio de desktop Wayland em Rust para Arch Linux e CachyOS, com ferramenta nativa para quase tudo: Hyprland em Lua, barra soberano-bar-rs, 48 temas Material You (Matugen) e 25 binários próprios em Rust (+ 1 shim, 0% Python) cobrindo launcher com 20 layouts/11 materiais, captura com editor vetorial e color picker, login e lockscreen 60 FPS WGSL, agente Polkit headless de 0,4–1,09 MB PSS, gestor de áudio PipeWire, sessão/S4, Alt+Tab ao vivo e central de updates — aposentando mais de 12 ferramentas externas."
+            "text": "É um ecossistema próprio de desktop Wayland em Rust para Arch Linux e CachyOS, com ferramenta nativa para quase tudo: Hyprland em Lua, barra soberano-bar-rs, 48 temas Material You (Matugen) e 26 binários próprios em Rust (+ 1 shim, 0% Python) cobrindo launcher com 20 layouts/11 materiais, captura com editor vetorial e color picker, login e lockscreen 60 FPS WGSL, agente Polkit headless de 0,4–1,09 MB PSS, gestor de áudio PipeWire, sessão/S4, Alt+Tab ao vivo e central de updates — aposentando mais de 12 ferramentas externas."
           }
         },
         {
@@ -174,7 +174,7 @@
         <h1 translate="no">Soberano</h1>
         <p class="lead" data-i18n="hero.lead">Um ecossistema Wayland próprio em Rust — pronto em um comando.</p>
         <p class="body" data-i18n="hero.body">
-          Hoje o Soberano vai muito além de dotfiles: são 25 binários nativos próprios em Rust (+ 1 shim)
+          Hoje o Soberano vai muito além de dotfiles: são 26 binários nativos próprios em Rust (+ 1 shim)
           com ferramenta sob medida para quase tudo — shell soberano-bar-rs em Rust puro (0 GTK4, 0 GPU FDs,
           13,8–22,4 MB PSS substituindo os 173,8 MB do wayle-bin), launcher com 20 layouts e 11 materiais,
           captura vetorial com conta-gotas, tela de login e bloqueio 60 FPS WGSL, Polkit headless
@@ -443,9 +443,9 @@
             Nada é baixado nem alterado.
           </p>
           <p class="note verify" data-i18n-html="install.s2_verify">
-            <strong>Versão fixada</strong> (<code>v2.9.0</code>) no commit
-            <a href="https://github.com/ViniciusPHDU20/soberano/commit/7da60afa4eaf4973a3f20a0ba97c5274a1eb570c" rel="noopener">7da60af</a>
-            · sha256 do instalador <code>bee869a0397d79a6b814a99ac3e3e99127dd3022cdbe90caea44052f81851f83</code>.
+            <strong>Versão fixada</strong> (<code>v2.9.1</code>) no commit
+            <a href="https://github.com/ViniciusPHDU20/soberano/commit/54abd09e209d61b8ac6afaa6e82d638ca9430248" rel="noopener">54abd09</a>
+            · sha256 do instalador <code>0582f9313f33abed98e13230ca3d61d0aeb448956c10abc34814bf56c8be16e6</code>.
             Se a tag no GitHub não apontar para esse commit, o bootstrap recusa rodar.
           </p>
         </li>
@@ -1198,7 +1198,7 @@
       <p class="eyebrow" data-i18n="res.eyebrow">Ecossistema Próprio</p>
       <h2 data-i18n="res.h2">Ferramenta nativa para quase tudo — e crescendo</h2>
       <p class="section-lead" data-i18n="res.lead">
-        O Soberano evoluiu para um ecossistema Wayland completo em Rust: 25 binários próprios
+        O Soberano evoluiu para um ecossistema Wayland completo em Rust: 26 binários próprios
         (+ 1 shim) substituindo 12+ utilitários legados, com consumo comprovadamente menor,
         0% Python e base aberta para novas ferramentas nativas.
       </p>
@@ -1357,7 +1357,7 @@
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
           </span>
-          <h3 data-i18n="res.c9_h3">25 binários Rust &amp; consumo comprovado</h3>
+          <h3 data-i18n="res.c9_h3">26 binários Rust &amp; consumo comprovado</h3>
           <p data-i18n-html="res.c9_p">
             Stack residente base de 6 processos em <strong>149,8 MB PSS</strong> (-49,4% vs v2.4.5),
             shell <code>soberano-bar-rs</code> em Rust puro com <code>0 GPU FDs</code>, Polkit cortado em
@@ -1391,7 +1391,7 @@
           <span class="flow-diagram-hint" data-i18n="flow.bar_hint">passe o mouse ou clique em um bloco para destacar a etapa</span>
         </div>
         <div class="flow-diagram-scroll">
-          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama de fluxo da arquitetura Soberano v2.9.0 conectando Boot e Sessão Residente com soberano-bar-rs, Motor de Temas e Live Wallpaper, Utilitários Sob Demanda com Soberano Steam 0% CEF e Instalação Fixada com Migração Segura e Modo Autônomo">
+          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama de fluxo da arquitetura Soberano v2.9.1 conectando Boot e Sessão Residente com soberano-bar-rs, Motor de Temas e Live Wallpaper, Utilitários Sob Demanda com Soberano Steam 0% CEF e Instalação Fixada com Migração Segura e Modo Autônomo">
             <defs>
               <marker id="flow-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                 <path class="fn-arrow-head" d="M 0 1.2 L 9 5 L 0 8.8 z"/>
@@ -1471,11 +1471,11 @@
               <rect class="fn-box" x="16" y="266" width="1088" height="146" rx="12"/>
               <rect class="fn-badge" x="32" y="280" width="260" height="20" rx="6"/>
               <text class="fn-kicker" x="40" y="294" data-i18n="flow.svg_s4_k">04 · INSTALAÇÃO, AUTÔNOMO &amp; QA</text>
-              <text class="fn-metric" x="1088" y="294" text-anchor="end" translate="no">v2.9.0 · 26 binários + 1 shim · Arch + CachyOS KVM</text>
+              <text class="fn-metric" x="1088" y="294" text-anchor="end" translate="no">v2.9.1 · 26 binários + 1 shim · Arch + CachyOS KVM</text>
 
               <rect class="fn-inner" x="32" y="310" width="246" height="84" rx="8"/>
               <text class="fn-title" x="44" y="331" translate="no">/install (COMMIT_PIN)</text>
-              <text class="fn-sub" x="44" y="351" data-i18n="flow.svg_s4_a1">Confere tag v2.9.0 no GitHub</text>
+              <text class="fn-sub" x="44" y="351" data-i18n="flow.svg_s4_a1">Confere tag v2.9.1 no GitHub</text>
               <text class="fn-sub" x="44" y="370" translate="no">install.sh (--binary | --source)</text>
 
               <line class="fn-edge-solid" x1="278" y1="352" x2="296" y2="352" marker-end="url(#flow-arr)"/>
@@ -1496,7 +1496,7 @@
 
               <rect class="fn-inner" x="842" y="310" width="246" height="84" rx="8"/>
               <text class="fn-title" x="854" y="331" translate="no">doctor + cleanup + greeter</text>
-              <text class="fn-sub" x="854" y="351" data-i18n="flow.svg_s4_d1">25 binários · 0 AVX-512 · 0 Python</text>
+              <text class="fn-sub" x="854" y="351" data-i18n="flow.svg_s4_d1">26 binários · 0 AVX-512 · 0 Python</text>
               <text class="fn-sub" x="854" y="370" translate="no">QA KVM Arch + CachyOS + S4</text>
             </g>
           </svg>
@@ -1623,7 +1623,7 @@
             com builds portáteis x86-64 ou nativos para a CPU. O <code>soberano-sysup-rs</code> unifica perfis,
             updates autônomos opt-in, limpeza de legados (<code>soberano-cleanup-legacy.sh</code>) e migração segura
             e interativa de login/lockscreen (<code>soberano-setup-greeter.sh</code>); o <code>soberano-doctor</code>
-            audita todos os 25 binários, unidades systemd e o shim.
+            audita todos os 26 binários, unidades systemd e o shim.
           </p>
           <div class="flow-chips" aria-label="Componentes da etapa 4" translate="no">
             <span>soberano-sysup-rs</span>
@@ -1681,7 +1681,7 @@
           <p data-i18n-html="faq.a1">
             É um <strong>ecossistema completo de desktop Wayland em Rust</strong> para Arch Linux e CachyOS
             com ferramentas nativas para quase tudo: Hyprland em Lua modular, barra <code>soberano-bar-rs</code>,
-            48 temas Material You e <strong>25 binários próprios em Rust (+ 1 shim, 0% Python)</strong> cobrindo
+            48 temas Material You e <strong>26 binários próprios em Rust (+ 1 shim, 0% Python)</strong> cobrindo
             launcher com 20 layouts e 11 materiais, captura vetorial + conta-gotas, login e bloqueio 60 FPS WGSL,
             Polkit headless de 0,4–1,09 MB PSS, plano de controle de áudio PipeWire, overlay de sessão S4,
             Alt+Tab visual e updates unificados — feito para crescer com ainda mais ferramentas nativas.
@@ -1730,7 +1730,7 @@
             <code>soberano-shot-rs</code>, <code>soberano-polkitd</code> e áudio PipeWire). O <code>--full</code>
             adiciona Nemo, Firefox, editor, <code>btop</code>, <code>fastfetch</code> e extras multimídia.
             Nos dois perfis, <code>--source</code> compila os pacotes principais e as 25 crates Rust
-            (25 binários + 1 shim) para a sua CPU, enquanto <code>--binary</code> entrega builds portáteis x86-64.
+            (26 binários + 1 shim) para a sua CPU, enquanto <code>--binary</code> entrega builds portáteis x86-64.
           </p>
         </details>
         <details class="faq-item">
@@ -1770,7 +1770,7 @@
         <details class="faq-item">
           <summary data-i18n="faq.q10">Algo quebrou após um update ou preciso pedir suporte — como uso o soberano-doctor?</summary>
           <p data-i18n-html="faq.a10">
-            Rode <code>soberano-doctor</code> no terminal para auditar 9 domínios em ~1 segundo (Git/locks, espaço em disco em <code>/</code>, <code>$HOME</code> e <code>/boot</code>, keyring <code>pacman</code>, banco <code>pacman -Dk</code>, <code>.pacnew</code> críticos, divergência kernel/módulos, todos os 25 binários Rust + ABI <code>ldd</code>, symlinks, helpers root defasados, legados, GTK/MIME, Polkit, soberano-bar-rs, zumbis do <code>awww</code> e HUDs Cairo). O <code>soberano-sysup-run</code> e o <code>soberano-update</code> já rodam automaticamente os modos <code>--preflight</code> e <code>--preflight-dotfiles</code> antes de atualizar para bloquear risco de disco cheio ou lock ativo. Use <code>soberano-doctor --fix</code> para auto-curar tudo sem senha, <code>soberano-doctor --fix --report</code> para gravar um dossiê Markdown 100% local e sanitizado em <code>~/soberano-diagnostico-*.md</code> (mascara <code>$HOME</code>, tokens e senhas; zero telemetria), ou <code>--json</code> / <code>--quiet</code> para automação.
+            Rode <code>soberano-doctor</code> no terminal para auditar 9 domínios em ~1 segundo (Git/locks, espaço em disco em <code>/</code>, <code>$HOME</code> e <code>/boot</code>, keyring <code>pacman</code>, banco <code>pacman -Dk</code>, <code>.pacnew</code> críticos, divergência kernel/módulos, todos os 26 binários Rust + ABI <code>ldd</code>, symlinks, helpers root defasados, legados, GTK/MIME, Polkit, soberano-bar-rs, zumbis do <code>awww</code> e HUDs Cairo). O <code>soberano-sysup-run</code> e o <code>soberano-update</code> já rodam automaticamente os modos <code>--preflight</code> e <code>--preflight-dotfiles</code> antes de atualizar para bloquear risco de disco cheio ou lock ativo. Use <code>soberano-doctor --fix</code> para auto-curar tudo sem senha, <code>soberano-doctor --fix --report</code> para gravar um dossiê Markdown 100% local e sanitizado em <code>~/soberano-diagnostico-*.md</code> (mascara <code>$HOME</code>, tokens e senhas; zero telemetria), ou <code>--json</code> / <code>--quiet</code> para automação.
           </p>
         </details>
       </div>
