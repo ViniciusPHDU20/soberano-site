@@ -6,7 +6,7 @@
 <title>Soberano — Desktop Wayland em Rust para Arch Linux e CachyOS</title>
 <link rel="canonical" href="https://ia-soberano-games.com.br/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="description" content="Soberano: Ecossistema Desktop Wayland em Rust para Arch Linux e CachyOS — 25 binários próprios em Rust (+ 1 shim, 0% Python), shell soberano-bar-rs em Rust puro (0 GTK4, 0 GPU FDs), 48 temas (23 + 25 Loja), launcher com 13 layouts e 7 materiais, captura vetorial + conta-gotas, login/lockscreen 60 FPS WGSL, Polkit headless (0,4–1,09 MB PSS, -95,7%), áudio PipeWire, Oficina Steam e stack residente em 149,8 MB PSS.">
+<meta name="description" content="Soberano: Ecossistema Desktop Wayland em Rust para Arch Linux e CachyOS — 25 binários próprios em Rust (+ 1 shim, 0% Python), shell soberano-bar-rs em Rust puro (0 GTK4, 0 GPU FDs), 48 temas (23 + 25 Loja), launcher com 20 layouts e 11 materiais, captura vetorial + conta-gotas, login/lockscreen 60 FPS WGSL, Polkit headless (0,4–1,09 MB PSS, -95,7%), áudio PipeWire, Oficina Steam e stack residente em 149,8 MB PSS.">
 <meta name="theme-color" content="#090a0d">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://ia-soberano-games.com.br/">
 <meta property="og:title" content="Soberano — Desktop Wayland em Rust para Arch Linux e CachyOS">
-<meta property="og:description" content="Ecossistema Desktop Wayland em Rust para Arch Linux e CachyOS: 25 binários nativos próprios (shell soberano-bar-rs, launcher 13 layouts, captura vetorial, greeter/lock 60 FPS, Polkit 0,4–1,09 MB, áudio PipeWire, central autônoma), 48 temas, 12+ legados aposentados e 149,8 MB PSS.">
+<meta property="og:description" content="Ecossistema Desktop Wayland em Rust para Arch Linux e CachyOS: 25 binários nativos próprios (shell soberano-bar-rs, launcher 20 layouts, captura vetorial, greeter/lock 60 FPS, Polkit 0,4–1,09 MB, áudio PipeWire, central autônoma), 48 temas, 12+ legados aposentados e 149,8 MB PSS.">
 <meta property="og:image" content="https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="900">
@@ -52,7 +52,7 @@
       },
       "image": "https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp",
       "screenshot": "https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp",
-      "description": "Ecossistema Desktop Wayland em Rust para Arch Linux e CachyOS: Hyprland em Lua, shell soberano-bar-rs em Rust puro (0 GTK4, 0 GPU FDs, 13,8–22,4 MB PSS), 48 temas completos (23 nativos + 25 na Loja GitHub verificados por SHA-256) e 25 binários próprios em Rust (+ 1 shim, 0% Python): launcher com 13 layouts e 7 materiais, captura + editor vetorial + color picker, login e lockscreen 60 FPS WGSL, Polkit headless de 0,4–1,09 MB PSS (-95,7%), control plane PipeWire, menu de sessão/S4, Alt+Tab ao vivo, central de updates autônoma e Oficina Steam — 12+ pacotes legados aposentados e stack residente em 149,8 MB PSS.",
+      "description": "Ecossistema Desktop Wayland em Rust para Arch Linux e CachyOS: Hyprland em Lua, shell soberano-bar-rs em Rust puro (0 GTK4, 0 GPU FDs, 13,8–22,4 MB PSS), 48 temas completos (23 nativos + 25 na Loja GitHub verificados por SHA-256) e 25 binários próprios em Rust (+ 1 shim, 0% Python): launcher com 20 layouts e 11 materiais, captura + editor vetorial + color picker, login e lockscreen 60 FPS WGSL, Polkit headless de 0,4–1,09 MB PSS (-95,7%), control plane PipeWire, menu de sessão/S4, Alt+Tab ao vivo, central de updates autônoma e Oficina Steam — 12+ pacotes legados aposentados e stack residente em 149,8 MB PSS.",
       "inLanguage": "pt-BR",
       "offers": {
         "@type": "Offer",
@@ -68,7 +68,7 @@
           "name": "O que é o Soberano?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "É um ecossistema próprio de desktop Wayland em Rust para Arch Linux e CachyOS, com ferramenta nativa para quase tudo: Hyprland em Lua, barra soberano-bar-rs, 48 temas Material You (Matugen) e 25 binários próprios em Rust (+ 1 shim, 0% Python) cobrindo launcher com 13 layouts/7 materiais, captura com editor vetorial e color picker, login e lockscreen 60 FPS WGSL, agente Polkit headless de 0,4–1,09 MB PSS, gestor de áudio PipeWire, sessão/S4, Alt+Tab ao vivo e central de updates — aposentando mais de 12 ferramentas externas."
+            "text": "É um ecossistema próprio de desktop Wayland em Rust para Arch Linux e CachyOS, com ferramenta nativa para quase tudo: Hyprland em Lua, barra soberano-bar-rs, 48 temas Material You (Matugen) e 25 binários próprios em Rust (+ 1 shim, 0% Python) cobrindo launcher com 20 layouts/11 materiais, captura com editor vetorial e color picker, login e lockscreen 60 FPS WGSL, agente Polkit headless de 0,4–1,09 MB PSS, gestor de áudio PipeWire, sessão/S4, Alt+Tab ao vivo e central de updates — aposentando mais de 12 ferramentas externas."
           }
         },
         {
@@ -176,7 +176,7 @@
         <p class="body" data-i18n="hero.body">
           Hoje o Soberano vai muito além de dotfiles: são 25 binários nativos próprios em Rust (+ 1 shim)
           com ferramenta sob medida para quase tudo — shell soberano-bar-rs em Rust puro (0 GTK4, 0 GPU FDs,
-          13,8–22,4 MB PSS substituindo os 173,8 MB do wayle-bin), launcher com 13 layouts e 7 materiais,
+          13,8–22,4 MB PSS substituindo os 173,8 MB do wayle-bin), launcher com 20 layouts e 11 materiais,
           captura vetorial com conta-gotas, tela de login e bloqueio 60 FPS WGSL, Polkit headless
           (0,4–1,09 MB PSS, -95,7%), áudio PipeWire, sessão/hibernação S4, Alt+Tab ao vivo, Oficina Steam
           e central autônoma — aposentando 12+ pacotes legados com a stack residente de 6 processos reduzida a
@@ -443,9 +443,9 @@
             Nada é baixado nem alterado.
           </p>
           <p class="note verify" data-i18n-html="install.s2_verify">
-            <strong>Versão fixada</strong> (<code>v2.7.0</code>) no commit
-            <a href="https://github.com/ViniciusPHDU20/soberano/commit/0c9c4bf0fd000c6e1a278230a265ff742d11e954" rel="noopener">0c9c4bf</a>
-            · sha256 do instalador <code>6d6635d79f6d9fbc307bb75cd1fe7e31cc332fa8ce4a16ebe77bf4b2251ef489</code>.
+            <strong>Versão fixada</strong> (<code>v2.8.0</code>) no commit
+            <a href="https://github.com/ViniciusPHDU20/soberano/commit/a480474bf30bf8263b7d92bb706c428b899cbe48" rel="noopener">a480474</a>
+            · sha256 do instalador <code>a3bd63e1ab8ee735b1a4b6ec0c2fe181a076b1d3c2f618e58c8d4b25f4aa151e</code>.
             Se a tag no GitHub não apontar para esse commit, o bootstrap recusa rodar.
           </p>
         </li>
@@ -499,7 +499,7 @@
           <button class="filter-tab active" type="button" role="tab" aria-selected="true" data-filter="all" data-i18n="gallery.tab_all">Todos (77)</button>
           <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="temas" data-i18n="gallery.tab_themes">Temas (23)</button>
           <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="loja" data-i18n="gallery.tab_store">Loja GitHub (25)</button>
-          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="menu" data-i18n="gallery.tab_menu">Soberano Menu (13)</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="menu" data-i18n="gallery.tab_menu">Soberano Menu (20)</button>
           <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="ferramentas" data-i18n="gallery.tab_tools">Ferramentas (16)</button>
         </div>
       </div>
@@ -995,17 +995,66 @@
         </figure>
 
         <figure class="shot" data-cat="menu">
-          <button type="button" data-full="assets/shots/menu-stage-hero.webp?v=2.7.0" data-title="Soberano Menu 13 · Palco Hero — Cartão largo com palco de preview do item selecionado e grade 2× rica (Material: Neon / Cyber · Chronos Astrolabe)" aria-label="Ampliar: Soberano Menu Palco Hero">
+          <button type="button" data-full="assets/shots/menu-stage-hero.webp?v=2.7.0" data-title="Soberano Menu 20 · Palco Hero — Cartão largo com palco de preview do item selecionado e grade 2× rica (Material: Neon / Cyber · Chronos Astrolabe)" aria-label="Ampliar: Soberano Menu Palco Hero">
             <img src="assets/shots/menu-stage-hero.webp?v=2.7.0" width="1600" height="900" loading="lazy" decoding="async" alt="Soberano Menu no layout Palco Hero com destaque superior do item selecionado e grade 2 colunas sobre Chronos Astrolabe.">
           </button>
           <figcaption><div class="shot-title"><strong data-i18n="menu.stage-hero.t">13 · Palco Hero</strong><span data-i18n="menu.stage-hero.s">Palco preview + grade 2× · Material: Neon / Cyber</span></div></figcaption>
         </figure>
 
-        <figure class="shot" data-cat="ferramentas">
-          <button type="button" data-full="assets/shots/ferramenta-menu.webp?v=2.7.0" data-title="Studio — Menu · 13 (soberano-theme-rs) — seletor visual Cairo dos 13 layouts do Soberano Menu e 7 materiais adaptáveis" aria-label="Ampliar: aba Menu 13 no Soberano Studio">
-            <img src="assets/shots/ferramenta-menu.webp?v=2.7.0" width="1600" height="900" loading="lazy" decoding="async" alt="Aba Menu 13 do Soberano Studio mostrando os 13 layouts estruturais do soberano-launcher-rs e as 7 opções de material em pré-visualização Cairo.">
+        <figure class="shot" data-cat="menu">
+          <button type="button" data-full="assets/shots/menu-category-hub.webp?v=2.8.0" data-title="Soberano Menu 14 · Catálogo Categorias — Barra lateral de categorias reais (.desktop) + grade 4× (Material: Acrílico · Glassmorphism Frost)" aria-label="Ampliar: Soberano Menu Catálogo Categorias">
+            <img src="assets/shots/menu-category-hub.webp?v=2.8.0" width="1600" height="900" loading="lazy" decoding="async" alt="Soberano Menu no layout Catálogo Categorias com barra lateral de categorias reais e grade 4 colunas em material Acrílico sobre Glassmorphism Frost.">
           </button>
-          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-menu.t">Studio — Menu · 13 (soberano-theme-rs)</strong><span data-i18n-html="tool.ferramenta-menu.s"><kbd>Super</kbd> + <kbd>D</kbd> — 13 layouts &amp; 7 materiais</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong data-i18n="menu.category-hub.t">14 · Catálogo Categorias</strong><span data-i18n="menu.category-hub.s">Sidebar categorias + grade 4× · Material: Acrílico</span></div></figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="menu">
+          <button type="button" data-full="assets/shots/menu-dual-shelf.webp?v=2.8.0" data-title="Soberano Menu 15 · Estante Dupla — Menu na base central com 5 fixados no topo, lista 2× e barra de sessão/energia (Material: Cerâmica / Clay · macOS Dock)" aria-label="Ampliar: Soberano Menu Estante Dupla">
+            <img src="assets/shots/menu-dual-shelf.webp?v=2.8.0" width="1600" height="900" loading="lazy" decoding="async" alt="Soberano Menu no layout Estante Dupla na base central com fixados, lista 2 colunas e barra de sessão em material Cerâmica Clay sobre macOS Dock.">
+          </button>
+          <figcaption><div class="shot-title"><strong data-i18n="menu.dual-shelf.t">15 · Estante Dupla</strong><span data-i18n="menu.dual-shelf.s">Base central 3 camadas · Material: Cerâmica / Clay</span></div></figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="menu">
+          <button type="button" data-full="assets/shots/menu-dynamic-island.webp?v=2.8.0" data-title="Soberano Menu 16 · Ilha Dinâmica — Cápsula central no topo com pulso vivo que expande em faixa 5× de ícones (Material: Acrílico · Tokyo Sakura)" aria-label="Ampliar: Soberano Menu Ilha Dinâmica">
+            <img src="assets/shots/menu-dynamic-island.webp?v=2.8.0" width="1600" height="900" loading="lazy" decoding="async" alt="Soberano Menu no layout Ilha Dinâmica no topo central com grade 5 colunas em material Acrílico sobre Tokyo Sakura.">
+          </button>
+          <figcaption><div class="shot-title"><strong data-i18n="menu.dynamic-island.t">16 · Ilha Dinâmica</strong><span data-i18n="menu.dynamic-island.s">Cápsula topo + faixa 5× · Material: Acrílico</span></div></figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="menu">
+          <button type="button" data-full="assets/shots/menu-arcade-strip.webp?v=2.8.0" data-title="Soberano Menu 17 · Vitrine Arcade — Faixa panorâmica de console centralizada com palco de destaque e cartões 5× (Material: Neon / Cyber · Synthwave Tape)" aria-label="Ampliar: Soberano Menu Vitrine Arcade">
+            <img src="assets/shots/menu-arcade-strip.webp?v=2.8.0" width="1600" height="900" loading="lazy" decoding="async" alt="Soberano Menu no layout Vitrine Arcade em faixa panorâmica de console com cartões 5 colunas e material Neon sobre Synthwave Tape.">
+          </button>
+          <figcaption><div class="shot-title"><strong data-i18n="menu.arcade-strip.t">17 · Vitrine Arcade</strong><span data-i18n="menu.arcade-strip.s">Faixa cinema 5× + palco · Material: Neon / Cyber</span></div></figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="menu">
+          <button type="button" data-full="assets/shots/menu-radial-orbit.webp?v=2.8.0" data-title="Soberano Menu 18 · Anel Radial — Anéis orbitais e retícula em Cairo cercados por medalhões circulares 4× (Material: Wireframe · Radar Sonar)" aria-label="Ampliar: Soberano Menu Anel Radial">
+            <img src="assets/shots/menu-radial-orbit.webp?v=2.8.0" width="1600" height="900" loading="lazy" decoding="async" alt="Soberano Menu no layout Anel Radial com anéis orbitais Cairo e grade 4 colunas de medalhões em material Wireframe sobre Radar Sonar.">
+          </button>
+          <figcaption><div class="shot-title"><strong data-i18n="menu.radial-orbit.t">18 · Anel Radial</strong><span data-i18n="menu.radial-orbit.s">Anéis Cairo + medalhões 4× · Material: Wireframe</span></div></figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="menu">
+          <button type="button" data-full="assets/shots/menu-tactical-hud.webp?v=2.8.0" data-title="Soberano Menu 19 · Visor Tático — Telemetria /proc ao vivo (LOAD, RAM, relógio) e comandos numerados 2× com badges (Material: Fósforo / CRT · Portal C-137)" aria-label="Ampliar: Soberano Menu Visor Tático">
+            <img src="assets/shots/menu-tactical-hud.webp?v=2.8.0" width="1600" height="900" loading="lazy" decoding="async" alt="Soberano Menu no layout Visor Tático com telemetria /proc ao vivo e grade numerada 2 colunas em material Fósforo CRT sobre Portal C-137.">
+          </button>
+          <figcaption><div class="shot-title"><strong data-i18n="menu.tactical-hud.t">19 · Visor Tático</strong><span data-i18n="menu.tactical-hud.s">Telemetria /proc + grade 2× · Material: Fósforo / CRT</span></div></figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="menu">
+          <button type="button" data-full="assets/shots/menu-bottom-strip.webp?v=2.8.0" data-title="Soberano Menu 20 · Barra Inferior — Tira horizontal enxuta ancorada na base da tela com chips e busca rápida (Material: Cerâmica / Clay · Everforest Mist)" aria-label="Ampliar: Soberano Menu Barra Inferior">
+            <img src="assets/shots/menu-bottom-strip.webp?v=2.8.0" width="1600" height="900" loading="lazy" decoding="async" alt="Soberano Menu no layout Barra Inferior horizontal ancorada na base com chips selecionáveis em material Cerâmica Clay sobre Everforest Mist.">
+          </button>
+          <figcaption><div class="shot-title"><strong data-i18n="menu.bottom-strip.t">20 · Barra Inferior</strong><span data-i18n="menu.bottom-strip.s">Tira horizontal na base · Material: Cerâmica / Clay</span></div></figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="ferramentas">
+          <button type="button" data-full="assets/shots/ferramenta-menu.webp?v=2.7.0" data-title="Studio — Menu · 20 (soberano-theme-rs) — seletor visual Cairo dos 20 layouts do Soberano Menu e 11 materiais adaptáveis" aria-label="Ampliar: aba Menu 20 no Soberano Studio">
+            <img src="assets/shots/ferramenta-menu.webp?v=2.7.0" width="1600" height="900" loading="lazy" decoding="async" alt="Aba Menu 20 do Soberano Studio mostrando os 20 layouts estruturais do soberano-launcher-rs e as 11 opções de material em pré-visualização Cairo.">
+          </button>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-menu.t">Studio — Menu · 20 (soberano-theme-rs)</strong><span data-i18n-html="tool.ferramenta-menu.s"><kbd>Super</kbd> + <kbd>D</kbd> — 20 layouts &amp; 11 materiais</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
@@ -1134,8 +1183,8 @@
           <h3 data-i18n="res.c10_h3">Soberano Menu (13 Layouts + 7 Materiais)</h3>
           <p data-i18n-html="res.c10_p">
             <kbd>Super</kbd> + <kbd>D</kbd> / <kbd>V</kbd> / <kbd>C</kbd> unifica Apps, Clipboard visual,
-            Calculadora científica, Janelas e <code>--dmenu</code> em <strong>850 KB</strong> (<code>0 MB</code> idle,
-            <code>0 FDs GPU</code>, busca em 1–9 ms). A aba <strong>Menu · 13</strong> do Studio alterna entre
+            Calculadora científica, Janelas e <code>--dmenu</code> em <strong>884 KB</strong> (<code>0 MB</code> idle,
+            <code>0 FDs GPU</code>, busca em 1–9 ms). A aba <strong>Menu · 20</strong> do Studio alterna entre
             13 arquiteturas reais (<code>Spotlight</code>, <code>Gnome Grid</code>, <code>Bandeja Start</code>,
             <code>Android Drawer</code>, <code>Split Inspector</code>, <code>Dock Rail</code>, <code>Command Bar</code>,
             <code>Bento Deck</code>, <code>Terminal Deck</code>, <code>Canto Rápido</code>, <code>Painel Direito</code>,
@@ -1314,7 +1363,7 @@
           <span class="flow-diagram-hint" data-i18n="flow.bar_hint">passe o mouse ou clique em um bloco para destacar a etapa</span>
         </div>
         <div class="flow-diagram-scroll">
-          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama de fluxo da arquitetura Soberano v2.7.0 conectando Boot e Sessão Residente com soberano-bar-rs, Motor de Temas e Live Wallpaper, Utilitários Sob Demanda e Instalação Fixada com Migração Segura e Modo Autônomo">
+          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama de fluxo da arquitetura Soberano v2.8.0 conectando Boot e Sessão Residente com soberano-bar-rs, Motor de Temas e Live Wallpaper, Utilitários Sob Demanda e Instalação Fixada com Migração Segura e Modo Autônomo">
             <defs>
               <marker id="flow-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                 <path class="fn-arrow-head" d="M 0 1.2 L 9 5 L 0 8.8 z"/>
@@ -1358,7 +1407,7 @@
 
               <rect class="fn-inner" x="340" y="64" width="214" height="84" rx="8"/>
               <text class="fn-title" x="352" y="83" translate="no">soberano-theme-rs (5 abas)</text>
-              <text class="fn-sub" x="352" y="102" data-i18n="flow.svg_s2_a1">48 temas · 26 barras · Menu · 13</text>
+              <text class="fn-sub" x="352" y="102" data-i18n="flow.svg_s2_a1">48 temas · 26 barras · Menu · 20</text>
               <text class="fn-sub" x="352" y="119" translate="no">Lock · 23 · Store SHA-256 · GLSL</text>
               <text class="fn-sub" x="352" y="136" data-i18n="flow.svg_s2_a3">HUDs Cairo (-73% PSS · 0 GPU)</text>
 
@@ -1394,11 +1443,11 @@
               <rect class="fn-box" x="16" y="266" width="1088" height="146" rx="12"/>
               <rect class="fn-badge" x="32" y="280" width="260" height="20" rx="6"/>
               <text class="fn-kicker" x="40" y="294" data-i18n="flow.svg_s4_k">04 · INSTALAÇÃO, AUTÔNOMO &amp; QA</text>
-              <text class="fn-metric" x="1088" y="294" text-anchor="end" translate="no">v2.7.0 · 25 binários + 1 shim · Arch + CachyOS KVM</text>
+              <text class="fn-metric" x="1088" y="294" text-anchor="end" translate="no">v2.8.0 · 25 binários + 1 shim · Arch + CachyOS KVM</text>
 
               <rect class="fn-inner" x="32" y="310" width="246" height="84" rx="8"/>
               <text class="fn-title" x="44" y="331" translate="no">/install (COMMIT_PIN)</text>
-              <text class="fn-sub" x="44" y="351" data-i18n="flow.svg_s4_a1">Confere tag v2.7.0 no GitHub</text>
+              <text class="fn-sub" x="44" y="351" data-i18n="flow.svg_s4_a1">Confere tag v2.8.0 no GitHub</text>
               <text class="fn-sub" x="44" y="370" translate="no">install.sh (--binary | --source)</text>
 
               <line class="fn-edge-solid" x1="278" y1="352" x2="296" y2="352" marker-end="url(#flow-arr)"/>
@@ -1510,7 +1559,7 @@
             <code>soberano-power-rs</code> aplica GameMode (teclado <code>220 ms / 45 Hz</code>, tearing <code>immediate</code>,
             PipeWire <code>512 → 256</code> frames e <code>--live-restore</code>), perfis de energia e hibernação S4 via
             <code>power-helper</code> (<code>visudo</code>). No uso diário, 18 ferramentas nativas em Rust —
-            <code>soberano-launcher-rs</code> (13 layouts + 7 materiais), <code>soberano-shot-rs</code> (captura vetorial +
+            <code>soberano-launcher-rs</code> (20 layouts + 11 materiais), <code>soberano-shot-rs</code> (captura vetorial +
             lupa 11×11), <code>soberano-session-rs</code>, <code>soberano-polkit-rs</code> (diálogo efêmero),
             <code>soberano-lock-rs</code>, <code>soberano-audiod-rs</code>, <code>soberano-overview-rs</code> +
             <code>soberano-switcher</code>, <code>soberano-dashboard-rs</code>, <code>display-picker-rs</code> e
@@ -1605,7 +1654,7 @@
             É um <strong>ecossistema completo de desktop Wayland em Rust</strong> para Arch Linux e CachyOS
             com ferramentas nativas para quase tudo: Hyprland em Lua modular, barra <code>soberano-bar-rs</code>,
             48 temas Material You e <strong>25 binários próprios em Rust (+ 1 shim, 0% Python)</strong> cobrindo
-            launcher com 13 layouts e 7 materiais, captura vetorial + conta-gotas, login e bloqueio 60 FPS WGSL,
+            launcher com 20 layouts e 11 materiais, captura vetorial + conta-gotas, login e bloqueio 60 FPS WGSL,
             Polkit headless de 0,4–1,09 MB PSS, plano de controle de áudio PipeWire, overlay de sessão S4,
             Alt+Tab visual e updates unificados — feito para crescer com ainda mais ferramentas nativas.
           </p>

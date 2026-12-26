@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ia-soberano-games.com.br/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -88,7 +88,7 @@
     </image:image>
     <image:image>
       <image:loc>https://ia-soberano-games.com.br/assets/shots/ferramenta-menu.webp</image:loc>
-      <image:title>Soberano Studio — aba Menu 13 com pré-visualização Cairo dos 13 layouts e 7 materiais do launcher</image:title>
+      <image:title>Soberano Studio — aba Menu 20 com pré-visualização Cairo dos 20 layouts e 11 materiais do launcher</image:title>
     </image:image>
     <image:image>
       <image:loc>https://ia-soberano-games.com.br/assets/shots/menu-spotlight.webp</image:loc>
@@ -143,19 +143,47 @@
       <image:title>Soberano Menu — layout Palco Hero</image:title>
     </image:image>
     <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/menu-category-hub.webp</image:loc>
+      <image:title>Soberano Menu — layout Catálogo Categorias</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/menu-dual-shelf.webp</image:loc>
+      <image:title>Soberano Menu — layout Estante Dupla</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/menu-dynamic-island.webp</image:loc>
+      <image:title>Soberano Menu — layout Ilha Dinâmica</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/menu-arcade-strip.webp</image:loc>
+      <image:title>Soberano Menu — layout Vitrine Arcade</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/menu-radial-orbit.webp</image:loc>
+      <image:title>Soberano Menu — layout Anel Radial</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/menu-tactical-hud.webp</image:loc>
+      <image:title>Soberano Menu — layout Visor Tático</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/menu-bottom-strip.webp</image:loc>
+      <image:title>Soberano Menu — layout Barra Inferior</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://ia-soberano-games.com.br/assets/shots/ferramenta-hardware.webp</image:loc>
       <image:title>Monitor de hardware soberano-hardware-menu-rs</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://ia-soberano-games.com.br/engenharia.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ia-soberano-games.com.br/changelog.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

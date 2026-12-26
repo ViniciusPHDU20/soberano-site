@@ -306,7 +306,7 @@
         <div class="kpi-card">
           <div class="kpi-val" translate="no">0 MB idle</div>
           <div class="kpi-lbl" data-i18n="eng.k4_lbl">18 ferramentas sob demanda</div>
-          <div class="kpi-sub" data-i18n="eng.k4_sub">Launcher 13 layouts, Shot, Session, Polkit GUI, Lock/Greeter, Audio GUI, SysUp e Overview</div>
+          <div class="kpi-sub" data-i18n="eng.k4_sub">Launcher 20 layouts, Shot, Session, Polkit GUI, Lock/Greeter, Audio GUI, SysUp e Overview</div>
         </div>
       </div>
     </div>
@@ -440,7 +440,7 @@
             <tr>
               <td data-i18n="eng.cr3_a">Lançador + Calc + Clipboard</td>
               <td><code>fuzzel</code> + <code>gnome-calculator</code> (<strong>11.67 MiB</strong> + libadwaita/gtksourceview5)</td>
-              <td><code>soberano-launcher-rs</code> (<strong>850 KB</strong> · 13 layouts + 7 materiais · 1–9 ms)</td>
+              <td><code>soberano-launcher-rs</code> (<strong>884 KB</strong> · 20 layouts + 11 materiais · 1–9 ms)</td>
               <td class="num" translate="no"><strong>-93% disco · 0 MB idle</strong></td>
             </tr>
             <tr>
@@ -482,7 +482,7 @@
             tela de login/bloqueio (rollback automático + <code>tuigreet</code>) e validação ponta-a-ponta em VMs limpas:
           </p>
           <ul>
-            <li data-i18n-html="eng.evo_l1"><strong><code>soberano-launcher-rs</code>, <code>soberano-shot-rs</code>, <code>soberano-polkitd</code> &amp; <code>soberano-session-rs</code>:</strong> lançador unificado com <strong>13 layouts estruturais e 7 materiais</strong> (aba <code>Menu · 13</code> no Studio, <code>850 KB</code>, <code>1–9 ms/tecla</code>), captura congelada + editor Cairo + lupa <code>11×11</code> em <code>754 KB</code>, agente Polkit split (<code>0,4–1,09 MB PSS</code> headless = <strong>-95,7% vs <code>hyprpolkitagent</code></strong>), Alt+Tab visual <code>soberano-switcher</code> e overlay de sessão/S4.</li>
+            <li data-i18n-html="eng.evo_l1"><strong><code>soberano-launcher-rs</code>, <code>soberano-shot-rs</code>, <code>soberano-polkitd</code> &amp; <code>soberano-session-rs</code>:</strong> lançador unificado com <strong>20 layouts estruturais e 11 materiais</strong> (aba <code>Menu · 20</code> no Studio, <code>884 KB</code>, <code>1–9 ms/tecla</code>), captura congelada + editor Cairo + lupa <code>11×11</code> em <code>754 KB</code>, agente Polkit split (<code>0,4–1,09 MB PSS</code> headless = <strong>-95,7% vs <code>hyprpolkitagent</code></strong>), Alt+Tab visual <code>soberano-switcher</code> e overlay de sessão/S4.</li>
             <li data-i18n-html="eng.evo_l2"><strong><code>soberano-lock-rs</code> + <code>soberano-greeter</code> + migração segura:</strong> motor único <code>wgpu</code> 60 FPS (23 arquiteturas WGSL, paralaxe 3D <code>wl_pointer</code>, blur 32-tap, áudio DSP <code>.opus</code> e Wallpaper Engine) cobrindo bloqueio e tela de login <code>greetd</code>; no upgrade, <code>soberano-setup-greeter.sh</code> avisa e pergunta se deseja manter, substituir ou substituir e remover o DM/lockscreen antigo com rollback automático.</li>
             <li data-i18n-html="eng.evo_l3"><strong><code>soberano-audiod</code> + Central de Updates &amp; Modo Autônomo Opt-in:</strong> control plane PipeWire headless (<strong>2,1–2,6 MB PSS</strong>, 0 GTK) + GUI temática; central <code>soberano-sysup-rs</code> com perfil unificado (<code>fast</code>/<code>aur</code>/<code>source</code>), <strong>Só Soberano</strong> (sem <code>sudo</code>), agendador e <strong>Modo Autônomo Headless</strong> (<code>visudo</code> sem wildcards, guarda de jogos/bateria e revogação em 1 clique).</li>
             <li data-i18n-html="eng.evo_l4"><strong>Hot-reload em todos os painéis, Input Lag, S4 &amp; Oficina Steam:</strong> painéis GTK4 acompanham troca de tema e modo claro/escuro ao vivo via inotify; HUDs Cairo em <code>0 FDs de GPU</code> (<code>-73% PSS</code>); GameMode com tearing <code>immediate</code> + PipeWire <code>256</code> frames + <code>--live-restore</code>; hibernação S4 adaptativa validada em VMs; e <code>libsoberano_lwe_mouse.so</code> com <code>eglSwapInterval(0)</code> cravando <strong>165 swaps/s</strong>.</li>
@@ -541,7 +541,7 @@
               <tr><td><code>soberano-sysup-rs</code></td><td class="num" translate="no">741 KB</td></tr>
               <tr><td><code>soberano-shot-rs</code> (Captura + Editor + Lupa)</td><td class="num" translate="no">754 KB</td></tr>
               <tr><td><code>soberano-overview-rs</code> (+ <code>--switcher</code> Alt+Tab)</td><td class="num" translate="no">848 KB</td></tr>
-              <tr><td><code>soberano-launcher-rs</code> (13 Layouts + 7 Materiais)</td><td class="num" translate="no">850 KB</td></tr>
+              <tr><td><code>soberano-launcher-rs</code> (13 Layouts + 7 Materiais)</td><td class="num" translate="no">884 KB</td></tr>
               <tr><td><code>soberano-dashboard-rs</code></td><td class="num" translate="no">898 KB</td></tr>
               <tr><td><code>soberano-theme-rs</code> (Studio: 5 abas)</td><td class="num" translate="no">1.255 KB</td></tr>
               <tr><td><code>wallpaper-picker-rs</code> (+ Oficina Steam)</td><td class="num" translate="no">1.529 KB</td></tr>
@@ -581,11 +581,11 @@
 
       <div class="flow-diagram-card" style="margin-bottom:1.6rem">
         <div class="flow-diagram-bar">
-          <strong data-i18n="eng.diag_title">Diagrama técnico do ecossistema v2.7.0 (6 residentes · 18 efêmeros · 25 binários + 1 shim)</strong>
+          <strong data-i18n="eng.diag_title">Diagrama técnico do ecossistema v2.8.0 (6 residentes · 18 efêmeros · 25 binários + 1 shim)</strong>
           <span class="flow-diagram-hint" data-i18n="eng.diag_hint">arquitetura real de IPC, memória e ciclo de vida dos processos</span>
         </div>
         <div class="flow-diagram-scroll">
-          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama técnico da arquitetura do ecossistema Soberano v2.7.0 com 6 processos residentes em 149,8 MB PSS, shell soberano-bar-rs em Rust puro, motor visual de 48 temas e Menu 13 layouts, 18 ferramentas sob demanda em 0 MB idle e esteira de build, migração segura de DM e QA em KVM">
+          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama técnico da arquitetura do ecossistema Soberano v2.8.0 com 6 processos residentes em 149,8 MB PSS, shell soberano-bar-rs em Rust puro, motor visual de 48 temas e Menu 20 layouts, 18 ferramentas sob demanda em 0 MB idle e esteira de build, migração segura de DM e QA em KVM">
             <defs>
               <marker id="eng-flow-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                 <path class="fn-arrow-head" d="M 0 1.2 L 9 5 L 0 8.8 z"/>
@@ -629,7 +629,7 @@
 
               <rect class="fn-inner" x="340" y="64" width="214" height="84" rx="8"/>
               <text class="fn-title" x="352" y="83" translate="no">soberano-theme-rs (5 abas)</text>
-              <text class="fn-sub" x="352" y="102" data-i18n="flow.svg_s2_a1">48 temas · 26 barras · Menu · 13</text>
+              <text class="fn-sub" x="352" y="102" data-i18n="flow.svg_s2_a1">48 temas · 26 barras · Menu · 20</text>
               <text class="fn-sub" x="352" y="119" translate="no">Lock · 23 · Store SHA-256 · GLSL</text>
               <text class="fn-sub" x="352" y="136" data-i18n="flow.svg_s2_a3">HUDs Cairo (-73% PSS · 0 GPU)</text>
 
@@ -665,11 +665,11 @@
               <rect class="fn-box" x="16" y="266" width="1088" height="146" rx="12"/>
               <rect class="fn-badge" x="32" y="280" width="286" height="20" rx="6"/>
               <text class="fn-kicker" x="40" y="294" data-i18n="flow.svg_s4_k">04 · INSTALAÇÃO, MIGRAÇÃO &amp; QA</text>
-              <text class="fn-metric" x="1088" y="294" text-anchor="end" translate="no">v2.7.0 · 25 binários + 1 shim · Arch + CachyOS KVM</text>
+              <text class="fn-metric" x="1088" y="294" text-anchor="end" translate="no">v2.8.0 · 25 binários + 1 shim · Arch + CachyOS KVM</text>
 
               <rect class="fn-inner" x="32" y="310" width="246" height="84" rx="8"/>
               <text class="fn-title" x="44" y="331" translate="no">/install (COMMIT_PIN)</text>
-              <text class="fn-sub" x="44" y="351" data-i18n="flow.svg_s4_a1">Confere tag v2.7.0 no GitHub</text>
+              <text class="fn-sub" x="44" y="351" data-i18n="flow.svg_s4_a1">Confere tag v2.8.0 no GitHub</text>
               <text class="fn-sub" x="44" y="370" translate="no">install.sh (--binary | --source)</text>
 
               <line class="fn-edge-solid" x1="278" y1="352" x2="296" y2="352" marker-end="url(#eng-flow-arr)"/>
@@ -709,7 +709,7 @@
           <ul>
             <li data-i18n="eng.arch1_l1">Sem VM JavaScript/V8 nem GC pauses durante jogos ou trabalho pesado.</li>
             <li data-i18n-html="eng.arch1_l2">Arquitetura sob demanda: abrir um menu carrega ~444 KB–1.440 KB de código nativo (todas as janelas GTK4 compartilham a gramática visual dos 23 temas + 25 temas externos da Loja GitHub via <code>soberano-theme-style</code>) e devolve toda a memória ao fechar; <code>soberano-cursors-gen-rs</code> compila todos os 48 packs duais (23 nativos + 25 da Loja) via <code>librsvg</code> + Cairo e <code>soberano-sounds-gen-rs</code> sintetiza todos os 230 <code>.opus</code> nativos em 0,51 s (+ 250 na Loja).</li>
-            <li data-i18n-html="eng.arch1_l3">Tipografia por tema: os 48 temas (23 nativos + 25 da Loja) usam 48 famílias distintas de pacotes oficiais <code>extra</code> do Arch; <code>soberano-theme-rs</code> sincroniza a fonte ativa em soberano-bar-rs (<code>_theme_font.scss</code>), GTK4 (incluindo o Launcher 13 layouts e todos os painéis), HUDs Cairo e Kitty (só monoespaçadas), validado com <code>fc-match</code> em instalação limpa de Arch Linux.</li>
+            <li data-i18n-html="eng.arch1_l3">Tipografia por tema: os 48 temas (23 nativos + 25 da Loja) usam 48 famílias distintas de pacotes oficiais <code>extra</code> do Arch; <code>soberano-theme-rs</code> sincroniza a fonte ativa em soberano-bar-rs (<code>_theme_font.scss</code>), GTK4 (incluindo o Launcher 20 layouts e todos os painéis), HUDs Cairo e Kitty (só monoespaçadas), validado com <code>fc-match</code> em instalação limpa de Arch Linux.</li>
           </ul>
         </div>
         <div class="tech-card">
@@ -761,7 +761,7 @@
           </div>
           <h3 data-i18n="eng.cat2_h3">Produtividade, Captura &amp; Controle de Sessão</h3>
           <ul>
-            <li data-i18n-html="eng.cat2_l1"><strong><code>soberano-launcher-rs</code> (850 KB · <code>Super+D/V/C</code>):</strong> lançador unificado com <strong>13 layouts estruturais</strong> (<code>Spotlight</code>, <code>Gnome Grid</code>, <code>Bandeja Start</code>, <code>Android Drawer</code>, <code>Split Inspector</code>, <code>Dock Rail</code>, <code>Command Bar</code>, <code>Bento Deck</code>, <code>Terminal Deck</code>, <code>Canto Rápido</code>, <code>Painel Direito</code>, <code>Halo Search</code>, <code>Palco Hero</code>) + <strong>7 materiais</strong>, busca fuzzy em <strong>1–9 ms/tecla</strong>, ícones rasterizados em cache (imune a SVGs corrompidos), Clipboard visual com miniaturas/swatches, Calculadora científica <code>DEC/HEX/BIN</code>, Janelas e <code>--dmenu</code>. Aposenta <code>fuzzel</code> + <code>gnome-calculator</code> (<strong>-93% disco</strong>).</li>
+            <li data-i18n-html="eng.cat2_l1"><strong><code>soberano-launcher-rs</code> (884 KB · <code>Super+D/V/C</code>):</strong> lançador unificado com <strong>20 layouts estruturais</strong> (<code>Spotlight</code>, <code>Gnome Grid</code>, <code>Bandeja Start</code>, <code>Android Drawer</code>, <code>Split Inspector</code>, <code>Dock Rail</code>, <code>Command Bar</code>, <code>Bento Deck</code>, <code>Terminal Deck</code>, <code>Canto Rápido</code>, <code>Painel Direito</code>, <code>Halo Search</code>, <code>Palco Hero</code>, <code>Catálogo Categorias</code>, <code>Estante Dupla</code>, <code>Ilha Dinâmica</code>, <code>Vitrine Arcade</code>, <code>Anel Radial</code>, <code>Visor Tático</code>, <code>Barra Inferior</code>) + <strong>11 materiais</strong>, busca fuzzy em <strong>1–9 ms/tecla</strong>, ícones rasterizados em cache (imune a SVGs corrompidos), Clipboard visual com miniaturas/swatches, Calculadora científica <code>DEC/HEX/BIN</code>, Janelas e <code>--dmenu</code>. Aposenta <code>fuzzel</code> + <code>gnome-calculator</code> (<strong>-93% disco</strong>).</li>
             <li data-i18n-html="eng.cat2_l2"><strong><code>soberano-shot-rs</code> (754 KB · <code>Print</code> / <code>Super+Shift+S</code> / <code>Super+P</code>):</strong> captura congelada via <code>zwlr-screencopy-manager-v1</code>, editor vetorial Cairo (setas, caixas, elipses, pincel, marca-texto, blur mosaico, passos numerados, texto), pin flutuante na tela e Conta-Gotas com lupa <code>11×11</code> (<code>HEX/RGB/HSL</code>). Substitui 4 pacotes (<code>grim</code>, <code>slurp</code>, <code>swappy</code>, <code>hyprpicker</code>).</li>
             <li data-i18n-html="eng.cat2_l3"><strong><code>soberano-overview-rs</code> + <code>soberano-switcher</code> (848 KB · <code>Super+A</code> / <code>Alt+Tab</code>):</strong> grid de workspaces com miniaturas ao vivo via <code>ext-image-copy-capture</code>, drag-and-drop entre workspaces, switcher Alt+Tab MRU visual e auto-encerramento por inatividade (<code>0 MB</code> idle). Aposenta <code>quickshell</code>.</li>
             <li data-i18n-html="eng.cat2_l4"><strong><code>soberano-session-rs</code> (482 KB · <code>Super+X</code>), <code>soberano-keybinds-rs</code> (483 KB · <code>Super+K</code>) &amp; <code>soberano-hardware-menu-rs</code> (553 KB):</strong> overlay de Sessão/Energia/Hibernação S4, HUD pesquisável de atalhos e popover de CPU/RAM/disco lendo <code>/proc</code> e <code>statvfs</code> diretamente sem forks.</li>
@@ -776,7 +776,7 @@
           <h3 data-i18n="eng.cat3_h3">Login 60 FPS, Temas, HUDs Cairo &amp; Live Engine</h3>
           <ul>
             <li data-i18n-html="eng.cat3_l1"><strong><code>soberano-lock-rs</code> + <code>soberano-greeter</code> (9.796 KB · <code>Super+L</code> / boot <code>greetd</code>):</strong> motor único <code>wgpu</code> + <code>glyphon</code> cobrindo bloqueio (<code>ext-session-lock-v1</code>) e login gráfico (<code>wlr-layer-shell</code>) com <strong>23 arquiteturas WGSL a 60 FPS</strong>, paralaxe 3D <code>wl_pointer</code>, blur 32-tap Vogel, áudio DSP <code>.opus</code> por tema, integração Wallpaper Engine, PAM fail-closed e fallback permanente <code>tuigreet</code>. Aposenta <code>hyprlock</code> + <code>sddm</code>.</li>
-            <li data-i18n-html="eng.cat3_l2"><strong><code>soberano-theme-rs</code> (1.255 KB · <code>Super+Ctrl+B</code>):</strong> motor dos 48 temas (23 nativos + 25 Loja GitHub SHA-256), 26 presets soberano-bar-rs, shaders <code>GLSL 300 es</code>, esquemas Matugen e animações — zero <code>jq</code>. Inclui o <strong>Soberano Studio de 5 abas</strong> (<code>Temas</code>, <code>Barras · 26</code>, <code>Menu · 13</code>, <code>Bloqueio · 23</code> com <code>Ativar no Login</code> e <code>Loja</code>).</li>
+            <li data-i18n-html="eng.cat3_l2"><strong><code>soberano-theme-rs</code> (1.255 KB · <code>Super+Ctrl+B</code>):</strong> motor dos 48 temas (23 nativos + 25 Loja GitHub SHA-256), 26 presets soberano-bar-rs, shaders <code>GLSL 300 es</code>, esquemas Matugen e animações — zero <code>jq</code>. Inclui o <strong>Soberano Studio de 5 abas</strong> (<code>Temas</code>, <code>Barras · 26</code>, <code>Menu · 20</code>, <code>Bloqueio · 23</code> com <code>Ativar no Login</code> e <code>Loja</code>).</li>
             <li data-i18n-html="eng.cat3_l3"><strong><code>wallpaper-picker-rs</code> (1.529 KB · <code>Super+W</code>) + <code>libsoberano_lwe_mouse.so</code> (382 KB):</strong> cofre de 201 wallpapers (<code>awww</code>), <strong>Oficina Steam</strong> integrada (QR Code + filtros <code>SFW/18+</code> + HTTP/2 1-round-trip), <code>linux-wallpaperengine</code> sem flash (<code>v3-hardlink</code> + <code>PKGV</code>) e shim <code>LD_PRELOAD</code> <code>125 Hz</code> + <code>eglSwapInterval(0)</code> cravando <strong>165 fps</strong>.</li>
             <li data-i18n-html="eng.cat3_l4"><strong><code>soberano-theme-hud-rs</code> (714 KB), <code>soberano-cockpit-bar-rs</code> (522 KB), <code>soberano-draft-ruler-rs</code> (480 KB), <code>soberano-dashboard-rs</code> (898 KB) &amp; <code>soberano-cursors-gen-rs</code> (596 KB):</strong> os 3 HUDs em Cairo 2D puro (<strong>-73% PSS</strong>, <code>0</code> FDs GPU), dashboard adaptativo grade <code>3×2</code> (Hibernar/Híbrido) e compilador paralelo dos 48 cursores duais (<code>Hyprcursor</code> + <code>Xcursor</code>).</li>
           </ul>

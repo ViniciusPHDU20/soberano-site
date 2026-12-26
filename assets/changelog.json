@@ -1,10 +1,11 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.7.0",
+  "latest": "v2.8.0",
   "first": "v1.0.0",
-  "total_releases": 63,
-  "total_commits": 316,
+  "total_releases": 64,
+  "total_commits": 317,
   "series_order": [
+    "v2.8",
     "v2.7",
     "v2.6",
     "v2.5",
@@ -16,6 +17,42 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.8.0",
+      "prev": "v2.7.0",
+      "series": "v2.8",
+      "major": true,
+      "date": "2026-12-26",
+      "commit": "a480474",
+      "commit_full": "a480474bf30bf8263b7d92bb706c428b899cbe48",
+      "title": "Soberano v2.8.0 — Soberano Menu 20 layouts + 11 Matugen materials & Studio Menu · 20",
+      "notes": [
+        "Expands Soberano Menu (`soberano-launcher-rs`) from 13 to 20 genuine anti-reskin structural architectures by adding `category-hub` (real `.desktop Categories=` sidebar filter + 4× grid), `dual-shelf` (bottom-center 3-tier shelf with 5 pinned cards, 2× list and session/power bar), `dynamic-island` (top-center morphing pill + 5× ribbon), `arcade-strip` (full-width console cinema band with live hero banner + 5× poster cards), `radial-orbit` (Cairo concentric orbital rings & 8-spoke reticle + 4× circular medallions), `tactical-hud` (live zero-fork `/proc` CPU load, RAM and clock telemetry + 2× numbered command cards), and `bottom-strip` (bottom-anchored horizontal chips + search/mode bar).",
+        "Adds 4 new 100% Matugen-adaptive surface materials (zero hardcoded hex, dark & light verified) bringing the total to 11 options (`Seguir Tema` + 10 explicit materials): `acrylic`, `wireframe`, `clay`, and `phosphor`.",
+        "Upgrades Soberano Studio's `Menu · 20` tab (`soberano-theme-rs`) with distinct live Cairo miniature vectors for all 20 layouts and 11 materials plus a clean 2-row wrapping `FlowBox` material selector.",
+        "Verified with 50/50 Rust unit tests across `soberano-theme-style`, `soberano-launcher-rs` and `soberano-theme-rs`, portable x86-64 builds (`0` unprotected AVX-512 `%zmm`), and live `1920×1080` visual inspection across all 20/20 layouts, all 10 explicit materials (dark + light Origami Paper), and zero GTK CSS warnings inside a generic `Nehalem` KVM VM."
+      ],
+      "stats": {
+        "commits": 1,
+        "files": 18,
+        "insertions": 1787,
+        "deletions": 208
+      },
+      "commits": [
+        {
+          "hash": "a480474",
+          "full": "a480474bf30bf8263b7d92bb706c428b899cbe48",
+          "date": "2026-12-26",
+          "subject": "feat(menu): expand Soberano Menu to 20 layouts + 11 Matugen materials & Studio Menu · 20",
+          "details": [
+            "- Add 7 new structural layouts to `soberano-theme-style` and `soberano-launcher-rs` (`category-hub`, `dual-shelf`, `dynamic-island`, `arcade-strip`, `radial-orbit`, `tactical-hud`, `bottom-strip`)",
+            "- Add 4 new 100% Matugen-adaptive surface materials (`acrylic`, `wireframe`, `clay`, `phosphor`) verified across dark and light palettes",
+            "- Upgrade `soberano-theme-rs` (`Menu · 20`) with live Cairo miniatures for all 20 layouts & 11 materials and a 2-row `FlowBox` material selector",
+            "- Rebuild portable x86-64 binaries (`soberano-launcher-rs` 884 KB, `soberano-theme-rs` 1.25 MB, `0` `%zmm`), update `tools/qa-vm.sh` (20/20 layouts), and sync all 8 READMEs"
+          ]
+        }
+      ]
+    },
     {
       "tag": "v2.7.0",
       "prev": "v2.6.2",
