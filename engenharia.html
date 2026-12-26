@@ -520,7 +520,7 @@
               <tr><td><code>soberano-wallpaper-watcher-rs</code></td><td class="num" translate="no">514 KB</td></tr>
               <tr><td><code>soberano-cockpit-bar-rs</code></td><td class="num" translate="no">522 KB</td></tr>
               <tr><td><code>soberano-soundd-rs</code></td><td class="num" translate="no">529 KB</td></tr>
-              <tr><td><code>soberano-power-rs</code></td><td class="num" translate="no">545 KB</td></tr>
+              <tr><td><code>soberano-power-rs</code></td><td class="num" translate="no">552 KB</td></tr>
               <tr><td><code>soberano-hardware-menu-rs</code></td><td class="num" translate="no">553 KB</td></tr>
               <tr><td><code>soberano-polkit-rs</code> (diálogo GTK4 efêmero)</td><td class="num" translate="no">583 KB</td></tr>
               <tr><td><code>soberano-cursors-gen-rs</code></td><td class="num" translate="no">596 KB</td></tr>
@@ -581,11 +581,11 @@
 
       <div class="flow-diagram-card" style="margin-bottom:1.6rem">
         <div class="flow-diagram-bar">
-          <strong data-i18n="eng.diag_title">Diagrama técnico do ecossistema v2.9.1 (6 residentes · 19 efêmeros · 26 binários + 1 shim)</strong>
+          <strong data-i18n="eng.diag_title">Diagrama técnico do ecossistema v2.9.2 (6 residentes · 19 efêmeros · 26 binários + 1 shim)</strong>
           <span class="flow-diagram-hint" data-i18n="eng.diag_hint">arquitetura real de IPC, memória e ciclo de vida dos processos</span>
         </div>
         <div class="flow-diagram-scroll">
-          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama técnico da arquitetura do ecossistema Soberano v2.9.1 com 6 processos residentes em 149,8 MB PSS, shell soberano-bar-rs em Rust puro, motor visual de 48 temas, Menu 20 layouts e Soberano Steam 0% CEF, 19 ferramentas sob demanda em 0 MB idle e esteira de build, migração segura de DM e QA em KVM">
+          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama técnico da arquitetura do ecossistema Soberano v2.9.2 com 6 processos residentes em 149,8 MB PSS, shell soberano-bar-rs em Rust puro, motor visual de 48 temas, Menu 20 layouts e Soberano Steam 0% CEF, 19 ferramentas sob demanda em 0 MB idle e esteira de build, migração segura de DM e QA em KVM">
             <defs>
               <marker id="eng-flow-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                 <path class="fn-arrow-head" d="M 0 1.2 L 9 5 L 0 8.8 z"/>
@@ -665,11 +665,11 @@
               <rect class="fn-box" x="16" y="266" width="1088" height="146" rx="12"/>
               <rect class="fn-badge" x="32" y="280" width="286" height="20" rx="6"/>
               <text class="fn-kicker" x="40" y="294" data-i18n="flow.svg_s4_k">04 · INSTALAÇÃO, MIGRAÇÃO &amp; QA</text>
-              <text class="fn-metric" x="1088" y="294" text-anchor="end" translate="no">v2.9.1 · 26 binários + 1 shim · Arch + CachyOS KVM</text>
+              <text class="fn-metric" x="1088" y="294" text-anchor="end" translate="no">v2.9.2 · 26 binários + 1 shim · Arch + CachyOS KVM</text>
 
               <rect class="fn-inner" x="32" y="310" width="246" height="84" rx="8"/>
               <text class="fn-title" x="44" y="331" translate="no">/install (COMMIT_PIN)</text>
-              <text class="fn-sub" x="44" y="351" data-i18n="flow.svg_s4_a1">Confere tag v2.9.1 no GitHub</text>
+              <text class="fn-sub" x="44" y="351" data-i18n="flow.svg_s4_a1">Confere tag v2.9.2 no GitHub</text>
               <text class="fn-sub" x="44" y="370" translate="no">install.sh (--binary | --source)</text>
 
               <line class="fn-edge-solid" x1="278" y1="352" x2="296" y2="352" marker-end="url(#eng-flow-arr)"/>
@@ -790,9 +790,9 @@
           <h3 data-i18n="eng.cat4_h3">Hardware, Updates, Energia &amp; Soberano Steam</h3>
           <ul>
             <li data-i18n-html="eng.cat4_l1"><strong><code>soberano-sysup-rs</code> (741 KB · <code>Super+Alt+U</code>):</strong> central unificada de updates com perfis <code>fast</code>/<code>aur</code>/<code>source</code> em <code>system.conf</code>, modo <strong>Só Soberano</strong> sem senha, pré-voo automático <code>--preflight</code>, agendador systemd e <strong>Modo Autônomo Headless</strong> opt-in (<code>visudo</code> sem wildcards, guarda de jogos/bateria/disco e revogação em 1 clique).</li>
-            <li data-i18n-html="eng.cat4_l2"><strong><code>soberano-power-rs</code> (545 KB · <code>Super+G/F2/Shift+Q</code>):</strong> GameMode (tearing <code>immediate</code> + PipeWire <code>256</code> frames + <code>--live-restore</code>), perfis <code>eco/balanced/compute</code> por driver e núcleo, hibernação S4 adaptativa multi-bootloader (Limine/GRUB/systemd-boot/Btrfs/ZRAM/NVIDIA) e <code>power-helper</code> root com 6 ações literais.</li>
+            <li data-i18n-html="eng.cat4_l2"><strong><code>soberano-power-rs</code> (552 KB · <code>Super+G/F2/Shift+Q</code>):</strong> GameMode (tearing <code>immediate</code> + PipeWire <code>256</code> frames + <code>--live-restore</code>), perfis <code>eco/balanced/compute</code> por driver e núcleo, hibernação S4 adaptativa multi-bootloader (Limine/GRUB/systemd-boot/Btrfs/ZRAM/NVIDIA) e <code>power-helper</code> root com 6 ações literais.</li>
             <li data-i18n-html="eng.cat4_l3"><strong><code>display-picker-rs</code> (662 KB · <code>Super+M</code>):</strong> gerenciador gráfico de monitores, resolução, Hz, VRR, rotação e escala com arrasto 1:1 acelerado por GPU (<code>gtk4::WindowHandle</code>).</li>
-            <li data-i18n-html="eng.cat4_l5"><strong><code>soberano-steam-rs</code> (4.070 KB · opt-in em <code>features.conf</code>):</strong> cliente Steam Linux nativo em Rust + GTK4 (<strong>0% Chromium/CEF</strong>, <strong>129–159 MB PSS</strong> vs ~800 MB da Steam oficial), Loja Steam completa (199k+ jogos, BRL, trailers HD via <code>mpv</code>, ProtonDB, jogadores ao vivo, DLCs), biblioteca offline instantânea via <code>appinfo.vdf</code>/<code>packageinfo.vdf</code> + sync CM WebSocket/Protobuf (QR Code + Family Sharing), motor de download paralelo CDN 16-workers (<code>AES-256</code> + <code>Zstd</code>/<code>LZMA</code> + <code>pwrite64</code> + <code>SHA-1</code>), <strong>4 layouts + 8 materiais 100% Matugen</strong> em hot-reload ao vivo e Ponte Steam sob demanda com detecção de <code>steam_api</code> + auto-shutdown via <code>/proc</code> (0 MB em repouso).</li>
+            <li data-i18n-html="eng.cat4_l5"><strong><code>soberano-steam-rs</code> (4.072 KB · opt-in em <code>features.conf</code>):</strong> cliente Steam Linux nativo em Rust + GTK4 (<strong>0% Chromium/CEF</strong>, <strong>129–159 MB PSS</strong> vs ~800 MB da Steam oficial), Loja Steam completa (199k+ jogos, BRL, trailers HD via <code>mpv</code>, ProtonDB, jogadores ao vivo, DLCs), biblioteca offline instantânea via <code>appinfo.vdf</code>/<code>packageinfo.vdf</code> + sync CM WebSocket/Protobuf (QR Code + Family Sharing), motor de download paralelo CDN 16-workers (<code>AES-256</code> + <code>Zstd</code>/<code>LZMA</code> + <code>pwrite64</code> + <code>SHA-1</code>), <strong>4 layouts + 8 materiais 100% Matugen</strong> em hot-reload ao vivo e Ponte Steam sob demanda com detecção de <code>steam_api</code> + auto-shutdown via <code>/proc</code> (0 MB em repouso).</li>
             <li data-i18n-html="eng.cat4_l4"><strong><code>soberano-theme-style</code> (crate lib estática) &amp; <code>soberano-setup-greeter.sh</code>:</strong> biblioteca compartilhada que dá identidade consistente dos 48 temas a todas as janelas GTK4 com hot-reload ao vivo via <code>gio::FileMonitor</code>; e migrador seguro de tela de login/bloqueio com escolha explícita (manter, substituir ou remover) e rollback automático.</li>
           </ul>
         </div>
