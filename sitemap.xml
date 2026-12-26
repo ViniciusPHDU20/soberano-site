@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ia-soberano-games.com.br/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -87,19 +87,75 @@
       <image:title>Dashboard adaptativo soberano-dashboard-rs com grade 3x2 de energia e Hibernar</image:title>
     </image:image>
     <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/ferramenta-menu.webp</image:loc>
+      <image:title>Soberano Studio — aba Menu 13 com pré-visualização Cairo dos 13 layouts e 7 materiais do launcher</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/menu-spotlight.webp</image:loc>
+      <image:title>Soberano Launcher — layout Spotlight</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/menu-gnome-grid.webp</image:loc>
+      <image:title>Soberano Launcher — layout Gnome Grid 6x3</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/menu-start-tray.webp</image:loc>
+      <image:title>Soberano Launcher — layout Bandeja Start</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/menu-android-drawer.webp</image:loc>
+      <image:title>Soberano Launcher — layout Android Drawer</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/menu-split-inspector.webp</image:loc>
+      <image:title>Soberano Launcher — layout Split Inspector</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/menu-dock-rail.webp</image:loc>
+      <image:title>Soberano Launcher — layout Dock Rail</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/menu-command-bar.webp</image:loc>
+      <image:title>Soberano Launcher — layout Command Bar</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/menu-bento-deck.webp</image:loc>
+      <image:title>Soberano Launcher — layout Bento Deck</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/menu-terminal-deck.webp</image:loc>
+      <image:title>Soberano Launcher — layout Terminal Deck</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/menu-corner-pad.webp</image:loc>
+      <image:title>Soberano Launcher — layout Canto Rápido</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/menu-right-sheet.webp</image:loc>
+      <image:title>Soberano Launcher — layout Painel Direito</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/menu-halo-search.webp</image:loc>
+      <image:title>Soberano Launcher — layout Halo Search</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/menu-stage-hero.webp</image:loc>
+      <image:title>Soberano Launcher — layout Palco Hero</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://ia-soberano-games.com.br/assets/shots/ferramenta-hardware.webp</image:loc>
       <image:title>Monitor de hardware soberano-hardware-menu-rs</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://ia-soberano-games.com.br/engenharia.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ia-soberano-games.com.br/changelog.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

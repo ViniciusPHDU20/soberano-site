@@ -1181,6 +1181,7 @@ html.has-hero-gl .hero::after { opacity: 0; }
 
 .filter-tabs {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: .3rem;
   padding: .28rem;

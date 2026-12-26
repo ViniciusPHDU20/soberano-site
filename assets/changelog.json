@@ -1,10 +1,11 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.6.2",
+  "latest": "v2.7.0",
   "first": "v1.0.0",
-  "total_releases": 62,
-  "total_commits": 313,
+  "total_releases": 63,
+  "total_commits": 316,
   "series_order": [
+    "v2.7",
     "v2.6",
     "v2.5",
     "v2.4",
@@ -15,6 +16,65 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.7.0",
+      "prev": "v2.6.2",
+      "series": "v2.7",
+      "major": true,
+      "date": "2026-12-25",
+      "commit": "0c9c4bf",
+      "commit_full": "0c9c4bf0fd000c6e1a278230a265ff742d11e954",
+      "title": "Soberano v2.7.0 — 13 Launcher layouts, upgrade preflight hardening & generic Arch/CachyOS KVM QA",
+      "notes": [
+        "Expands `soberano-launcher-rs` from 8 to 13 real structural architectures (adds `terminal-deck`, `corner-pad`, `right-sheet`, `halo-search`, and `stage-hero`) with 7 material options (Seguir Tema + 6 materials) and the updated `Menu · 13` tab in Soberano Studio.",
+        "Hardens the entire upgrade pipeline with `soberano-doctor --preflight` and `--preflight-dotfiles` gates wired directly into `soberano-sysup-run.sh` and `soberano-update.sh`, MiB disk floors (`/`, `$HOME`, `/boot`, `/efi`), GnuPG 2.1+ `pubring.kbx` keyring validation, automatic PGP keyring recovery in `pacman -Syu`, critical `.pacnew` and kernel-module mismatch diagnostics, atomic writes for systemd/greetd/PipeWire, and removal of `--skippgpcheck`.",
+        "Upgrades `tools/qa-vm.sh` to default to generic non-AVX-512 CPUs (`Nehalem` on Arch, `Haswell-noTSX` on CachyOS), attaches virtual Intel HDA audio for real `soberano-audiod` sink routing validation, tests `--head` clean archives, preflight `db.lck` blocking, live `soberano-update.sh` upgrades, all 13 launcher layouts, and `--capture-gallery`.",
+        "Validated end-to-end with 0 failures on Arch Linux (19/19 PASS) and CachyOS (20/20 PASS) KVM VMs plus 65/65 unit tests across modified Rust crates; ships portable x86-64 baseline binaries (`0` unprotected AVX-512) and refreshed 23 Studio thumbnails."
+      ],
+      "stats": {
+        "commits": 3,
+        "files": 49,
+        "insertions": 1800,
+        "deletions": 300
+      },
+      "commits": [
+        {
+          "hash": "0c9c4bf",
+          "full": "0c9c4bf0fd000c6e1a278230a265ff742d11e954",
+          "date": "2026-12-25",
+          "subject": "test(qa): harden generic VM harness (Nehalem/Haswell, HDA audio, preflight/update) & refresh previews",
+          "details": [
+            "- Default `qa-vm.sh` QEMU CPU to `Nehalem` (Arch x86-64-v2) and `Haswell-noTSX` (CachyOS x86-64-v3) to enforce real hardware `SIGILL` traps against AVX-512/znver5 leaks",
+            "- Attach virtual Intel HDA soundcard (`ich9-intel-hda` + `hda-duplex`) to verify `soberano-audiod` against a real ALSA hardware sink (`degraded=false`, `e22=0`)",
+            "- Add `--head` clean archive testing, `--preflight`/`db.lck` gate checks, `fish`/raw-TTY checks, live `soberano-update.sh` upgrade simulation, all 13 launcher layouts, and `--capture-gallery`",
+            "- Refresh all 23 built-in Studio preview thumbnails (`assets/theme-previews/theme-01..23.webp`) from clean v2.7.0 captures"
+          ]
+        },
+        {
+          "hash": "2591cc6",
+          "full": "2591cc6e00621c21082f225a14c2af41acf0fc96",
+          "date": "2026-12-25",
+          "subject": "fix(update,doctor): harden upgrades, add preflight gates & sync docs",
+          "details": [
+            "- Add `soberano-doctor.sh --preflight` and `--preflight-dotfiles` read-only pre-upgrade gates wired into `soberano-sysup-run.sh` and `soberano-update.sh`",
+            "- Add MiB disk floors (`/`, `$HOME`, `/boot`, `/efi`), GnuPG 2.1+ `pubring.kbx` keyring validation, `pacman -Dk`, critical `.pacnew` scan, and running kernel vs `/usr/lib/modules` check",
+            "- Harden `soberano-sysup-run.sh`: remove `--skippgpcheck`, add `run_pacman_syu_safe()` with `db.lck` & PGP keyring recovery, visible AUR failure warnings, single-pass `pacman -Q` diff",
+            "- Make systemd unit, PipeWire low-latency drop-in, and greetd config writes atomic (`mktemp` + `mv -f`); rebuild portable `soberano-sysup-rs` (`0` AVX-512) and sync all 8-language docs"
+          ]
+        },
+        {
+          "hash": "27935f2",
+          "full": "27935f263d5bbf41dc3b3903e2c410d3d3456e0c",
+          "date": "2026-12-25",
+          "subject": "feat(launcher): add 5 new structural menu layouts (8 -> 13)",
+          "details": [
+            "- Add 5 new launcher architectures to `soberano-theme-style`, `soberano-launcher-rs`, and `soberano-theme-rs` (`Menu · 13`): `terminal-deck`, `corner-pad`, `right-sheet`, `halo-search`, and `stage-hero`",
+            "- Add live Cairo preview vectors in Soberano Studio for all 13 layouts across all 7 material options",
+            "- Rebuild portable x86-64 binaries (`0` AVX-512) for `soberano-launcher-rs` (850 KB) and `soberano-theme-rs` (1.255 KB)"
+          ]
+        }
+      ]
+    },
     {
       "tag": "v2.6.2",
       "prev": "v2.6.1",
