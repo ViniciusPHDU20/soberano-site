@@ -1,9 +1,9 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.10.2",
+  "latest": "v2.10.3",
   "first": "v1.0.0",
-  "total_releases": 70,
-  "total_commits": 323,
+  "total_releases": 71,
+  "total_commits": 324,
   "series_order": [
     "v2.10",
     "v2.9",
@@ -19,6 +19,28 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.10.3",
+      "prev": "v2.10.2",
+      "series": "v2.10",
+      "major": false,
+      "date": "2026-12-27",
+      "commit": "deb97bd",
+      "commit_full": "deb97bde3a75f12f8fe0bfc1c5ce03d865c11b57",
+      "title": "Soberano v2.10.3 — Fix GTK4 rounded pill highlight leak in soberano-launcher-rs",
+      "notes": [
+        "Replaces invalid `listbox.launcher-list` CSS selector with GTK4's real `'list'` node name in `soberano-launcher-rs/src/style.rs` so rounded pill layouts (Halo Search, Biolum Reef, Dynamic Island, etc.) no longer show square hover/selection rectangles behind rows.",
+        "Adds a unit test covering all `LAUNCHER_LAYOUTS` and rebuilds the portable `scripts/soberano-launcher-rs` binary (0 `%zmm`).",
+        "Adds `tools/capture-theme-gallery.sh` for repeatable headless KVM capture of all 48 dark themes x 17 tools and 120 tool layouts (936 shots)."
+      ],
+      "highlights": [
+        "Fixes square hover/selection leak behind rounded menu pills (`list.launcher-list`).",
+        "Portable `soberano-launcher-rs` binary rebuilt and verified on host (`Super + D`).",
+        "Full 48-theme + 120-layout site gallery captured and wired with theme inheritance diagram."
+      ],
+      "commits": 1,
+      "files_changed": 2
+    },
     {
       "tag": "v2.10.2",
       "prev": "v2.10.1",
