@@ -1,9 +1,9 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.10.1",
+  "latest": "v2.10.2",
   "first": "v1.0.0",
-  "total_releases": 69,
-  "total_commits": 322,
+  "total_releases": 70,
+  "total_commits": 323,
   "series_order": [
     "v2.10",
     "v2.9",
@@ -19,6 +19,40 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.10.2",
+      "prev": "v2.10.1",
+      "series": "v2.10",
+      "major": false,
+      "date": "2026-12-27",
+      "commit": "e7b99a3",
+      "commit_full": "e7b99a37d93bbf1c583de19eb90c5347e3d467ca",
+      "title": "Soberano v2.10.2 — Custom illustrated daylight artworks for Baphomet, Chronos, Radar and Synthwave light mode",
+      "notes": [
+        "Replaces the 4 procedural light-mode stand-in wallpapers (`Baphomet-Sanctum-light.webp`, `Chronos-Astrolabe-light.webp`, `Radar-Sonar-light.webp`, `Synthwave-Tape-light.webp`) with custom-illustrated 2560x1440 daylight artworks tailored to each theme's identity and HUD negative space.",
+        "Completes the light-mode visual overhaul across all 23 built-in themes with authentic high-luminance daylight artwork (0 inverted/photo-negative wallpapers, automatic `mtime` thumbnail cache invalidation in `wallpaper-picker-rs`)."
+      ],
+      "stats": {
+        "commits": 1,
+        "files": 4,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "commits": [
+        {
+          "hash": "e7b99a3",
+          "full": "e7b99a37d93bbf1c583de19eb90c5347e3d467ca",
+          "date": "2026-12-27",
+          "subject": "art(v2.10.2): replace 4 procedural light wallpapers (Baphomet, Chronos, Radar, Synthwave) with custom illustrated daylight artworks",
+          "details": [
+            "- Baphomet-Sanctum-light.webp: sunlit white limestone gothic cathedral with carved ivory-marble statue, crimson velvet and golden sacred geometry",
+            "- Chronos-Astrolabe-light.webp: sunlit alabaster observatory with brushed brass, white enamel and cobalt-sapphire 3D mechanical armillary sphere",
+            "- Radar-Sonar-light.webp: sunlit white sculpted ceramic bathymetric relief trench with emerald-teal contour lines and optical jade glass sonar ring",
+            "- Synthwave-Tape-light.webp: minimalist sunlit Scandinavian brushed-silver analog reel-to-reel tape deck with dual ivory VU meters"
+          ]
+        }
+      ]
+    },
     {
       "tag": "v2.10.1",
       "prev": "v2.10.0",
