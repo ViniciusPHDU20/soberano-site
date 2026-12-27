@@ -1,0 +1,1284 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engenharia de Temas &amp; Herança — Soberano (Desktop Wayland em Rust)</title>
+<link rel="canonical" href="https://ia-soberano-games.com.br/arquitetura-temas.html">
+<meta name="description" content="Arquitetura completa do motor de temas do Soberano: 4 camadas de resolução (Matugen → Tema do Sistema → Override por Ferramenta → Flag CLI), contrato de arquivos em ~/.cache e ~/.config, precedência em conflitos, sandbox de temas da Loja e pseudocódigo Rust.">
+<meta name="theme-color" content="#090a0d">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ia-soberano-games.com.br/arquitetura-temas.html">
+<meta property="og:title" content="Engenharia de Temas &amp; Herança — Soberano">
+<meta property="og:description" content="Fluxo real de propagação de temas em 4 camadas, contrato write/read de arquivos, precedência em conflitos e sandbox de segurança para os 48 temas e 120 layouts.">
+<meta property="og:image" content="https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp">
+<link rel="icon" type="image/webp" href="assets/beastie.webp">
+<link rel="apple-touch-icon" href="assets/beastie.webp">
+<link rel="stylesheet" href="assets/app.css?v=2.10.3">
+<script>(function(){try{var t=localStorage.getItem('soberano-theme');if(t&&/^[a-z0-9-]+$/.test(t)&&t!=='default'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}try{var q=new URLSearchParams(location.search).get('lang'),s=q||localStorage.getItem('soberano-lang')||(navigator.languages&&navigator.languages[0])||navigator.language||'en',m=String(s).toLowerCase().replace(/_/g,'-'),l=/^pt(-|$)/.test(m)?'pt-BR':/^en(-|$)/.test(m)?'en':/^es(-|$)/.test(m)?'es':/^ru(-|$)/.test(m)?'ru':/^zh(-|$)/.test(m)?'zh-CN':/^ja(-|$)/.test(m)?'ja':/^de(-|$)/.test(m)?'de':/^fr(-|$)/.test(m)?'fr':'en';document.documentElement.lang=l;document.documentElement.setAttribute('data-lang',l);if(l!=='pt-BR')document.documentElement.setAttribute('data-i18n-pending','1');}catch(e){}})();</script>
+<style>
+  .eng-hero {
+    padding: clamp(3rem, 6vw, 4.8rem) 0 clamp(2rem, 4vw, 2.8rem);
+    border-bottom: 1px solid var(--line-soft);
+    background:
+      radial-gradient(56% 68% at 20% 18%, rgba(var(--accent-rgb), .14), transparent 70%),
+      radial-gradient(44% 58% at 84% 24%, rgba(var(--glow-2-rgb), .09), transparent 72%);
+  }
+  .eng-hero h1 {
+    font-size: clamp(2rem, 4.6vw, 3.1rem);
+    line-height: 1.08;
+    letter-spacing: -.03em;
+    margin: .6rem 0 1rem;
+  }
+  .eng-hero .lead {
+    max-width: 72ch;
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin: 0 0 1.4rem;
+  }
+  .pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .34rem .72rem;
+    border-radius: 999px;
+    border: 1px solid rgba(var(--accent-rgb), .34);
+    background: rgba(var(--accent-rgb), .08);
+    font-family: var(--mono);
+    font-size: .74rem;
+    color: var(--accent);
+  }
+  .pill-badge .dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+  }
+  .jump-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+    margin-top: 1rem;
+  }
+  .jump-bar a {
+    padding: .34rem .7rem;
+    border-radius: var(--btn-radius);
+    border: 1px solid var(--line);
+    background: var(--bg-soft);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: .74rem;
+    text-decoration: none;
+  }
+  .jump-bar a:hover { color: var(--text); border-color: rgba(var(--accent-rgb), .55); }
+  .jump-bar a.peer-link {
+    border-color: rgba(var(--accent-rgb), .45);
+    color: var(--accent);
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: .95rem;
+    margin-top: 1.8rem;
+  }
+  .kpi-card {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.2rem;
+  }
+  .kpi-val {
+    font-family: var(--mono);
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.15;
+  }
+  .kpi-lbl { font-size: .88rem; color: var(--text); font-weight: 600; margin-top: .3rem; }
+  .kpi-sub { font-size: .78rem; color: var(--muted); margin-top: .22rem; font-family: var(--mono); }
+
+  .arch-sec { padding: clamp(2.6rem, 5vw, 4rem) 0; border-bottom: 1px solid var(--line-soft); }
+  .arch-sec h2 { font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: -.02em; margin: .35rem 0 .7rem; }
+  .arch-sec .sec-lead { max-width: 74ch; color: var(--muted); margin: 0 0 1.4rem; }
+
+  /* Interactive big architecture SVG */
+  .big-svg { min-width: 960px; width: 100%; height: auto; display: block; }
+  .big-svg .row-band { fill: rgba(255,255,255,.018); stroke: var(--line-soft); stroke-width: 1; }
+  .big-svg .row-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    fill: var(--dim);
+    letter-spacing: .06em;
+  }
+  .big-svg .an-node { cursor: pointer; outline: none; }
+  .big-svg .an-box {
+    fill: var(--panel);
+    stroke: var(--line);
+    stroke-width: 1.3;
+    transition: stroke .16s ease, fill .16s ease, opacity .16s ease;
+  }
+  .big-svg .an-box-accent { stroke: rgba(var(--accent-rgb), .52); }
+  .big-svg .an-head {
+    fill: var(--bg-soft);
+    stroke: var(--line-soft);
+    stroke-width: 1;
+  }
+  .big-svg .an-kicker {
+    font-family: var(--mono);
+    font-size: 9.2px;
+    font-weight: 700;
+    fill: var(--accent);
+    letter-spacing: .04em;
+  }
+  .big-svg .an-title {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 700;
+    fill: var(--text);
+  }
+  .big-svg .an-sub {
+    font-family: var(--mono);
+    font-size: 10px;
+    fill: var(--muted);
+  }
+  .big-svg .an-edge {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1.4;
+    transition: stroke .16s ease, stroke-width .16s ease, opacity .16s ease;
+  }
+  .big-svg .an-edge-ov { stroke-dasharray: 5 4; stroke: var(--dim); }
+  .big-svg.has-focus .an-node { opacity: .34; }
+  .big-svg.has-focus .an-node.is-selected,
+  .big-svg.has-focus .an-node.is-related { opacity: 1; }
+  .big-svg .an-node.is-selected .an-box,
+  .big-svg .an-node:hover .an-box,
+  .big-svg .an-node:focus-visible .an-box {
+    stroke: var(--accent);
+    stroke-width: 2;
+    fill: var(--panel-hi);
+  }
+  .big-svg .an-node.is-related .an-box { stroke: var(--accent-dim); stroke-width: 1.7; }
+  .big-svg.has-focus .an-edge { opacity: .18; }
+  .big-svg .an-edge.is-active {
+    opacity: 1 !important;
+    stroke: var(--accent) !important;
+    stroke-width: 2.2;
+  }
+
+  .inspector-panel {
+    margin-top: 1rem;
+    padding: 1rem 1.15rem;
+    border: 1px solid rgba(var(--accent-rgb), .38);
+    border-radius: var(--radius);
+    background: var(--card-bg);
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: .9rem 1.4rem;
+  }
+  @media (max-width: 820px) { .inspector-panel { grid-template-columns: 1fr; } }
+  .inspector-panel h3 { margin: 0 0 .35rem; font-size: 1rem; color: var(--text); }
+  .inspector-panel .ins-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: .7rem;
+    color: var(--accent);
+    margin-bottom: .3rem;
+  }
+  .inspector-panel p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+  .inspector-meta {
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+    font-family: var(--mono);
+    font-size: .76rem;
+    color: var(--muted);
+  }
+  .inspector-meta strong { color: var(--text); }
+  .inspector-meta code { color: var(--accent); }
+  .inspector-reset {
+    margin-top: .5rem;
+    align-self: flex-start;
+    padding: .24rem .58rem;
+    border-radius: var(--btn-radius);
+    border: 1px solid var(--line);
+    background: var(--bg-soft);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: .7rem;
+    cursor: pointer;
+  }
+  .inspector-reset:hover { color: var(--text); border-color: rgba(var(--accent-rgb), .5); }
+
+  /* 4-layer cards */
+  .layer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+  }
+  .layer-card {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.2rem;
+  }
+  .layer-card .lc-num {
+    font-family: var(--mono);
+    font-size: .72rem;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: .04em;
+  }
+  .layer-card h3 { margin: .3rem 0 .45rem; font-size: 1.02rem; }
+  .layer-card p { margin: 0 0 .6rem; font-size: .88rem; color: var(--muted); line-height: 1.5; }
+  .layer-card code {
+    font-family: var(--mono);
+    font-size: .78rem;
+    color: var(--text);
+    background: var(--bg-soft);
+    padding: .1rem .32rem;
+    border-radius: 5px;
+    border: 1px solid var(--line-soft);
+  }
+
+  /* Tables */
+  .spec-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .85rem;
+  }
+  .spec-table th, .spec-table td {
+    text-align: left;
+    padding: .68rem .85rem;
+    border-bottom: 1px solid var(--line-soft);
+    vertical-align: top;
+  }
+  .spec-table th {
+    font-family: var(--mono);
+    font-size: .73rem;
+    color: var(--accent);
+    background: var(--bg-soft);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .spec-table tr:last-child td { border-bottom: 0; }
+  .spec-table td code {
+    font-family: var(--mono);
+    font-size: .79rem;
+    color: var(--text);
+  }
+  .spec-table td { color: var(--muted); }
+
+  /* Precedence & Sandbox grids */
+  .prec-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 1rem;
+  }
+  .prec-card {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.2rem;
+  }
+  .prec-card h3 { margin: 0 0 .45rem; font-size: .98rem; color: var(--text); }
+  .prec-chain {
+    margin: .5rem 0 .65rem;
+    padding: .5rem .7rem;
+    border-radius: var(--btn-radius);
+    background: var(--bg);
+    border: 1px solid var(--line-soft);
+    font-family: var(--mono);
+    font-size: .76rem;
+    color: var(--accent);
+    overflow-x: auto;
+  }
+  .prec-card p { margin: 0; font-size: .86rem; color: var(--muted); line-height: 1.5; }
+  .prec-card code { font-family: var(--mono); font-size: .82em; color: var(--text); }
+
+  .top nav a.active { color: var(--accent); font-weight: 600; }
+  @media (max-width: 920px) {
+    .top nav a.keep-mobile { display: inline-flex; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="ui.skip">Pular para o conteúdo</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Soberano, início" data-i18n-attr="aria-label:ui.brand_aria">
+      <img class="beastie-nav" src="assets/beastie.webp" alt="" width="28" height="31" decoding="async">
+      <span translate="no">Soberano</span>
+    </a>
+    <nav aria-label="Seções" data-i18n-attr="aria-label:ui.nav_aria">
+      <a href="./#instalar" data-i18n="ui.nav_install">Instalar</a>
+      <a href="./#galeria" data-i18n="ui.nav_gallery">Galeria</a>
+      <a href="./#recursos" data-i18n="ui.nav_features">Recursos</a>
+      <a href="engenharia.html" data-i18n="ui.nav_eng">Engenharia</a>
+      <a class="active keep-mobile" href="arquitetura-temas.html" aria-current="page" data-i18n="ui.nav_themes_arch">Temas (Dev)</a>
+      <a href="changelog.html" data-i18n="ui.nav_changelog">Notas</a>
+      <div class="lang-switch" translate="no">
+        <button class="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Idioma">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span class="lang-code">PT</span>
+          <svg class="lang-caret" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg>
+        </button>
+        <ul class="lang-menu" role="listbox" aria-label="Language" hidden>
+          <li><button class="lang-opt" type="button" role="option" data-set-lang="en"><span class="lo-code">EN</span><span>English</span><span class="lo-check" aria-hidden="true">✓</span></button></li>
+          <li><button class="lang-opt" type="button" role="option" data-set-lang="pt-BR"><span class="lo-code">PT</span><span>Português (BR)</span><span class="lo-check" aria-hidden="true">✓</span></button></li>
+          <li><button class="lang-opt" type="button" role="option" data-set-lang="es"><span class="lo-code">ES</span><span>Español</span><span class="lo-check" aria-hidden="true">✓</span></button></li>
+          <li><button class="lang-opt" type="button" role="option" data-set-lang="ru"><span class="lo-code">RU</span><span>Русский</span><span class="lo-check" aria-hidden="true">✓</span></button></li>
+          <li><button class="lang-opt" type="button" role="option" data-set-lang="zh-CN"><span class="lo-code">ZH</span><span>简体中文</span><span class="lo-check" aria-hidden="true">✓</span></button></li>
+          <li><button class="lang-opt" type="button" role="option" data-set-lang="ja"><span class="lo-code">JA</span><span>日本語</span><span class="lo-check" aria-hidden="true">✓</span></button></li>
+          <li><button class="lang-opt" type="button" role="option" data-set-lang="de"><span class="lo-code">DE</span><span>Deutsch</span><span class="lo-check" aria-hidden="true">✓</span></button></li>
+          <li><button class="lang-opt" type="button" role="option" data-set-lang="fr"><span class="lo-code">FR</span><span>Français</span><span class="lo-check" aria-hidden="true">✓</span></button></li>
+        </ul>
+      </div>
+      <a class="ext" href="https://github.com/ViniciusPHDU20/soberano" rel="noopener" translate="no">
+        GitHub <span aria-hidden="true">↗</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="eng-hero">
+    <div class="wrap">
+      <p class="pill-badge">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Engenharia de Temas · Rust + Matugen + GTK4 + Wayle + GLSL 300 es</span>
+      </p>
+      <h1>Motor de temas e árvore de herança do Soberano</h1>
+      <p class="lead">
+        Documentação técnica separada da <a href="engenharia.html">Engenharia do Sistema</a>: como o Soberano
+        propaga <strong>48 temas</strong> (23 nativos + 25 da Loja) sem nenhuma cor hex hardcoded, qual binário
+        escreve cada arquivo em <code>~/.cache</code> e <code>~/.config</code>, quem herda puro, quem aceita
+        override por ferramenta e qual regra vence em caso de conflito.
+      </p>
+
+      <div class="jump-bar">
+        <a href="#diagrama">Diagrama interativo</a>
+        <a href="#camadas">4 camadas de resolução</a>
+        <a href="#contrato">Contrato de arquivos</a>
+        <a href="#precedencia">Precedência &amp; fallbacks</a>
+        <a href="#sandbox">Sandbox da Loja</a>
+        <a href="#pseudocodigo">Pseudocódigo Rust</a>
+        <a class="peer-link" href="engenharia.html">← Engenharia do Sistema (IPC &amp; PSS)</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val">4 camadas</div>
+          <div class="kpi-lbl">Precedência explícita</div>
+          <div class="kpi-sub">Tokens → Global → Ferramenta → CLI</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">48 temas</div>
+          <div class="kpi-lbl">23 nativos + 25 Loja</div>
+          <div class="kpi-sub">dark + *-light.webp diurno</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">0 hex fixo</div>
+          <div class="kpi-lbl">100% Matugen dinâmico</div>
+          <div class="kpi-sub">validado em SCSS e lib.rs</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">8 canais</div>
+          <div class="kpi-lbl">Artefatos sincronizados</div>
+          <div class="kpi-sub">GTK4 · Wayle · Hypr · GLSL · Lock · Som</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. BIG INTERACTIVE ARCHITECTURE DIAGRAM -->
+  <section class="arch-sec" id="diagrama">
+    <div class="wrap">
+      <p class="eyebrow">01 · Grafo de Propagação</p>
+      <h2>Quem escreve, quem transforma e quem herda de quem</h2>
+      <p class="sec-lead">
+        Clique em qualquer bloco do diagrama para destacar toda a cadeia conectada (entradas e dependentes) e
+        inspecionar os arquivos reais e a crate Rust responsável. Linhas contínuas indicam herança direta;
+        linhas tracejadas indicam override opcional por ferramenta ou flag CLI.
+      </p>
+
+      <div class="flow-diagram-card">
+        <div class="flow-diagram-bar">
+          <strong>Grafo real do motor de temas — 14 nós · 5 fileiras</strong>
+          <span class="flow-diagram-hint">Clique num nó para inspecionar arquivos, crate e fallback</span>
+        </div>
+        <div class="flow-diagram-scroll">
+          <svg class="big-svg" id="theme-arch-svg" viewBox="0 0 1200 660" role="img" aria-label="Diagrama interativo completo da arquitetura de temas do Soberano">
+            <defs>
+              <marker id="arch-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" class="fn-arrow-head"/>
+              </marker>
+            </defs>
+
+            <!-- Row guide bands -->
+            <rect class="row-band" x="12" y="10" width="1176" height="96" rx="10"/>
+            <text class="row-tag" x="24" y="28">GATILHOS (WRITERS)</text>
+
+            <rect class="row-band" x="12" y="122" width="1176" height="106" rx="10"/>
+            <text class="row-tag" x="24" y="140">CAMADA 0 (TOKENS MATUGEN) &amp; CAMADA 1 (TEMA DO SISTEMA · 48)</text>
+
+            <rect class="row-band" x="12" y="244" width="1176" height="106" rx="10"/>
+            <text class="row-tag" x="24" y="262">CONTRATO EM DISCO (~/.cache &amp; ~/.config — 8 CANAIS)</text>
+
+            <rect class="row-band" x="12" y="366" width="1176" height="96" rx="10"/>
+            <text class="row-tag" x="24" y="384">RESOLVER COMPARTILHADO EM RUST (ZERO DEPENDÊNCIAS EXTERNAS)</text>
+
+            <rect class="row-band" x="12" y="478" width="1176" height="170" rx="10"/>
+            <text class="row-tag" x="24" y="496">CONSUMIDORES · HERANÇA PURA (CAMADA 1) VS. OVERRIDE POR FERRAMENTA / CLI (CAMADAS 2–3)</text>
+
+            <!-- EDGES (clean orthogonal bus routing) -->
+            <!-- Writers -> Layer 0/1 -->
+            <path class="an-edge" data-from="w-theme" data-to="l1-sys" d="M 300 94 L 300 144" marker-end="url(#arch-arr)"/>
+            <path class="an-edge" data-from="w-theme" data-to="l0-matugen" d="M 460 94 L 460 112 L 780 112 L 780 144" marker-end="url(#arch-arr)"/>
+            <path class="an-edge" data-from="w-wp" data-to="l0-matugen" d="M 900 94 L 900 144" marker-end="url(#arch-arr)"/>
+            <!-- Layer 1 -> Layer 0 -->
+            <path class="an-edge" data-from="l1-sys" data-to="l0-matugen" d="M 566 184 L 626 184" marker-end="url(#arch-arr)"/>
+            <!-- Layer 1 + Layer 0 -> orthogonal bus (y=234) -> 4 Disk channels -->
+            <path class="an-edge" data-from="l1-sys" data-to="art-gtk" d="M 300 218 L 300 234 L 160 234 L 160 268" marker-end="url(#arch-arr)"/>
+            <path class="an-edge" data-from="l1-sys" data-to="art-wayle" d="M 300 218 L 300 234 L 446 234 L 446 268" marker-end="url(#arch-arr)"/>
+            <path class="an-edge" data-from="l1-sys" data-to="art-hypr" d="M 300 218 L 300 234 L 732 234 L 732 268" marker-end="url(#arch-arr)"/>
+            <path class="an-edge" data-from="l1-sys" data-to="art-sys" d="M 300 218 L 300 234 L 1018 234 L 1018 268" marker-end="url(#arch-arr)"/>
+            <path class="an-edge" data-from="l0-matugen" data-to="art-gtk" d="M 896 218 L 896 239 L 180 239 L 180 268" marker-end="url(#arch-arr)"/>
+            <path class="an-edge" data-from="l0-matugen" data-to="art-wayle" d="M 896 218 L 896 239 L 466 239 L 466 268" marker-end="url(#arch-arr)"/>
+            <path class="an-edge" data-from="l0-matugen" data-to="art-hypr" d="M 896 218 L 896 239 L 752 239 L 752 268" marker-end="url(#arch-arr)"/>
+            <path class="an-edge" data-from="l0-matugen" data-to="art-sys" d="M 896 218 L 896 239 L 1038 239 L 1038 268" marker-end="url(#arch-arr)"/>
+            <!-- Disk -> Resolver (orthogonal bus y=356) -->
+            <path class="an-edge" data-from="art-gtk" data-to="lib-sts" d="M 170 338 L 170 356 L 340 356 L 340 390" marker-end="url(#arch-arr)"/>
+            <path class="an-edge" data-from="art-wayle" data-to="lib-sts" d="M 456 338 L 456 390" marker-end="url(#arch-arr)"/>
+            <path class="an-edge" data-from="art-sys" data-to="lib-sts" d="M 1029 338 L 1029 356 L 860 356 L 860 390" marker-end="url(#arch-arr)"/>
+            <!-- Direct disk -> Pure consumers (left & outer bus y=468) -->
+            <path class="an-edge" data-from="art-wayle" data-to="c-pure" d="M 380 338 L 380 359 L 92 359 L 92 506" marker-end="url(#arch-arr)"/>
+            <path class="an-edge" data-from="art-hypr" data-to="c-pure" d="M 742 338 L 742 359 L 122 359 L 122 506" marker-end="url(#arch-arr)"/>
+            <!-- Resolver -> 5 Consumer groups (orthogonal bus y=470) -->
+            <path class="an-edge" data-from="lib-sts" data-to="c-pure" d="M 600 452 L 600 470 L 165 470 L 165 506" marker-end="url(#arch-arr)"/>
+            <path class="an-edge an-edge-ov" data-from="lib-sts" data-to="c-suite" d="M 600 452 L 600 470 L 371 470 L 371 506" marker-end="url(#arch-arr)"/>
+            <path class="an-edge an-edge-ov" data-from="lib-sts" data-to="c-menu" d="M 600 452 L 600 506" marker-end="url(#arch-arr)"/>
+            <path class="an-edge an-edge-ov" data-from="lib-sts" data-to="c-lock" d="M 600 452 L 600 470 L 830 470 L 830 506" marker-end="url(#arch-arr)"/>
+            <path class="an-edge an-edge-ov" data-from="lib-sts" data-to="c-steam" d="M 600 452 L 600 470 L 1058 470 L 1058 506" marker-end="url(#arch-arr)"/>
+
+            <!-- ROW 1: WRITERS -->
+            <g class="an-node" data-node="w-theme" tabindex="0" transform="translate(36, 36)">
+              <rect class="an-box an-box-accent" width="530" height="58" rx="10"/>
+              <text class="an-kicker" x="14" y="19">WRITER PRINCIPAL · CLI / STUDIO / LOJA</text>
+              <text class="an-title" x="14" y="36">soberano-theme-rs (engine.rs + store.rs)</text>
+              <text class="an-sub" x="14" y="51">apply_theme_variant() · apply_external_theme() · ferramentas · store install/remove</text>
+            </g>
+
+            <g class="an-node" data-node="w-wp" tabindex="0" transform="translate(628, 36)">
+              <rect class="an-box" width="536" height="58" rx="10"/>
+              <text class="an-kicker" x="14" y="19">WRITER DE WALLPAPER AO VIVO</text>
+              <text class="an-title" x="14" y="36">wallpaper-picker-rs (--apply / Oficina)</text>
+              <text class="an-sub" x="14" y="51">troca wallpaper → reroda Matugen → retinta shader GLSL sem mudar o tema-base</text>
+            </g>
+
+            <!-- ROW 2: LAYER 1 & LAYER 0 -->
+            <g class="an-node" data-node="l1-sys" tabindex="0" transform="translate(36, 148)">
+              <rect class="an-box an-box-accent" width="530" height="70" rx="10"/>
+              <text class="an-kicker" x="14" y="19">CAMADA 1 · TEMA DO SISTEMA (48)</text>
+              <text class="an-title" x="14" y="37">23 nativos (1..=23) ou 25 Loja GitHub (ext:&lt;slug&gt;)</text>
+              <text class="an-sub" x="14" y="53">soberano_active_theme.txt · soberano_active_ext_theme.txt · theme.toml → ui.toml</text>
+              <text class="an-sub" x="14" y="65">define: geometria, raio, fonte, barra, HUD, cursor, som Opus e shader</text>
+            </g>
+
+            <g class="an-node" data-node="l0-matugen" tabindex="0" transform="translate(628, 148)">
+              <rect class="an-box an-box-accent" width="536" height="70" rx="10"/>
+              <text class="an-kicker" x="14" y="19">CAMADA 0 · MOTOR DE PALETA &amp; VARIANTE</text>
+              <text class="an-title" x="14" y="37">Matugen + Dark / Light (*-light.webp próprio)</text>
+              <text class="an-sub" x="14" y="53">soberano_wallpaper.txt · soberano_matugen_{scheme,contrast,light}.txt</text>
+              <text class="an-sub" x="14" y="65">extrai Material You sem hex fixo; modo claro troca arte, não inverte cor</text>
+            </g>
+
+            <!-- ROW 3: 4 DISK CHANNEL GROUPS (8 CHANNELS) -->
+            <g class="an-node" data-node="art-gtk" tabindex="0" transform="translate(36, 270)">
+              <rect class="an-box" width="268" height="68" rx="10"/>
+              <text class="an-kicker" x="12" y="18">CANAL GTK4 &amp; ÍCONES</text>
+              <text class="an-title" x="12" y="36">gtk-4.0/colors.css</text>
+              <text class="an-sub" x="12" y="51">@define-color accent/window/card</text>
+              <text class="an-sub" x="12" y="63">settings.ini · gsettings icon-theme</text>
+            </g>
+
+            <g class="an-node" data-node="art-wayle" tabindex="0" transform="translate(322, 270)">
+              <rect class="an-box" width="268" height="68" rx="10"/>
+              <text class="an-kicker" x="12" y="18">CANAL BARRA WAYLE</text>
+              <text class="an-title" x="12" y="36">wayle/matugen-colors.json</text>
+              <text class="an-sub" x="12" y="51">config.toml · styles/*.scss (0 hex)</text>
+              <text class="an-sub" x="12" y="63">soberano_wayle_preset.txt</text>
+            </g>
+
+            <g class="an-node" data-node="art-hypr" tabindex="0" transform="translate(608, 270)">
+              <rect class="an-box" width="268" height="68" rx="10"/>
+              <text class="an-kicker" x="12" y="18">CANAL COMPOSITOR &amp; GLSL</text>
+              <text class="an-title" x="12" y="36">hypr/config/*.lua + .frag</text>
+              <text class="an-sub" x="12" y="51">colors_dynamic · gaps_dynamic</text>
+              <text class="an-sub" x="12" y="63">soberano_active_shader.frag (300 es)</text>
+            </g>
+
+            <g class="an-node" data-node="art-sys" tabindex="0" transform="translate(894, 270)">
+              <rect class="an-box" width="270" height="68" rx="10"/>
+              <text class="an-kicker" x="12" y="18">CANAL CLI, MÍDIA &amp; CURSOR</text>
+              <text class="an-title" x="12" y="36">Terminal · Fonte · Som · Cursor</text>
+              <text class="an-sub" x="12" y="51">kitty · btop · fuzzel · active_font</text>
+              <text class="an-sub" x="12" y="63">active_sound.txt · Hypr/Xcursor</text>
+            </g>
+
+            <!-- ROW 4: SHARED RESOLVER -->
+            <g class="an-node" data-node="lib-sts" tabindex="0" transform="translate(180, 392)">
+              <rect class="an-box an-box-accent" width="840" height="60" rx="10"/>
+              <text class="an-kicker" x="16" y="19">CRATE COMPARTILHADA · tools/soberano-theme-style/src/lib.rs</text>
+              <text class="an-title" x="16" y="37">ThemeUiStyle::active() → with_override_toml() → resolve_for_app() / resolve_launcher_*()</text>
+              <text class="an-sub" x="16" y="52">lê cache + colors.css, resolve is_light_theme_active() (fallback luminância &gt; 0.45) e gera CSS 100% @define-color</text>
+            </g>
+
+            <!-- ROW 5: 5 CONSUMER FAMILIES -->
+            <g class="an-node" data-node="c-pure" tabindex="0" transform="translate(36, 508)">
+              <rect class="an-box" width="214" height="126" rx="10"/>
+              <rect class="an-head" x="10" y="10" width="194" height="20" rx="5"/>
+              <text class="an-kicker" x="18" y="24">HERANÇA PURA · CAMADA 1</text>
+              <text class="an-title" x="12" y="49">Shell &amp; Apresentação</text>
+              <text class="an-sub" x="12" y="67">soberano-bar-rs</text>
+              <text class="an-sub" x="12" y="82">soberano-dashboard-rs</text>
+              <text class="an-sub" x="12" y="97">soberano-theme-hud-rs</text>
+              <text class="an-sub" x="12" y="112">soberano-welcome-rs</text>
+            </g>
+
+            <g class="an-node" data-node="c-suite" tabindex="0" transform="translate(264, 508)">
+              <rect class="an-box" width="214" height="126" rx="10"/>
+              <rect class="an-head" x="10" y="10" width="194" height="20" rx="5"/>
+              <text class="an-kicker" x="18" y="24">CAMADA 2 · SUITE_APPS</text>
+              <text class="an-title" x="12" y="49">12 Ferramentas</text>
+              <text class="an-sub" x="12" y="67">files · audio · wallpaper</text>
+              <text class="an-sub" x="12" y="82">sysup · displays · overview</text>
+              <text class="an-sub" x="12" y="97">session · keybinds · hw · shot</text>
+              <text class="an-sub" x="12" y="112">polkit · studio (12×10=120)</text>
+            </g>
+
+            <g class="an-node" data-node="c-menu" tabindex="0" transform="translate(492, 508)">
+              <rect class="an-box" width="216" height="126" rx="10"/>
+              <rect class="an-head" x="10" y="10" width="196" height="20" rx="5"/>
+              <text class="an-kicker" x="18" y="24">CAMADA 2 + 3 · MENU</text>
+              <text class="an-title" x="12" y="49">Soberano Menu</text>
+              <text class="an-sub" x="12" y="67">soberano-launcher-rs</text>
+              <text class="an-sub" x="12" y="82">CLI &gt; launcher_*.txt</text>
+              <text class="an-sub" x="12" y="97">&gt; ext_defaults (Loja)</text>
+              <text class="an-sub" x="12" y="112">&gt; default_for_theme(id)</text>
+            </g>
+
+            <g class="an-node" data-node="c-lock" tabindex="0" transform="translate(722, 508)">
+              <rect class="an-box" width="216" height="126" rx="10"/>
+              <rect class="an-head" x="10" y="10" width="196" height="20" rx="5"/>
+              <text class="an-kicker" x="18" y="24">CAMADA 2 + 3 · LOCK</text>
+              <text class="an-title" x="12" y="49">Lock &amp; Greeter</text>
+              <text class="an-sub" x="12" y="67">soberano-lock-rs</text>
+              <text class="an-sub" x="12" y="82">preset &lt; &lt;ext&gt;/lock.toml</text>
+              <text class="an-sub" x="12" y="97">&lt; soberano-lock/config.toml</text>
+              <text class="an-sub" x="12" y="112">fail-closed: theme::minimal()</text>
+            </g>
+
+            <g class="an-node" data-node="c-steam" tabindex="0" transform="translate(952, 508)">
+              <rect class="an-box" width="212" height="126" rx="10"/>
+              <rect class="an-head" x="10" y="10" width="192" height="20" rx="5"/>
+              <text class="an-kicker" x="18" y="24">CAMADA 2 + 3 · OPCIONAL</text>
+              <text class="an-title" x="12" y="49">Soberano Steam</text>
+              <text class="an-sub" x="12" y="67">soberano-steam-rs</text>
+              <text class="an-sub" x="12" y="82">CLI &gt; steam_{layout,mat}.txt</text>
+              <text class="an-sub" x="12" y="97">steam_{scale,opacity}.txt</text>
+              <text class="an-sub" x="12" y="112">4 layouts · 8 materiais</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Live node inspector -->
+      <div class="inspector-panel" id="arch-inspector" aria-live="polite">
+        <div>
+          <span class="ins-tag" id="ins-tag">INSPETOR INTERATIVO · CLIQUE EM QUALQUER NÓ ACIMA</span>
+          <h3 id="ins-title">Visão geral da cadeia de herança</h3>
+          <p id="ins-desc">
+            Nenhum nó isolado: selecione qualquer bloco do diagrama para destacar as setas que entram e saem dele,
+            ver exatamente quais arquivos ele lê/escreve e como ele se comporta em fallback.
+          </p>
+          <button class="inspector-reset" type="button" id="ins-reset" hidden>Mostrar todos os nós</button>
+        </div>
+        <div class="inspector-meta" id="ins-meta">
+          <div><strong>Crate / Origem:</strong> <code>soberano-theme-rs</code> + <code>soberano-theme-style</code> + <code>soberano-lock-rs</code></div>
+          <div><strong>Arquivos-chave:</strong> <code>~/.cache/soberano_active_theme.txt</code> · <code>~/.config/gtk-4.0/colors.css</code> · <code>~/.cache/soberano_app_themes.toml</code></div>
+          <div><strong>Fallback global:</strong> cache ausente → tema <code>1</code> (Nordic Slate) + paleta escura neutra + <code>auto</code> nas ferramentas.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. THE 4 LAYERS + NOMENCLATURE NOTE -->
+  <section class="arch-sec" id="camadas">
+    <div class="wrap">
+      <p class="eyebrow">02 · Modelo em 4 Camadas</p>
+      <h2>Como cada camada sobrescreve a anterior</h2>
+      <p class="sec-lead">
+        Em vez de copiar paletas por aplicativo, o Soberano empilha quatro camadas claras — da cor extraída do
+        papel de parede até a flag temporária de linha de comando.
+      </p>
+
+      <div class="layer-grid">
+        <article class="layer-card">
+          <div class="lc-num">CAMADA 0 · BASE CROMÁTICA</div>
+          <h3>Tokens Matugen + Dark/Light</h3>
+          <p>
+            Extrai a paleta Material You da imagem ativa (<code>soberano_wallpaper.txt</code>) respeitando
+            <code>matugen_scheme</code>, <code>matugen_contrast</code> e <code>soberano_matugen_light.txt</code>.
+            Trocar só o papel de parede recalcula apenas esta camada e retinta o shader GLSL ao vivo.
+          </p>
+          <code>gtk-4.0/colors.css</code> <code>matugen-colors.json</code>
+        </article>
+
+        <article class="layer-card">
+          <div class="lc-num">CAMADA 1 · TEMA DO SISTEMA</div>
+          <h3>Tema Global (“Tema-Mãe” · 48)</h3>
+          <p>
+            Define a identidade completa do desktop: geometria (<code>shell_radius</code>, <code>shell_bw</code>),
+            tipografia, barra Wayle, HUD secundário, shader GLSL, cursor dual e sons Opus. Os 25 temas da Loja
+            aplicam seus overrides validados sobre um tema-base via <code>soberano_active_theme_ui.toml</code>.
+          </p>
+          <code>soberano_active_theme.txt</code> <code>_ui.toml</code>
+        </article>
+
+        <article class="layer-card">
+          <div class="lc-num">CAMADA 2 · POR FERRAMENTA</div>
+          <h3>Override persistente opcional</h3>
+          <p>
+            Permite que uma ferramenta específica diverja do tema global em <strong>material</strong>,
+            <strong>opacidade</strong> (<code>65..=100</code>) ou <strong>layout estrutural</strong> — mantendo
+            sempre as cores dinâmicas da Camada 0. Ausente ou <code>"auto"</code> significa 100% herdado da Camada 1.
+          </p>
+          <code>soberano_app_themes.toml</code> <code>launcher_*.txt</code>
+        </article>
+
+        <article class="layer-card">
+          <div class="lc-num">CAMADA 3 · SESSÃO / CLI</div>
+          <h3>Flags pontuais de execução</h3>
+          <p>
+            Parâmetros de invocação como <code>--layout</code>, <code>--material</code> ou <code>--config</code>
+            vencem qualquer valor persistido sem gravar em disco — usados em atalhos dedicados, scripts e testes
+            automatizados na VM.
+          </p>
+          <code>--layout</code> <code>--material</code> <code>--config</code>
+        </article>
+      </div>
+
+      <p class="inh-note">
+        <strong>Nota de nomenclatura para devs que lerem o código-fonte:</strong> nos comentários internos de
+        <code>tools/soberano-theme-style/src/lib.rs</code>, você vai encontrar a expressão <code>Level-3</code>
+        (<em>“Soberano Level-3 per-app visual overrides”</em>). Esse apelido histórico significa uma ferramenta que
+        passou pelos 3 marcos de maturidade do projeto (1 = cores Matugen, 2 = geometria do tema global, 3 =
+        overrides opcionais por app) e corresponde diretamente à <strong>Camada 2</strong> desta especificação.
+      </p>
+    </div>
+  </section>
+
+  <!-- 3. ON-DISK FILE CONTRACT -->
+  <section class="arch-sec" id="contrato">
+    <div class="wrap">
+      <p class="eyebrow">03 · Contrato em Disco</p>
+      <h2>Mapa exato de arquivos: quem escreve × quem lê</h2>
+      <p class="sec-lead">
+        Nenhum binário precisa conversar com um daemon central de temas via IPC: o estado vive em arquivos pequenos
+        e atômicos em <code>~/.cache</code> e <code>~/.config</code>, auditados direto no código-fonte.
+      </p>
+
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Arquivo</th>
+              <th>Camada</th>
+              <th>Quem escreve</th>
+              <th>Quem lê</th>
+              <th>Papel exato</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>~/.cache/soberano_active_theme.txt</code></td>
+              <td>Camada 1</td>
+              <td><code>soberano-theme-rs</code></td>
+              <td><code>soberano-theme-style</code>, <code>dashboard</code>, <code>lock</code>, <code>welcome</code>, <code>steam</code></td>
+              <td>ID inteiro <code>1..=23</code> do tema nativo ativo (ou tema-base de um tema da Loja).</td>
+            </tr>
+            <tr>
+              <td><code>~/.cache/soberano_active_ext_theme.txt</code></td>
+              <td>Camada 1</td>
+              <td><code>soberano-theme-rs</code></td>
+              <td><code>soberano-theme-style</code>, <code>dashboard</code>, <code>lock</code>, <code>welcome</code>, <code>steam</code></td>
+              <td>Slug do tema externo da Loja ativo (removido quando volta para tema nativo).</td>
+            </tr>
+            <tr>
+              <td><code>~/.cache/soberano_active_theme_ui.toml</code></td>
+              <td>Camada 1</td>
+              <td><code>soberano-theme-rs</code></td>
+              <td><code>ThemeUiStyle::active()</code></td>
+              <td>Bloco <code>[ui]</code> do <code>theme.toml</code> externo, lido com validação estrita de faixas.</td>
+            </tr>
+            <tr>
+              <td><code>~/.cache/soberano_matugen_{light,scheme,contrast}.txt</code></td>
+              <td>Camada 0</td>
+              <td><code>soberano-theme-rs</code></td>
+              <td><code>soberano-theme-style</code>, <code>wallpaper-picker-rs</code></td>
+              <td>Controla variante <code>dark/light</code>, esquema Matugen (sem prefixo <code>scheme-</code>) e contraste.</td>
+            </tr>
+            <tr>
+              <td><code>~/.cache/soberano_wallpaper.txt</code></td>
+              <td>Camada 0</td>
+              <td><code>soberano-theme-rs</code>, <code>wallpaper-picker-rs</code></td>
+              <td><code>soberano-lock-rs</code>, <code>wallpaper-picker-rs</code></td>
+              <td>Caminho da imagem ativa (no modo claro aponta para <code>*-light.webp</code> dedicado).</td>
+            </tr>
+            <tr>
+              <td><code>~/.config/gtk-4.0/colors.css</code></td>
+              <td>Camada 0</td>
+              <td><code>matugen</code> (via <code>theme-rs</code> / <code>wallpaper-picker</code>)</td>
+              <td><code>soberano-theme-style</code>, <code>bar</code>, <code>welcome</code>, <code>steam</code>, 12 <code>SUITE_APPS</code></td>
+              <td>Linhas <code>@define-color</code> consumidas em 100% do CSS GTK4 (zero hex hardcoded).</td>
+            </tr>
+            <tr>
+              <td><code>~/.cache/wayle/matugen-colors.json</code></td>
+              <td>Camada 0</td>
+              <td><code>soberano-theme-rs</code></td>
+              <td><code>soberano-bar-rs</code>, <code>soberano-lock-rs</code></td>
+              <td>Paleta Material You completa em JSON (usada pelo shell Rust e pelo lockscreen WGSL).</td>
+            </tr>
+            <tr>
+              <td><code>~/.config/wayle/{config.toml,styles/}</code></td>
+              <td>Camada 1</td>
+              <td><code>soberano-theme-rs</code></td>
+              <td><code>soberano-bar-rs</code></td>
+              <td>Layout da barra, módulos e folhas <code>_*.scss</code> com 0 cores hex fixas.</td>
+            </tr>
+            <tr>
+              <td><code>~/.config/hypr/config/{colors,gaps}_dynamic.lua</code></td>
+              <td>Camada 0–1</td>
+              <td><code>soberano-theme-rs</code>, <code>matugen</code></td>
+              <td>Hyprland (via <code>hyprctl reload</code>)</td>
+              <td>Bordas, arredondamento, gaps, opacidade inativa, blur e animações.</td>
+            </tr>
+            <tr>
+              <td><code>~/.cache/soberano_active_shader.frag</code></td>
+              <td>Camada 0–1</td>
+              <td><code>soberano-theme-rs</code>, <code>wallpaper-picker-rs</code></td>
+              <td>Hyprland (<code>decoration:screen_shader</code>)</td>
+              <td>Shader <code>#version 300 es</code> com <code>SOBERANO_ACCENT</code> / <code>SOBERANO_HIGHLIGHT</code> retintados ao vivo.</td>
+            </tr>
+            <tr>
+              <td><code>~/.cache/soberano_active_{font,sound}.txt</code></td>
+              <td>Camada 1</td>
+              <td><code>soberano-theme-rs</code></td>
+              <td><code>theme-hud-rs</code>, <code>lock-rs</code>, <code>soundd-rs</code>, <code>steam-rs</code></td>
+              <td>Pilha tipográfica oficial do Arch e slug do pacote de sons Opus (<code>soberano-sounds-gen-rs</code>).</td>
+            </tr>
+            <tr>
+              <td><code>~/.cache/soberano_app_themes.toml</code></td>
+              <td>Camada 2</td>
+              <td><code>soberano-theme-rs</code>, <code>soberano-files-rs</code></td>
+              <td>Todas as 12 <code>SUITE_APPS</code> (via <code>lib.rs</code>)</td>
+              <td>Overrides opcionais por slug: <code>material</code>, <code>opacity</code> (<code>65..=100</code>) e <code>layout</code>. Escrita atômica via <code>.tmp.&lt;pid&gt;</code> + <code>rename</code>.</td>
+            </tr>
+            <tr>
+              <td><code>~/.cache/soberano_launcher_{layout,material,ext_defaults}.txt</code></td>
+              <td>Camada 2</td>
+              <td><code>soberano-theme-rs</code></td>
+              <td><code>soberano-launcher-rs</code></td>
+              <td>Layout (20 opções), material (10 + <code>auto</code>) e defaults trazidos por tema externo da Loja.</td>
+            </tr>
+            <tr>
+              <td><code>~/.config/soberano-lock/config.toml</code></td>
+              <td>Camada 2</td>
+              <td>Usuário / <code>soberano-theme-rs</code></td>
+              <td><code>soberano-lock-rs</code>, <code>soberano-greeter</code></td>
+              <td>Override final sobre o preset do tema e sobre <code>&lt;ext&gt;/lock.toml</code>.</td>
+            </tr>
+            <tr>
+              <td><code>~/.cache/soberano_steam_{layout,material,scale,opacity}.txt</code></td>
+              <td>Camada 2</td>
+              <td><code>soberano-steam-rs</code>, <code>soberano-theme-rs</code></td>
+              <td><code>soberano-steam-rs</code></td>
+              <td>4 layouts, 8 materiais Matugen, escala e opacidade do cliente Steam opcional.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CONFLICT PRECEDENCE & EDGE CASES -->
+  <section class="arch-sec" id="precedencia">
+    <div class="wrap">
+      <p class="eyebrow">04 · Precedência &amp; Casos de Borda</p>
+      <h2>Qual regra vence em conflito (e o que acontece quando algo falha)</h2>
+      <p class="sec-lead">
+        Cada família de consumidor resolve conflitos de forma determinística e nunca trava a sessão se o cache
+        for apagado ou se um tema da Loja for removido.
+      </p>
+
+      <div class="prec-grid">
+        <article class="prec-card">
+          <h3>12 Ferramentas Soberanas (<code>SUITE_APPS</code>)</h3>
+          <div class="prec-chain">Camada 1 (active) → opacity (65..=100) → SuiteMaterial → read_tool_layout()</div>
+          <p>
+            Se o slug não estiver em <code>soberano_app_themes.toml</code> (ou estiver em <code>auto</code>),
+            <code>resolve_for_app()</code> devolve o estilo e a textura do tema-mãe bit-a-bit. Se só
+            <code>opacity</code> for definido, ela tem prioridade sobre a opacidade padrão do material
+            (<code>has_explicit_opacity = true</code>).
+          </p>
+        </article>
+
+        <article class="prec-card">
+          <h3>Soberano Menu (<code>soberano-launcher-rs</code>)</h3>
+          <div class="prec-chain">--layout/--material &gt; launcher_*.txt (!= "auto") &gt; ext_defaults &gt; default_for_theme(id)</div>
+          <p>
+            Flags CLI vencem tudo. Em modo <code>"auto"</code>, um tema externo da Loja pode sugerir seu próprio
+            layout e material padrão via <code>soberano_launcher_ext_defaults.txt</code>; sem tema da Loja, cai no
+            mapeamento estático dos 23 temas nativos.
+          </p>
+        </article>
+
+        <article class="prec-card">
+          <h3>Lockscreen &amp; Greeter (<code>soberano-lock-rs</code>)</h3>
+          <div class="prec-chain">preset &lt; &lt;ext&gt;/lock.toml &lt; ~/.config/soberano-lock/config.toml &lt; --config</div>
+          <p>
+            Mescla chave a chave com <code>#[serde(default, deny_unknown_fields)]</code>. Se o TOML do usuário for
+            inválido ou corrompido, o lockscreen entra em modo <strong>fail-closed</strong> via
+            <code>theme::minimal()</code>: a sessão ainda bloqueia com segurança usando padrões limpos.
+          </p>
+        </article>
+
+        <article class="prec-card">
+          <h3>Modo Claro &amp; Cache Apagado</h3>
+          <div class="prec-chain">soberano_matugen_light.txt → luminância(window_bg_color) &gt; 0.45 → false</div>
+          <p>
+            Se <code>~/.cache</code> for limpo, <code>is_light_theme_active()</code> lê
+            <code>@define-color window_bg_color</code> em <code>gtk-4.0/colors.css</code> e calcula luminância
+            percebida (<code>0.299R + 0.587G + 0.114B</code>). No modo claro, os temas trocam para artes diurnas
+            dedicadas (<code>*-light.webp</code>) em vez de inverter cores.
+          </p>
+        </article>
+
+        <article class="prec-card">
+          <h3>Troca de Wallpaper ao Vivo vs. Remoção da Loja</h3>
+          <div class="prec-chain">wallpaper-picker --apply → Matugen + retint shader · store remove → fallback base</div>
+          <p>
+            Trocar o papel de parede ao vivo reexecuta o Matugen e retinta <code>soberano_active_shader.frag</code>
+            mantendo intactas a Camada 1 e a Camada 2. Já <code>soberano-theme-rs store remove &lt;slug&gt;</code>
+            remove os marcadores externos e restaura automaticamente o perfil-base do dashboard e da UI.
+          </p>
+        </article>
+
+        <article class="prec-card">
+          <h3>Herança Pura (<code>bar</code>, <code>dashboard</code>, <code>hud</code>, <code>welcome</code>)</h3>
+          <div class="prec-chain">Camada 0 (Matugen) + Camada 1 (ThemeUiStyle::active / preset Wayle)</div>
+          <p>
+            Estes quatro componentes não entram em <code>soberano_app_themes.toml</code>: eles existem para
+            representar a identidade global do tema ativo (barra, painel principal, instrumento Cairo do desktop e
+            apresentação de boas-vindas).
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. STORE SECURITY SANDBOX -->
+  <section class="arch-sec" id="sandbox">
+    <div class="wrap">
+      <p class="eyebrow">05 · Segurança da Loja GitHub</p>
+      <h2>Validação em sandbox de temas externos (<code>store.rs</code> + <code>lib.rs</code>)</h2>
+      <p class="sec-lead">
+        Um tema externo (<code>.tar.zst</code>) nunca injeta código, comando de shell nem CSS arbitrário na sessão.
+        Antes de extrair ou aplicar, oito travas reais em Rust validam o pacote:
+      </p>
+
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Validador real</th>
+              <th>Arquivo</th>
+              <th>O que bloqueia</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>compute_file_sha256</code> + <code>is_valid_sha256</code></td>
+              <td><code>store.rs</code></td>
+              <td>Qualquer pacote cujo hash SHA-256 divirja do <code>registry.json</code> antes da extração.</td>
+            </tr>
+            <tr>
+              <td><code>validate_tar_verbose_listing</code> + <code>is_safe_rel_path</code></td>
+              <td><code>store.rs</code></td>
+              <td>Zip-slip (<code>../</code>), caminhos absolutos (<code>/etc/...</code>) e symlinks maliciosos no arquivo <code>.tar.zst</code>.</td>
+            </tr>
+            <tr>
+              <td><code>is_safe_wayle_module_key</code></td>
+              <td><code>store.rs</code></td>
+              <td>Chaves de execução em <code>[wayle.modules.*]</code>: <code>on-*</code>, <code>click</code>, <code>command</code>, <code>exec</code>, <code>script</code>, <code>action</code>, <code>scroll-up</code>, <code>scroll-down</code> (preservando <code>icon-show</code>/<code>icon-type</code>).</td>
+            </tr>
+            <tr>
+              <td><code>validate_wayle_layout_no_systray</code></td>
+              <td><code>store.rs</code></td>
+              <td>Colocar <code>systray</code> dentro de <code>button-group</code> (evita crash/quebra no layout Wayle).</td>
+            </tr>
+            <tr>
+              <td><code>validate_scss_no_hardcoded_hex</code></td>
+              <td><code>store.rs</code></td>
+              <td>Cores <code>#rrggbb</code> fixas em SCSS Wayle — obriga 100% de adaptação ao wallpaper via variáveis Matugen.</td>
+            </tr>
+            <tr>
+              <td><code>validate_shader_glsl</code></td>
+              <td><code>store.rs</code></td>
+              <td>Shaders legados (<code>#version 330 core</code>, etc.) — exige <code>#version 300 es</code> compatível com Hyprland.</td>
+            </tr>
+            <tr>
+              <td><code>sanitize_symbolic_svg</code></td>
+              <td><code>store.rs</code></td>
+              <td>Tags <code>&lt;script&gt;</code> e atributos inseguros em ícones SVG simbólicos do dashboard.</td>
+            </tr>
+            <tr>
+              <td><code>ThemeUiStyle::with_override_toml</code></td>
+              <td><code>lib.rs</code></td>
+              <td>CSS livre em <code>[ui]</code> — só aceita chaves numéricas/enum da whitelist com <code>clamp</code> (ex.: <code>shell_radius.min(28)</code>, <code>shell_bw 1..=3</code>, <code>shell_bg_alpha 0.72..=0.99</code>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. COMPLETE RUST PSEUDOCODE -->
+  <section class="arch-sec" id="pseudocodigo">
+    <div class="wrap">
+      <p class="eyebrow">06 · Especificação Executável</p>
+      <h2>Pseudocódigo fiel ao Rust em produção</h2>
+      <p class="sec-lead">
+        Resumo linha a linha das funções reais em <code>tools/soberano-theme-rs/src/engine.rs</code>,
+        <code>tools/soberano-theme-style/src/lib.rs</code> e <code>tools/soberano-lock-rs/src/theme.rs</code>.
+      </p>
+
+      <div class="inh-code-card">
+        <div class="inh-code-bar">
+          <strong>Fluxo completo: aplicação global + resolução por consumidor</strong>
+          <span>engine.rs · soberano-theme-style/src/lib.rs · lock/theme.rs</span>
+        </div>
+        <pre class="inh-code" translate="no"><span class="cm">// ============================================================================</span>
+<span class="cm">// A. WRITER GLOBAL (tools/soberano-theme-rs/src/engine.rs)</span>
+<span class="cm">// ============================================================================</span>
+<span class="kw">fn</span> <span class="ty">apply_theme</span>(target: Builtin(1..=23) | External(slug), variant: Option&lt;Dark|Light&gt;) {
+    <span class="cm">// 1. Grava identidade da Camada 1 em ~/.cache/</span>
+    write(ACTIVE_THEME_FILE, base_id);
+    <span class="kw">match</span> target {
+        Builtin(_)  => { remove(ACTIVE_EXT_SLUG_FILE); remove(ACTIVE_UI_OVERRIDE_FILE); }
+        External(e) => { write(ACTIVE_EXT_SLUG_FILE, e.slug); write(ACTIVE_UI_OVERRIDE_FILE, e.ui_toml); }
+    }
+    write(MATUGEN_LIGHT_FILE, effective_light);      <span class="cm">// escolhe wallpaper dark ou *-light.webp</span>
+    write(ACTIVE_SOUND_FILE,  sound_slug);           <span class="cm">// pacote Opus</span>
+    write(ACTIVE_FONT_FILE,   font_preset);          <span class="cm">// pilha tipográfica oficial do Arch</span>
+
+    <span class="cm">// 2. Camada 0: executa Matugen e distribui tokens para os 8 canais</span>
+    run_matugen(wallpaper, scheme, contrast, effective_light)
+        -&gt; ~/.config/gtk-4.0/colors.css
+        -&gt; ~/.cache/wayle/matugen-colors.json
+        -&gt; ~/.config/hypr/config/colors_dynamic.lua
+        -&gt; ~/.config/{kitty/themes/matugen.conf, btop/themes/matugen.theme, fuzzel/colors.ini};
+
+    <span class="cm">// 3. Retinta GLSL 300 es, regenera barra Wayle, HUD, ícones e cursor dual</span>
+    apply_shader(shader_name) -&gt; ~/.cache/soberano_active_shader.frag;
+    write_external_launcher_defaults(ext_layout, ext_material);
+    reload_hyprland_and_bar();
+}
+
+<span class="cm">// ============================================================================</span>
+<span class="cm">// B. RESOLVER COMPARTILHADO (tools/soberano-theme-style/src/lib.rs)</span>
+<span class="cm">// ============================================================================</span>
+<span class="kw">fn</span> <span class="ty">ThemeUiStyle::active</span>() -&gt; <span class="ty">ThemeUiStyle</span> {
+    <span class="kw">let</span> base = <span class="ty">ThemeUiStyle::for_theme</span>(active_theme_id());          <span class="cm">// fallback = 1 (Nordic)</span>
+    <span class="kw">match</span> read_cache(ACTIVE_UI_OVERRIDE_FILE) {
+        Some(raw) =&gt; base.with_override_toml(&amp;raw),                 <span class="cm">// whitelist + clamp; 0 CSS livre</span>
+        None      =&gt; base,
+    }
+}
+
+<span class="kw">fn</span> <span class="ty">is_light_theme_active</span>() -&gt; bool {
+    parse_bool_cache(MATUGEN_LIGHT_FILE)
+        .unwrap_or_else(|| css_window_bg_luminance(~/.config/gtk-4.0/colors.css) &gt; 0.45)
+}
+
+<span class="cm">// Camada 2 para todas as 12 SUITE_APPS (files, audio, wallpaper, sysup, displays,</span>
+<span class="cm">// overview, session, keybinds, hardware, polkit, shot, studio)</span>
+<span class="kw">fn</span> <span class="ty">resolve_for_app</span>(app_slug: &amp;str) -&gt; (<span class="ty">ThemeUiStyle</span>, CssTexture, LayoutSlug) {
+    <span class="kw">let mut</span> st = <span class="ty">ThemeUiStyle::active</span>();
+    <span class="kw">let</span> ov     = read_app_theme_override(app_slug);                 <span class="cm">// ~/.cache/soberano_app_themes.toml</span>
+    <span class="kw">if let</span> Some(op) = ov.opacity { st.shell_bg_alpha = op.clamp(65, 100) <span class="kw">as</span> f32 / 100.0; }
+    <span class="kw">let</span> (st, css) = ov.material.apply_to_suite_style_inner(
+        st, shell_sel, card_sel, "@accent_color", "@window_fg_color",
+        is_light_theme_active(), ov.opacity.is_some(),
+    );
+    (st, css, read_tool_layout(app_slug))                           <span class="cm">// ausente / "auto" =&gt; tema-mãe</span>
+}
+
+<span class="cm">// ============================================================================</span>
+<span class="cm">// C. PRECEDÊNCIAS ESPECÍFICAS (Menu · Lock/Greeter · Steam)</span>
+<span class="cm">// ============================================================================</span>
+menu.layout   = cli("--layout")   ?? cache(LAUNCHER_LAYOUT_FILE != "auto")   ?? ext_default("layout")   ?? LauncherLayout::default_for_theme(id);
+menu.material = cli("--material") ?? cache(LAUNCHER_MATERIAL_FILE != "auto") ?? ext_default("material") ?? None;
+
+lock.theme    = merge(builtin_or_material_preset, ext_dir/"lock.toml", ~/.config/soberano-lock/config.toml, cli("--config"))
+                .unwrap_or_else(|_| theme::minimal());              <span class="cm">// fail-closed: nunca destrava por erro de TOML</span>
+
+steam.style   = cli("--layout/--material") ?? cache(STEAM_{LAYOUT,MATERIAL,SCALE,OPACITY}_FILE) ?? ThemeUiStyle::active();</pre>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <p class="foot-brand" translate="no">
+      <img class="beastie-foot" src="assets/beastie.webp" alt="Beastie" width="34" height="38" loading="lazy" decoding="async">
+      Soberano
+    </p>
+    <p class="foot-note" data-i18n="ui.foot_note">
+      Sem telemetria. Sem conta. Sem custo.
+    </p>
+    <p class="foot-links">
+      <a href="./" data-i18n="ui.foot_home">Início</a>
+      <span aria-hidden="true">·</span>
+      <a href="engenharia.html" data-i18n="ui.foot_eng">Engenharia do Sistema</a>
+      <span aria-hidden="true">·</span>
+      <a href="changelog.html" data-i18n="ui.foot_changelog">Notas de Versão</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/ViniciusPHDU20/soberano" rel="noopener" data-i18n="ui.foot_repo">Repositório</a>
+      <span aria-hidden="true">·</span>
+      <a href="./#suporte" data-i18n="ui.foot_support">Suporte (Discord)</a>
+    </p>
+  </div>
+</footer>
+
+<script src="assets/i18n/i18n.js?v=2.7.0b" defer></script>
+<script>
+(function () {
+  'use strict';
+
+  var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  function syncThemeColor() {
+    if (!themeColorMeta) return;
+    var bgVal = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+    if (bgVal) themeColorMeta.setAttribute('content', bgVal);
+  }
+  syncThemeColor();
+
+  window.addEventListener('storage', function (e) {
+    if (e.key !== 'soberano-theme') return;
+    if (e.newValue && /^[a-z0-9-]+$/.test(e.newValue) && e.newValue !== 'default') {
+      document.documentElement.setAttribute('data-theme', e.newValue);
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    syncThemeColor();
+  });
+
+  // Interactive architecture node inspector
+  var NODES = {
+    'w-theme': {
+      tag: 'GATILHO · WRITER PRINCIPAL',
+      title: 'soberano-theme-rs (engine.rs + store.rs)',
+      desc: 'Orquestrador central de temas: aplica qualquer um dos 23 temas nativos ou 25 temas da Loja, valida pacotes .tar.zst em sandbox (SHA-256, tar, SCSS, GLSL, SVG, Wayle), grava os arquivos de estado e aciona o Matugen.',
+      crate: 'tools/soberano-theme-rs/src/{engine.rs,store.rs,main.rs}',
+      files: '~/.cache/soberano_active_*.txt · ~/.config/wayle/ · ~/.config/hypr/config/*_dynamic.lua',
+      fallback: 'Em store remove, limpa soberano_active_ext_theme.txt e volta para o tema-base nativo.'
+    },
+    'w-wp': {
+      tag: 'GATILHO · WALLPAPER AO VIVO',
+      title: 'wallpaper-picker-rs (--apply / Oficina)',
+      desc: 'Troca apenas o papel de parede ativo, reexecuta o Matugen com o scheme/contrast/variant atuais e retinta o shader GLSL ativo — preservando a geometria da Camada 1 e todos os overrides por ferramenta da Camada 2.',
+      crate: 'tools/wallpaper-picker-rs/src/main.rs',
+      files: '~/.cache/soberano_wallpaper.txt · ~/.config/gtk-4.0/colors.css · soberano_active_shader.frag',
+      fallback: 'Se a imagem informada sumir, engine.rs recua para wallpapers/Anime-City-Night.webp.'
+    },
+    'l1-sys': {
+      tag: 'CAMADA 1 · TEMA DO SISTEMA (48)',
+      title: '23 temas nativos (1..=23) + 25 Loja GitHub (ext:<slug>)',
+      desc: 'Define a identidade global do desktop: raio de borda, espessura, fonte oficial do Arch, layout da barra Wayle, HUD Cairo, shader GLSL, cursor dual e sons Opus. Temas externos sobrepõem [ui] via soberano_active_theme_ui.toml validado.',
+      crate: 'tools/soberano-theme-rs/src/{specs.rs,engine.rs,store.rs}',
+      files: 'soberano_active_theme.txt · soberano_active_ext_theme.txt · soberano_active_theme_ui.toml',
+      fallback: 'ID fora de 1..=23 ou ausente recua para o tema 1 (Nordic Slate).'
+    },
+    'l0-matugen': {
+      tag: 'CAMADA 0 · TOKENS & DARK/LIGHT',
+      title: 'Matugen + Variante Escura / Clara (*-light.webp)',
+      desc: 'Extrai a paleta Material You diretamente da imagem ativa. No modo claro, troca para uma arte diurna dedicada (*-light.webp) em vez de inverter cores, grava soberano_matugen_light.txt = true e gera todos os tokens sem hex fixo.',
+      crate: 'matugen CLI + engine.rs::apply_matugen_scheme()',
+      files: 'soberano_matugen_{light,scheme,contrast}.txt · gtk-4.0/colors.css · matugen-colors.json',
+      fallback: 'Se soberano_matugen_light.txt faltar, lib.rs infere claro/escuro pela luminância de window_bg_color (> 0.45).'
+    },
+    'art-gtk': {
+      tag: 'CANAL EM DISCO · GTK4 & ÍCONES',
+      title: '~/.config/gtk-4.0/colors.css + settings.ini',
+      desc: 'Exporta @define-color (accent_color, window_bg_color, window_fg_color, card_bg_color, headerbar_bg_color, destructive_color) e atualiza gtk-icon-theme-name / gtk-application-prefer-dark-theme.',
+      crate: 'load_matugen_gtk_css() em soberano-theme-style/src/lib.rs',
+      files: '~/.config/gtk-4.0/{colors.css,settings.ini} · gsettings org.gnome.desktop.interface',
+      fallback: 'Se colors.css e gtk.css faltarem, injeta paleta slate escura neutra segura.'
+    },
+    'art-wayle': {
+      tag: 'CANAL EM DISCO · BARRA WAYLE',
+      title: '~/.cache/wayle/matugen-colors.json + config.toml + styles/',
+      desc: 'Fornece a paleta JSON e as folhas SCSS (validadas com 0 hex fixo) para o shell soberano-bar-rs em Rust puro e para o renderizador WGSL do soberano-lock-rs.',
+      crate: 'soberano-bar-rs + soberano-theme-rs',
+      files: '~/.cache/wayle/matugen-colors.json · ~/.config/wayle/{config.toml,styles/*.scss}',
+      fallback: 'soberano-lock-rs tem tabela fallback_token() neutra se matugen-colors.json não existir.'
+    },
+    'art-hypr': {
+      tag: 'CANAL EM DISCO · COMPOSITOR & GLSL',
+      title: 'hypr/config/*_dynamic.lua + soberano_active_shader.frag',
+      desc: 'Atualiza cores de borda, gaps, rounding, blur e reescreve as constantes SOBERANO_ACCENT e SOBERANO_HIGHLIGHT dentro do shader #version 300 es antes de acionar hyprctl reload.',
+      crate: 'engine.rs::apply_shader() + Hyprland Lua',
+      files: '~/.config/hypr/config/{colors_dynamic,gaps_dynamic,animations}.lua · soberano_active_shader.frag',
+      fallback: 'Shader inválido ou "none" remove soberano_active_shader.frag sem gerar configerrors.'
+    },
+    'art-sys': {
+      tag: 'CANAL EM DISCO · TERMINAL, FONTE, SOM & CURSOR',
+      title: 'Kitty · btop · Fuzzel · Fonte · Opus · Cursor Dual',
+      desc: 'Sincroniza apps de terminal/CLI, pilha de fonte oficial do Arch, pacote de sons Opus (soberano-sounds-gen-rs / soundd-rs) e cursores duais Hyprcursor + Xcursor (soberano-cursors-gen-rs).',
+      crate: 'engine.rs + soberano-cursors-gen-rs + soberano-sounds-gen-rs',
+      files: 'kitty/themes/matugen.conf · btop/themes/matugen.theme · soberano_active_{font,sound}.txt',
+      fallback: 'Fontes caem em Inter / JetBrainsMono Nerd Font / Noto Sans CJK JP.'
+    },
+    'lib-sts': {
+      tag: 'RESOLVER COMPARTILHADO · ZERO DEPS',
+      title: 'soberano-theme-style (tools/soberano-theme-style/src/lib.rs)',
+      desc: 'Biblioteca Rust sem dependências externas linkada por toda a suíte GTK4. Carrega o tema global (ThemeUiStyle::active), valida [ui] externo com clamp estrito e mescla os overrides opcionais da Camada 2.',
+      crate: 'tools/soberano-theme-style/src/lib.rs (3.993 linhas)',
+      files: 'Lê: soberano_active_*.txt · soberano_app_themes.toml · launcher_*.txt · steam_*.txt · colors.css',
+      fallback: 'Valores inválidos ou fora de faixa são descartados ou clampados sem pânico.'
+    },
+    'c-pure': {
+      tag: 'CONSUMIDOR · HERANÇA PURA (CAMADA 1)',
+      title: 'soberano-bar-rs · dashboard-rs · theme-hud-rs · welcome-rs',
+      desc: 'Espelham diretamente o tema do sistema ativo sem overrides em soberano_app_themes.toml. O dashboard detecta automaticamente perfis de temas da Loja e volta para "base" ao remover o tema.',
+      crate: 'soberano-bar-rs · soberano-dashboard-rs · soberano-theme-hud-rs · soberano-welcome-rs',
+      files: 'Lê: wayle/ · colors.css · soberano_active_{theme,ext_theme,font}.txt · theme.toml',
+      fallback: 'Sem tema externo ativo, dashboard usa o arquétipo nativo do tema 1..=23.'
+    },
+    'c-suite': {
+      tag: 'CONSUMIDOR · CAMADA 2 (12 × 10 = 120 LAYOUTS)',
+      title: '12 Ferramentas Soberanas (SUITE_APPS)',
+      desc: 'files, audio, wallpaper, sysup, displays, overview, session, keybinds, hardware, polkit, shot e studio. Todas chamam ThemeUiStyle::resolve_for_app() + read_tool_layout(slug). Em "auto", herdam 100% do tema-mãe.',
+      crate: 'SUITE_APPS em soberano-theme-style/src/lib.rs',
+      files: '~/.cache/soberano_app_themes.toml ([slug]: material, opacity 65..=100, layout)',
+      fallback: 'Slug ausente ou layout desconhecido volta imediatamente para "auto" (tema do sistema).'
+    },
+    'c-menu': {
+      tag: 'CONSUMIDOR · CAMADA 2 + 3 (20 LAYOUTS × 11 MATERIAIS)',
+      title: 'Soberano Menu (soberano-launcher-rs)',
+      desc: 'Resolve layout e material na ordem exata: flag CLI (--layout/--material) > preferência em cache (!= "auto") > soberano_launcher_ext_defaults.txt (tema da Loja) > LauncherLayout::default_for_theme(id).',
+      crate: 'tools/soberano-launcher-rs/src/{main.rs,style.rs}',
+      files: 'soberano_launcher_{layout,material,sound,ext_defaults}.txt',
+      fallback: 'Material "auto" sem override da Loja aplica None (textura nativa do tema-mãe).'
+    },
+    'c-lock': {
+      tag: 'CONSUMIDOR · CAMADA 2 + 3 (EXT-SESSION-LOCK-V1)',
+      title: 'Soberano Lock & Greeter (soberano-lock-rs)',
+      desc: 'Empilha preset nativo < <external-theme-dir>/lock.toml < ~/.config/soberano-lock/config.toml < --config, lendo paleta de matugen-colors.json e wallpaper/vídeo ativo.',
+      crate: 'tools/soberano-lock-rs/src/theme.rs (load_effective)',
+      files: '<ext>/lock.toml · ~/.config/soberano-lock/config.toml · wayle/matugen-colors.json',
+      fallback: 'Fail-closed: qualquer erro de parse ou chave desconhecida inicia theme::minimal() e ainda bloqueia a tela.'
+    },
+    'c-steam': {
+      tag: 'CONSUMIDOR · CAMADA 2 + 3 (OPCIONAL)',
+      title: 'Soberano Steam (soberano-steam-rs)',
+      desc: 'Cliente nativo opcional (0% CEF) com 4 layouts (classic, showcase, compact, shelf), 8 materiais Matugen, escala e opacidade próprias — respeitando sempre a paleta ativa de colors.css.',
+      crate: 'tools/soberano-steam-rs/src/main.rs',
+      files: 'soberano_steam_{layout,material,scale,opacity}.txt · gtk-4.0/colors.css',
+      fallback: 'Sem overrides gravados, segue o tema do sistema ativo (SteamMaterial::Auto).'
+    }
+  };
+
+  var svg = document.getElementById('theme-arch-svg');
+  var nodes = svg ? Array.prototype.slice.call(svg.querySelectorAll('.an-node')) : [];
+  var edges = svg ? Array.prototype.slice.call(svg.querySelectorAll('.an-edge')) : [];
+  var insTag = document.getElementById('ins-tag');
+  var insTitle = document.getElementById('ins-title');
+  var insDesc = document.getElementById('ins-desc');
+  var insMeta = document.getElementById('ins-meta');
+  var insReset = document.getElementById('ins-reset');
+  var selectedId = null;
+
+  function setInspect(id) {
+    selectedId = id;
+    if (!svg) return;
+    if (!id || !NODES[id]) {
+      svg.classList.remove('has-focus');
+      nodes.forEach(function (n) { n.classList.remove('is-selected', 'is-related'); });
+      edges.forEach(function (e) { e.classList.remove('is-active'); });
+      if (insReset) insReset.hidden = true;
+      insTag.textContent = 'INSPETOR INTERATIVO · CLIQUE EM QUALQUER NÓ ACIMA';
+      insTitle.textContent = 'Visão geral da cadeia de herança';
+      insDesc.textContent = 'Nenhum nó isolado: selecione qualquer bloco do diagrama para destacar as setas que entram e saem dele, ver exatamente quais arquivos ele lê/escreve e como ele se comporta em fallback.';
+      insMeta.innerHTML =
+        '<div><strong>Crate / Origem:</strong> <code>soberano-theme-rs</code> + <code>soberano-theme-style</code> + <code>soberano-lock-rs</code></div>' +
+        '<div><strong>Arquivos-chave:</strong> <code>~/.cache/soberano_active_theme.txt</code> · <code>~/.config/gtk-4.0/colors.css</code> · <code>~/.cache/soberano_app_themes.toml</code></div>' +
+        '<div><strong>Fallback global:</strong> cache ausente → tema <code>1</code> (Nordic Slate) + paleta escura neutra + <code>auto</code> nas ferramentas.</div>';
+      return;
+    }
+
+    var info = NODES[id];
+    var related = {};
+    edges.forEach(function (e) {
+      var fr = e.getAttribute('data-from');
+      var to = e.getAttribute('data-to');
+      var hit = fr === id || to === id;
+      e.classList.toggle('is-active', hit);
+      if (hit) { related[fr] = true; related[to] = true; }
+    });
+    svg.classList.add('has-focus');
+    nodes.forEach(function (n) {
+      var nid = n.getAttribute('data-node');
+      n.classList.toggle('is-selected', nid === id);
+      n.classList.toggle('is-related', nid !== id && !!related[nid]);
+    });
+    if (insReset) insReset.hidden = false;
+    insTag.textContent = info.tag;
+    insTitle.textContent = info.title;
+    insDesc.textContent = info.desc;
+    insMeta.innerHTML =
+      '<div><strong>Crate / Origem:</strong> <code>' + info.crate + '</code></div>' +
+      '<div><strong>Arquivos reais:</strong> <code>' + info.files + '</code></div>' +
+      '<div><strong>Fallback:</strong> ' + info.fallback + '</div>';
+  }
+
+  nodes.forEach(function (n) {
+    var id = n.getAttribute('data-node');
+    n.addEventListener('click', function () {
+      setInspect(selectedId === id ? null : id);
+    });
+    n.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        setInspect(selectedId === id ? null : id);
+      }
+    });
+  });
+  if (insReset) {
+    insReset.addEventListener('click', function () { setInspect(null); });
+  }
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b4e4f2fe95a747fb9fda72266114916d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

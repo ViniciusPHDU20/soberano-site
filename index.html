@@ -136,6 +136,7 @@
       <a href="#suporte" data-i18n="ui.nav_support">Suporte</a>
       <a href="#apoiar" data-i18n="ui.nav_donate">Apoiar</a>
       <a href="engenharia.html" data-i18n="ui.nav_eng">Engenharia</a>
+      <a href="arquitetura-temas.html" data-i18n="ui.nav_themes_arch">Temas (Dev)</a>
       <a href="changelog.html" data-i18n="ui.nav_changelog">Notas</a>
       <div class="lang-switch" translate="no">
         <button class="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Idioma">
@@ -2040,7 +2041,7 @@
       <p class="section-lead" data-i18n-html="inh.lead">
         Um único tema do sistema (“tema-mãe”) dirige os <strong>48 temas</strong>, o <strong>Matugen</strong>,
         os shaders GLSL e todas as ferramentas em Rust. Cada ferramenta herda tudo por padrão
-        (<code>auto</code>) e aceita override opcional de <strong>Nível 3</strong> em
+        (<code>auto</code>) e aceita override opcional <strong>por ferramenta (Camada 2)</strong> em
         <code>~/.cache/soberano_app_themes.toml</code> — sem duplicar paletas nem hardcodar cores hex.
       </p>
 
@@ -2106,7 +2107,7 @@
             <path class="fn-edge fn-edge-solid" d="M 780 196 L 780 230" marker-end="url(#inh-arr)"/>
             <path class="fn-edge" d="M 998 196 L 998 230" marker-end="url(#inh-arr)"/>
 
-            <text class="fn-edge-lbl" x="560" y="186" text-anchor="middle">herança direta (auto) · tracejado = aceita override Nível 3</text>
+            <text class="fn-edge-lbl" x="560" y="186" text-anchor="middle">herança direta (auto) · tracejado = override opcional por ferramenta (Camada 2)</text>
 
             <!-- Row 2: 5 Real consumers -->
             <g class="fn-node" transform="translate(18, 232)">
@@ -2170,7 +2171,7 @@
 
       <div class="inh-legend">
         <span><i class="inh-swatch-solid"></i><em data-i18n="inh.legend_sys">Herda direto do tema-mãe</em></span>
-        <span><i class="inh-swatch-dash"></i><em data-i18n="inh.legend_ov">Override opcional Nível 3 (por ferramenta)</em></span>
+        <span><i class="inh-swatch-dash"></i><em data-i18n="inh.legend_ov">Override opcional por ferramenta (Camada 2)</em></span>
         <span><i class="inh-swatch-light"></i><em data-i18n="inh.legend_light">Modo claro usa o mesmo fluxo com *-light.webp próprio</em></span>
       </div>
 
@@ -2188,7 +2189,7 @@
     }
 }
 
-<span class="cm">// 2. Nível 3 nas 12 Ferramentas Soberanas: ~/.cache/soberano_app_themes.toml</span>
+<span class="cm">// 2. Camada 2 (por ferramenta) nas 12 Ferramentas Soberanas: ~/.cache/soberano_app_themes.toml</span>
 <span class="kw">fn</span> <span class="ty">resolve_for_app</span>(app_slug: &amp;str) -> (<span class="ty">ThemeUiStyle</span>, CssTexture, LayoutSlug) {
     <span class="kw">let mut</span> style = <span class="ty">ThemeUiStyle::active</span>();
     <span class="kw">let</span> ov        = read_app_theme_override(app_slug); <span class="cm">// material, opacity (65..=100), layout</span>
@@ -2206,6 +2207,9 @@ material = setting(LAUNCHER_MATERIAL_FILE) != <span class="ty">"auto"</span> ?? 
 lock_cfg = preset_layer &lt; external_theme_dir/<span class="ty">"lock.toml"</span> &lt; ~/.config/soberano-lock/config.toml;</pre>
       </div>
 
+      <p style="margin:1.1rem 0 0">
+        <a class="cta-link" href="arquitetura-temas.html" data-i18n="inh.open_full" style="display:inline-flex;align-items:center;gap:.45rem;padding:.55rem .95rem;border-radius:var(--btn-radius);border:1px solid rgba(var(--accent-rgb),.55);background:rgba(var(--accent-rgb),.1);color:var(--accent);font-family:var(--mono);font-size:.8rem;font-weight:600;text-decoration:none">Abrir Engenharia de Temas completa (diagrama interativo, contrato de arquivos e sandbox) →</a>
+      </p>
       <p class="inh-note" data-i18n-html="inh.note_body">
         <strong>Sobre o modo claro:</strong> todas as camadas acima suportam variante clara (<code>soberano_matugen_light.txt = true</code>)
         e trocam para papéis de parede diurnos dedicados (<code>*-light.webp</code>) em vez de inverter cores. As fotos da galeria

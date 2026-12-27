@@ -610,14 +610,16 @@
   "gallery.layouts_hint": "Biolum Reef での単一構造リファレンス（ダークモード · soberano_app_themes.toml）。全48テーマは上の17画面ストリップで確認できます。",
   "inh.eyebrow": "テーマ設計",
   "inh.h2": "Soberano テーマ継承（壁紙からピクセルまで）",
-  "inh.lead": "1つのシステムテーマが<strong>48テーマ</strong>・<strong>Matugen</strong>・GLSLシェーダー・全Rustツールを制御します。既定は継承（<code>auto</code>）で、任意の<strong>レベル3</strong>上書きは <code>~/.cache/soberano_app_themes.toml</code> に保存されます。",
+  "inh.lead": "1つのシステムテーマが<strong>48テーマ</strong>・<strong>Matugen</strong>・GLSLシェーダー・全Rustツールを制御します。既定は継承（<code>auto</code>）で、任意の<strong>ツール別上書き（レイヤー2）</strong>は <code>~/.cache/soberano_app_themes.toml</code> に保存されます。",
   "inh.diag_title": "実際の解決チェーン — システムテーマ → トークン → ツール",
   "inh.diag_hint": "soberano-theme-rs/src/engine.rs · soberano-theme-style/src/lib.rs · soberano-lock-rs/src/theme.rs 準拠",
   "inh.legend_sys": "システムテーマから直接継承",
-  "inh.legend_ov": "任意のレベル3上書き（ツール別）",
+  "inh.legend_ov": "任意のツール別上書き（レイヤー2）",
   "inh.legend_light": "ライトモードも同一経路で専用 *-light.webp を使用",
   "inh.code_title": "実装Rust準拠の擬似コード（厳密な優先順位）",
   "inh.note_body": "<strong>ライトモードについて:</strong> 全レイヤーがライト版（<code>soberano_matugen_light.txt = true</code>）と専用日中壁紙（<code>*-light.webp</code>）に対応しています。ギャラリーはダークモードのみ表示。<strong>Soberano Studio</strong>（<code>Super + Ctrl + B</code>）で切替可能です。",
   "gallery.badge_live": "48テーマ",
-  "gallery.badge_fixed": "固定画像"
+  "gallery.badge_fixed": "固定画像",
+  "ui.nav_themes_arch": "テーマ設計",
+  "inh.open_full": "テーマ設計の詳細ページを開く（対話グラフ・ファイル仕様・サンドボックス）→"
 }

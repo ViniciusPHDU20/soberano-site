@@ -610,14 +610,16 @@
   "gallery.layouts_hint": "Référence structurelle unique sous Biolum Reef (mode sombre · via soberano_app_themes.toml). Pour les 48 thèmes, utilisez la bande des 17 écrans ci-dessus.",
   "inh.eyebrow": "Architecture des Thèmes",
   "inh.h2": "Héritage des thèmes Soberano (du fond d'écran au pixel)",
-  "inh.lead": "Un thème système unique pilote les <strong>48 thèmes</strong>, <strong>Matugen</strong>, les shaders GLSL et tous les outils Rust. Chaque outil hérite par défaut (<code>auto</code>) et accepte un override <strong>Niveau 3</strong> dans <code>~/.cache/soberano_app_themes.toml</code>.",
+  "inh.lead": "Un thème système unique pilote les <strong>48 thèmes</strong>, <strong>Matugen</strong>, les shaders GLSL et tous les outils Rust. Chaque outil hérite par défaut (<code>auto</code>) et accepte un override <strong>par outil (Couche 2)</strong> dans <code>~/.cache/soberano_app_themes.toml</code>.",
   "inh.diag_title": "Chaîne de résolution réelle — thème mère → tokens → outils",
   "inh.diag_hint": "Basé sur soberano-theme-rs/src/engine.rs · soberano-theme-style/src/lib.rs · soberano-lock-rs/src/theme.rs",
   "inh.legend_sys": "Hérite directement du thème mère",
-  "inh.legend_ov": "Override optionnel Niveau 3 (par outil)",
+  "inh.legend_ov": "Override optionnel par outil (Couche 2)",
   "inh.legend_light": "Le mode clair réutilise le flux avec son propre *-light.webp",
   "inh.code_title": "Pseudocode fidèle au Rust réel (priorité exacte)",
   "inh.note_body": "<strong>Mode clair :</strong> toutes les couches gèrent le mode clair (<code>soberano_matugen_light.txt = true</code>) avec fonds diurnes dédiés (<code>*-light.webp</code>). Galerie en mode sombre uniquement ; basculez dans <strong>Soberano Studio</strong> (<code>Super + Ctrl + B</code>).",
   "gallery.badge_live": "48 thèmes",
-  "gallery.badge_fixed": "capture fixe"
+  "gallery.badge_fixed": "capture fixe",
+  "ui.nav_themes_arch": "Thèmes (Dev)",
+  "inh.open_full": "Ouvrir l'Ingénierie des Thèmes complète (graphe interactif, contrat fichiers et sandbox) →"
 }

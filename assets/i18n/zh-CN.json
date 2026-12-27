@@ -610,14 +610,16 @@
   "gallery.layouts_hint": "在 Biolum Reef 下拍摄的单套结构参考图（深色模式 · soberano_app_themes.toml）。查看全部 48 套主题请使用上方 17 画面条带。",
   "inh.eyebrow": "主题架构",
   "inh.h2": "Soberano 主题继承链（从壁纸到像素）",
-  "inh.lead": "单一系统主题驱动全部 <strong>48 套主题</strong>、<strong>Matugen</strong>、GLSL 着色器与所有 Rust 工具。默认全部继承（<code>auto</code>），可选的<strong>第 3 级</strong>单独覆盖保存在 <code>~/.cache/soberano_app_themes.toml</code>。",
+  "inh.lead": "单一系统主题驱动全部 <strong>48 套主题</strong>、<strong>Matugen</strong>、GLSL 着色器与所有 Rust 工具。默认全部继承（<code>auto</code>），可选的<strong>按工具覆盖（第 2 层）</strong>保存在 <code>~/.cache/soberano_app_themes.toml</code>。",
   "inh.diag_title": "真实解析链路 — 系统主题 → Tokens → 工具",
   "inh.diag_hint": "基于 soberano-theme-rs/src/engine.rs · soberano-theme-style/src/lib.rs · soberano-lock-rs/src/theme.rs",
   "inh.legend_sys": "直接继承系统主题",
-  "inh.legend_ov": "可选第 3 级覆盖（按工具）",
+  "inh.legend_ov": "可选按工具覆盖（第 2 层）",
   "inh.legend_light": "浅色模式走同一链路并使用专属 *-light.webp",
   "inh.code_title": "忠实于 Rust 实现的伪代码（精确优先级）",
   "inh.note_body": "<strong>关于浅色模式：</strong>所有层级均支持浅色模式（<code>soberano_matugen_light.txt = true</code>）并切换为专属日间壁纸（<code>*-light.webp</code>）。图库仅展示深色模式；可在 <strong>Soberano Studio</strong>（<code>Super + Ctrl + B</code>）随时切换。",
   "gallery.badge_live": "48 主题",
-  "gallery.badge_fixed": "固定截图"
+  "gallery.badge_fixed": "固定截图",
+  "ui.nav_themes_arch": "主题架构",
+  "inh.open_full": "打开完整主题工程页（交互式图谱、文件契约与沙箱）→"
 }

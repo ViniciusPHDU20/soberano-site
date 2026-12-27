@@ -610,14 +610,16 @@
   "gallery.layouts_hint": "Single structural reference set in Biolum Reef (dark mode · via soberano_app_themes.toml). To browse all 48 themes, use the 17-screen strip above.",
   "inh.eyebrow": "Theme Architecture",
   "inh.h2": "Soberano theme inheritance (from wallpaper to pixel)",
-  "inh.lead": "One system theme (“mother theme”) drives all <strong>48 themes</strong>, <strong>Matugen</strong>, GLSL shaders, and every Rust tool. Every tool inherits everything by default (<code>auto</code>) and accepts optional <strong>Level-3</strong> overrides in <code>~/.cache/soberano_app_themes.toml</code> — zero duplicated palettes or hardcoded hex colors.",
+  "inh.lead": "One system theme drives all <strong>48 themes</strong>, <strong>Matugen</strong>, GLSL shaders, and every Rust tool. Every tool inherits everything by default (<code>auto</code>) and accepts optional <strong>per-tool overrides (Layer 2)</strong> in <code>~/.cache/soberano_app_themes.toml</code> — zero duplicated palettes or hardcoded hex colors.",
   "inh.diag_title": "Real resolution chain — mother theme → tokens → tools",
   "inh.diag_hint": "Derived from soberano-theme-rs/src/engine.rs · soberano-theme-style/src/lib.rs · soberano-lock-rs/src/theme.rs",
   "inh.legend_sys": "Inherits directly from mother theme",
-  "inh.legend_ov": "Optional Level-3 override (per tool)",
+  "inh.legend_ov": "Optional per-tool override (Layer 2)",
   "inh.legend_light": "Light mode shares the same pipeline with its own *-light.webp",
   "inh.code_title": "Rust-accurate pseudocode (exact precedence)",
   "inh.note_body": "<strong>About light mode:</strong> every layer above supports light mode (<code>soberano_matugen_light.txt = true</code>) and swaps to dedicated daylight wallpapers (<code>*-light.webp</code>) instead of inverting colors. Gallery shots show dark mode only; toggle live in <strong>Soberano Studio</strong> (<code>Super + Ctrl + B</code>) or via CLI: <code>soberano-theme-rs &lt;theme&gt; light</code>.",
   "gallery.badge_live": "48 themes",
-  "gallery.badge_fixed": "fixed shot"
+  "gallery.badge_fixed": "fixed shot",
+  "ui.nav_themes_arch": "Themes (Dev)",
+  "inh.open_full": "Open full Theme Engineering page (interactive graph, file contract & sandbox) →"
 }

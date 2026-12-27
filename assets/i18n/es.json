@@ -610,14 +610,16 @@
   "gallery.layouts_hint": "Referencia estructural única en Biolum Reef (modo oscuro · vía soberano_app_themes.toml). Para ver los 48 temas, usa la franja de 17 pantallas arriba.",
   "inh.eyebrow": "Arquitectura de Temas",
   "inh.h2": "Herencia de temas de Soberano (del fondo al píxel)",
-  "inh.lead": "Un único tema del sistema dirige los <strong>48 temas</strong>, <strong>Matugen</strong>, los shaders GLSL y todas las herramientas en Rust. Cada herramienta hereda todo por defecto (<code>auto</code>) y acepta overrides de <strong>Nivel 3</strong> en <code>~/.cache/soberano_app_themes.toml</code>.",
+  "inh.lead": "Un único tema del sistema dirige los <strong>48 temas</strong>, <strong>Matugen</strong>, los shaders GLSL y todas las herramientas en Rust. Cada herramienta hereda todo por defecto (<code>auto</code>) y acepta override opcional <strong>por herramienta (Capa 2)</strong> en <code>~/.cache/soberano_app_themes.toml</code>.",
   "inh.diag_title": "Cadena real de resolución — tema base → tokens → herramientas",
   "inh.diag_hint": "Basado en soberano-theme-rs/src/engine.rs · soberano-theme-style/src/lib.rs · soberano-lock-rs/src/theme.rs",
   "inh.legend_sys": "Hereda directo del tema base",
-  "inh.legend_ov": "Override opcional Nivel 3 (por herramienta)",
+  "inh.legend_ov": "Override opcional por herramienta (Capa 2)",
   "inh.legend_light": "Modo claro usa el mismo flujo con *-light.webp propio",
   "inh.code_title": "Pseudocódigo fiel al Rust real (precedencia exacta)",
   "inh.note_body": "<strong>Sobre el modo claro:</strong> todas las capas soportan modo claro (<code>soberano_matugen_light.txt = true</code>) con fondos diurnos propios (<code>*-light.webp</code>). Las capturas muestran solo modo oscuro; alterna en <strong>Soberano Studio</strong> (<code>Super + Ctrl + B</code>) o con <code>soberano-theme-rs &lt;tema&gt; light</code>.",
   "gallery.badge_live": "48 temas",
-  "gallery.badge_fixed": "captura fija"
+  "gallery.badge_fixed": "captura fija",
+  "ui.nav_themes_arch": "Temas (Dev)",
+  "inh.open_full": "Abrir Ingeniería de Temas completa (diagrama interactivo, contrato de archivos y sandbox) →"
 }

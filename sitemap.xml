@@ -203,4 +203,9 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://ia-soberano-games.com.br/arquitetura-temas.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.85</priority>
+  </url>
 </urlset>

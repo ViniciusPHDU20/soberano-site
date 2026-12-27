@@ -610,14 +610,16 @@
   "gallery.layouts_hint": "Единый эталон геометрии в Biolum Reef (тёмный режим · через soberano_app_themes.toml). Все 48 тем — в полосе из 17 экранов выше.",
   "inh.eyebrow": "Архитектура тем",
   "inh.h2": "Наследование тем Soberano (от обоев до пикселя)",
-  "inh.lead": "Одна системная тема управляет всеми <strong>48 темами</strong>, <strong>Matugen</strong>, GLSL-шейдерами и каждой утилитой на Rust. По умолчанию всё наследуется (<code>auto</code>), а необязательные переопределения <strong>уровня 3</strong> задаются в <code>~/.cache/soberano_app_themes.toml</code>.",
+  "inh.lead": "Одна системная тема управляет всеми <strong>48 темами</strong>, <strong>Matugen</strong>, GLSL-шейдерами и каждой утилитой на Rust. По умолчанию всё наследуется (<code>auto</code>), а необязательные переопределения <strong>по утилите (слой 2)</strong> задаются в <code>~/.cache/soberano_app_themes.toml</code>.",
   "inh.diag_title": "Реальная цепочка разрешения — системная тема → токены → утилиты",
   "inh.diag_hint": "По soberano-theme-rs/src/engine.rs · soberano-theme-style/src/lib.rs · soberano-lock-rs/src/theme.rs",
   "inh.legend_sys": "Прямое наследование от системной темы",
-  "inh.legend_ov": "Переопределение уровня 3 (по утилите)",
+  "inh.legend_ov": "Переопределение по утилите (слой 2)",
   "inh.legend_light": "Светлый режим идёт по той же схеме со своими *-light.webp",
   "inh.code_title": "Псевдокод по реальному Rust (точный приоритет)",
   "inh.note_body": "<strong>Про светлый режим:</strong> все слои поддерживают светлый режим (<code>soberano_matugen_light.txt = true</code>) с отдельными дневными обоями (<code>*-light.webp</code>). В галерее только тёмный режим; переключение в <strong>Soberano Studio</strong> (<code>Super + Ctrl + B</code>).",
   "gallery.badge_live": "48 тем",
-  "gallery.badge_fixed": "фикс. снимок"
+  "gallery.badge_fixed": "фикс. снимок",
+  "ui.nav_themes_arch": "Темы (Dev)",
+  "inh.open_full": "Открыть полную архитектуру тем (интерактивный граф, контракт файлов и sandbox) →"
 }
