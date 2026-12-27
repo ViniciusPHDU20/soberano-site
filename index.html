@@ -174,13 +174,15 @@
         <h1 translate="no">Soberano</h1>
         <p class="lead" data-i18n="hero.lead">Um ecossistema Wayland próprio em Rust — pronto em um comando.</p>
         <p class="body" data-i18n="hero.body">
-          Hoje o Soberano vai muito além de dotfiles: são 26 binários nativos próprios em Rust (+ 1 shim)
+          Hoje o Soberano vai muito além de dotfiles: são 28 binários nativos próprios em Rust (+ 1 shim)
           com ferramenta sob medida para quase tudo — shell soberano-bar-rs em Rust puro (0 GTK4, 0 GPU FDs,
-          13,8–22,4 MB PSS substituindo os 173,8 MB do wayle-bin), launcher com 20 layouts e 11 materiais,
-          captura vetorial com conta-gotas, tela de login e bloqueio 60 FPS WGSL, Polkit headless
-          (0,4–1,09 MB PSS, -95,7%), áudio PipeWire, sessão/hibernação S4, Alt+Tab ao vivo, Oficina Steam
-          e central autônoma — aposentando 12+ pacotes legados com a stack residente de 6 processos reduzida a
-          149,8 MB PSS (-49,4%) e abrindo caminho para ainda mais ferramentas nativas.
+          13,8–22,4 MB PSS substituindo os 173,8 MB do wayle-bin), gerenciador de arquivos Soberano Files
+          (aposentando o Nemo no Super + E), apresentação interativa Soberano Welcome ilustrada pelo mascote
+          FreeBSD, launcher com 20 layouts e 11 materiais, 120 layouts estruturais nas 12 Ferramentas Soberanas,
+          captura vetorial com conta-gotas, tela de login e bloqueio 60 FPS WGSL com 23 silhuetas únicas,
+          Polkit headless (0,4–1,09 MB PSS, -95,7%), áudio PipeWire, sessão/hibernação S4, Alt+Tab ao vivo,
+          Oficina Steam e central autônoma — aposentando 13+ pacotes legados com a stack residente de 6 processos
+          reduzida a 149,8 MB PSS (-49,4%).
         </p>
 
         <div class="cmd" data-copy="curl -fsSL https://ia-soberano-games.com.br/install | bash" translate="no">
@@ -394,9 +396,9 @@
     <div class="wrap">
       <dl>
         <div><dt data-i18n="stats.s1_dt">Temas completos</dt><dd>48<span data-i18n="stats.s1_sub">23 + 25 Loja</span></dd></div>
-        <div><dt data-i18n="stats.s2_dt">Ecossistema Rust</dt><dd>25<span data-i18n="stats.s2_sub">binários · 0% Python</span></dd></div>
+        <div><dt data-i18n="stats.s2_dt">Ecossistema Rust</dt><dd>28<span data-i18n="stats.s2_sub">binários · 0% Python</span></dd></div>
         <div><dt data-i18n="stats.s3_dt">Stack residente</dt><dd>149.8<span data-i18n="stats.s3_sub">MB PSS · -49,4% vs v2.4.5</span></dd></div>
-        <div><dt data-i18n="stats.s4_dt">Legados aposentados</dt><dd>12+<span data-i18n="stats.s4_sub">18 apps 0 MB idle</span></dd></div>
+        <div><dt data-i18n="stats.s4_dt">Legados aposentados</dt><dd>13+<span data-i18n="stats.s4_sub">21 ferramentas 0 MB idle</span></dd></div>
       </dl>
     </div>
   </section>
@@ -443,9 +445,9 @@
             Nada é baixado nem alterado.
           </p>
           <p class="note verify" data-i18n-html="install.s2_verify">
-            <strong>Versão fixada</strong> (<code>v2.9.2</code>) no commit
-            <a href="https://github.com/ViniciusPHDU20/soberano/commit/2f782c3b24fc8afa19cbd3053920b915d0e9cd89" rel="noopener">2f782c3</a>
-            · sha256 do instalador <code>ec89494535e779fcb06b3a86b5a1c9e9b7a76133743231cc31b0c2becf342383</code>.
+            <strong>Versão fixada</strong> (<code>v2.10.0</code>) no commit
+            <a href="https://github.com/ViniciusPHDU20/soberano/commit/7d8cca4304414c0985fd85dd593260d9efd4a9d5" rel="noopener">7d8cca4</a>
+            · sha256 do instalador <code>502ce114b527d3866d03f83abbe5304a4eaa6ee56ba0f03634ab03929842aed1</code>.
             Se a tag no GitHub não apontar para esse commit, o bootstrap recusa rodar.
           </p>
         </li>
@@ -496,11 +498,11 @@
         </div>
 
         <div class="filter-tabs" role="tablist" aria-label="Filtrar galeria" data-i18n-attr="aria-label:gallery.filter_aria">
-          <button class="filter-tab active" type="button" role="tab" aria-selected="true" data-filter="all" data-i18n="gallery.tab_all">Todos (88)</button>
+          <button class="filter-tab active" type="button" role="tab" aria-selected="true" data-filter="all" data-i18n="gallery.tab_all">Todos (94)</button>
           <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="temas" data-i18n="gallery.tab_themes">Temas (23)</button>
           <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="loja" data-i18n="gallery.tab_store">Loja GitHub (25)</button>
           <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="menu" data-i18n="gallery.tab_menu">Soberano Menu (20)</button>
-          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="ferramentas" data-i18n="gallery.tab_tools">Ferramentas (20)</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="ferramentas" data-i18n="gallery.tab_tools">Ferramentas (26)</button>
         </div>
       </div>
 
@@ -1051,6 +1053,48 @@
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
+          <button type="button" data-full="assets/shots/ferramenta-welcome.webp?v=2.9.3" data-title="Soberano Welcome (soberano-welcome-rs) — Apresentação interativa de 9 páginas ilustrada pelo mascote FreeBSD (Beastie) com arquitetura de pastas, transparência do projeto e controle de exibição no login" aria-label="Ampliar: Soberano Welcome com mascote Beastie">
+            <img src="assets/shots/ferramenta-welcome.webp?v=2.9.3" width="1600" height="900" loading="lazy" decoding="async" alt="Soberano Welcome em Rust + GTK4 ilustrado pelo mascote FreeBSD Beastie apresentando o projeto em 9 páginas com checkbox persistente de inicialização.">
+          </button>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-welcome.t">Soberano Welcome (Tour Beastie)</strong><span data-i18n-html="tool.ferramenta-welcome.s">9 páginas · arquitetura &amp; toggle no login</span></div></figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="ferramentas">
+          <button type="button" data-full="assets/shots/ferramenta-welcome-pastas.webp?v=2.9.3" data-title="Soberano Welcome — Arquitetura de Pastas — Beastie apontando o mapa completo de ~/dotfiles, config/hypr/, tools/, scripts/ e ~/.config/soberano/" aria-label="Ampliar: Soberano Welcome Página 2 Arquitetura de Pastas">
+            <img src="assets/shots/ferramenta-welcome-pastas.webp?v=2.9.3" width="1600" height="900" loading="lazy" decoding="async" alt="Página 2 do Soberano Welcome com o mascote FreeBSD Beastie apontando com o tridente o mapa estrutural completo das pastas do projeto Soberano.">
+          </button>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-welcome-pastas.t">Welcome — Arquitetura de Pastas</strong><span data-i18n-html="tool.ferramenta-welcome-pastas.s">Mapa visual de <code>~/dotfiles</code> e configs</span></div></figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="ferramentas">
+          <button type="button" data-full="assets/shots/ferramenta-welcome-claro.webp?v=2.9.3" data-title="Soberano Welcome — Modo Claro (Origami Paper) — adaptação automática 100% Matugen com geometria 0px e zero hex fixo" aria-label="Ampliar: Soberano Welcome em tema claro Origami Paper">
+            <img src="assets/shots/ferramenta-welcome-claro.webp?v=2.9.3" width="1600" height="900" loading="lazy" decoding="async" alt="Soberano Welcome adaptado automaticamente ao tema claro Origami Paper com cantos retos de 0px, paleta Matugen clara e mascote Beastie.">
+          </button>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-welcome-claro.t">Welcome — Modo Claro (Origami)</strong><span data-i18n-html="tool.ferramenta-welcome-claro.s">100% Matugen · geometria adaptativa</span></div></figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="ferramentas">
+          <button type="button" data-full="assets/shots/ferramenta-files.webp?v=2.9.3" data-title="Soberano Files (soberano-files-rs) — Super + E · gerenciador de arquivos nativo em Rust + GTK4 aposentando o Nemo, com ícones coloridos Freedesktop/GIO, abas, painel duplo (F3), Quick Look e 10 layouts" aria-label="Ampliar: Soberano Files no layout Studio com ícones coloridos GIO">
+            <img src="assets/shots/ferramenta-files.webp?v=2.9.3" width="1600" height="900" loading="lazy" decoding="async" alt="Soberano Files em Rust e GTK4 substituindo o Nemo no Super+E com ícones coloridos Freedesktop/GIO, abas, barra de locais, Quick Look e material Vidro Prismático.">
+          </button>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-files.t">Soberano Files (Super + E · Rust)</strong><span data-i18n-html="tool.ferramenta-files.s">10 layouts · painel duplo &amp; ícones GIO</span></div></figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="ferramentas">
+          <button type="button" data-full="assets/shots/ferramenta-ferramentas.webp?v=2.9.3" data-title="Studio — + Ferramentas · 12 em Tela Cheia (soberano-theme-rs) — 120 layouts estruturais reais (10 por ferramenta) + 9 materiais Matugen + transparência regulável ao vivo" aria-label="Ampliar: aba + Ferramentas 12 em tela cheia no Soberano Studio">
+            <img src="assets/shots/ferramenta-ferramentas.webp?v=2.9.3" width="1600" height="900" loading="lazy" decoding="async" alt="Aba + Ferramentas 12 do Soberano Studio em tela cheia exibindo as 12 Ferramentas Soberanas, 10 layouts estruturais Cairo cada, 9 materiais e controle de transparência.">
+          </button>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-ferramentas.t">Studio — + Ferramentas · 12 (120 Layouts)</strong><span data-i18n-html="tool.ferramenta-ferramentas.s">Tela cheia · 10 layouts × 12 + 9 materiais</span></div></figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="ferramentas">
+          <button type="button" data-full="assets/shots/ferramenta-bloqueio-studio.webp?v=2.9.3" data-title="Studio — Bloqueio · 23 em Tela Cheia (soberano-theme-rs) — 23 arquiteturas de tela de bloqueio 100% distintas em prévia vetorial Cairo e renderização real wgpu 60 FPS" aria-label="Ampliar: aba Bloqueio 23 no Soberano Studio">
+            <img src="assets/shots/ferramenta-bloqueio-studio.webp?v=2.9.3" width="1600" height="900" loading="lazy" decoding="async" alt="Aba Bloqueio 23 do Soberano Studio em tela cheia mostrando miniaturas Cairo 100% distintas para cada uma das 23 arquiteturas de lockscreen.">
+          </button>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-bloqueio-studio.t">Studio — Bloqueio · 23 (23 Silhuetas)</strong><span data-i18n-html="tool.ferramenta-bloqueio-studio.s">Zero repetição · prévia fiel ao wgpu</span></div></figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="ferramentas">
           <button type="button" data-full="assets/shots/ferramenta-steam.webp?v=2.9.0" data-title="Soberano Steam (soberano-steam-rs) — Cliente Steam Nativo em Rust + GTK4 (0% CEF, ~140 MB PSS) com Loja completa, CDN paralelo 16x, Proton e Ponte Steam Auto-Close" aria-label="Ampliar: Soberano Steam no layout Compacto Hacker + Cyber HUD">
             <img src="assets/shots/ferramenta-steam.webp?v=2.9.0" width="1600" height="900" loading="lazy" decoding="async" alt="Soberano Steam em Rust e GTK4 sem Chromium exibindo biblioteca multi-disco, selo Ponte Steam Auto-Close, Steamworks IPC, Proton, notícias e conquistas globais em material Cyber HUD.">
           </button>
@@ -1093,10 +1137,10 @@
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
-          <button type="button" data-full="assets/shots/ferramenta-audio.webp?v=2.3.1" data-title="Soberano Audio (soberano-audiod-rs) — Super + Alt + O · canais virtuais, microfones virtuais, regras por app e cenas PipeWire" aria-label="Ampliar: Soberano Audio">
-            <img src="assets/shots/ferramenta-audio.webp?v=2.3.1" width="1600" height="900" loading="lazy" decoding="async" alt="Soberano Audio em Rust e GTK4 mostrando canais virtuais Principal, Jogos, Música e Discord/Voz com sliders e cenas PipeWire.">
+          <button type="button" data-full="assets/shots/ferramenta-audio.webp?v=2.9.3" data-title="Soberano Audio (soberano-audiod-rs) — Super + Alt + O · Mesa Console vertical, 10 layouts + 9 materiais, canais virtuais, microfones virtuais, regras por app e cenas PipeWire" aria-label="Ampliar: Soberano Audio no layout Mesa Console vertical">
+            <img src="assets/shots/ferramenta-audio.webp?v=2.9.3" width="1600" height="900" loading="lazy" decoding="async" alt="Soberano Audio em Rust e GTK4 no layout Mesa Console com faders verticais para Mix, Mídia, Jogos, Música e Discord em material Deck OLED.">
           </button>
-          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-audio.t">Soberano Audio (PipeWire)</strong><span data-i18n-html="tool.ferramenta-audio.s"><kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> — canais, apps &amp; cenas</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-audio.t">Soberano Audio (PipeWire)</strong><span data-i18n-html="tool.ferramenta-audio.s"><kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> — 10 layouts, canais &amp; cenas</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
@@ -1107,10 +1151,10 @@
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
-          <button type="button" data-full="assets/shots/ferramenta-lock.webp?v=2.3.2" data-title="Soberano Lock (soberano-lock-rs) — Super + L · 23 arquiteturas vivas a 60 FPS + paralaxe wl_pointer + Wallpaper Engine" aria-label="Ampliar: Soberano Lock">
-            <img src="assets/shots/ferramenta-lock.webp?v=2.3.2" width="1600" height="900" loading="lazy" decoding="async" alt="Lockscreen nativo soberano-lock-rs no tema Biolum Reef com domo de vidro fosco, blur 32-tap em disco de Vogel, anéis bioluminescentes e paleta Matugen.">
+          <button type="button" data-full="assets/shots/ferramenta-lock.webp?v=2.9.3" data-title="Soberano Lock (soberano-lock-rs) — Super + L · 23 arquiteturas 100% distintas em wgpu 60 FPS (Portal Ring: vórtice orbital à esquerda + feixe de energia + terminal lab à direita)" aria-label="Ampliar: Soberano Lock no estilo Portal Ring em wgpu">
+            <img src="assets/shots/ferramenta-lock.webp?v=2.9.3" width="1600" height="900" loading="lazy" decoding="async" alt="Lockscreen nativo soberano-lock-rs em wgpu 60 FPS no estilo Portal Ring com vórtice orbital à esquerda, feixe de energia e terminal de autenticação à direita.">
           </button>
-          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-lock.t">Soberano Lock (ext-session-lock-v1)</strong><span data-i18n-html="tool.ferramenta-lock.s"><kbd>Super</kbd> + <kbd>L</kbd> — wgpu + glyphon + PAM</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-lock.t">Soberano Lock (ext-session-lock-v1)</strong><span data-i18n-html="tool.ferramenta-lock.s"><kbd>Super</kbd> + <kbd>L</kbd> — 23 arquiteturas wgpu 60 FPS</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
@@ -1198,25 +1242,51 @@
       <p class="eyebrow" data-i18n="res.eyebrow">Ecossistema Próprio</p>
       <h2 data-i18n="res.h2">Ferramenta nativa para quase tudo — e crescendo</h2>
       <p class="section-lead" data-i18n="res.lead">
-        O Soberano evoluiu para um ecossistema Wayland completo em Rust: 26 binários próprios
-        (+ 1 shim) substituindo 12+ utilitários legados, com consumo comprovadamente menor,
-        0% Python e base aberta para novas ferramentas nativas.
+        O Soberano evoluiu para um ecossistema Wayland completo em Rust: 28 binários próprios
+        (+ 1 shim) substituindo 13+ utilitários legados, com 120 layouts estruturais nas 12 Ferramentas
+        Soberanas, consumo comprovadamente menor e 0% Python.
       </p>
 
       <div class="cards">
         <article>
           <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          </span>
+          <h3 data-i18n="res.c13_h3">Soberano Files (10 Layouts · Ícones GIO)</h3>
+          <p data-i18n-html="res.c13_p">
+            <kbd>Super</kbd> + <kbd>E</kbd> e handler padrão <code>inode/directory</code> aposentando o
+            <code>nemo</code> em <strong>1,3 MB</strong> (<code>0 MB</code> idle): abas, painel duplo
+            (<kbd>F3</kbd>), Quick Look (<kbd>Espaço</kbd>), busca instantânea, ícones coloridos
+            Freedesktop/GIO sincronizados ao vivo com <code>gtk-4.0/settings.ini</code>, <strong>10 layouts
+            estruturais</strong> e <strong>9 materiais Matugen</strong> configuráveis na aba
+            <strong>+ Ferramentas · 12</strong> do Studio.
+          </p>
+        </article>
+
+        <article>
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </span>
+          <h3 data-i18n="res.c14_h3">Soberano Welcome (Tour Beastie · 9 Páginas)</h3>
+          <p data-i18n-html="res.c14_p">
+            Apresentação interativa em <strong>575 KB</strong> ilustrada pelo mascote FreeBSD (<strong>Beastie</strong>)
+            com 9 páginas explicando toda a arquitetura de pastas (<code>~/dotfiles</code>, <code>config/hypr/</code>,
+            <code>tools/</code>, <code>scripts/</code>, <code>~/.config/soberano/</code>), Studio, ferramentas,
+            atalhos, Doctor e uma página dedicada de transparência (dev solo, projeto inicial, terceiros e futuro corporativo CNPJ). Traz checkbox persistente para exibir ou desativar ao ligar o PC
+            (<code>--autostart</code> sai em <code>&lt;1 ms</code> antes do GTK quando desmarcado).
+          </p>
+        </article>
+
+        <article>
+          <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/><path d="M11 8v6"/></svg>
           </span>
-          <h3 data-i18n="res.c10_h3">Soberano Menu (13 Layouts + 7 Materiais)</h3>
+          <h3 data-i18n="res.c10_h3">Soberano Menu (20 Layouts + 11 Materiais)</h3>
           <p data-i18n-html="res.c10_p">
             <kbd>Super</kbd> + <kbd>D</kbd> / <kbd>V</kbd> / <kbd>C</kbd> unifica Apps, Clipboard visual,
             Calculadora científica, Janelas e <code>--dmenu</code> em <strong>884 KB</strong> (<code>0 MB</code> idle,
             <code>0 FDs GPU</code>, busca em 1–9 ms). A aba <strong>Menu · 20</strong> do Studio alterna entre
-            13 arquiteturas reais (<code>Spotlight</code>, <code>Gnome Grid</code>, <code>Bandeja Start</code>,
-            <code>Android Drawer</code>, <code>Split Inspector</code>, <code>Dock Rail</code>, <code>Command Bar</code>,
-            <code>Bento Deck</code>, <code>Terminal Deck</code>, <code>Canto Rápido</code>, <code>Painel Direito</code>,
-            <code>Halo Search</code> e <code>Palco Hero</code>) + 7 materiais — aposentando <code>fuzzel</code> e <code>gnome-calculator</code>.
+            20 arquiteturas reais + 11 materiais — aposentando <code>fuzzel</code> e <code>gnome-calculator</code>.
           </p>
         </article>
 
@@ -1357,12 +1427,12 @@
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
           </span>
-          <h3 data-i18n="res.c9_h3">26 binários Rust &amp; consumo comprovado</h3>
+          <h3 data-i18n="res.c9_h3">28 binários Rust &amp; consumo comprovado</h3>
           <p data-i18n-html="res.c9_p">
             Stack residente base de 6 processos em <strong>149,8 MB PSS</strong> (-49,4% vs v2.4.5),
             shell <code>soberano-bar-rs</code> em Rust puro com <code>0 GPU FDs</code>, Polkit cortado em
             <strong>-95,7%</strong> (<code>25,1 → 0,4–1,09 MB PSS</code>), HUDs Cairo em <strong>-73% PSS</strong>,
-            18 ferramentas sob demanda em <strong>0 MB idle</strong>, zero Python e QA limpo em VMs Arch/CachyOS —
+            21 ferramentas sob demanda em <strong>0 MB idle</strong> (incluindo Files e Welcome), zero Python e QA limpo em VMs Arch/CachyOS —
             <a href="engenharia.html#benchmarks">ver prova medida</a>.
           </p>
         </article>
@@ -1387,11 +1457,11 @@
 
       <div class="flow-diagram-card">
         <div class="flow-diagram-bar">
-          <strong data-i18n="flow.bar_title">Diagrama do ecossistema em execução (26 binários Rust)</strong>
+          <strong data-i18n="flow.bar_title">Diagrama do ecossistema em execução (28 binários Rust)</strong>
           <span class="flow-diagram-hint" data-i18n="flow.bar_hint">passe o mouse ou clique em um bloco para destacar a etapa</span>
         </div>
         <div class="flow-diagram-scroll">
-          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama de fluxo da arquitetura Soberano v2.9.2 conectando Boot e Sessão Residente com soberano-bar-rs, Motor de Temas e Live Wallpaper, Utilitários Sob Demanda com Soberano Steam 0% CEF e Instalação Fixada com Migração Segura e Modo Autônomo">
+          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama de fluxo da arquitetura Soberano v2.10.0 conectando Boot e Sessão Residente com soberano-bar-rs, Motor de Temas e Live Wallpaper, Utilitários Sob Demanda com Soberano Steam 0% CEF e Instalação Fixada com Migração Segura e Modo Autônomo">
             <defs>
               <marker id="flow-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                 <path class="fn-arrow-head" d="M 0 1.2 L 9 5 L 0 8.8 z"/>
@@ -1434,9 +1504,9 @@
               <text class="fn-metric" x="782" y="48" text-anchor="end" data-i18n="flow.svg_s2_m">48 temas · 0 jq</text>
 
               <rect class="fn-inner" x="340" y="64" width="214" height="84" rx="8"/>
-              <text class="fn-title" x="352" y="83" translate="no">soberano-theme-rs (6 abas)</text>
+              <text class="fn-title" x="352" y="83" translate="no">soberano-theme-rs (7 abas · Fullscreen)</text>
               <text class="fn-sub" x="352" y="102" data-i18n="flow.svg_s2_a1">48 temas · 26 barras · Menu · 20</text>
-              <text class="fn-sub" x="352" y="119" translate="no">Lock · 23 · Steam · 8 · Store SHA</text>
+              <text class="fn-sub" x="352" y="119" translate="no">Lock · 23 · +Ferramentas (120) · Loja</text>
               <text class="fn-sub" x="352" y="136" data-i18n="flow.svg_s2_a3">HUDs Cairo (-73% PSS · 0 GPU)</text>
 
               <rect class="fn-inner" x="564" y="64" width="218" height="84" rx="8"/>
@@ -1457,9 +1527,9 @@
               <text class="fn-metric" x="1092" y="48" text-anchor="end" translate="no">0 MB idle</text>
 
               <rect class="fn-inner" x="858" y="64" width="234" height="58" rx="8"/>
-              <text class="fn-title" x="868" y="83" data-i18n="flow.svg_s3_t1">19 apps GTK4 &amp; wgpu</text>
-              <text class="fn-sub" x="868" y="102" translate="no">launcher · shot · session · lock</text>
-              <text class="fn-sub" x="868" y="116" translate="no">polkit · audio · sysup · steam</text>
+              <text class="fn-title" x="868" y="83" data-i18n="flow.svg_s3_t1">21 ferramentas GTK4 &amp; wgpu</text>
+              <text class="fn-sub" x="868" y="102" translate="no">files · welcome · launcher · shot</text>
+              <text class="fn-sub" x="868" y="116" translate="no">lock · audio · sysup · steam</text>
 
               <rect class="fn-inner" x="858" y="132" width="234" height="70" rx="8"/>
               <text class="fn-title" x="868" y="151" translate="no">soberano-power-rs</text>
@@ -1471,11 +1541,11 @@
               <rect class="fn-box" x="16" y="266" width="1088" height="146" rx="12"/>
               <rect class="fn-badge" x="32" y="280" width="260" height="20" rx="6"/>
               <text class="fn-kicker" x="40" y="294" data-i18n="flow.svg_s4_k">04 · INSTALAÇÃO, AUTÔNOMO &amp; QA</text>
-              <text class="fn-metric" x="1088" y="294" text-anchor="end" translate="no">v2.9.2 · 26 binários + 1 shim · Arch + CachyOS KVM</text>
+              <text class="fn-metric" x="1088" y="294" text-anchor="end" translate="no">28 binários + 1 shim · 120 layouts · Arch + CachyOS KVM</text>
 
               <rect class="fn-inner" x="32" y="310" width="246" height="84" rx="8"/>
               <text class="fn-title" x="44" y="331" translate="no">/install (COMMIT_PIN)</text>
-              <text class="fn-sub" x="44" y="351" data-i18n="flow.svg_s4_a1">Confere tag v2.9.2 no GitHub</text>
+              <text class="fn-sub" x="44" y="351" data-i18n="flow.svg_s4_a1">Confere tag v2.10.0 no GitHub</text>
               <text class="fn-sub" x="44" y="370" translate="no">install.sh (--binary | --source)</text>
 
               <line class="fn-edge-solid" x1="278" y1="352" x2="296" y2="352" marker-end="url(#flow-arr)"/>
@@ -1496,7 +1566,7 @@
 
               <rect class="fn-inner" x="842" y="310" width="246" height="84" rx="8"/>
               <text class="fn-title" x="854" y="331" translate="no">doctor + cleanup + greeter</text>
-              <text class="fn-sub" x="854" y="351" data-i18n="flow.svg_s4_d1">26 binários · 0 AVX-512 · 0 Python</text>
+              <text class="fn-sub" x="854" y="351" data-i18n="flow.svg_s4_d1">28 binários · 0 AVX-512 · 0 Python</text>
               <text class="fn-sub" x="854" y="370" translate="no">QA KVM Arch + CachyOS + S4</text>
             </g>
           </svg>
@@ -1649,6 +1719,7 @@
 
       <div class="shortcut-grid" role="list">
         <div class="shortcut-item" role="listitem"><span class="keys" translate="no"><kbd>Super</kbd><span class="plus">+</span><kbd>Return</kbd></span><span class="desc" data-i18n="kb.1">Terminal</span></div>
+        <div class="shortcut-item" role="listitem"><span class="keys" translate="no"><kbd>Super</kbd><span class="plus">+</span><kbd>E</kbd></span><span class="desc" data-i18n="kb.20">Soberano Files (Arquivos)</span></div>
         <div class="shortcut-item" role="listitem"><span class="keys" translate="no"><kbd>Super</kbd><span class="plus">+</span><kbd>D</kbd></span><span class="desc" data-i18n="kb.2">Lançador de aplicativos</span></div>
         <div class="shortcut-item" role="listitem"><span class="keys" translate="no"><kbd>Super</kbd><span class="plus">+</span><kbd>A</kbd></span><span class="desc" data-i18n="kb.3">Overview de workspaces</span></div>
         <div class="shortcut-item" role="listitem"><span class="keys" translate="no"><kbd>Super</kbd><span class="plus">+</span><kbd>W</kbd></span><span class="desc" data-i18n="kb.4">Seletor de wallpapers</span></div>
@@ -1771,6 +1842,12 @@
           <summary data-i18n="faq.q10">Algo quebrou após um update ou preciso pedir suporte — como uso o soberano-doctor?</summary>
           <p data-i18n-html="faq.a10">
             Rode <code>soberano-doctor</code> no terminal para auditar 9 domínios em ~1 segundo (Git/locks, espaço em disco em <code>/</code>, <code>$HOME</code> e <code>/boot</code>, keyring <code>pacman</code>, banco <code>pacman -Dk</code>, <code>.pacnew</code> críticos, divergência kernel/módulos, todos os 26 binários Rust + ABI <code>ldd</code>, symlinks, helpers root defasados, legados, GTK/MIME, Polkit, soberano-bar-rs, zumbis do <code>awww</code> e HUDs Cairo). O <code>soberano-sysup-run</code> e o <code>soberano-update</code> já rodam automaticamente os modos <code>--preflight</code> e <code>--preflight-dotfiles</code> antes de atualizar para bloquear risco de disco cheio ou lock ativo. Use <code>soberano-doctor --fix</code> para auto-curar tudo sem senha, <code>soberano-doctor --fix --report</code> para gravar um dossiê Markdown 100% local e sanitizado em <code>~/soberano-diagnostico-*.md</code> (mascara <code>$HOME</code>, tokens e senhas; zero telemetria), ou <code>--json</code> / <code>--quiet</code> para automação.
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq.q11">Quem desenvolve o Soberano? É gratuito e qual a responsabilidade sobre apps de terceiros?</summary>
+          <p data-i18n-html="faq.a11">
+            O Soberano ainda é um <strong>projeto inicial</strong>, desenvolvido e mantido atualmente por um <strong>único desenvolvedor independente</strong> com o objetivo de ajudar a comunidade Linux. Por ser um sistema em evolução constante, bugs podem ocorrer e atualizações com correções são publicadas continuamente sempre que possível. O criador <strong>não se responsabiliza por aplicativos, drivers, jogos, pacotes do AUR ou serviços de terceiros</strong> instalados ou executados pelo usuário. O projeto é gratuito para uso pessoal e comunidade; eventualmente poderá existir uma <strong>versão comercial paga exclusiva para empresas (somente CNPJ)</strong>.
           </p>
         </details>
       </div>

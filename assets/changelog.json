@@ -1,10 +1,11 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.9.2",
+  "latest": "v2.10.0",
   "first": "v1.0.0",
-  "total_releases": 67,
-  "total_commits": 320,
+  "total_releases": 68,
+  "total_commits": 321,
   "series_order": [
+    "v2.10",
     "v2.9",
     "v2.8",
     "v2.7",
@@ -18,6 +19,44 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.10.0",
+      "prev": "v2.9.2",
+      "series": "v2.10",
+      "major": true,
+      "date": "2026-12-27",
+      "commit": "7d8cca4",
+      "commit_full": "7d8cca4304414c0985fd85dd593260d9efd4a9d5",
+      "title": "Soberano v2.10.0 — Soberano Files, Welcome 9-page Beastie tour, 120 Ferramentas layouts, 23 distinct lockscreens, authentic light wallpapers & audiod reliability overhaul",
+      "notes": [
+        "Adds `soberano-files-rs`, a native GTK4 file manager replacing Nemo on `Super + E` and `inode/directory` with full-color GIO icons, live `gtk-4.0/settings.ini` sync, 10 structural layouts and 9 materials.",
+        "Expands all 12 Ferramentas Soberanas to 10 distinct structural layouts each (120 layouts + 9 materials + Studio Fullscreen) and makes all 23 lockscreen architectures + 25 Store lock mappings 100% distinct.",
+        "Adds `soberano-welcome-rs`, a native 9-page illustrated onboarding tour featuring 9 FreeBSD Beastie poses, folder architecture map, honest solo-dev/CNPJ transparency notice and persistent autostart toggle.",
+        "Replaces all 23 photo-negative built-in `*-light.webp` wallpapers with authentic light-mode artwork and adds `mtime`-based thumbnail cache invalidation in `wallpaper-picker-rs`.",
+        "Overhauls `soberano-audiod` reliability: respects explicit user opt-out across `soberano-update.sh`, `install.sh`, `0010-audiod-recovery.sh` and `soberano-doctor.sh`, fixes `StartLimit*` placement in `soberano-audiod.service` and `soberano-soundd.service`, flushes PipeWire via `core.sync()` and rescues live streams on shutdown/channel-remove/unassign, replaces rigid `node.force-rate` with `audio.rate`, tolerates USB numeric suffix renumbering (`.99`/`.2`), moves sibling multi-stream apps together, wires `autosave_scene`, and stops volatile `media_name` updates from tearing down GUI dropdowns."
+      ],
+      "stats": {
+        "commits": 1,
+        "files": 127,
+        "insertions": 19883,
+        "deletions": 1040
+      },
+      "commits": [
+        {
+          "hash": "7d8cca4",
+          "full": "7d8cca4304414c0985fd85dd593260d9efd4a9d5",
+          "date": "2026-12-27",
+          "subject": "release(v2.10.0): Soberano Files, Welcome 9-page Beastie tour, 120 tool layouts, 23 distinct lockscreens, authentic light wallpapers and audiod reliability overhaul",
+          "details": [
+            "- Add native GTK4 file manager `soberano-files-rs` replacing Nemo on `Super + E` and `inode/directory`",
+            "- Expand all 12 Ferramentas Soberanas to 10 layouts each (120 layouts + 9 materials + Studio Fullscreen) and make all 23 lockscreens + 25 Store lock mappings distinct",
+            "- Add native 9-page `soberano-welcome-rs` with 9 Beastie poses, folder guide, solo-dev/CNPJ transparency page and autostart checkbox",
+            "- Replace all 23 built-in `*-light.webp` photo-negative wallpapers with authentic light-mode artwork and fix `mtime` thumbnail cache invalidation in `wallpaper-picker-rs`",
+            "- Overhaul `soberano-audiod`: user opt-out protection, systemd `StartLimit*` fix, `core.sync()` shutdown flush + stream rescue, `audio.rate`, USB `.99`/`.2` suffix fallback, multi-stream assign/unassign, `autosave_scene` and GUI dropdown/error/degraded fixes"
+          ]
+        }
+      ]
+    },
     {
       "tag": "v2.9.2",
       "prev": "v2.9.1",
