@@ -607,7 +607,7 @@
   "gallery.tab_layouts": "120 Layouts",
   "gallery.strip_title": "Todas as 17 telas no tema selecionado",
   "gallery.layouts_title": "120 layouts estruturais (12 ferramentas × 10 layouts)",
-  "gallery.layouts_hint": "Capturados em modo escuro · Biolum Reef · via soberano_app_themes.toml",
+  "gallery.layouts_hint": "Referência estrutural única em Biolum Reef (modo escuro · via soberano_app_themes.toml). Para ver nos 48 temas, use a faixa das 17 telas acima.",
   "inh.eyebrow": "Arquitetura de Temas",
   "inh.h2": "Herança de temas do Soberano (do papel de parede ao pixel)",
   "inh.lead": "Um único tema do sistema (“tema-mãe”) dirige os <strong>48 temas</strong>, o <strong>Matugen</strong>, os shaders GLSL e todas as ferramentas em Rust. Cada ferramenta herda tudo por padrão (<code>auto</code>) e aceita override opcional de <strong>Nível 3</strong> em <code>~/.cache/soberano_app_themes.toml</code> — sem duplicar paletas nem hardcodar cores hex.",
@@ -617,5 +617,7 @@
   "inh.legend_ov": "Override opcional Nível 3 (por ferramenta)",
   "inh.legend_light": "Modo claro usa o mesmo fluxo com *-light.webp próprio",
   "inh.code_title": "Pseudocódigo fiel ao Rust real (precedência exata)",
-  "inh.note_body": "<strong>Sobre o modo claro:</strong> todas as camadas acima suportam variante clara (<code>soberano_matugen_light.txt = true</code>) e trocam para papéis de parede diurnos dedicados (<code>*-light.webp</code>) em vez de inverter cores. As fotos da galeria mostram apenas o modo escuro por opção editorial; alterne em tempo real pelo <strong>Soberano Studio</strong> (<code>Super + Ctrl + B</code>) ou via CLI: <code>soberano-theme-rs &lt;tema&gt; light</code>."
+  "inh.note_body": "<strong>Sobre o modo claro:</strong> todas as camadas acima suportam variante clara (<code>soberano_matugen_light.txt = true</code>) e trocam para papéis de parede diurnos dedicados (<code>*-light.webp</code>) em vez de inverter cores. As fotos da galeria mostram apenas o modo escuro por opção editorial; alterne em tempo real pelo <strong>Soberano Studio</strong> (<code>Super + Ctrl + B</code>) ou via CLI: <code>soberano-theme-rs &lt;tema&gt; light</code>.",
+  "gallery.badge_live": "48 temas",
+  "gallery.badge_fixed": "captura fixa"
 }

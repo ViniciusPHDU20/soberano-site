@@ -607,7 +607,7 @@
   "gallery.tab_layouts": "120 Layouts",
   "gallery.strip_title": "Alle 17 Ansichten im aktiven Theme",
   "gallery.layouts_title": "120 Struktur-Layouts (12 Tools × 10 Layouts)",
-  "gallery.layouts_hint": "Im Dunkelmodus aufgenommen · Biolum Reef · über soberano_app_themes.toml",
+  "gallery.layouts_hint": "Einheitliche Strukturreferenz in Biolum Reef (Dunkelmodus · über soberano_app_themes.toml). Für alle 48 Themes die 17-Screen-Leiste oben nutzen.",
   "inh.eyebrow": "Theme-Architektur",
   "inh.h2": "Soberano Theme-Vererbung (vom Wallpaper bis zum Pixel)",
   "inh.lead": "Ein System-Theme steuert alle <strong>48 Themes</strong>, <strong>Matugen</strong>, GLSL-Shader und jedes Rust-Tool. Standardmäßig erben alle Tools (<code>auto</code>); optionale <strong>Stufe-3</strong>-Overrides liegen in <code>~/.cache/soberano_app_themes.toml</code>.",
@@ -617,5 +617,7 @@
   "inh.legend_ov": "Optionales Stufe-3-Override (pro Tool)",
   "inh.legend_light": "Hellmodus nutzt denselben Ablauf mit eigenem *-light.webp",
   "inh.code_title": "Rust-treuer Pseudocode (exakte Priorität)",
-  "inh.note_body": "<strong>Zum Hellmodus:</strong> Alle Ebenen unterstützen Hellmodus (<code>soberano_matugen_light.txt = true</code>) mit eigenen Tages-Wallpapern (<code>*-light.webp</code>). Galerie nur dunkel; Umschaltung im <strong>Soberano Studio</strong> (<code>Super + Ctrl + B</code>)."
+  "inh.note_body": "<strong>Zum Hellmodus:</strong> Alle Ebenen unterstützen Hellmodus (<code>soberano_matugen_light.txt = true</code>) mit eigenen Tages-Wallpapern (<code>*-light.webp</code>). Galerie nur dunkel; Umschaltung im <strong>Soberano Studio</strong> (<code>Super + Ctrl + B</code>).",
+  "gallery.badge_live": "48 Themes",
+  "gallery.badge_fixed": "festes Bild"
 }

@@ -2377,3 +2377,25 @@ dialog#lightbox img {
 .inh-svg .fn-metric { text-anchor: start; font-size: 10.5px; }
 .inh-svg .fn-kicker { font-size: 9.5px; }
 
+
+.shot-fixed-badge, .shot-live-badge {
+  display: inline-block;
+  margin-left: .4rem;
+  padding: .08rem .38rem;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: .62rem;
+  font-weight: 500;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.shot-fixed-badge {
+  border: 1px solid var(--line);
+  color: var(--dim);
+  background: var(--bg-soft);
+}
+.shot-live-badge {
+  border: 1px solid rgba(var(--accent-rgb), .42);
+  color: var(--accent);
+  background: rgba(var(--accent-rgb), .08);
+}

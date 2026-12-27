@@ -607,7 +607,7 @@
   "gallery.tab_layouts": "120 макетов",
   "gallery.strip_title": "Все 17 экранов в выбранной теме",
   "gallery.layouts_title": "120 структурных макетов (12 утилит × 10 макетов)",
-  "gallery.layouts_hint": "Снято в тёмном режиме · Biolum Reef · через soberano_app_themes.toml",
+  "gallery.layouts_hint": "Единый эталон геометрии в Biolum Reef (тёмный режим · через soberano_app_themes.toml). Все 48 тем — в полосе из 17 экранов выше.",
   "inh.eyebrow": "Архитектура тем",
   "inh.h2": "Наследование тем Soberano (от обоев до пикселя)",
   "inh.lead": "Одна системная тема управляет всеми <strong>48 темами</strong>, <strong>Matugen</strong>, GLSL-шейдерами и каждой утилитой на Rust. По умолчанию всё наследуется (<code>auto</code>), а необязательные переопределения <strong>уровня 3</strong> задаются в <code>~/.cache/soberano_app_themes.toml</code>.",
@@ -617,5 +617,7 @@
   "inh.legend_ov": "Переопределение уровня 3 (по утилите)",
   "inh.legend_light": "Светлый режим идёт по той же схеме со своими *-light.webp",
   "inh.code_title": "Псевдокод по реальному Rust (точный приоритет)",
-  "inh.note_body": "<strong>Про светлый режим:</strong> все слои поддерживают светлый режим (<code>soberano_matugen_light.txt = true</code>) с отдельными дневными обоями (<code>*-light.webp</code>). В галерее только тёмный режим; переключение в <strong>Soberano Studio</strong> (<code>Super + Ctrl + B</code>)."
+  "inh.note_body": "<strong>Про светлый режим:</strong> все слои поддерживают светлый режим (<code>soberano_matugen_light.txt = true</code>) с отдельными дневными обоями (<code>*-light.webp</code>). В галерее только тёмный режим; переключение в <strong>Soberano Studio</strong> (<code>Super + Ctrl + B</code>).",
+  "gallery.badge_live": "48 тем",
+  "gallery.badge_fixed": "фикс. снимок"
 }

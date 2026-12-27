@@ -607,7 +607,7 @@
   "gallery.tab_layouts": "120 Layouts",
   "gallery.strip_title": "Les 17 écrans dans le thème sélectionné",
   "gallery.layouts_title": "120 dispositions (12 outils × 10 layouts)",
-  "gallery.layouts_hint": "Capturés en mode sombre · Biolum Reef · via soberano_app_themes.toml",
+  "gallery.layouts_hint": "Référence structurelle unique sous Biolum Reef (mode sombre · via soberano_app_themes.toml). Pour les 48 thèmes, utilisez la bande des 17 écrans ci-dessus.",
   "inh.eyebrow": "Architecture des Thèmes",
   "inh.h2": "Héritage des thèmes Soberano (du fond d'écran au pixel)",
   "inh.lead": "Un thème système unique pilote les <strong>48 thèmes</strong>, <strong>Matugen</strong>, les shaders GLSL et tous les outils Rust. Chaque outil hérite par défaut (<code>auto</code>) et accepte un override <strong>Niveau 3</strong> dans <code>~/.cache/soberano_app_themes.toml</code>.",
@@ -617,5 +617,7 @@
   "inh.legend_ov": "Override optionnel Niveau 3 (par outil)",
   "inh.legend_light": "Le mode clair réutilise le flux avec son propre *-light.webp",
   "inh.code_title": "Pseudocode fidèle au Rust réel (priorité exacte)",
-  "inh.note_body": "<strong>Mode clair :</strong> toutes les couches gèrent le mode clair (<code>soberano_matugen_light.txt = true</code>) avec fonds diurnes dédiés (<code>*-light.webp</code>). Galerie en mode sombre uniquement ; basculez dans <strong>Soberano Studio</strong> (<code>Super + Ctrl + B</code>)."
+  "inh.note_body": "<strong>Mode clair :</strong> toutes les couches gèrent le mode clair (<code>soberano_matugen_light.txt = true</code>) avec fonds diurnes dédiés (<code>*-light.webp</code>). Galerie en mode sombre uniquement ; basculez dans <strong>Soberano Studio</strong> (<code>Super + Ctrl + B</code>).",
+  "gallery.badge_live": "48 thèmes",
+  "gallery.badge_fixed": "capture fixe"
 }
