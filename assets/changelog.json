@@ -1,9 +1,9 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.10.0",
+  "latest": "v2.10.1",
   "first": "v1.0.0",
-  "total_releases": 68,
-  "total_commits": 321,
+  "total_releases": 69,
+  "total_commits": 322,
   "series_order": [
     "v2.10",
     "v2.9",
@@ -19,6 +19,40 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.10.1",
+      "prev": "v2.10.0",
+      "series": "v2.10",
+      "major": false,
+      "date": "2026-12-27",
+      "commit": "f1366b8",
+      "commit_full": "f1366b8468f2066ad0c605fb6c4b60c3febc0657",
+      "title": "Soberano v2.10.1 — 8-language documentation sync & zero-breakage client upgrade polish",
+      "notes": [
+        "Synchronizes all 8 localized README guides (`README.md` + `docs/i18n/README.{pt-BR,de,es,fr,ja,ru,zh-CN}.md`) with `soberano-files-rs`, `soberano-welcome-rs`, 120 Ferramentas layouts, 23 distinct lockscreens and `soberano-audiod` improvements.",
+        "Hardens `scripts/soberano-update.sh` for live existing-client upgrades (`v2.9.2` -> `v2.10.1`): refreshes `update-desktop-database` right after writing `soberano-files.desktop` and `soberano-welcome.desktop`, adds `config/btop/btop.conf` to `RUNTIME_FILES` so `btop` self-rewrites never trigger stash warnings, and removes duplicate `soberano-bar-rs` binary list entry.",
+        "Verified end-to-end inside a disposable Arch KVM VM (`-cpu Nehalem`, 0 AVX-512) across real `v2.9.2` -> `v2.10.1` upgrades for both active `soberano-audiod` clients (`degraded: false`, `0` error -22, automatic `nemo.desktop` -> `soberano-files.desktop` MIME migration, live Files & Welcome windows) and opted-out `soberano-audiod` clients (remains `disabled`/`inactive` across updater, migration `0010` and `soberano-doctor --fix`)."
+      ],
+      "stats": {
+        "commits": 1,
+        "files": 7,
+        "insertions": 101,
+        "deletions": 19
+      },
+      "commits": [
+        {
+          "hash": "f1366b8",
+          "full": "f1366b8468f2066ad0c605fb6c4b60c3febc0657",
+          "date": "2026-12-27",
+          "subject": "release(v2.10.1): complete 8-language docs sync, desktop-database refresh and btop.conf runtime preservation on upgrade",
+          "details": [
+            "- Sync all 6 remaining i18n READMEs (de, es, fr, ja, ru, zh-CN) to match README.md and pt-BR",
+            "- Refresh XDG desktop database after syncing soberano-files.desktop and soberano-welcome.desktop in soberano-update.sh",
+            "- Add config/btop/btop.conf to RUNTIME_FILES and deduplicate scripts/soberano-bar-rs in LOCAL_BINARIES"
+          ]
+        }
+      ]
+    },
     {
       "tag": "v2.10.0",
       "prev": "v2.9.2",
