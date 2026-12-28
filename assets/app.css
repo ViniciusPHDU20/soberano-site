@@ -2202,6 +2202,15 @@ dialog#lightbox img {
   --card-bg: linear-gradient(180deg, #1c1c1c, #181818); --card-bg-hi: linear-gradient(180deg, #2a2a2a, #181818);
   --radius: 6px; --shot-radius: 4px; --btn-radius: 6px;
 }
+:root[data-theme="seraphim-ophanim"] {
+  --bg: #18120d; --bg-soft: #100b06; --panel: #211b15; --panel-hi: #2d261e;
+  --line: #544739; --line-soft: #2e251c; --text: #eee2d8; --muted: #c2b2a0; --dim: #8d7d6b;
+  --accent: #fcba60; --accent-rgb: 252, 186, 96; --accent-dim: #e4c196; --accent-on: #3c2400; --glow-2-rgb: 144, 205, 255;
+  --header-bg: rgba(24, 18, 13, .88); --cmd-bg: rgba(24, 18, 13, .95); --cap-bg: rgba(24, 18, 13, .95);
+  --stats-bg: linear-gradient(180deg, #211b15, #18120d);
+  --card-bg: linear-gradient(180deg, #241d16, #18120d); --card-bg-hi: linear-gradient(180deg, #32291f, #18120d);
+  --radius: 10px; --shot-radius: 8px; --btn-radius: 10px;
+}
 :root[data-theme="solaris-frame"] {
   --bg: #10131c; --bg-soft: #151821; --panel: #191c26; --panel-hi: #282b35;
   --line: #383b46; --line-soft: #21242e; --text: #eaecf9; --muted: #a4a7b2; --dim: #797b86;

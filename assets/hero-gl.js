@@ -1,6 +1,6 @@
 /* ==========================================================================
    Soberano — Hero WebGL2 (#version 300 es) Multi-Scene Engine + CSS 3D Stage
-   49 cenas procedurais (Desktop + 23 nativos + 25 Loja), compiladas sob demanda com cache.
+   50 cenas procedurais (Desktop + 23 nativos + 26 Loja), compiladas sob demanda com cache.
    Zero dependencias externas · pausado fora da viewport e em aba oculta.
    ========================================================================== */
 (function () {
@@ -175,7 +175,7 @@
     '  fragColor = vec4(min(s.rgb * mask, vec3(a)), a);\n' +
     '}\n';
 
-  // ------------------------------------------ 49 Bespoke Per-Theme 3D Scenes
+  // ------------------------------------------ 50 Bespoke Per-Theme 3D Scenes
   var SCENES = {
     // 00 · Desktop Padrao — Terreno CAD 3D arquitetonico com nos de precisao
     default: [
@@ -1401,7 +1401,55 @@
       '}'
     ].join('\n'),
 
-    // 45 · Solaris Frame — Eclipse solar total com corona de plasma e reflexo no horizonte
+    // 45 · Seraphim Ophanim — Tres aneis giroscopicos flamejantes, 8 olhos vigilantes e seis asas radiantes
+    'seraphim-ophanim': [
+      'vec4 renderScene(vec2 p, vec2 uv) {',
+      '  vec2 c = p - vec2(0.24 + uMouse.x * 0.06, 0.02 + uMouse.y * 0.05);',
+      '  float r = length(c);',
+      '  float ang = atan(c.y, c.x);',
+      '  // Anel externo principal + anel interno concentricos',
+      '  float ringOuter = smoothstep(0.009, 0.0015, abs(r - 0.36)) * 0.72 + exp(-abs(r - 0.36) * 28.0) * 0.24;',
+      '  float ringInner = smoothstep(0.006, 0.001, abs(r - 0.24)) * 0.46;',
+      '  // Dois aneis elipticos giroscopicos inclinados em contra-rotacao',
+      '  vec2 g1 = rot2(0.55 + uTime * 0.24) * c; g1.y *= 2.35;',
+      '  vec2 g2 = rot2(-0.55 - uTime * 0.19) * c; g2.y *= 2.35;',
+      '  float gyro1 = smoothstep(0.011, 0.002, abs(length(g1) - 0.35)) * 0.68 + exp(-abs(length(g1) - 0.35) * 22.0) * 0.18;',
+      '  float gyro2 = smoothstep(0.011, 0.002, abs(length(g2) - 0.35)) * 0.62 + exp(-abs(length(g2) - 0.35) * 22.0) * 0.16;',
+      '  // 8 olhos vigilantes (vesica piscis) orbitando o anel principal',
+      '  float eyes = 0.0;',
+      '  for (int i = 0; i < 8; i++) {',
+      '    float aEye = float(i) * (TAU / 8.0) + uTime * 0.14;',
+      '    vec2 ec = vec2(cos(aEye), sin(aEye)) * 0.36;',
+      '    vec2 le = rot2(-(aEye + PI * 0.5)) * (c - ec);',
+      '    float lid = length(vec2(le.x * 0.65, le.y * 1.65));',
+      '    float sclera = smoothstep(0.022, 0.007, lid);',
+      '    float pupil = smoothstep(0.009, 0.004, length(le));',
+      '    eyes += max(sclera - pupil * 0.82, 0.0) * (0.76 + 0.24 * sin(uTime * 2.2 + float(i) * 1.3));',
+      '  }',
+      '  // Seis asas simetricas radiantes de Serafim (3 camadas espelhadas)',
+      '  vec2 wSym = vec2(abs(c.x), c.y);',
+      '  float wings = 0.0;',
+      '  for (int k = 0; k < 3; k++) {',
+      '    float fk = float(k);',
+      '    float lift = 0.22 - fk * 0.21 + 0.022 * sin(uTime * 1.1 + fk * 0.9);',
+      '    float span = 0.24 + fk * 0.14;',
+      '    float archY = lift + sin(clamp((wSym.x - 0.16) / span, 0.0, 1.0) * PI) * (0.14 - fk * 0.02);',
+      '    float maskX = smoothstep(0.14, 0.20, wSym.x) * smoothstep(0.18 + span + 0.14, 0.18 + span - 0.06, wSym.x);',
+      '    float plume = exp(-abs(wSym.y - archY) * 28.0) * maskX * (0.50 - fk * 0.09);',
+      '    float barbs = (0.65 + 0.35 * sin(wSym.x * 46.0 - fk * 1.8)) * plume;',
+      '    wings += barbs;',
+      '  }',
+      '  // Nucleo estelar incandescente de 8 raios',
+      '  float rays = pow(abs(cos((ang - uTime * 0.10) * 4.0)), 14.0) * exp(-r * 6.5) * 0.55;',
+      '  float core = exp(-r * 13.0) * 0.85 + rays;',
+      '  float a = clamp(ringOuter + ringInner + gyro1 + gyro2 + eyes + wings + core, 0.0, 0.88);',
+      '  vec3 ivory = vec3(1.0, 0.96, 0.84);',
+      '  vec3 col = mix(uAccent, ivory, clamp(core * 0.85 + eyes * 0.65 + gyro1 * 0.32, 0.0, 0.85));',
+      '  return vec4(col * a, a);',
+      '}'
+    ].join('\n'),
+
+    // 46 · Solaris Frame — Eclipse solar total com corona de plasma e reflexo no horizonte
     'solaris-frame': [
       'vec4 renderScene(vec2 p, vec2 uv) {',
       '  vec2 c = p - vec2(0.22 + uMouse.x * 0.06, 0.06 + uMouse.y * 0.05);',

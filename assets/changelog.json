@@ -1,9 +1,9 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.10.6",
+  "latest": "v2.10.7",
   "first": "v1.0.0",
-  "total_releases": 74,
-  "total_commits": 331,
+  "total_releases": 75,
+  "total_commits": 332,
   "series_order": [
     "v2.10",
     "v2.9",
@@ -19,6 +19,46 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.10.7",
+      "prev": "v2.10.6",
+      "series": "v2.10",
+      "major": false,
+      "date": "2026-12-28",
+      "commit": "01b1d1f",
+      "commit_full": "01b1d1f6c39cba49b378238b2b7d4c54a7e0eae4",
+      "title": "Soberano v2.10.7 — Seraphim Ophanim (Tema #49 / Loja #26: HUD ophanim-halo, Libertinus Serif, Dashboard OphanimChoir, Cursor & DSP Celestial)",
+      "notes": [
+        "Adds full native support for Store Theme #26 (`seraphim-ophanim`, 49th total Soberano theme) fusing Biblically Accurate Ophanim + Seraphim aesthetics with 100% original dark and daylight artworks, burnished cathedral gold `#fcba60` Matugen extraction and zero hardcoded colors.",
+        "Adds 49th official Arch `extra` typography family `otf-libertinus` (`'Libertinus Serif', 'Noto Serif', serif`) in `install.sh` and `soberano-theme-style` (49/49 distinct fonts verified by unit test).",
+        "Implements dedicated 2D Cairo HUD `ophanim-halo` (`soberano-theme-hud-rs`, bottom-center `376×92` in `Layer::Bottom`, triple interlocking eye-studded rings + 6 winged arcs + live CPU/RAM/Temp/Hora telemetry, `0` GPU FDs).",
+        "Implements dedicated dashboard profile `seraphim-ophanim` with live Cairo `OphanimChoir` instrument (`soberano-dashboard-rs`), dual vector cursor `Soberano-SeraphimOphanim` (`soberano-cursors-gen-rs`), 11-event celestial Opus DSP synthesis (`soberano-sounds-gen-rs`), Store validator whitelist (`soberano-theme-rs`) and orbital WGSL lockscreen mapping (`soberano-lock-rs`).",
+        "Rebuilds 19 portable `x86-64` binaries (`0` unprotected AVX-512 instructions) and validates live in a disposable Nehalem Arch KVM session (0 GLSL errors, dark & daylight variants, live Matugen retint, all 17 tool captures + Welcome Page 2)."
+      ],
+      "stats": {
+        "commits": 1,
+        "files": 36,
+        "insertions": 643,
+        "deletions": 11
+      },
+      "commits": [
+        {
+          "hash": "01b1d1f",
+          "full": "01b1d1f6c39cba49b378238b2b7d4c54a7e0eae4",
+          "date": "2026-12-28",
+          "subject": "feat(themes): suporte nativo ao tema da Loja Seraphim Ophanim",
+          "details": [
+            "- Adds otf-libertinus ('Libertinus Serif', 49/49 distinct Arch extra fonts) in install.sh and soberano-theme-style",
+            "- Implements 2D Cairo HUD ophanim-halo in soberano-theme-hud-rs (0 GPU FDs, 100% Matugen)",
+            "- Adds seraphim-ophanim dashboard profile with OphanimChoir canvas in soberano-dashboard-rs",
+            "- Adds dual vector cursor Soberano-SeraphimOphanim in soberano-cursors-gen-rs",
+            "- Adds 11-event celestial Opus DSP profile in soberano-sounds-gen-rs",
+            "- Wires ophanim-halo in soberano-theme-rs Store validator and soberano-lock-rs orbital WGSL lockscreen",
+            "- Rebuilds 19 portable x86-64 binaries and validates all 19 Nehalem Arch KVM captures"
+          ]
+        }
+      ]
+    },
     {
       "tag": "v2.10.6",
       "prev": "v2.10.5",

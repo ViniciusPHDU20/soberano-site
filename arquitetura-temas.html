@@ -10,11 +10,11 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://ia-soberano-games.com.br/arquitetura-temas.html">
 <meta property="og:title" content="Engenharia de Temas &amp; Herança — Soberano">
-<meta property="og:description" content="Fluxo real de propagação de temas em 4 camadas, contrato write/read de arquivos, precedência em conflitos e sandbox de segurança para os 48 temas e 120 layouts.">
+<meta property="og:description" content="Fluxo real de propagação de temas em 4 camadas, contrato write/read de arquivos, precedência em conflitos e sandbox de segurança para os 49 temas e 120 layouts.">
 <meta property="og:image" content="https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp">
 <link rel="icon" type="image/webp" href="assets/beastie.webp">
 <link rel="apple-touch-icon" href="assets/beastie.webp">
-<link rel="stylesheet" href="assets/app.css?v=2.10.6b">
+<link rel="stylesheet" href="assets/app.css?v=2.10.7">
 <script>(function(){try{var t=localStorage.getItem('soberano-theme');if(t&&/^[a-z0-9-]+$/.test(t)&&t!=='default'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}try{var q=new URLSearchParams(location.search).get('lang'),s=q||localStorage.getItem('soberano-lang')||(navigator.languages&&navigator.languages[0])||navigator.language||'en',m=String(s).toLowerCase().replace(/_/g,'-'),l=/^pt(-|$)/.test(m)?'pt-BR':/^en(-|$)/.test(m)?'en':/^es(-|$)/.test(m)?'es':/^ru(-|$)/.test(m)?'ru':/^zh(-|$)/.test(m)?'zh-CN':/^ja(-|$)/.test(m)?'ja':/^de(-|$)/.test(m)?'de':/^fr(-|$)/.test(m)?'fr':'en';document.documentElement.lang=l;document.documentElement.setAttribute('data-lang',l);if(l!=='pt-BR')document.documentElement.setAttribute('data-i18n-pending','1');}catch(e){}})();</script>
 <style>
   .eng-hero {
@@ -387,7 +387,7 @@
       <h1>Motor de temas e árvore de herança do Soberano</h1>
       <p class="lead">
         Documentação técnica separada da <a href="engenharia.html">Engenharia do Sistema</a>: como o Soberano
-        propaga <strong>48 temas</strong> (23 nativos + 25 da Loja) sem nenhuma cor hex hardcoded, qual binário
+        propaga <strong>49 temas</strong> (23 nativos + 26 da Loja) sem nenhuma cor hex hardcoded, qual binário
         escreve cada arquivo em <code>~/.cache</code> e <code>~/.config</code>, quem herda puro, quem aceita
         override por ferramenta e qual regra vence em caso de conflito.
       </p>
@@ -409,8 +409,8 @@
           <div class="kpi-sub">Tokens → Global → Ferramenta → CLI</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-val">48 temas</div>
-          <div class="kpi-lbl">23 nativos + 25 Loja</div>
+          <div class="kpi-val">49 temas</div>
+          <div class="kpi-lbl">23 nativos + 26 Loja</div>
           <div class="kpi-sub">dark + *-light.webp diurno</div>
         </div>
         <div class="kpi-card">
@@ -456,7 +456,7 @@
             <text class="row-tag" x="24" y="28">GATILHOS (WRITERS)</text>
 
             <rect class="row-band" x="12" y="122" width="1176" height="106" rx="10"/>
-            <text class="row-tag" x="24" y="140">CAMADA 0 (TOKENS MATUGEN) &amp; CAMADA 1 (TEMA DO SISTEMA · 48)</text>
+            <text class="row-tag" x="24" y="140">CAMADA 0 (TOKENS MATUGEN) &amp; CAMADA 1 (TEMA DO SISTEMA · 49)</text>
 
             <rect class="row-band" x="12" y="244" width="1176" height="106" rx="10"/>
             <text class="row-tag" x="24" y="262">CONTRATO EM DISCO (~/.cache &amp; ~/.config — 8 CANAIS)</text>
@@ -515,8 +515,8 @@
             <!-- ROW 2: LAYER 1 & LAYER 0 -->
             <g class="an-node" data-node="l1-sys" tabindex="0" transform="translate(36, 148)">
               <rect class="an-box an-box-accent" width="530" height="70" rx="10"/>
-              <text class="an-kicker" x="14" y="19">CAMADA 1 · TEMA DO SISTEMA (48)</text>
-              <text class="an-title" x="14" y="37">23 nativos (1..=23) ou 25 Loja GitHub (ext:&lt;slug&gt;)</text>
+              <text class="an-kicker" x="14" y="19">CAMADA 1 · TEMA DO SISTEMA (49)</text>
+              <text class="an-title" x="14" y="37">23 nativos (1..=23) ou 26 Loja GitHub (ext:&lt;slug&gt;)</text>
               <text class="an-sub" x="14" y="53">soberano_active_theme.txt · soberano_active_ext_theme.txt · theme.toml → ui.toml</text>
               <text class="an-sub" x="14" y="65">define: geometria, raio, fonte, barra, HUD, cursor, som Opus e shader</text>
             </g>
@@ -673,10 +673,10 @@
 
         <article class="layer-card">
           <div class="lc-num">CAMADA 1 · TEMA DO SISTEMA</div>
-          <h3>Tema Global (“Tema-Mãe” · 48)</h3>
+          <h3>Tema Global (“Tema-Mãe” · 49)</h3>
           <p>
             Define a identidade completa do desktop: geometria (<code>shell_radius</code>, <code>shell_bw</code>),
-            tipografia, barra Wayle, HUD secundário, shader GLSL, cursor dual e sons Opus. Os 25 temas da Loja
+            tipografia, barra Wayle, HUD secundário, shader GLSL, cursor dual e sons Opus. Os 26 temas da Loja
             aplicam seus overrides validados sobre um tema-base via <code>soberano_active_theme_ui.toml</code>.
           </p>
           <code>soberano_active_theme.txt</code> <code>_ui.toml</code>
@@ -1120,7 +1120,7 @@ steam.style   = cli("--layout/--material") ?? cache(STEAM_{LAYOUT,MATERIAL,SCALE
     'w-theme': {
       tag: 'GATILHO · WRITER PRINCIPAL',
       title: 'soberano-theme-rs (engine.rs + store.rs)',
-      desc: 'Orquestrador central de temas: aplica qualquer um dos 23 temas nativos ou 25 temas da Loja, valida pacotes .tar.zst em sandbox (SHA-256, tar, SCSS, GLSL, SVG, Wayle), grava os arquivos de estado e aciona o Matugen.',
+      desc: 'Orquestrador central de temas: aplica qualquer um dos 23 temas nativos ou 26 temas da Loja, valida pacotes .tar.zst em sandbox (SHA-256, tar, SCSS, GLSL, SVG, Wayle), grava os arquivos de estado e aciona o Matugen.',
       crate: 'tools/soberano-theme-rs/src/{engine.rs,store.rs,main.rs}',
       files: '~/.cache/soberano_active_*.txt · ~/.config/wayle/ · ~/.config/hypr/config/*_dynamic.lua',
       fallback: 'Em store remove, limpa soberano_active_ext_theme.txt e volta para o tema-base nativo.'
@@ -1134,8 +1134,8 @@ steam.style   = cli("--layout/--material") ?? cache(STEAM_{LAYOUT,MATERIAL,SCALE
       fallback: 'Se a imagem informada sumir, engine.rs recua para wallpapers/Anime-City-Night.webp.'
     },
     'l1-sys': {
-      tag: 'CAMADA 1 · TEMA DO SISTEMA (48)',
-      title: '23 temas nativos (1..=23) + 25 Loja GitHub (ext:<slug>)',
+      tag: 'CAMADA 1 · TEMA DO SISTEMA (49)',
+      title: '23 temas nativos (1..=23) + 26 Loja GitHub (ext:<slug>)',
       desc: 'Define a identidade global do desktop: raio de borda, espessura, fonte oficial do Arch, layout da barra Wayle, HUD Cairo, shader GLSL, cursor dual e sons Opus. Temas externos sobrepõem [ui] via soberano_active_theme_ui.toml validado.',
       crate: 'tools/soberano-theme-rs/src/{specs.rs,engine.rs,store.rs}',
       files: 'soberano_active_theme.txt · soberano_active_ext_theme.txt · soberano_active_theme_ui.toml',

@@ -71,6 +71,7 @@
     "retro-terminal": "retro",
     "rog-cyber-hud": "rog",
     "ruled-looseleaf": "ruled-looseleaf",
+    "seraphim-ophanim": "seraphim-ophanim",
     "solaris-frame": "solaris-frame",
     "stealth-dark": "stealth",
     "swiss-editorial": "swiss",
@@ -841,6 +842,25 @@
       "wallpaper",
       "welcome"
     ],
+    "seraphim-ophanim": [
+      "audio",
+      "dashboard",
+      "desktop",
+      "displays",
+      "files",
+      "hardware",
+      "keybinds",
+      "lock",
+      "menu",
+      "overview",
+      "polkit",
+      "session",
+      "shot",
+      "studio",
+      "sysup",
+      "wallpaper",
+      "welcome"
+    ],
     "solaris-frame": [
       "audio",
       "dashboard",
@@ -1141,10 +1161,10 @@
     ]
   },
   "counts": {
-    "themes": 48,
-    "theme_shots": 816,
+    "themes": 49,
+    "theme_shots": 833,
     "layout_tools": 12,
     "layout_shots": 120,
-    "total_bytes": 38163712
+    "total_bytes": 38753596
   }
 }

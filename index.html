@@ -6,7 +6,7 @@
 <title>Soberano — Desktop Wayland em Rust para Arch Linux e CachyOS</title>
 <link rel="canonical" href="https://ia-soberano-games.com.br/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="description" content="Soberano: Ecossistema Desktop Wayland em Rust para Arch Linux e CachyOS — 28 binários próprios em Rust (+ 1 shim, 0% Python), shell soberano-bar-rs em Rust puro (0 GTK4, 0 GPU FDs), 48 temas (23 + 25 Loja), launcher com 20 layouts e 11 materiais, Soberano Steam nativo (0% CEF, Loja + CDN 16x + 8 materiais Matugen), captura vetorial + conta-gotas, login/lockscreen 60 FPS WGSL, Polkit headless (0,4–1,09 MB PSS, -95,7%), áudio PipeWire, Oficina Steam e stack residente em 149,8 MB PSS.">
+<meta name="description" content="Soberano: Ecossistema Desktop Wayland em Rust para Arch Linux e CachyOS — 28 binários próprios em Rust (+ 1 shim, 0% Python), shell soberano-bar-rs em Rust puro (0 GTK4, 0 GPU FDs), 49 temas (23 + 26 Loja), launcher com 20 layouts e 11 materiais, Soberano Steam nativo (0% CEF, Loja + CDN 16x + 8 materiais Matugen), captura vetorial + conta-gotas, login/lockscreen 60 FPS WGSL, Polkit headless (0,4–1,09 MB PSS, -95,7%), áudio PipeWire, Oficina Steam e stack residente em 149,8 MB PSS.">
 <meta name="theme-color" content="#090a0d">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://ia-soberano-games.com.br/">
 <meta property="og:title" content="Soberano — Desktop Wayland em Rust para Arch Linux e CachyOS">
-<meta property="og:description" content="Ecossistema Desktop Wayland em Rust para Arch Linux e CachyOS: 28 binários nativos próprios (shell soberano-bar-rs, launcher 20 layouts, Soberano Steam 0% CEF, captura vetorial, greeter/lock 60 FPS, Polkit 0,4–1,09 MB, áudio PipeWire, central autônoma), 48 temas, 12+ legados aposentados e 149,8 MB PSS.">
+<meta property="og:description" content="Ecossistema Desktop Wayland em Rust para Arch Linux e CachyOS: 28 binários nativos próprios (shell soberano-bar-rs, launcher 20 layouts, Soberano Steam 0% CEF, captura vetorial, greeter/lock 60 FPS, Polkit 0,4–1,09 MB, áudio PipeWire, central autônoma), 49 temas, 12+ legados aposentados e 149,8 MB PSS.">
 <meta property="og:image" content="https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="900">
@@ -28,7 +28,7 @@
 <link rel="icon" type="image/webp" href="assets/beastie.webp">
 <link rel="apple-touch-icon" href="assets/beastie.webp">
 <link rel="preload" as="image" href="assets/gallery/themes/biolum-reef/desktop.webp?v=2.10.4" fetchpriority="high">
-<link rel="stylesheet" href="assets/app.css?v=2.10.6b">
+<link rel="stylesheet" href="assets/app.css?v=2.10.7">
 <script>(function(){try{var t=localStorage.getItem('soberano-theme');if(t&&/^[a-z0-9-]+$/.test(t)&&t!=='default'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}try{var q=new URLSearchParams(location.search).get('lang'),s=q||localStorage.getItem('soberano-lang')||(navigator.languages&&navigator.languages[0])||navigator.language||'en',m=String(s).toLowerCase().replace(/_/g,'-'),l=/^pt(-|$)/.test(m)?'pt-BR':/^en(-|$)/.test(m)?'en':/^es(-|$)/.test(m)?'es':/^ru(-|$)/.test(m)?'ru':/^zh(-|$)/.test(m)?'zh-CN':/^ja(-|$)/.test(m)?'ja':/^de(-|$)/.test(m)?'de':/^fr(-|$)/.test(m)?'fr':'en';document.documentElement.lang=l;document.documentElement.setAttribute('data-lang',l);if(l!=='pt-BR')document.documentElement.setAttribute('data-i18n-pending','1');}catch(e){}})();</script>
 <script type="application/ld+json">
 {
@@ -52,7 +52,7 @@
       },
       "image": "https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp",
       "screenshot": "https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp",
-      "description": "Ecossistema Desktop Wayland em Rust para Arch Linux e CachyOS: Hyprland em Lua, shell soberano-bar-rs em Rust puro (0 GTK4, 0 GPU FDs, 13,8–22,4 MB PSS), 48 temas completos (23 nativos + 25 na Loja GitHub verificados por SHA-256) e 28 binários próprios em Rust (+ 1 shim, 0% Python): launcher com 20 layouts e 11 materiais, Soberano Steam nativo opcional (0% CEF, Loja completa, CDN paralelo 16x, 4 layouts, 8 materiais Matugen e ponte sob demanda com auto-shutdown), captura + editor vetorial + color picker, login e lockscreen 60 FPS WGSL, Polkit headless de 0,4–1,09 MB PSS (-95,7%), control plane PipeWire, menu de sessão/S4, Alt+Tab ao vivo, central de updates autônoma e Oficina Steam — 12+ pacotes legados aposentados e stack residente em 149,8 MB PSS.",
+      "description": "Ecossistema Desktop Wayland em Rust para Arch Linux e CachyOS: Hyprland em Lua, shell soberano-bar-rs em Rust puro (0 GTK4, 0 GPU FDs, 13,8–22,4 MB PSS), 49 temas completos (23 nativos + 25 na Loja GitHub verificados por SHA-256) e 28 binários próprios em Rust (+ 1 shim, 0% Python): launcher com 20 layouts e 11 materiais, Soberano Steam nativo opcional (0% CEF, Loja completa, CDN paralelo 16x, 4 layouts, 8 materiais Matugen e ponte sob demanda com auto-shutdown), captura + editor vetorial + color picker, login e lockscreen 60 FPS WGSL, Polkit headless de 0,4–1,09 MB PSS (-95,7%), control plane PipeWire, menu de sessão/S4, Alt+Tab ao vivo, central de updates autônoma e Oficina Steam — 12+ pacotes legados aposentados e stack residente em 149,8 MB PSS.",
       "inLanguage": "pt-BR",
       "offers": {
         "@type": "Offer",
@@ -68,7 +68,7 @@
           "name": "O que é o Soberano?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "É um ecossistema próprio de desktop Wayland em Rust para Arch Linux e CachyOS, com ferramenta nativa para quase tudo: Hyprland em Lua, barra soberano-bar-rs, 48 temas Material You (Matugen) e 28 binários próprios em Rust (+ 1 shim, 0% Python) cobrindo launcher com 20 layouts/11 materiais, captura com editor vetorial e color picker, login e lockscreen 60 FPS WGSL, agente Polkit headless de 0,4–1,09 MB PSS, gestor de áudio PipeWire, sessão/S4, Alt+Tab ao vivo e central de updates — aposentando mais de 12 ferramentas externas."
+            "text": "É um ecossistema próprio de desktop Wayland em Rust para Arch Linux e CachyOS, com ferramenta nativa para quase tudo: Hyprland em Lua, barra soberano-bar-rs, 49 temas Material You (Matugen) e 28 binários próprios em Rust (+ 1 shim, 0% Python) cobrindo launcher com 20 layouts/11 materiais, captura com editor vetorial e color picker, login e lockscreen 60 FPS WGSL, agente Polkit headless de 0,4–1,09 MB PSS, gestor de áudio PipeWire, sessão/S4, Alt+Tab ao vivo e central de updates — aposentando mais de 12 ferramentas externas."
           }
         },
         {
@@ -220,7 +220,7 @@
                   data-theme="default"
                   data-img="assets/gallery/themes/biolum-reef/desktop.webp?v=2.10.4"
                   data-cap="CachyOS · Hyprland 0.57.2 · soberano-bar-rs"
-                  data-meta="<strong>Desktop padrão</strong> · clique nos 48 temas para mudar cores, bordas e estilo direto no site">
+                  data-meta="<strong>Desktop padrão</strong> · clique nos 49 temas para mudar cores, bordas e estilo direto no site">
             <span class="swatch" aria-hidden="true"></span><span data-i18n="hero.pill_default">Desktop</span>
           </button>
           <button class="theme-pill" type="button" style="--sw:#88c0d0" aria-pressed="false"
@@ -388,8 +388,8 @@
 
         <!-- SOBERANO-STORE-BAR:START -->
         <div class="theme-store-wrap">
-          <button class="theme-store-toggle" type="button" id="store-pills-toggle" aria-expanded="false" aria-controls="store-theme-bar" data-i18n="hero.store_bar_toggle">+ Loja GitHub (25 temas) ▾</button>
-          <div class="theme-bar theme-bar-store is-collapsed" id="store-theme-bar" role="group" aria-label="25 temas da Loja GitHub">
+          <button class="theme-store-toggle" type="button" id="store-pills-toggle" aria-expanded="false" aria-controls="store-theme-bar" data-i18n="hero.store_bar_toggle">+ Loja GitHub (26 temas) ▾</button>
+          <div class="theme-bar theme-bar-store is-collapsed" id="store-theme-bar" role="group" aria-label="26 temas da Loja GitHub">
             <button class="theme-pill" type="button" style="--sw:#80d4db" aria-pressed="false"
                     data-theme="acrylic-studio-clean"
                     data-img="assets/gallery/themes/acrylic-studio-clean/desktop.webp?v=2.10.4"
@@ -537,6 +537,13 @@
                     data-meta="&lt;strong&gt;Loja · Ruled Looseleaf&lt;/strong&gt; · Papel Pautado Creme Claro • Tinta Preta Desenhada + Carimbo Marginal no Desktop · SHA-256">
               <span class="swatch" aria-hidden="true"></span>Ruled Looseleaf
             </button>
+            <button class="theme-pill" type="button" style="--sw:#fcba60" aria-pressed="false"
+                    data-theme="seraphim-ophanim"
+                    data-img="assets/gallery/themes/seraphim-ophanim/desktop.webp?v=2.10.7"
+                    data-cap="Seraphim Ophanim · Loja GitHub · Dark Mode"
+                    data-meta="&lt;strong&gt;Loja · Seraphim Ophanim&lt;/strong&gt; · Anjo Bíblico Ophanim + Serafim • Coroa Catedral no Topo (I..X · Libertinus Serif) + Roda Olhos-de-Fogo na Base · SHA-256">
+              <span class="swatch" aria-hidden="true"></span>Seraphim Ophanim
+            </button>
             <button class="theme-pill" type="button" style="--sw:#b0c6ff" aria-pressed="false"
                     data-theme="solaris-frame"
                     data-img="assets/gallery/themes/solaris-frame/desktop.webp?v=2.10.4"
@@ -569,11 +576,11 @@
         </div>
         <!-- SOBERANO-STORE-BAR:END -->
         <p class="theme-meta">
-          <span id="theme-meta"><strong>Desktop padrão</strong> · clique nos 48 temas para mudar cores, bordas e estilo direto no site</span>
+          <span id="theme-meta"><strong>Desktop padrão</strong> · clique nos 49 temas para mudar cores, bordas e estilo direto no site</span>
           <a href="#galeria" data-i18n="hero.open_gallery">abrir galeria completa ↓</a>
         </p>
         <!-- SOBERANO-LIGHT-NOTE:START -->
-        <p class="theme-light-note" data-i18n-html="hero.light_mode_note"><strong>Modo claro também incluído:</strong> todos os 48 temas oferecem variante clara com papel de parede diurno próprio (alterne no Soberano Studio · <code>Super + Ctrl + B</code>). As capturas deste site exibem apenas o modo escuro.</p>
+        <p class="theme-light-note" data-i18n-html="hero.light_mode_note"><strong>Modo claro também incluído:</strong> todos os 49 temas oferecem variante clara com papel de parede diurno próprio (alterne no Soberano Studio · <code>Super + Ctrl + B</code>). As capturas deste site exibem apenas o modo escuro.</p>
         <!-- SOBERANO-LIGHT-NOTE:END -->
       </div>
     </div>
@@ -582,7 +589,7 @@
   <section class="stats" aria-label="Números do projeto" data-i18n-attr="aria-label:stats.aria">
     <div class="wrap">
       <dl>
-        <div><dt data-i18n="stats.s1_dt">Temas completos</dt><dd>48<span data-i18n="stats.s1_sub">23 + 25 Loja</span></dd></div>
+        <div><dt data-i18n="stats.s1_dt">Temas completos</dt><dd>49<span data-i18n="stats.s1_sub">23 + 26 Loja</span></dd></div>
         <div><dt data-i18n="stats.s2_dt">Ecossistema Rust</dt><dd>28<span data-i18n="stats.s2_sub">binários · 0% Python</span></dd></div>
         <div><dt data-i18n="stats.s3_dt">Stack residente</dt><dd>149.8<span data-i18n="stats.s3_sub">MB PSS · -49,4% vs v2.4.5</span></dd></div>
         <div><dt data-i18n="stats.s4_dt">Legados aposentados</dt><dd>13+<span data-i18n="stats.s4_sub">21 ferramentas 0 MB idle</span></dd></div>
@@ -632,9 +639,9 @@
             Nada é baixado nem alterado.
           </p>
           <p class="note verify" data-i18n-html="install.s2_verify">
-            <strong>Versão fixada</strong> (<code>v2.10.6</code>) no commit
-            <a href="https://github.com/ViniciusPHDU20/soberano/commit/906abded1b45569121a80dfb115817a0fc772c30" rel="noopener">906abde</a>
-            · sha256 do instalador <code>3026194f24ccb641309a368e9511fe28e2e0ca1565e1d5a75ae89b33f9bacb7c</code>.
+            <strong>Versão fixada</strong> (<code>v2.10.7</code>) no commit
+            <a href="https://github.com/ViniciusPHDU20/soberano/commit/01b1d1f6c39cba49b378238b2b7d4c54a7e0eae4" rel="noopener">01b1d1f</a>
+            · sha256 do instalador <code>a89ea68aa1d3fb63882eb4de9b80d2df9fa09ac93c83a1b11ecd26926a40abdd</code>.
             Se a tag no GitHub não apontar para esse commit, o bootstrap recusa rodar.
           </p>
         </li>
@@ -675,7 +682,7 @@
       <div class="section-head">
         <div>
           <p class="eyebrow" data-i18n="gallery.eyebrow">Galeria</p>
-          <h2 data-i18n="gallery.h2">48 temas, 20 menus e todas as ferramentas</h2>
+          <h2 data-i18n="gallery.h2">49 temas, 20 menus e todas as ferramentas</h2>
           <p class="section-lead" data-i18n-html="gallery.lead">
             Capturas reais de sessão, sem mockup. Cada tema troca barra soberano-bar-rs, dashboard,
             terminal, launcher, ícones, fonte oficial do Arch, cursor dual (<code>Hyprcursor</code> + <code>Xcursor</code>),
@@ -685,9 +692,9 @@
         </div>
 
         <div class="filter-tabs" role="tablist" aria-label="Filtrar galeria" data-i18n-attr="aria-label:gallery.filter_aria">
-          <button class="filter-tab active" type="button" role="tab" aria-selected="true" data-filter="all" data-i18n="gallery.tab_all">Todos (94)</button>
+          <button class="filter-tab active" type="button" role="tab" aria-selected="true" data-filter="all" data-i18n="gallery.tab_all">Todos (95)</button>
           <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="temas" data-i18n="gallery.tab_themes">Temas (23)</button>
-          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="loja" data-i18n="gallery.tab_store">Loja GitHub (25)</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="loja" data-i18n="gallery.tab_store">Loja GitHub (26)</button>
           <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="menu" data-i18n="gallery.tab_menu">Soberano Menu (20)</button>
           <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="ferramentas" data-i18n="gallery.tab_tools">Ferramentas (26)</button>
           <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="layouts" data-i18n="gallery.tab_layouts">120 Layouts</button>
@@ -811,7 +818,7 @@
       <div class="layout-browser hidden" id="layout-browser">
         <div class="layout-browser-head">
           <h3 data-i18n="gallery.layouts_title">120 layouts estruturais (12 ferramentas × 10 layouts)</h3>
-          <span data-i18n="gallery.layouts_hint">Referência estrutural única em Biolum Reef (modo escuro · via soberano_app_themes.toml). Para ver nos 48 temas, use a faixa das 17 telas acima.</span>
+          <span data-i18n="gallery.layouts_hint">Referência estrutural única em Biolum Reef (modo escuro · via soberano_app_themes.toml). Para ver nos 49 temas, use a faixa das 17 telas acima.</span>
         </div>
         <div class="layout-tool-tabs" role="tablist" aria-label="Escolher ferramenta">
           <button class="layout-tool-btn active" type="button" data-layout-tool="files">Files (10)</button>
@@ -1060,6 +1067,13 @@
             <div class="shot-title"><strong>23 · Biolum Reef</strong><span data-i18n="shot.tema-biolum-reef">Bolhas Abissais · Filamentos &amp; BPM</span></div>
             <button class="shot-apply" type="button" data-apply-theme="biolum" aria-pressed="false">Testar no site</button>
           </figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="loja">
+          <button type="button" data-full="assets/shots/loja-seraphim-ophanim.webp?v=2.10.7" data-title="Loja · Seraphim Ophanim v1.0 — Anjo Bíblico Ophanim + Serafim: coroa catedral dourada no topo (I..X · Libertinus Serif), roda olhos-de-fogo ophanim-halo na base, dashboard OphanimChoir, cursor alado e 11 sons celestiais Opus" aria-label="Ampliar: Loja Seraphim Ophanim">
+            <img src="assets/shots/loja-seraphim-ophanim.webp?v=2.10.7" width="1600" height="900" loading="lazy" decoding="async" alt="Tema da Loja Seraphim Ophanim em ouro catedral e obsidiana com anéis Ophanim de olhos flamejantes, seis asas de Serafim, barra coroa superior e roda ophanim-halo na base.">
+          </button>
+          <figcaption><div class="shot-title"><strong><em style="font-style:normal" data-i18n="gallery.store_prefix">Loja</em> · Seraphim Ophanim</strong><span data-i18n="shot.loja-seraphim-ophanim">Ophanim &amp; Serafim · Coroa &amp; Roda Halo</span></div><button class="shot-apply" type="button" data-apply-theme="seraphim-ophanim" data-i18n="ui.test_site">Testar no site</button></figcaption>
         </figure>
 
         <figure class="shot" data-cat="loja">
@@ -1381,12 +1395,12 @@
           <button type="button" data-full="assets/shots/ferramenta-welcome.webp?v=2.9.3" data-gal-btn="welcome" data-title="Soberano Welcome (soberano-welcome-rs) — Apresentação interativa de 9 páginas ilustrada pelo mascote FreeBSD (Beastie) com arquitetura de pastas, transparência do projeto e controle de exibição no login" aria-label="Ampliar: Soberano Welcome com mascote Beastie">
             <img src="assets/shots/ferramenta-welcome.webp?v=2.9.3" data-gal-tool="welcome" width="1600" height="900" loading="lazy" decoding="async" alt="Soberano Welcome em Rust + GTK4 ilustrado pelo mascote FreeBSD Beastie apresentando o projeto em 9 páginas com checkbox persistente de inicialização.">
           </button>
-          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-welcome.t">Soberano Welcome (Tour Beastie)</strong><span data-i18n-html="tool.ferramenta-welcome.s">9 páginas · arquitetura &amp; toggle no login</span><span class="shot-live-badge" data-i18n="gallery.badge_live">48 temas</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-welcome.t">Soberano Welcome (Tour Beastie)</strong><span data-i18n-html="tool.ferramenta-welcome.s">9 páginas · arquitetura &amp; toggle no login</span><span class="shot-live-badge" data-i18n="gallery.badge_live">49 temas</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
-          <button type="button" data-full="assets/shots/ferramenta-welcome-pastas.webp?v=2.9.3" data-title="Soberano Welcome — Arquitetura de Pastas — Beastie apontando o mapa completo de ~/dotfiles, config/hypr/, tools/, scripts/ e ~/.config/soberano/" aria-label="Ampliar: Soberano Welcome Página 2 Arquitetura de Pastas">
-            <img src="assets/shots/ferramenta-welcome-pastas.webp?v=2.9.3" width="1600" height="900" loading="lazy" decoding="async" alt="Página 2 do Soberano Welcome com o mascote FreeBSD Beastie apontando com o tridente o mapa estrutural completo das pastas do projeto Soberano.">
+          <button type="button" data-full="assets/shots/ferramenta-welcome-pastas.webp?v=2.10.7" data-title="Soberano Welcome — Arquitetura de Pastas (sobre Seraphim Ophanim) — Beastie apontando o mapa completo de ~/dotfiles, config/hypr/, tools/, scripts/ e ~/.config/soberano/" aria-label="Ampliar: Soberano Welcome Página 2 Arquitetura de Pastas sobre Seraphim Ophanim">
+            <img src="assets/shots/ferramenta-welcome-pastas.webp?v=2.10.7" width="1600" height="900" loading="lazy" decoding="async" alt="Página 2 do Soberano Welcome em ouro catedral sobre o tema Seraphim Ophanim com o mascote FreeBSD Beastie apontando o mapa completo de pastas do projeto.">
           </button>
           <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-welcome-pastas.t">Welcome — Arquitetura de Pastas</strong><span data-i18n-html="tool.ferramenta-welcome-pastas.s">Mapa visual de <code>~/dotfiles</code> e configs</span><span class="shot-fixed-badge" data-i18n="gallery.badge_fixed">captura fixa</span></div></figcaption>
         </figure>
@@ -1402,7 +1416,7 @@
           <button type="button" data-full="assets/shots/ferramenta-files.webp?v=2.9.3" data-gal-btn="files" data-title="Soberano Files (soberano-files-rs) — Super + E · gerenciador nativo em Rust + GTK4 aposentando o Nemo: Cofre Soberano (.svault Argon2id + XChaCha20), Compactação Pro AES-256, Lixeira real, Shred, Renomeação em Lote Regex, Análise de Disco, Busca de Conteúdo, Comparar Pastas A↔B, 17 sub-janelas e 10 layouts" aria-label="Ampliar: Soberano Files no layout Studio com ícones coloridos GIO">
             <img src="assets/shots/ferramenta-files.webp?v=2.9.3" data-gal-tool="files" width="1600" height="900" loading="lazy" decoding="async" alt="Soberano Files em Rust e GTK4 substituindo o Nemo no Super+E com ícones coloridos Freedesktop/GIO, abas, barra de locais, Quick Look e material Vidro Prismático.">
           </button>
-          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-files.t">Soberano Files (Super + E · Rust)</strong><span data-i18n-html="tool.ferramenta-files.s">10 layouts · painel duplo &amp; ícones GIO</span><span class="shot-live-badge" data-i18n="gallery.badge_live">48 temas</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-files.t">Soberano Files (Super + E · Rust)</strong><span data-i18n-html="tool.ferramenta-files.s">10 layouts · painel duplo &amp; ícones GIO</span><span class="shot-live-badge" data-i18n="gallery.badge_live">49 temas</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
@@ -1465,21 +1479,21 @@
           <button type="button" data-full="assets/shots/ferramenta-audio.webp?v=2.9.3" data-gal-btn="audio" data-title="Soberano Audio (soberano-audiod-rs) — Super + Alt + O · Mesa Console vertical, 10 layouts + 9 materiais, canais virtuais, microfones virtuais, regras por app e cenas PipeWire" aria-label="Ampliar: Soberano Audio no layout Mesa Console vertical">
             <img src="assets/shots/ferramenta-audio.webp?v=2.9.3" data-gal-tool="audio" width="1600" height="900" loading="lazy" decoding="async" alt="Soberano Audio em Rust e GTK4 no layout Mesa Console com faders verticais para Mix, Mídia, Jogos, Música e Discord em material Deck OLED.">
           </button>
-          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-audio.t">Soberano Audio (PipeWire)</strong><span data-i18n-html="tool.ferramenta-audio.s"><kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> — 10 layouts, canais &amp; cenas</span><span class="shot-live-badge" data-i18n="gallery.badge_live">48 temas</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-audio.t">Soberano Audio (PipeWire)</strong><span data-i18n-html="tool.ferramenta-audio.s"><kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> — 10 layouts, canais &amp; cenas</span><span class="shot-live-badge" data-i18n="gallery.badge_live">49 temas</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
           <button type="button" data-full="assets/shots/ferramenta-sysup.webp?v=2.3.1" data-gal-btn="sysup" data-title="Soberano Update (soberano-sysup-rs) — Super + Alt + U · perfis fast/aur/source, agendador e Modo Autônomo ATIVO" aria-label="Ampliar: Central de Atualizações Soberano Update">
             <img src="assets/shots/ferramenta-sysup.webp?v=2.3.1" data-gal-tool="sysup" width="1600" height="900" loading="lazy" decoding="async" alt="Central de Atualizações soberano-sysup-rs mostrando perfis de compilação, agendamento Diário 04:00, Modo Autônomo ATIVO e botões Só Soberano e Atualizar Tudo.">
           </button>
-          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-sysup.t">Soberano Update &amp; Autônomo</strong><span data-i18n-html="tool.ferramenta-sysup.s"><kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>U</kbd> — perfis &amp; agendador</span><span class="shot-live-badge" data-i18n="gallery.badge_live">48 temas</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-sysup.t">Soberano Update &amp; Autônomo</strong><span data-i18n-html="tool.ferramenta-sysup.s"><kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>U</kbd> — perfis &amp; agendador</span><span class="shot-live-badge" data-i18n="gallery.badge_live">49 temas</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
           <button type="button" data-full="assets/shots/ferramenta-lock.webp?v=2.9.3" data-gal-btn="lock" data-title="Soberano Lock (soberano-lock-rs) — Super + L · 23 arquiteturas 100% distintas em wgpu 60 FPS (Portal Ring: vórtice orbital à esquerda + feixe de energia + terminal lab à direita)" aria-label="Ampliar: Soberano Lock no estilo Portal Ring em wgpu">
             <img src="assets/shots/ferramenta-lock.webp?v=2.9.3" data-gal-tool="lock" width="1600" height="900" loading="lazy" decoding="async" alt="Lockscreen nativo soberano-lock-rs em wgpu 60 FPS no estilo Portal Ring com vórtice orbital à esquerda, feixe de energia e terminal de autenticação à direita.">
           </button>
-          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-lock.t">Soberano Lock (ext-session-lock-v1)</strong><span data-i18n-html="tool.ferramenta-lock.s"><kbd>Super</kbd> + <kbd>L</kbd> — 23 arquiteturas wgpu 60 FPS</span><span class="shot-live-badge" data-i18n="gallery.badge_live">48 temas</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-lock.t">Soberano Lock (ext-session-lock-v1)</strong><span data-i18n-html="tool.ferramenta-lock.s"><kbd>Super</kbd> + <kbd>L</kbd> — 23 arquiteturas wgpu 60 FPS</span><span class="shot-live-badge" data-i18n="gallery.badge_live">49 temas</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
@@ -1493,28 +1507,28 @@
           <button type="button" data-full="assets/shots/ferramenta-dashboard.webp?v=2.7.0" data-gal-btn="dashboard" data-title="Dashboard Adaptativo (soberano-dashboard-rs) — emblema e layout por tema + grade 3×2 com Bloquear, Suspender e Hibernar" aria-label="Ampliar: Dashboard Adaptativo">
             <img src="assets/shots/ferramenta-dashboard.webp?v=2.7.0" data-gal-tool="dashboard" width="1600" height="900" loading="lazy" decoding="async" alt="Dashboard adaptativo soberano-dashboard-rs no tema Biolum Reef com medidor Cairo, atalhos rápidos, GameMode e grade de energia 3×2 com Hibernar.">
           </button>
-          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-dashboard.t">Dashboard Adaptativo</strong><span data-i18n-html="tool.ferramenta-dashboard.s">Grade 3×2 · Hibernar, Dormir Híbrido &amp; Lock</span><span class="shot-live-badge" data-i18n="gallery.badge_live">48 temas</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-dashboard.t">Dashboard Adaptativo</strong><span data-i18n-html="tool.ferramenta-dashboard.s">Grade 3×2 · Hibernar, Dormir Híbrido &amp; Lock</span><span class="shot-live-badge" data-i18n="gallery.badge_live">49 temas</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
           <button type="button" data-full="assets/shots/soberano-overview.webp" data-gal-btn="overview" data-title="Overview — Super + A · captura nativa das janelas" aria-label="Ampliar: overview de workspaces">
             <img src="assets/shots/soberano-overview.webp" data-gal-tool="overview" width="1600" height="900" loading="lazy" decoding="async" alt="Overview nativo de workspaces mostrando miniaturas das janelas abertas.">
           </button>
-          <figcaption><div class="shot-title"><strong data-i18n="tool.soberano-overview.t">Overview</strong><span data-i18n-html="tool.soberano-overview.s"><kbd>Super</kbd> + <kbd>A</kbd> — captura nativa</span><span class="shot-live-badge" data-i18n="gallery.badge_live">48 temas</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.soberano-overview.t">Overview</strong><span data-i18n-html="tool.soberano-overview.s"><kbd>Super</kbd> + <kbd>A</kbd> — captura nativa</span><span class="shot-live-badge" data-i18n="gallery.badge_live">49 temas</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
           <button type="button" data-full="assets/shots/ferramenta-wallpapers.webp?v=2.3.1" data-gal-btn="wallpaper" data-title="Wallpapers (wallpaper-picker-rs) — Super + W · 201 itens estáticos + live engine + Oficina Steam" aria-label="Ampliar: seletor de wallpapers">
             <img src="assets/shots/ferramenta-wallpapers.webp?v=2.3.1" data-gal-tool="wallpaper" width="1600" height="900" loading="lazy" decoding="async" alt="Seletor de wallpapers wallpaper-picker-rs no tema Biolum Reef com abas Coleção e Oficina Steam, 201 itens e prévia ao vivo.">
           </button>
-          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-wallpapers.t">Wallpapers (201 itens + Live)</strong><span data-i18n-html="tool.ferramenta-wallpapers.s"><kbd>Super</kbd> + <kbd>W</kbd> — awww, LWE &amp; mpvpaper</span><span class="shot-live-badge" data-i18n="gallery.badge_live">48 temas</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-wallpapers.t">Wallpapers (201 itens + Live)</strong><span data-i18n-html="tool.ferramenta-wallpapers.s"><kbd>Super</kbd> + <kbd>W</kbd> — awww, LWE &amp; mpvpaper</span><span class="shot-live-badge" data-i18n="gallery.badge_live">49 temas</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
           <button type="button" data-full="assets/shots/ferramenta-temas.webp?v=2.7.0" data-gal-btn="studio" data-title="Soberano Studio (soberano-theme-rs) — Biolum Reef · 23 temas, 26 barras, aba Bloqueio · 23 e Loja · GitHub (SHA-256)" aria-label="Ampliar: Soberano Studio no tema Biolum Reef">
             <img src="assets/shots/ferramenta-temas.webp?v=2.7.0" data-gal-tool="studio" width="1600" height="900" loading="lazy" decoding="async" alt="soberano-theme-rs (Soberano Studio) em Rust + GTK4 adaptado ao tema Biolum Reef com abas Temas, Barras, Bloqueio 23 e Loja GitHub.">
           </button>
-          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-temas.t" data-gal-studio-title="1">Studio — Biolum Reef (soberano-theme-rs)</strong><span data-i18n-html="tool.ferramenta-temas.s"><kbd>Super</kbd> + <kbd>Ctrl</kbd> + <kbd>B</kbd> — Temas · Barras · Bloqueio · Loja</span><span class="shot-live-badge" data-i18n="gallery.badge_live">48 temas</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-temas.t" data-gal-studio-title="1">Studio — Biolum Reef (soberano-theme-rs)</strong><span data-i18n-html="tool.ferramenta-temas.s"><kbd>Super</kbd> + <kbd>Ctrl</kbd> + <kbd>B</kbd> — Temas · Barras · Bloqueio · Loja</span><span class="shot-live-badge" data-i18n="gallery.badge_live">49 temas</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
@@ -1528,21 +1542,21 @@
           <button type="button" data-full="assets/shots/ferramenta-monitores.webp" data-gal-btn="displays" data-title="Monitores (display-picker-rs) — Super + M · resolução, Hz, VRR, rotação e escala" aria-label="Ampliar: gerenciador de monitores display-picker-rs">
             <img src="assets/shots/ferramenta-monitores.webp" data-gal-tool="displays" width="1600" height="900" loading="lazy" decoding="async" alt="display-picker-rs: gerenciador nativo de monitores mostrando resoluções, 165 Hz, VRR, orientação e escala.">
           </button>
-          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-monitores.t">Monitores (display-picker-rs)</strong><span data-i18n-html="tool.ferramenta-monitores.s"><kbd>Super</kbd> + <kbd>M</kbd> — Hz, VRR, rotação e escala</span><span class="shot-live-badge" data-i18n="gallery.badge_live">48 temas</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-monitores.t">Monitores (display-picker-rs)</strong><span data-i18n-html="tool.ferramenta-monitores.s"><kbd>Super</kbd> + <kbd>M</kbd> — Hz, VRR, rotação e escala</span><span class="shot-live-badge" data-i18n="gallery.badge_live">49 temas</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
           <button type="button" data-full="assets/shots/ferramenta-atalhos.webp?v=2.3.1" data-gal-btn="keybinds" data-title="Atalhos (soberano-keybinds-rs) — Super + K · HUD GTK4 com busca em tempo real e todos os atalhos v2.3.1" aria-label="Ampliar: HUD de atalhos soberano-keybinds-rs">
             <img src="assets/shots/ferramenta-atalhos.webp?v=2.3.1" data-gal-tool="keybinds" width="1600" height="900" loading="lazy" decoding="async" alt="soberano-keybinds-rs: HUD nativo de atalhos em Rust + GTK4 adaptado ao tema Biolum Reef com busca em tempo real e abas por categoria.">
           </button>
-          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-atalhos.t">Atalhos (soberano-keybinds-rs)</strong><span data-i18n-html="tool.ferramenta-atalhos.s"><kbd>Super</kbd> + <kbd>K</kbd> — HUD GTK4 com busca</span><span class="shot-live-badge" data-i18n="gallery.badge_live">48 temas</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-atalhos.t">Atalhos (soberano-keybinds-rs)</strong><span data-i18n-html="tool.ferramenta-atalhos.s"><kbd>Super</kbd> + <kbd>K</kbd> — HUD GTK4 com busca</span><span class="shot-live-badge" data-i18n="gallery.badge_live">49 temas</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
           <button type="button" data-full="assets/shots/ferramenta-hardware.webp" data-gal-btn="hardware" data-title="Telemetria (soberano-hardware-menu-rs) — CPU, RAM, disco e processos via /proc" aria-label="Ampliar: monitor de hardware soberano-hardware-menu-rs">
             <img src="assets/shots/ferramenta-hardware.webp" data-gal-tool="hardware" width="1600" height="900" loading="lazy" decoding="async" alt="soberano-hardware-menu-rs: popover GTK4 de telemetria mostrando CPU, RAM, disco e processos em tempo real.">
           </button>
-          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-hardware.t">Telemetria (soberano-hardware-menu-rs)</strong><span data-i18n-html="tool.ferramenta-hardware.s">Barra soberano-bar-rs — leitura direta via /proc</span><span class="shot-live-badge" data-i18n="gallery.badge_live">48 temas</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-hardware.t">Telemetria (soberano-hardware-menu-rs)</strong><span data-i18n-html="tool.ferramenta-hardware.s">Barra soberano-bar-rs — leitura direta via /proc</span><span class="shot-live-badge" data-i18n="gallery.badge_live">49 temas</span></div></figcaption>
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
@@ -1553,10 +1567,10 @@
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
-          <button type="button" data-full="assets/shots/ferramenta-loja.webp?v=2.7.0" data-title="Loja GitHub v3.2.1 (soberano-theme-rs) — 25 temas multi-edge exclusivos verificados por SHA-256" aria-label="Ampliar: aba Loja GitHub no Soberano Studio">
-            <img src="assets/shots/ferramenta-loja.webp?v=2.7.0" width="1600" height="900" loading="lazy" decoding="async" alt="Aba Loja GitHub v3.2.1 do soberano-theme-rs com os 25 temas verificados por SHA-256, etiquetas de arquitetura e instalação direta.">
+          <button type="button" data-full="assets/shots/ferramenta-loja.webp?v=2.7.0" data-title="Loja GitHub v3.2.1 (soberano-theme-rs) — 26 temas multi-edge exclusivos verificados por SHA-256" aria-label="Ampliar: aba Loja GitHub no Soberano Studio">
+            <img src="assets/shots/ferramenta-loja.webp?v=2.7.0" width="1600" height="900" loading="lazy" decoding="async" alt="Aba Loja GitHub v3.2.1 do soberano-theme-rs com os 26 temas verificados por SHA-256, etiquetas de arquitetura e instalação direta.">
           </button>
-          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-loja.t">Studio — Loja GitHub v3.2.1 (soberano-theme-rs)</strong><span data-i18n-html="tool.ferramenta-loja.s">25 arquiteturas extras · SHA-256</span><span class="shot-fixed-badge" data-i18n="gallery.badge_fixed">captura fixa</span></div></figcaption>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-loja.t">Studio — Loja GitHub v3.2.1 (soberano-theme-rs)</strong><span data-i18n-html="tool.ferramenta-loja.s">26 arquiteturas extras · SHA-256</span><span class="shot-fixed-badge" data-i18n="gallery.badge_fixed">captura fixa</span></div></figcaption>
         </figure>
       </div>
 
@@ -1646,7 +1660,7 @@
           <p data-i18n-html="res.c12_p">
             Arquitetura split em <code>soberano-polkitd</code> (<strong>0,4–1,09 MB PSS</strong> em idle,
             <strong>-95,7%</strong> vs os 25,1 MB do Qt6 <code>hyprpolkitagent</code>, zero libs GTK/Qt) +
-            diálogo efêmero de 48 temas; <code>soberano-session-rs</code> (<kbd>Super</kbd> + <kbd>X</kbd>) para
+            diálogo efêmero de 49 temas; <code>soberano-session-rs</code> (<kbd>Super</kbd> + <kbd>X</kbd>) para
             Sessão/Hibernação S4 (480 KB, <code>0 MB</code> idle); e <code>soberano-switcher</code>
             (<kbd>Alt</kbd> + <kbd>Tab</kbd>) com prévias ao vivo das janelas.
           </p>
@@ -1668,11 +1682,11 @@
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18 2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 0 2.5-2.5H16a5 5 0 0 0 5-5"/></svg>
           </span>
-          <h3 data-i18n="res.c2_h3">48 temas completos (23 + 25 Loja)</h3>
+          <h3 data-i18n="res.c2_h3">49 temas completos (23 + 26 Loja)</h3>
           <p data-i18n-html="res.c2_p">
             <kbd>Super</kbd> + <kbd>Ctrl</kbd> + <kbd>B</kbd> troca paleta Matugen (escuro ou claro),
-            48 fontes oficiais do Arch, 48 cursores duais (<code>Hyprcursor</code> + <code>Xcursor</code>),
-            480 sons DSP em <code>.opus</code>, shaders GLSL e pacotes da
+            49 fontes oficiais do Arch, 49 cursores duais (<code>Hyprcursor</code> + <code>Xcursor</code>),
+            490 sons DSP em <code>.opus</code>, shaders GLSL e pacotes da
             <a href="https://github.com/ViniciusPHDU20/soberano-themes" rel="noopener">Loja GitHub</a>
             verificados por SHA-256.
           </p>
@@ -1795,7 +1809,7 @@
           <span class="flow-diagram-hint" data-i18n="flow.bar_hint">passe o mouse ou clique em um bloco para destacar a etapa</span>
         </div>
         <div class="flow-diagram-scroll">
-          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama de fluxo da arquitetura Soberano v2.10.6 conectando Boot e Sessão Residente com soberano-bar-rs, Motor de Temas e Live Wallpaper, Utilitários Sob Demanda com Soberano Steam 0% CEF e Instalação Fixada com Migração Segura e Modo Autônomo">
+          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama de fluxo da arquitetura Soberano v2.10.7 conectando Boot e Sessão Residente com soberano-bar-rs, Motor de Temas e Live Wallpaper, Utilitários Sob Demanda com Soberano Steam 0% CEF e Instalação Fixada com Migração Segura e Modo Autônomo">
             <defs>
               <marker id="flow-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                 <path class="fn-arrow-head" d="M 0 1.2 L 9 5 L 0 8.8 z"/>
@@ -1835,11 +1849,11 @@
               <rect class="fn-box" x="326" y="20" width="470" height="196" rx="12"/>
               <rect class="fn-badge" x="340" y="34" width="268" height="20" rx="6"/>
               <text class="fn-kicker" x="348" y="48" data-i18n="flow.svg_s2_k">02 · TEMAS, LIVE ENGINE &amp; SHADERS</text>
-              <text class="fn-metric" x="782" y="48" text-anchor="end" data-i18n="flow.svg_s2_m">48 temas · 0 jq</text>
+              <text class="fn-metric" x="782" y="48" text-anchor="end" data-i18n="flow.svg_s2_m">49 temas · 0 jq</text>
 
               <rect class="fn-inner" x="340" y="64" width="214" height="84" rx="8"/>
               <text class="fn-title" x="352" y="83" translate="no">soberano-theme-rs (7 abas · Fullscreen)</text>
-              <text class="fn-sub" x="352" y="102" data-i18n="flow.svg_s2_a1">48 temas · 26 barras · Menu · 20</text>
+              <text class="fn-sub" x="352" y="102" data-i18n="flow.svg_s2_a1">49 temas · 26 barras · Menu · 20</text>
               <text class="fn-sub" x="352" y="119" translate="no">Lock · 23 · +Ferramentas (120) · Loja</text>
               <text class="fn-sub" x="352" y="136" data-i18n="flow.svg_s2_a3">HUDs Cairo (-73% PSS · 0 GPU)</text>
 
@@ -1879,7 +1893,7 @@
 
               <rect class="fn-inner" x="32" y="310" width="246" height="84" rx="8"/>
               <text class="fn-title" x="44" y="331" translate="no">/install (COMMIT_PIN)</text>
-              <text class="fn-sub" x="44" y="351" data-i18n="flow.svg_s4_a1">Confere tag v2.10.6 no GitHub</text>
+              <text class="fn-sub" x="44" y="351" data-i18n="flow.svg_s4_a1">Confere tag v2.10.7 no GitHub</text>
               <text class="fn-sub" x="44" y="370" translate="no">install.sh (--binary | --source)</text>
 
               <line class="fn-edge-solid" x1="278" y1="352" x2="296" y2="352" marker-end="url(#flow-arr)"/>
@@ -1958,8 +1972,8 @@
             filtros <code>SFW</code>/<code>18+</code>/resolução, aba Inscritos e lotes HTTP/2 enxutos em RAM, ou
             <code>linux-wallpaperengine</code> sem janela piscando, com overlay <code>v3-hardlink</code>, parser
             <code>PKGV</code> e shim global <code>libsoberano_lwe_mouse.so</code> a 125 Hz) atualiza em bloco:
-            26 presets soberano-bar-rs, 48 fontes oficiais, 8 janelas GTK4, os 3 HUDs Cairo 2D, shaders
-            <code>GLSL 300 es</code>, 48 cursores duais e 480 sons Opus (230 nativos + 250 da Loja).
+            26 presets soberano-bar-rs, 49 fontes oficiais, 8 janelas GTK4, os 3 HUDs Cairo 2D, shaders
+            <code>GLSL 300 es</code>, 49 cursores duais e 490 sons Opus (230 nativos + 260 da Loja).
           </p>
           <div class="flow-chips" aria-label="Componentes da etapa 2" translate="no">
             <span>soberano-theme-rs</span>
@@ -2048,7 +2062,7 @@
       <p class="eyebrow" data-i18n="inh.eyebrow">Arquitetura de Temas</p>
       <h2 data-i18n="inh.h2">Herança de temas do Soberano (do papel de parede ao pixel)</h2>
       <p class="section-lead" data-i18n-html="inh.lead">
-        Um único tema do sistema (“tema-mãe”) dirige os <strong>48 temas</strong>, o <strong>Matugen</strong>,
+        Um único tema do sistema (“tema-mãe”) dirige os <strong>49 temas</strong>, o <strong>Matugen</strong>,
         os shaders GLSL e todas as ferramentas em Rust. Cada ferramenta herda tudo por padrão
         (<code>auto</code>) e aceita override opcional <strong>por ferramenta (Camada 2)</strong> em
         <code>~/.cache/soberano_app_themes.toml</code> — sem duplicar paletas nem hardcodar cores hex.
@@ -2071,7 +2085,7 @@
             <g class="fn-node" transform="translate(18, 30)">
               <rect class="fn-box" width="240" height="106" rx="12"/>
               <rect class="fn-inner" x="12" y="12" width="216" height="22" rx="6"/>
-              <text class="fn-kicker" x="22" y="27">01 · TEMA-MÃE (48)</text>
+              <text class="fn-kicker" x="22" y="27">01 · TEMA-MÃE (49)</text>
               <text class="fn-title" x="16" y="56">soberano-theme-rs</text>
               <text class="fn-sub" x="16" y="75">23 nativos (1..=23) + 25 Loja (ext:*)</text>
               <text class="fn-sub" x="16" y="92">soberano_active_theme.txt + ui.toml</text>
@@ -2285,7 +2299,7 @@ lock_cfg = preset_layer &lt; external_theme_dir/<span class="ty">"lock.toml"</sp
           <p data-i18n-html="faq.a1">
             É um <strong>ecossistema completo de desktop Wayland em Rust</strong> para Arch Linux e CachyOS
             com ferramentas nativas para quase tudo: Hyprland em Lua modular, barra <code>soberano-bar-rs</code>,
-            48 temas Material You e <strong>28 binários próprios em Rust (+ 1 shim, 0% Python)</strong> cobrindo
+            49 temas Material You e <strong>28 binários próprios em Rust (+ 1 shim, 0% Python)</strong> cobrindo
             launcher com 20 layouts e 11 materiais, captura vetorial + conta-gotas, login e bloqueio 60 FPS WGSL,
             Polkit headless de 0,4–1,09 MB PSS, plano de controle de áudio PipeWire, overlay de sessão S4,
             Alt+Tab visual e updates unificados — feito para crescer com ainda mais ferramentas nativas.
@@ -2861,14 +2875,14 @@ lock_cfg = preset_layer &lt; external_theme_dir/<span class="ty">"lock.toml"</sp
   });
 })();
 </script>
-<script src="assets/hero-gl.js?v=2.10.5" defer></script>
+<script src="assets/hero-gl.js?v=2.10.7" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b4e4f2fe95a747fb9fda72266114916d"}'></script><!-- End Cloudflare Web Analytics -->
   <!-- SOBERANO-GAL-JS:START -->
   <script>
   (function () {
-    var GAL = {"keyToSlug": {"nordic": "nordic-slate", "cyberpunk": "cyberpunk-glow", "velvet": "catppuccin-velvet", "zen": "japanese-minimalist", "everforest": "everforest-mist", "eclipse": "crimson-eclipse", "aurora": "aurora-soundstage", "sakura": "tokyo-sakura", "frost": "glassmorphism-frost", "rog": "rog-cyber-hud", "swiss": "swiss-editorial", "retro": "retro-terminal", "archipelago": "archipelago-float", "macos": "macos-dock", "stealth": "stealth-dark", "blueprint": "blueprint-cyanotype", "portal": "portal-c137", "baphomet": "baphomet-sigil", "chronos": "chronos-astrolabe", "sonar": "radar-sonar", "origami": "origami-paper", "tape": "synthwave-tape", "biolum": "biolum-reef", "default": "biolum-reef"}, "defaultSlug": "biolum-reef", "layouts": {"audio": ["auto", "compact", "console", "grid", "minimal", "patchbay", "rack", "sidebar", "split", "streamer"], "displays": ["auto", "compact", "dock-left", "dock-right", "focused", "list", "split", "split-right", "ultra", "wide"], "files": ["auto", "bottom-bar", "clean", "commander", "compact", "cyber", "focus", "gallery", "right-sidebar", "studio"], "hardware": ["auto", "bottom-cockpit", "bottom-right", "cockpit", "compact", "dashboard", "micro", "sidebar-right", "top-left", "wide-split"], "keybinds": ["auto", "compact", "dock-left", "dock-right", "mega-wall", "sheet", "sidebar", "sidebar-right", "single", "wall"], "overview": ["auto", "cinema", "compact", "dock-bottom", "dock-top", "focus", "panorama", "quad", "strip", "tower"], "polkit": ["auto", "banner", "bottom-banner", "compact", "corner", "split", "split-right", "terminal", "tower", "wide-card"], "session": ["auto", "bottom-dock", "dock", "hero-2x3", "medallions", "pills", "split-info", "terminal", "top-bar", "vertical"], "shot": ["auto", "bottom", "bottom-pill", "compact", "flipped-studio", "minimal", "rail", "rail-right", "studio-split", "wide-dock"], "studio": ["auto", "bottom-nav", "compact", "editorial", "minimal", "showcase", "sidebar", "sidebar-cinema", "sidebar-right", "wall"], "sysup": ["auto", "banner-top", "cards-row", "compact", "dock", "dock-left", "minimal", "split-flipped", "terminal", "wide"], "wallpaper": ["auto", "banner", "cinema", "compact", "gallery", "mirrored", "showcase", "strip", "wall", "wide-split"]}, "toolLabels": {"desktop": "Desktop", "dashboard": "Dashboard", "menu": "Soberano Menu", "files": "Soberano Files", "audio": "Soberano Audio", "wallpaper": "Wallpapers", "sysup": "Soberano Update", "displays": "Monitores", "overview": "Overview", "session": "Sessão", "keybinds": "Atalhos", "hardware": "Hardware", "polkit": "Polkit", "shot": "Captura & Editor", "studio": "Soberano Studio", "lock": "Lockscreen", "welcome": "Welcome"}, "storeNames": {"acrylic-studio-clean": "Acrylic Studio Clean", "aero-cockpit": "Aero Cockpit", "alpine-sunlit": "Alpine Sunlit", "amber-vfd-rack": "Amber VFD Rack", "aperture-overgrown": "Aperture Overgrown", "arctic-sonar": "Arctic Hydrophone", "black-mesa-hev": "Black Mesa HEV", "cassette-80s": "Cassette Deck 80s", "celadon-porcelain": "Celadon Porcelain", "city17-combine": "City 17 Citadel", "copper-astrolabe": "Copper Astrolabe", "counter-strike-tactical": "Counter-Strike Tactical", "cyanotype-cad-pro": "Cyanotype CAD Pro", "dota-ancients": "Dota Ancients", "eink-broadsheet": "E-Ink Broadsheet", "kyoto-mirror": "Kyoto Mirror", "mannco-tf2": "Mann Co. TF2", "neon-gridline": "Neon Gridline", "obsidian-pillars": "Obsidian Pillars", "phosphor-matrix": "Phosphor P39 Matrix", "ruled-looseleaf": "Ruled Looseleaf", "solaris-frame": "Solaris Frame", "teenage-field": "Teenage Field", "terracotta-clay": "Terracotta Clay", "yamanote-shinjuku": "Yamanote Shinjuku"}};
+    var GAL = {"keyToSlug": {"nordic": "nordic-slate", "cyberpunk": "cyberpunk-glow", "velvet": "catppuccin-velvet", "zen": "japanese-minimalist", "everforest": "everforest-mist", "eclipse": "crimson-eclipse", "aurora": "aurora-soundstage", "sakura": "tokyo-sakura", "frost": "glassmorphism-frost", "rog": "rog-cyber-hud", "swiss": "swiss-editorial", "retro": "retro-terminal", "archipelago": "archipelago-float", "macos": "macos-dock", "stealth": "stealth-dark", "blueprint": "blueprint-cyanotype", "portal": "portal-c137", "baphomet": "baphomet-sigil", "chronos": "chronos-astrolabe", "sonar": "radar-sonar", "origami": "origami-paper", "tape": "synthwave-tape", "biolum": "biolum-reef", "default": "biolum-reef"}, "defaultSlug": "biolum-reef", "layouts": {"audio": ["auto", "compact", "console", "grid", "minimal", "patchbay", "rack", "sidebar", "split", "streamer"], "displays": ["auto", "compact", "dock-left", "dock-right", "focused", "list", "split", "split-right", "ultra", "wide"], "files": ["auto", "bottom-bar", "clean", "commander", "compact", "cyber", "focus", "gallery", "right-sidebar", "studio"], "hardware": ["auto", "bottom-cockpit", "bottom-right", "cockpit", "compact", "dashboard", "micro", "sidebar-right", "top-left", "wide-split"], "keybinds": ["auto", "compact", "dock-left", "dock-right", "mega-wall", "sheet", "sidebar", "sidebar-right", "single", "wall"], "overview": ["auto", "cinema", "compact", "dock-bottom", "dock-top", "focus", "panorama", "quad", "strip", "tower"], "polkit": ["auto", "banner", "bottom-banner", "compact", "corner", "split", "split-right", "terminal", "tower", "wide-card"], "session": ["auto", "bottom-dock", "dock", "hero-2x3", "medallions", "pills", "split-info", "terminal", "top-bar", "vertical"], "shot": ["auto", "bottom", "bottom-pill", "compact", "flipped-studio", "minimal", "rail", "rail-right", "studio-split", "wide-dock"], "studio": ["auto", "bottom-nav", "compact", "editorial", "minimal", "showcase", "sidebar", "sidebar-cinema", "sidebar-right", "wall"], "sysup": ["auto", "banner-top", "cards-row", "compact", "dock", "dock-left", "minimal", "split-flipped", "terminal", "wide"], "wallpaper": ["auto", "banner", "cinema", "compact", "gallery", "mirrored", "showcase", "strip", "wall", "wide-split"]}, "toolLabels": {"desktop": "Desktop", "dashboard": "Dashboard", "menu": "Soberano Menu", "files": "Soberano Files", "audio": "Soberano Audio", "wallpaper": "Wallpapers", "sysup": "Soberano Update", "displays": "Monitores", "overview": "Overview", "session": "Sessão", "keybinds": "Atalhos", "hardware": "Hardware", "polkit": "Polkit", "shot": "Captura & Editor", "studio": "Soberano Studio", "lock": "Lockscreen", "welcome": "Welcome"}, "storeNames": {"acrylic-studio-clean": "Acrylic Studio Clean", "aero-cockpit": "Aero Cockpit", "alpine-sunlit": "Alpine Sunlit", "amber-vfd-rack": "Amber VFD Rack", "aperture-overgrown": "Aperture Overgrown", "arctic-sonar": "Arctic Hydrophone", "black-mesa-hev": "Black Mesa HEV", "cassette-80s": "Cassette Deck 80s", "celadon-porcelain": "Celadon Porcelain", "city17-combine": "City 17 Citadel", "copper-astrolabe": "Copper Astrolabe", "counter-strike-tactical": "Counter-Strike Tactical", "cyanotype-cad-pro": "Cyanotype CAD Pro", "dota-ancients": "Dota Ancients", "eink-broadsheet": "E-Ink Broadsheet", "kyoto-mirror": "Kyoto Mirror", "mannco-tf2": "Mann Co. TF2", "neon-gridline": "Neon Gridline", "obsidian-pillars": "Obsidian Pillars", "phosphor-matrix": "Phosphor P39 Matrix", "ruled-looseleaf": "Ruled Looseleaf", "seraphim-ophanim": "Seraphim Ophanim", "solaris-frame": "Solaris Frame", "teenage-field": "Teenage Field", "terracotta-clay": "Terracotta Clay", "yamanote-shinjuku": "Yamanote Shinjuku"}};
     var FALLBACK = 'assets/gallery/themes/' + GAL.defaultSlug + '/';
-    var VER = '?v=2.10.4';
+    var VER = '?v=2.10.7';
     var storeToggle = document.getElementById('store-pills-toggle');
     var storeBar = document.getElementById('store-theme-bar');
     if (storeToggle && storeBar) {
