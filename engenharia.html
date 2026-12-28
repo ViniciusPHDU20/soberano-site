@@ -6,7 +6,7 @@
 <title>Engenharia &amp; Benchmarks — Soberano (Desktop Wayland em Rust)</title>
 <link rel="canonical" href="https://ia-soberano-games.com.br/engenharia.html">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="description" content="Arquitetura técnica, prova de redução de consumo e benchmarks reais reproduzíveis do ecossistema Soberano (149,8 MB PSS em 6 processos residentes, shell soberano-bar-rs em Rust puro com 13,8–22,4 MB PSS e 0 GTK4 / 0 GPU FDs, soberano-polkitd em 0,4–1,09 MB PSS = -95,7% vs hyprpolkitagent, 26 binários Rust + 1 shim, 18 ferramentas em 0 MB idle, 12+ legados aposentados, 0% Python).">
+<meta name="description" content="Arquitetura técnica, prova de redução de consumo e benchmarks reais reproduzíveis do ecossistema Soberano (149,8 MB PSS em 6 processos residentes, shell soberano-bar-rs em Rust puro com 13,8–22,4 MB PSS e 0 GTK4 / 0 GPU FDs, soberano-polkitd em 0,4–1,09 MB PSS = -95,7% vs hyprpolkitagent, 28 binários Rust + 1 shim, 18 ferramentas em 0 MB idle, 12+ legados aposentados, 0% Python).">
 <meta name="theme-color" content="#090a0d">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://ia-soberano-games.com.br/engenharia.html">
 <meta property="og:title" content="Engenharia &amp; Benchmarks — Soberano (Desktop Wayland em Rust)">
-<meta property="og:description" content="Ecossistema Wayland em Rust com prova de redução de consumo: 149,8 MB PSS total (6 procs), shell soberano-bar-rs em Rust puro (13,8–22,4 MB PSS, 0 GTK4, 0 GPU FDs), -95,7% no Polkit (25,1 → 0,4–1,09 MB PSS), 26 binários Rust + 1 shim (0% Python), 18 apps sob demanda em 0 MB idle e 12+ legados aposentados.">
+<meta property="og:description" content="Ecossistema Wayland em Rust com prova de redução de consumo: 149,8 MB PSS total (6 procs), shell soberano-bar-rs em Rust puro (13,8–22,4 MB PSS, 0 GTK4, 0 GPU FDs), -95,7% no Polkit (25,1 → 0,4–1,09 MB PSS), 28 binários Rust + 1 shim (0% Python), 18 apps sob demanda em 0 MB idle e 12+ legados aposentados.">
 <meta property="og:image" content="https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp">
 <link rel="icon" type="image/webp" href="assets/beastie.webp">
 <link rel="apple-touch-icon" href="assets/beastie.webp">
@@ -230,6 +230,32 @@
   @media (max-width: 920px) {
     .top nav a.keep-mobile { display: inline-flex; }
   }
+
+  .doc-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin: 0 0 1rem;
+    padding: .28rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--bg-soft);
+  }
+  .doc-tabs a {
+    padding: .36rem .78rem;
+    border-radius: calc(var(--radius) - 4px);
+    font-family: var(--mono);
+    font-size: .76rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .doc-tabs a:hover { color: var(--text); }
+  .doc-tabs a.is-cur {
+    background: rgba(var(--accent-rgb), .16);
+    color: var(--accent);
+    border: 1px solid rgba(var(--accent-rgb), .42);
+  }
 </style>
 </head>
 <body>
@@ -248,7 +274,7 @@
       <a href="./#atalhos" data-i18n="ui.nav_shortcuts">Atalhos</a>
       <a href="./#suporte" data-i18n="ui.nav_support">Suporte</a>
       <a class="active keep-mobile" href="engenharia.html" aria-current="page" data-i18n="ui.nav_eng">Engenharia</a>
-      <a href="arquitetura-temas.html" data-i18n="ui.nav_themes_arch">Temas (Dev)</a>
+      <a href="arquitetura-temas.html" data-i18n="ui.nav_themes_arch">Motor de Temas</a>
       <a href="changelog.html" data-i18n="ui.nav_changelog">Notas</a>
       <div class="lang-switch" translate="no">
         <button class="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Idioma">
@@ -278,6 +304,10 @@
 
   <section class="eng-hero">
     <div class="wrap">
+      <div class="doc-tabs" role="navigation" aria-label="Documentação técnica">
+        <a class="is-cur" href="engenharia.html" aria-current="page">01 · Engenharia do Sistema</a>
+        <a href="arquitetura-temas.html">02 · Motor de Temas</a>
+      </div>
       <p class="pill-badge">
         <span class="dot" aria-hidden="true"></span>
         <span data-i18n="eng.badge">Ecossistema Wayland &amp; Benchmarks Reais · 28 Binários Rust · 0% Python</span>
@@ -474,12 +504,12 @@
 
       <div class="two-col" style="margin-bottom:1.4rem">
         <div class="tech-card">
-          <h3 data-i18n="eng.evo_h3">Evolução do Ecossistema Soberano (25 Binários Rust · 12+ Legados Aposentados)</h3>
+          <h3 data-i18n="eng.evo_h3">Evolução do Ecossistema Soberano (28 Binários Rust · 12+ Legados Aposentados)</h3>
           <p data-i18n-html="eng.evo_p">
             Substituímos <strong>12+ pacotes de terceiros</strong> (<code>wayle-bin</code>, <code>fuzzel</code>, <code>gnome-calculator</code>,
             <code>grim</code>, <code>slurp</code>, <code>swappy</code>, <code>hyprpicker</code>,
             <code>hyprpolkitagent</code>, <code>sddm</code>, <code>hyprlock</code>, <code>pavucontrol</code>,
-            <code>quickshell</code>) por <strong>26 binários nativos em Rust + 1 shim</strong>, com migração segura de
+            <code>quickshell</code>) por <strong>28 binários nativos em Rust + 1 shim</strong>, com migração segura de
             tela de login/bloqueio (rollback automático + <code>tuigreet</code>) e validação ponta-a-ponta em VMs limpas:
           </p>
           <ul>
@@ -891,7 +921,7 @@
         <div class="tech-card">
           <h3 data-i18n="eng.doc2_h3">O que ele audita (9 domínios forenses)</h3>
           <ul>
-            <li data-i18n-html="eng.doc2_l1"><strong>Binários &amp; ABI (<code>ldd</code>):</strong> testa os 26 binários Rust na CPU local, varre bibliotecas <code>.so</code> ausentes após updates rolling do Arch/CachyOS, valida o shim <code>libsoberano_lwe_mouse.so</code> e executa <code>soberano-lock-rs --check</code>.</li>
+            <li data-i18n-html="eng.doc2_l1"><strong>Binários &amp; ABI (<code>ldd</code>):</strong> testa os 28 binários Rust na CPU local, varre bibliotecas <code>.so</code> ausentes após updates rolling do Arch/CachyOS, valida o shim <code>libsoberano_lwe_mouse.so</code> e executa <code>soberano-lock-rs --check</code>.</li>
             <li data-i18n-html="eng.doc2_l2"><strong>Sessão Wayland ao vivo:</strong> checa <code>hyprctl configerrors</code>, shader <code>#version 300 es</code>, <code>soberano-bar-rs</code>, <code>awww-daemon</code> (com detector de processos zumbis <code>&lt;defunct&gt;</code>), <code>soberano-soundd-rs</code>, IPC do <code>soberano-audiod</code>, <code>soberano-polkit.service</code>, portal de tela e <code>0 GPU FDs</code> nos HUDs Cairo.</li>
             <li data-i18n-html="eng.doc2_l3"><strong>Helpers root &amp; higiene:</strong> detecta por <code>cmp -s</code> cópias root defasadas (<code>soberano-power-helper</code>, <code>soberano-sysup-helper</code>, <code>soberano-greeter</code>), falhas no último ciclo autônomo, espaço livre em disco, locks órfãos de <code>pacman</code>/Git e os 12 pacotes legados removíveis com segurança.</li>
             <li data-i18n-html="eng.doc2_l4"><strong>Privacidade absoluta:</strong> 100% local e voluntário — nenhum dado sai da máquina a menos que o usuário anexe manualmente o arquivo <code>~/soberano-diagnostico-*.md</code> no Discord ou GitHub Issues.</li>

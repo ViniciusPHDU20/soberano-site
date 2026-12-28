@@ -304,6 +304,32 @@
   @media (max-width: 920px) {
     .top nav a.keep-mobile { display: inline-flex; }
   }
+
+  .doc-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin: 0 0 1rem;
+    padding: .28rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--bg-soft);
+  }
+  .doc-tabs a {
+    padding: .36rem .78rem;
+    border-radius: calc(var(--radius) - 4px);
+    font-family: var(--mono);
+    font-size: .76rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .doc-tabs a:hover { color: var(--text); }
+  .doc-tabs a.is-cur {
+    background: rgba(var(--accent-rgb), .16);
+    color: var(--accent);
+    border: 1px solid rgba(var(--accent-rgb), .42);
+  }
 </style>
 </head>
 <body>
@@ -320,7 +346,7 @@
       <a href="./#galeria" data-i18n="ui.nav_gallery">Galeria</a>
       <a href="./#recursos" data-i18n="ui.nav_features">Recursos</a>
       <a href="engenharia.html" data-i18n="ui.nav_eng">Engenharia</a>
-      <a class="active keep-mobile" href="arquitetura-temas.html" aria-current="page" data-i18n="ui.nav_themes_arch">Temas (Dev)</a>
+      <a class="active keep-mobile" href="arquitetura-temas.html" aria-current="page" data-i18n="ui.nav_themes_arch">Motor de Temas</a>
       <a href="changelog.html" data-i18n="ui.nav_changelog">Notas</a>
       <div class="lang-switch" translate="no">
         <button class="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Idioma">
@@ -350,6 +376,10 @@
 
   <section class="eng-hero">
     <div class="wrap">
+      <div class="doc-tabs" role="navigation" aria-label="Documentação técnica">
+        <a href="engenharia.html">01 · Engenharia do Sistema</a>
+        <a class="is-cur" href="arquitetura-temas.html" aria-current="page">02 · Motor de Temas</a>
+      </div>
       <p class="pill-badge">
         <span class="dot" aria-hidden="true"></span>
         <span>Engenharia de Temas · Rust + Matugen + GTK4 + Wayle + GLSL 300 es</span>
@@ -676,11 +706,9 @@
       </div>
 
       <p class="inh-note">
-        <strong>Nota de nomenclatura para devs que lerem o código-fonte:</strong> nos comentários internos de
-        <code>tools/soberano-theme-style/src/lib.rs</code>, você vai encontrar a expressão <code>Level-3</code>
-        (<em>“Soberano Level-3 per-app visual overrides”</em>). Esse apelido histórico significa uma ferramenta que
-        passou pelos 3 marcos de maturidade do projeto (1 = cores Matugen, 2 = geometria do tema global, 3 =
-        overrides opcionais por app) e corresponde diretamente à <strong>Camada 2</strong> desta especificação.
+        <strong>Nota sobre o código-fonte:</strong> nos comentários de <code>tools/soberano-theme-style/src/lib.rs</code>,
+        a <strong>Camada 2</strong> (overrides opcionais em <code>soberano_app_themes.toml</code>) aparece abreviada como
+        <code>Level-3</code> (cores Matugen + tema global + override por aplicativo).
       </p>
     </div>
   </section>

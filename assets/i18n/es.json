@@ -369,7 +369,7 @@
   "eng.arch2_l2": "<code>hardware.lua</code> se genera automáticamente según GPU, touchpad y distribución de teclado.",
   "eng.s3_eye": "04 · Motor de Compilación y Multi-Distro",
   "eng.s3_h2": "Compilación nativa segura en Arch Linux y CachyOS",
-  "eng.s3_intro": "Con <code>--source</code> (o <code>soberano-sysup</code>) se compilan los paquetes clave y las 25 crates Rust (26 binarios + 1 shim) para tu CPU exacta; <code>--binary</code> usa compilaciones portátiles <code>x86-64</code>.",
+  "eng.s3_intro": "Con <code>--source</code> (o <code>soberano-sysup</code>) se compilan los paquetes clave y las 25 crates Rust (28 binarios + 1 shim) para tu CPU exacta; <code>--binary</code> usa compilaciones portátiles <code>x86-64</code>.",
   "eng.cmp1_h3": "Detección Multi-CPU y Anti-OOM",
   "eng.cmp1_l1": "<code>soberano-cpu-env.sh</code> detecta la microarquitectura (<code>znver5</code>, <code>x86-64-v3</code>, <code>aarch64</code>) y escribe flags en <code>/etc/makepkg.conf.d/10-soberano-native.conf</code>.",
   "eng.cmp1_l2": "Paralelismo acotado por <code>SAFE_JOBS = RAM_MB / 1536</code> para proteger equipos de 8 GB o 16 GB.",
@@ -620,6 +620,6 @@
   "inh.note_body": "<strong>Sobre el modo claro:</strong> todas las capas soportan modo claro (<code>soberano_matugen_light.txt = true</code>) con fondos diurnos propios (<code>*-light.webp</code>). Las capturas muestran solo modo oscuro; alterna en <strong>Soberano Studio</strong> (<code>Super + Ctrl + B</code>) o con <code>soberano-theme-rs &lt;tema&gt; light</code>.",
   "gallery.badge_live": "48 temas",
   "gallery.badge_fixed": "captura fija",
-  "ui.nav_themes_arch": "Temas (Dev)",
+  "ui.nav_themes_arch": "Motor de Temas",
   "inh.open_full": "Abrir Ingeniería de Temas completa (diagrama interactivo, contrato de archivos y sandbox) →"
 }
