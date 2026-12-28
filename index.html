@@ -2656,38 +2656,47 @@ lock_cfg = preset_layer &lt; external_theme_dir/<span class="ty">"lock.toml"</sp
     if (lbNext) lbNext.style.display = single ? 'none' : '';
   }
 
+  function openLightboxList(items, startIdx) {
+    if (!dlg || !big || typeof dlg.showModal !== 'function' || !items || !items.length) return;
+    currentList = items;
+    showSlide(Math.max(0, startIdx || 0));
+    if (!dlg.open) dlg.showModal();
+  }
+  window.SoberanoLightbox = { open: openLightboxList };
+
   if (dlg && big && typeof dlg.showModal === 'function') {
     document.querySelectorAll('.shot button[data-full]').forEach(function (b) {
       b.addEventListener('click', function () {
         var isPt = !window.SoberanoI18n || window.SoberanoI18n.getLang() === 'pt-BR';
-        var visibleBtns = Array.prototype.slice.call(
-          document.querySelectorAll('.gallery .shot:not(.hidden) button[data-full]')
-        );
-        currentList = visibleBtns.map(function (el) {
+        var shotEl = b.closest('.shot');
+        var cat = shotEl ? shotEl.getAttribute('data-cat') : null;
+        var sel = cat
+          ? '.gallery .shot[data-cat="' + cat + '"]:not(.hidden) button[data-full]'
+          : '.gallery .shot:not(.hidden) button[data-full]';
+        var groupBtns = Array.prototype.slice.call(document.querySelectorAll(sel));
+        var items = groupBtns.map(function (el) {
           var fig = el.closest('.shot');
           var tEl = fig ? fig.querySelector('.shot-title strong') : null;
           var sEl = fig ? fig.querySelector('.shot-title span') : null;
           var locTitle = (tEl ? tEl.textContent.trim() : '') + (sEl ? ' — ' + sEl.textContent.trim() : '');
+          var imgEl = el.querySelector('img');
           return {
             src: el.getAttribute('data-full'),
             title: isPt ? (el.getAttribute('data-title') || locTitle) : (locTitle || el.getAttribute('data-title')),
-            alt: el.querySelector('img').alt
+            alt: imgEl ? imgEl.alt : ''
           };
         });
-        showSlide(Math.max(0, visibleBtns.indexOf(b)));
-        dlg.showModal();
+        openLightboxList(items, groupBtns.indexOf(b));
       });
     });
 
     if (heroZoom) {
       heroZoom.addEventListener('click', function () {
-        currentList = [{
+        openLightboxList([{
           src: heroZoom.getAttribute('data-full'),
           title: heroCap ? heroCap.textContent : 'Soberano Desktop',
           alt: heroImg ? heroImg.alt : 'Soberano Desktop'
-        }];
-        showSlide(0);
-        dlg.showModal();
+        }], 0);
       });
     }
 
@@ -2840,18 +2849,18 @@ lock_cfg = preset_layer &lt; external_theme_dir/<span class="ty">"lock.toml"</sp
           '<figcaption><span>' + lay + '</span><span>' + tool + '</span></figcaption>' +
           '</figure>';
       }).join('');
-      layoutGrid.querySelectorAll('.dyn-lb').forEach(function (b) {
+      var dynBtns = Array.prototype.slice.call(layoutGrid.querySelectorAll('.dyn-lb'));
+      dynBtns.forEach(function (b, idx) {
         b.addEventListener('click', function () {
-          var dlg = document.getElementById('lightbox');
-          if (!dlg || typeof dlg.showModal !== 'function') return;
-          var big = dlg.querySelector('img');
-          var cap = dlg.querySelector('.lb-caption');
-          var cnt = dlg.querySelector('.lb-count');
-          big.src = b.getAttribute('data-full');
-          big.alt = b.getAttribute('data-title');
-          if (cap) cap.textContent = b.getAttribute('data-title');
-          if (cnt) cnt.textContent = 'layout';
-          dlg.showModal();
+          var items = dynBtns.map(function (el) {
+            var imgEl = el.querySelector('img');
+            return {
+              src: el.getAttribute('data-full'),
+              title: el.getAttribute('data-title') || '',
+              alt: imgEl ? imgEl.alt : (el.getAttribute('data-title') || '')
+            };
+          });
+          if (window.SoberanoLightbox) window.SoberanoLightbox.open(items, idx);
         });
       });
     }
@@ -2873,19 +2882,21 @@ lock_cfg = preset_layer &lt; external_theme_dir/<span class="ty">"lock.toml"</sp
       });
     });
 
-    // Wire lightbox clicks on live-strip buttons
-    document.querySelectorAll('#gallery-live-strip button[data-gal-btn]').forEach(function (b) {
+    // Wire lightbox clicks on live-strip buttons (isolated 17-slide group)
+    var liveBtns = Array.prototype.slice.call(
+      document.querySelectorAll('#gallery-live-strip button[data-gal-btn]')
+    );
+    liveBtns.forEach(function (b, idx) {
       b.addEventListener('click', function () {
-        var dlg = document.getElementById('lightbox');
-        if (!dlg || typeof dlg.showModal !== 'function') return;
-        var big = dlg.querySelector('img');
-        var cap = dlg.querySelector('.lb-caption');
-        var cnt = dlg.querySelector('.lb-count');
-        big.src = b.getAttribute('data-full');
-        big.alt = b.getAttribute('data-title');
-        if (cap) cap.textContent = b.getAttribute('data-title');
-        if (cnt) cnt.textContent = 'dark';
-        dlg.showModal();
+        var items = liveBtns.map(function (el) {
+          var imgEl = el.querySelector('img');
+          return {
+            src: el.getAttribute('data-full'),
+            title: el.getAttribute('data-title') || '',
+            alt: imgEl ? imgEl.alt : (el.getAttribute('data-title') || '')
+          };
+        });
+        if (window.SoberanoLightbox) window.SoberanoLightbox.open(items, idx);
       });
     });
   })();
