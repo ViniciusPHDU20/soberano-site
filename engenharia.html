@@ -307,6 +307,7 @@
       <div class="doc-tabs" role="navigation" aria-label="Documentação técnica">
         <a class="is-cur" href="engenharia.html" aria-current="page">01 · Engenharia do Sistema</a>
         <a href="arquitetura-temas.html">02 · Motor de Temas</a>
+        <a href="#comandos">03 · Comandos CLI</a>
       </div>
       <p class="pill-badge">
         <span class="dot" aria-hidden="true"></span>
@@ -722,7 +723,7 @@
           <span class="flow-diagram-hint" data-i18n="eng.diag_hint">arquitetura real de IPC, memória e ciclo de vida dos processos</span>
         </div>
         <div class="flow-diagram-scroll">
-          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama técnico da arquitetura do ecossistema Soberano v2.10.5 com 6 processos residentes em 149,8 MB PSS, shell soberano-bar-rs em Rust puro, motor visual de 48 temas, Menu 20 layouts e Soberano Steam 0% CEF, 21 ferramentas sob demanda em 0 MB idle e esteira de build, migração segura de DM e QA em KVM">
+          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama técnico da arquitetura do ecossistema Soberano v2.10.6 com 6 processos residentes em 149,8 MB PSS, shell soberano-bar-rs em Rust puro, motor visual de 48 temas, Menu 20 layouts e Soberano Steam 0% CEF, 21 ferramentas sob demanda em 0 MB idle e esteira de build, migração segura de DM e QA em KVM">
             <defs>
               <marker id="eng-flow-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                 <path class="fn-arrow-head" d="M 0 1.2 L 9 5 L 0 8.8 z"/>
@@ -806,7 +807,7 @@
 
               <rect class="fn-inner" x="32" y="310" width="246" height="84" rx="8"/>
               <text class="fn-title" x="44" y="331" translate="no">/install (COMMIT_PIN)</text>
-              <text class="fn-sub" x="44" y="351" data-i18n="flow.svg_s4_a1">Confere tag v2.10.5 no GitHub</text>
+              <text class="fn-sub" x="44" y="351" data-i18n="flow.svg_s4_a1">Confere tag v2.10.6 no GitHub</text>
               <text class="fn-sub" x="44" y="370" translate="no">install.sh (--binary | --source)</text>
 
               <line class="fn-edge-solid" x1="278" y1="352" x2="296" y2="352" marker-end="url(#eng-flow-arr)"/>
@@ -902,7 +903,7 @@
             <li data-i18n-html="eng.cat2_l2"><strong><code>soberano-shot-rs</code> (754 KB · <code>Print</code> / <code>Super+Shift+S</code> / <code>Super+P</code>):</strong> captura congelada via <code>zwlr-screencopy-manager-v1</code>, editor vetorial Cairo (setas, caixas, elipses, pincel, marca-texto, blur mosaico, passos numerados, texto), pin flutuante na tela e Conta-Gotas com lupa <code>11×11</code> (<code>HEX/RGB/HSL</code>). Substitui 4 pacotes (<code>grim</code>, <code>slurp</code>, <code>swappy</code>, <code>hyprpicker</code>).</li>
             <li data-i18n-html="eng.cat2_l3"><strong><code>soberano-overview-rs</code> + <code>soberano-switcher</code> (848 KB · <code>Super+A</code> / <code>Alt+Tab</code>):</strong> grid de workspaces com miniaturas ao vivo via <code>ext-image-copy-capture</code>, drag-and-drop entre workspaces, switcher Alt+Tab MRU visual e auto-encerramento por inatividade (<code>0 MB</code> idle). Aposenta <code>quickshell</code>.</li>
             <li data-i18n-html="eng.cat2_l4"><strong><code>soberano-session-rs</code> (482 KB · <code>Super+X</code>), <code>soberano-keybinds-rs</code> (483 KB · <code>Super+K</code>) &amp; <code>soberano-hardware-menu-rs</code> (553 KB):</strong> overlay de Sessão/Energia/Hibernação S4, HUD pesquisável de atalhos e popover de CPU/RAM/disco lendo <code>/proc</code> e <code>statvfs</code> diretamente sem forks.</li>
-            <li data-i18n-html="eng.cat2_l5"><strong><code>soberano-files-rs</code> (1,3 MB · <code>Super+E</code> · <code>inode/directory</code>):</strong> gerenciador de arquivos nativo em Rust + GTK4 que aposenta o <code>nemo</code>, com abas, painel duplo (<code>F3</code>), Quick Look (<code>Espaço</code>), ícones coloridos Freedesktop/GIO, sincronia ao vivo com <code>gtk-4.0/settings.ini</code>, <strong>10 layouts estruturais</strong> e <strong>9 materiais Matugen</strong>.</li>
+            <li data-i18n-html="eng.cat2_l5"><strong><code>soberano-files-rs</code> (3,5 MB · <code>Super+E</code> · <code>inode/directory</code>):</strong> gerenciador de arquivos nativo em Rust + GTK4 que aposenta o <code>nemo</code> (e plugins como <code>nemo-fileroller</code>), com <strong>Cofre Soberano (<code>.svault</code>)</strong> em Rust puro (<code>Argon2id</code> + <code>XChaCha20-Poly1305</code>, desbloqueio exclusivo em RAM <code>/dev/shm</code> e limpeza automática ao fechar), <strong>Compactação Pro AES-256</strong> (<code>7z</code>/<code>zip</code> com criptografia de nomes <code>-mhe=on</code>, volumes divididos e Inspetor com extração seletiva), <strong>Lixeira Real</strong> (<code>.trashinfo</code> + restauração), <strong>Exclusão Segura (Shred)</strong>, <strong>Reflink CoW</strong> (<code>FICLONE</code>), <strong>Renomeação em Lote</strong> (Regex + <code>Ctrl+Z</code>), <strong>Analisador de Espaço em Disco</strong>, <strong>Busca Avançada e Conteúdo</strong>, <strong>Comparar Pastas A↔B</strong>, <strong>Conectar Servidor</strong> (SFTP/SMB/WebDAV/FTP), execução direta de <code>.AppImage</code>, detecção completa de discos via <code>lsblk</code>/GIO, metadados ELF/<code>ffprobe</code>, <strong>17 sub-janelas modulares</strong>, <strong>10 layouts</strong> e <strong>9 materiais Matugen</strong>.</li>
             <li data-i18n-html="eng.cat2_l6"><strong><code>soberano-welcome-rs</code> (575 KB · <code>--autostart</code> / <code>soberano-welcome</code>):</strong> apresentação interativa de 9 páginas ilustrada pelo mascote FreeBSD (<strong>Beastie</strong>) detalhando a arquitetura de pastas (<code>~/dotfiles</code>, <code>config/hypr/</code>, <code>tools/</code>, <code>scripts/</code>, <code>~/.config/soberano/</code>), Studio, ferramentas, atalhos, Doctor e página de transparência (dev solo, projeto inicial, isenção sobre terceiros e futuro corporativo CNPJ), com toggle persistente em <code>welcome.conf</code> que sai em <code>&lt;1 ms</code> antes do GTK quando desativado.</li>
           </ul>
         </div>
@@ -1028,8 +1029,79 @@
           <ul>
             <li data-i18n-html="eng.doc2_l1"><strong>Binários &amp; ABI (<code>ldd</code>):</strong> testa os 28 binários Rust na CPU local, varre bibliotecas <code>.so</code> ausentes após updates rolling do Arch/CachyOS, valida o shim <code>libsoberano_lwe_mouse.so</code> e executa <code>soberano-lock-rs --check</code>.</li>
             <li data-i18n-html="eng.doc2_l2"><strong>Sessão Wayland ao vivo:</strong> checa <code>hyprctl configerrors</code>, shader <code>#version 300 es</code>, <code>soberano-bar-rs</code>, <code>awww-daemon</code> (com detector de processos zumbis <code>&lt;defunct&gt;</code>), <code>soberano-soundd-rs</code>, IPC do <code>soberano-audiod</code>, <code>soberano-polkit.service</code>, portal de tela e <code>0 GPU FDs</code> nos HUDs Cairo.</li>
-            <li data-i18n-html="eng.doc2_l3"><strong>Helpers root &amp; higiene:</strong> detecta por <code>cmp -s</code> cópias root defasadas (<code>soberano-power-helper</code>, <code>soberano-sysup-helper</code>, <code>soberano-greeter</code>), falhas no último ciclo autônomo, espaço livre em disco, locks órfãos de <code>pacman</code>/Git e os 12 pacotes legados removíveis com segurança.</li>
+            <li data-i18n-html="eng.doc2_l3"><strong>Helpers root &amp; higiene:</strong> detecta por <code>cmp -s</code> cópias root defasadas (<code>soberano-power-helper</code>, <code>soberano-sysup-helper</code>, <code>soberano-greeter</code>), falhas no último ciclo autônomo, espaço livre em disco, backends do Soberano Files (<code>7zip</code>/<code>gvfs</code>/<code>udisks2</code>/<code>fuse2</code>), locks órfãos de <code>pacman</code>/Git e os 22 pacotes legados removíveis com segurança (incluindo <code>nemo</code> e seus plugins).</li>
             <li data-i18n-html="eng.doc2_l4"><strong>Privacidade absoluta:</strong> 100% local e voluntário — nenhum dado sai da máquina a menos que o usuário anexe manualmente o arquivo <code>~/soberano-diagnostico-*.md</code> no Discord ou GitHub Issues.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="eng-sec" id="comandos">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="eng.s6_eye">07 · Referência de Terminal (CLI)</p>
+      <h2 data-i18n="eng.s6_h2">Comandos de terminal disponíveis no Soberano</h2>
+      <p class="sec-intro" data-i18n-html="eng.s6_intro">
+        Todo o ecossistema funciona pela interface gráfica e atalhos, mas qualquer ferramenta ou utilitário de manutenção também fica exposto em <code>~/.local/bin/</code> para uso direto no terminal, scripts pessoais ou recuperação em TTY.
+      </p>
+
+      <div class="two-col" style="margin-bottom:1.25rem">
+        <div class="tech-card">
+          <div class="tool-meta">
+            <span class="tool-pill" data-i18n="eng.cli1_p1">Manutenção &amp; Higiene</span>
+            <span class="tool-pill" data-i18n="eng.cli1_p2">Integrado ao Super + Alt + U</span>
+          </div>
+          <h3 data-i18n="eng.cli1_h3">Atualização e limpeza segura</h3>
+          <ul>
+            <li data-i18n-html="eng.cli1_l1"><code>soberano-sysup</code> — abre a Central de Atualizações (<code>Super + Alt + U</code>) para escolher perfil (<code>fast</code>/<code>aur</code>/<code>source</code>), agendamento e Modo Autônomo.</li>
+            <li data-i18n-html="eng.cli1_l2"><code>soberano-sysup-run</code> — executa no terminal o ciclo completo (<code>pacman -Syu</code> + AUR + Soberano + garantia de backends + limpeza). Aceita <code>--dry-run</code>.</li>
+            <li data-i18n-html="eng.cli1_l3"><code>soberano-update</code> — atualiza somente os dotfiles, binários portáteis e migrações do Soberano, sem pedir <code>sudo</code>.</li>
+            <li data-i18n-html="eng.cli1_l4"><code>soberano-cleanup-legacy</code> — aposenta com segurança os 22 pacotes legados substituídos pela suíte Rust (incluindo <code>nemo</code> + plugins exclusivos, protegendo <code>gvfs</code>/<code>udisks2</code> antes). Suporta <code>--list</code>, <code>--dry-run</code> e <code>--yes</code>.</li>
+            <li data-i18n-html="eng.cli1_l5"><code>soberano-cleanup-orphans</code> — remove dependências órfãs estritas (<code>pacman -Qdtq</code>) preservando todos os <code>optdepends</code>. Suporta <code>--list</code>, <code>--dry-run</code> e <code>--yes</code>.</li>
+          </ul>
+        </div>
+
+        <div class="tech-card">
+          <div class="tool-meta">
+            <span class="tool-pill" data-i18n="eng.cli2_p1">Auditoria &amp; Recuperação</span>
+            <span class="tool-pill" data-i18n="eng.cli2_p2">100% local · Zero telemetria</span>
+          </div>
+          <h3 data-i18n="eng.cli2_h3">Diagnóstico, migrações e login</h3>
+          <ul>
+            <li data-i18n-html="eng.cli2_l1"><code>soberano-doctor</code> — auditoria completa somente leitura em ~1s (binários, ABI, Wayland, áudio, helpers root e higiene).</li>
+            <li data-i18n-html="eng.cli2_l2"><code>soberano-doctor --fix</code> / <code>--report</code> / <code>--preflight</code> / <code>--json</code> — auto-cura falhas sem root, grava dossiê sanitizado em <code>~/soberano-diagnostico-*.md</code> ou executa pré-voo em JSON.</li>
+            <li data-i18n-html="eng.cli2_l3"><code>soberano-migrate --list</code> — mostra todas as migrações versionadas (<code>0001</code>..<code>0011</code>) aplicadas ou pendentes na máquina.</li>
+            <li data-i18n-html="eng.cli2_l4"><code>soberano-setup-greeter --check</code> — valida a saúde do <code>greetd</code>, do Soberano Greeter WGSL 60 FPS e do fallback <code>tuigreet</code> (ou migra DM com <code>--interactive-migrate</code>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="tech-card">
+          <div class="tool-meta">
+            <span class="tool-pill" data-i18n="eng.cli3_p1">Soberano Files CLI</span>
+            <span class="tool-pill" data-i18n="eng.cli3_p2">Cofre .svault · AES-256 · F3</span>
+          </div>
+          <h3 data-i18n="eng.cli3_h3">Atalhos de terminal do Soberano Files</h3>
+          <ul>
+            <li data-i18n-html="eng.cli3_l1"><code>soberano-files [PASTA...]</code> — abre uma ou mais pastas em abas; combine com <code>--dual</code> (Painel Duplo <code>F3</code>), <code>--preview</code> (Quick Look) ou <code>--select &lt;ARQ&gt;</code>.</li>
+            <li data-i18n-html="eng.cli3_l2"><code>soberano-files --vault-new</code> / <code>--compress</code> / <code>--inspect-archive &lt;ARQ&gt;</code> — abre direto a criação de Cofre Soberano (<code>.svault</code>), Compactação Pro AES-256 ou o Inspetor de Compactado.</li>
+            <li data-i18n-html="eng.cli3_l3"><code>soberano-files --disk-usage</code> / <code>--search</code> / <code>--bulk-rename</code> / <code>--compare &lt;A&gt; &lt;B&gt;</code> / <code>--connect</code> — dispara direto Análise de Disco, Busca de Conteúdo, Renomeação em Lote, Comparação A↔B ou Servidor Remoto.</li>
+            <li data-i18n-html="eng.cli3_l4"><code>soberano-files --probe</code> — diagnóstico instantâneo de locais XDG, tema ativo, terminal detectado e todos os discos/partições (montados e desmontados).</li>
+          </ul>
+        </div>
+
+        <div class="tech-card">
+          <div class="tool-meta">
+            <span class="tool-pill" data-i18n="eng.cli4_p1">Desktop &amp; Utilitários</span>
+            <span class="tool-pill" data-i18n="eng.cli4_p2">Sob demanda · 0 MB idle</span>
+          </div>
+          <h3 data-i18n="eng.cli4_h3">Temas, áudio, energia e ferramentas</h3>
+          <ul>
+            <li data-i18n-html="eng.cli4_l1"><code>soberano-theme</code> — abre o Soberano Studio (<code>Super + Ctrl + B</code>) ou aplica temas, shaders e modos direto pelo terminal.</li>
+            <li data-i18n-html="eng.cli4_l2"><code>soberano-audio</code> / <code>soberano-audiod status</code> — abre o controle de áudio PipeWire (<code>Super + Alt + O</code>) ou consulta canais virtuais e cenas TOML via IPC.</li>
+            <li data-i18n-html="eng.cli4_l3"><code>soberano-power-profile</code> / <code>soberano-hardware-menu</code> / <code>soberano-monitors</code> — alterna perfis <code>eco</code>/<code>balanced</code>/<code>compute</code>, telemetria de hardware e layout de monitores.</li>
+            <li data-i18n-html="eng.cli4_l4"><code>soberano-shot</code> / <code>soberano-launcher</code> / <code>soberano-lock</code> / <code>soberano-welcome</code> / <code>soberano-livewallpaper</code> / <code>soberano-steam</code> — aciona captura/editor, lançador, tela de bloqueio, tour de boas-vindas, live wallpaper ou cliente Steam nativo.</li>
           </ul>
         </div>
       </div>

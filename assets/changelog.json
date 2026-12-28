@@ -1,9 +1,9 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.10.5",
+  "latest": "v2.10.6",
   "first": "v1.0.0",
-  "total_releases": 73,
-  "total_commits": 330,
+  "total_releases": 74,
+  "total_commits": 331,
   "series_order": [
     "v2.10",
     "v2.9",
@@ -19,6 +19,45 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.10.6",
+      "prev": "v2.10.5",
+      "series": "v2.10",
+      "major": false,
+      "date": "2026-12-28",
+      "commit": "906abde",
+      "commit_full": "906abded1b45569121a80dfb115817a0fc772c30",
+      "title": "Soberano v2.10.6 — Soberano Files Pro (.svault Argon2id+XChaCha20, AES-256 7z/volumes, Bulk Rename, Disk Usage, Search, Compare, Real Trash) & safe Nemo retirement",
+      "notes": [
+        "Adds pure-Rust Soberano Vault (`.svault`) in `soberano-files-rs`: `Argon2id` (64/128/256 MiB) + `XChaCha20-Poly1305` AEAD with 81-byte authenticated header, RAM-only `/dev/shm` (`0700`) unlock session, atomic `0600` saves, password change, strength meter, optional post-lock shred, top RAM banner and automatic lock/wipe on window close.",
+        "Adds Pro AES-256 archives (`7z` with `-mhe=on` filename encryption, `.zip` AES-256, `.tar.zst`, `.tar.gz`, 3 compression levels, `-v{MB}m` split volumes, Archive Inspector with selective extraction, path-traversal defense and automatic password prompt).",
+        "Adds Real Freedesktop Trash (`.trashinfo` origin/date metadata + contextual Restore/Empty banner), Secure Delete (Shred 1/3/7 passes without symlink dereference) and Btrfs/XFS CoW `FICLONE` reflink copies.",
+        "Adds Power Tools & 17 frameless Matugen sub-windows: Bulk Rename (Regex `$1_{n}`, 2-phase cycle-safe apply + `Ctrl+Z` Undo), Disk Usage Analyzer (symlink-cycle immune), Advanced Name + Content Search, Dual-Pane Folder Comparison (`A ↔ B` with 1-click sync), Remote Server mount (`SFTP`/`SMB`/`WebDAV`/`FTP`), direct `.AppImage` execution, full `lsblk`+GIO disk discovery and bounded ELF/AppImage/`ffprobe` metadata.",
+        "Retires `nemo` (+ Nemo-only plugins like `nemo-fileroller`) safely in `install.sh`, `migrations/0011-soberano-files-ecosystem.sh`, `soberano-cleanup-legacy.sh`, `soberano-sysup-run.sh` and `soberano-sysup-rs` while marking `7zip`, `gvfs`, `gvfs-smb`, `udisks2` and `fuse2` as explicit dependencies first so Trash, disks and SMB never break (43 Files tests + 16 SysUp tests + Nehalem Arch KVM visual & retirement QA)."
+      ],
+      "stats": {
+        "commits": 1,
+        "files": 26,
+        "insertions": 14371,
+        "deletions": 470
+      },
+      "commits": [
+        {
+          "hash": "906abde",
+          "full": "906abded1b45569121a80dfb115817a0fc772c30",
+          "date": "2026-12-28",
+          "subject": "feat(files): encrypted .svault vaults, AES-256 archives, pro tools, real trash and safe nemo retirement",
+          "details": [
+            "- soberano-files-rs: pure-Rust .svault encrypted vault (Argon2id + XChaCha20-Poly1305 AEAD, /dev/shm RAM session, atomic save, zero-wipe on close)",
+            "- soberano-files-rs: Pro AES-256 7z/zip/tar.zst/tar.gz compression with -mhe=on, split volumes, Archive Inspector and password retry",
+            "- soberano-files-rs: real Freedesktop Trash banner + .trashinfo metadata, Secure Delete (Shred) and FICLONE CoW reflink",
+            "- soberano-files-rs: Bulk Rename (Regex + 2-phase cycle swap + Ctrl+Z), Disk Usage Analyzer, Content Search, Folder Compare, Remote Server (SFTP/SMB/WebDAV/FTP), direct AppImage launch, full disk discovery and 17 Matugen modals",
+            "- install.sh, migration 0011, soberano-cleanup-legacy.sh, soberano-sysup-run.sh & soberano-sysup-rs: retire nemo + Nemo-only plugins while protecting 7zip/gvfs/gvfs-smb/udisks2/fuse2 as --asexplicit",
+            "- verified: 43/43 files tests, 16/16 sysup tests, ZMM_COUNT=0, 9/9 Nehalem Arch KVM screenshots + live nemo retirement & orphan sweep proof"
+          ]
+        }
+      ]
+    },
     {
       "tag": "v2.10.5",
       "prev": "v2.10.4",
