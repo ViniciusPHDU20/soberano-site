@@ -657,5 +657,13 @@
   "eng.cli4_l3": "<code>soberano-power-profile</code> / <code>soberano-hardware-menu</code> / <code>soberano-monitors</code> — switches <code>eco</code>/<code>balanced</code>/<code>compute</code> profiles, hardware telemetry and display layout.",
   "eng.cli4_l4": "<code>soberano-shot</code> / <code>soberano-launcher</code> / <code>soberano-lock</code> / <code>soberano-welcome</code> / <code>soberano-livewallpaper</code> / <code>soberano-steam</code> — launches screenshot editor, launcher, lock screen, welcome tour, live wallpaper or native Steam client.",
   "cl.g210_t": "Soberano Files Pro (.svault / AES-256), 120 Layouts, Welcome & -38.1% Cold-Start",
-  "cl.g210_d": "Full Soberano Files retiring Nemo (pure-Rust .svault Argon2id+XChaCha20 RAM vault, Pro AES-256 archives & split volumes, Real Trash, Shred, CoW Reflink, Regex Bulk Rename, Disk Usage Analyzer, Content Search, Dual-Pane Folder Compare, Remote Server mount & 17 Matugen modals), 120 tool layouts, 23 unique WGSL lock screens, Beastie Welcome tour and up to 6.8× faster GTK4 cold-start (-38.1% theme switch)."
+  "cl.g210_d": "Full Soberano Files retiring Nemo (pure-Rust .svault Argon2id+XChaCha20 RAM vault, Pro AES-256 archives & split volumes, Real Trash, Shred, CoW Reflink, Regex Bulk Rename, Disk Usage Analyzer, Content Search, Dual-Pane Folder Compare, Remote Server mount & 17 Matugen modals), 120 tool layouts, 23 unique WGSL lock screens, Beastie Welcome tour and up to 6.8× faster GTK4 cold-start (-38.1% theme switch).",
+  "gallery.pager_status": "Showing {shown} of {total} screenshots",
+  "gallery.pager_more": "Show more (+{step})",
+  "gallery.pager_all": "Show all ({total})",
+  "gallery.pager_less": "Collapse gallery",
+  "cl.pager_status": "Showing {shown} of {total} releases",
+  "cl.pager_more": "Load more (+{step})",
+  "cl.pager_all": "Show all ({total})",
+  "cl.pager_less": "Collapse timeline"
 }

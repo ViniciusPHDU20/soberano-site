@@ -28,7 +28,7 @@
 <link rel="icon" type="image/webp" href="assets/beastie.webp">
 <link rel="apple-touch-icon" href="assets/beastie.webp">
 <link rel="preload" as="image" href="assets/gallery/themes/biolum-reef/desktop.webp?v=2.10.4" fetchpriority="high">
-<link rel="stylesheet" href="assets/app.css?v=2.10.6">
+<link rel="stylesheet" href="assets/app.css?v=2.10.6b">
 <script>(function(){try{var t=localStorage.getItem('soberano-theme');if(t&&/^[a-z0-9-]+$/.test(t)&&t!=='default'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}try{var q=new URLSearchParams(location.search).get('lang'),s=q||localStorage.getItem('soberano-lang')||(navigator.languages&&navigator.languages[0])||navigator.language||'en',m=String(s).toLowerCase().replace(/_/g,'-'),l=/^pt(-|$)/.test(m)?'pt-BR':/^en(-|$)/.test(m)?'en':/^es(-|$)/.test(m)?'es':/^ru(-|$)/.test(m)?'ru':/^zh(-|$)/.test(m)?'zh-CN':/^ja(-|$)/.test(m)?'ja':/^de(-|$)/.test(m)?'de':/^fr(-|$)/.test(m)?'fr':'en';document.documentElement.lang=l;document.documentElement.setAttribute('data-lang',l);if(l!=='pt-BR')document.documentElement.setAttribute('data-i18n-pending','1');}catch(e){}})();</script>
 <script type="application/ld+json">
 {
@@ -1559,6 +1559,15 @@
           <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-loja.t">Studio — Loja GitHub v3.2.1 (soberano-theme-rs)</strong><span data-i18n-html="tool.ferramenta-loja.s">25 arquiteturas extras · SHA-256</span><span class="shot-fixed-badge" data-i18n="gallery.badge_fixed">captura fixa</span></div></figcaption>
         </figure>
       </div>
+
+      <div class="pager-bar" id="gallery-pager" aria-live="polite">
+        <p class="pager-status" id="gallery-pager-status">Mostrando 12 de 94 capturas</p>
+        <div class="pager-track" aria-hidden="true"><div class="pager-fill" id="gallery-pager-fill"></div></div>
+        <div class="pager-actions">
+          <button type="button" class="pager-btn pager-btn-primary" id="gallery-btn-more">Mostrar mais (+12)</button>
+          <button type="button" class="pager-btn" id="gallery-btn-all">Ver todos</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2468,7 +2477,7 @@ lock_cfg = preset_layer &lt; external_theme_dir/<span class="ty">"lock.toml"</sp
   </div>
 </dialog>
 
-<script src="assets/i18n/i18n.js?v=2.10.6" defer></script>
+<script src="assets/i18n/i18n.js?v=2.10.6b" defer></script>
 <script>
 (function () {
   'use strict';
@@ -2615,23 +2624,109 @@ lock_cfg = preset_layer &lt; external_theme_dir/<span class="ty">"lock.toml"</sp
     applySiteTheme(nextKey, { persist: false });
   });
 
-  // Filtro da Galeria (Todos / Temas / Ferramentas)
+  // Filtro e paginação progressiva da Galeria ("Mostrar mais" + "Ver todos", mantendo lightbox completo por categoria)
   var tabs = document.querySelectorAll('.filter-tab');
   var shots = document.querySelectorAll('.gallery .shot');
+  var galPager = document.getElementById('gallery-pager');
+  var galStatus = document.getElementById('gallery-pager-status');
+  var galFill = document.getElementById('gallery-pager-fill');
+  var galMoreBtn = document.getElementById('gallery-btn-more');
+  var galAllBtn = document.getElementById('gallery-btn-all');
+  var GAL_PAGE_SIZE = 12;
+  var galFilter = 'all';
+  var galLimit = GAL_PAGE_SIZE;
+
+  function galTr(key, fallback) {
+    if (window.SoberanoI18n && typeof window.SoberanoI18n.t === 'function') {
+      var v = window.SoberanoI18n.t(key, '');
+      if (v) return v;
+    }
+    return fallback;
+  }
+
+  function applyGalleryView() {
+    var matched = [];
+    shots.forEach(function (s) {
+      var match = galFilter === 'all' || s.getAttribute('data-cat') === galFilter;
+      s.classList.toggle('hidden', !match);
+      if (match) matched.push(s);
+      else s.classList.remove('is-paged');
+    });
+
+    var total = matched.length;
+    var shown = Math.min(total, galLimit);
+    matched.forEach(function (s, idx) {
+      var paged = idx >= shown;
+      s.classList.toggle('is-paged', paged);
+      if (!paged && s.classList.contains('reveal')) s.classList.add('in');
+    });
+
+    if (!galPager) return;
+    if (galFilter === 'layouts' || total <= GAL_PAGE_SIZE) {
+      galPager.classList.add('hidden');
+      return;
+    }
+    galPager.classList.remove('hidden');
+
+    var rem = total - shown;
+    var step = Math.min(GAL_PAGE_SIZE, rem);
+    var pct = total > 0 ? Math.round((shown / total) * 100) : 100;
+    if (galFill) galFill.style.width = pct + '%';
+    if (galStatus) {
+      galStatus.textContent = galTr('gallery.pager_status', 'Mostrando {shown} de {total} capturas')
+        .replace('{shown}', String(shown))
+        .replace('{total}', String(total));
+    }
+    if (galMoreBtn) {
+      galMoreBtn.classList.toggle('hidden', rem <= 0);
+      galMoreBtn.textContent = galTr('gallery.pager_more', 'Mostrar mais (+{step})')
+        .replace('{step}', String(step));
+    }
+    if (galAllBtn) {
+      if (rem > 0) {
+        galAllBtn.textContent = galTr('gallery.pager_all', 'Ver todos ({total})')
+          .replace('{total}', String(total));
+      } else {
+        galAllBtn.textContent = galTr('gallery.pager_less', 'Recolher galeria');
+      }
+    }
+  }
+
   tabs.forEach(function (tab) {
     tab.addEventListener('click', function () {
-      var filter = tab.getAttribute('data-filter');
+      galFilter = tab.getAttribute('data-filter') || 'all';
+      galLimit = GAL_PAGE_SIZE;
       tabs.forEach(function (t) {
         var on = t === tab;
         t.classList.toggle('active', on);
         t.setAttribute('aria-selected', on ? 'true' : 'false');
       });
-      shots.forEach(function (s) {
-        var match = filter === 'all' || s.getAttribute('data-cat') === filter;
-        s.classList.toggle('hidden', !match);
-      });
+      applyGalleryView();
     });
   });
+
+  if (galMoreBtn) {
+    galMoreBtn.addEventListener('click', function () {
+      galLimit += GAL_PAGE_SIZE;
+      applyGalleryView();
+    });
+  }
+  if (galAllBtn) {
+    galAllBtn.addEventListener('click', function () {
+      var total = document.querySelectorAll('.gallery .shot:not(.hidden)').length;
+      if (galLimit < total) {
+        galLimit = total;
+        applyGalleryView();
+      } else {
+        galLimit = GAL_PAGE_SIZE;
+        applyGalleryView();
+        var sec = document.getElementById('galeria');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  }
+  window.addEventListener('soberano:lang', applyGalleryView);
+  applyGalleryView();
 
   // Lightbox com navegação (anterior/próximo + teclado)
   var dlg = document.getElementById('lightbox');

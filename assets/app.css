@@ -1756,6 +1756,86 @@ code {
 .foot-links a { color: var(--muted); }
 .foot-links a:hover { color: var(--accent); }
 
+/* ----------------------------------------------------- progressive pager */
+
+.gallery .shot.is-paged { display: none; }
+
+.pager-bar {
+  margin-top: 1.75rem;
+  padding: 1.1rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .78rem;
+  background: rgba(255, 255, 255, .022);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+}
+.pager-bar.hidden { display: none; }
+
+.pager-status {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: .82rem;
+  color: var(--muted);
+  letter-spacing: .01em;
+}
+
+.pager-track {
+  width: min(280px, 100%);
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .08);
+  overflow: hidden;
+}
+
+.pager-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width .26s ease;
+}
+
+.pager-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .65rem;
+}
+
+.pager-btn {
+  appearance: none;
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 600;
+  padding: .56rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .03);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease, color .18s ease, transform .14s ease;
+}
+.pager-btn:hover {
+  border-color: rgba(var(--accent-rgb), .55);
+  background: rgba(var(--accent-rgb), .10);
+  color: var(--accent);
+}
+.pager-btn:active { transform: translateY(1px); }
+.pager-btn.hidden { display: none; }
+
+.pager-btn-primary {
+  border-color: rgba(var(--accent-rgb), .58);
+  background: rgba(var(--accent-rgb), .16);
+  color: var(--accent);
+}
+.pager-btn-primary:hover {
+  border-color: var(--accent);
+  background: rgba(var(--accent-rgb), .26);
+  color: var(--text);
+}
+
 /* -------------------------------------------------------------- lightbox */
 
 dialog#lightbox {

@@ -657,5 +657,13 @@
   "eng.cli4_l3": "<code>soberano-power-profile</code> / <code>soberano-hardware-menu</code> / <code>soberano-monitors</code> — alterna perfis <code>eco</code>/<code>balanced</code>/<code>compute</code>, telemetria de hardware e layout de monitores.",
   "eng.cli4_l4": "<code>soberano-shot</code> / <code>soberano-launcher</code> / <code>soberano-lock</code> / <code>soberano-welcome</code> / <code>soberano-livewallpaper</code> / <code>soberano-steam</code> — aciona captura/editor, lançador, tela de bloqueio, tour de boas-vindas, live wallpaper ou cliente Steam nativo.",
   "cl.g210_t": "Soberano Files Pro (.svault / AES-256), 120 Layouts, Welcome & Cold-Start -38,1%",
-  "cl.g210_d": "Soberano Files completo aposentando o Nemo (Cofre Soberano .svault em Rust puro Argon2id+XChaCha20 em /dev/shm, Compactação Pro AES-256/volumes, Lixeira Real, Shred, Reflink CoW, Renomeação em Lote Regex, Análise de Disco, Busca de Conteúdo, Comparar Pastas A↔B, Servidor Remoto e 17 sub-janelas), 120 layouts nas ferramentas, 23 telas de bloqueio WGSL únicas, Soberano Welcome com Beastie e disparo a frio GTK4 até 6,8× mais rápido (-38,1% na troca de tema)."
+  "cl.g210_d": "Soberano Files completo aposentando o Nemo (Cofre Soberano .svault em Rust puro Argon2id+XChaCha20 em /dev/shm, Compactação Pro AES-256/volumes, Lixeira Real, Shred, Reflink CoW, Renomeação em Lote Regex, Análise de Disco, Busca de Conteúdo, Comparar Pastas A↔B, Servidor Remoto e 17 sub-janelas), 120 layouts nas ferramentas, 23 telas de bloqueio WGSL únicas, Soberano Welcome com Beastie e disparo a frio GTK4 até 6,8× mais rápido (-38,1% na troca de tema).",
+  "gallery.pager_status": "Mostrando {shown} de {total} capturas",
+  "gallery.pager_more": "Mostrar mais (+{step})",
+  "gallery.pager_all": "Ver todos ({total})",
+  "gallery.pager_less": "Recolher galeria",
+  "cl.pager_status": "Mostrando {shown} de {total} releases",
+  "cl.pager_more": "Carregar mais (+{step})",
+  "cl.pager_all": "Ver todas ({total})",
+  "cl.pager_less": "Recolher histórico"
 }
