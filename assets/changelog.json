@@ -1,9 +1,9 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.10.4",
+  "latest": "v2.10.5",
   "first": "v1.0.0",
-  "total_releases": 72,
-  "total_commits": 329,
+  "total_releases": 73,
+  "total_commits": 330,
   "series_order": [
     "v2.10",
     "v2.9",
@@ -19,6 +19,54 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.10.5",
+      "prev": "v2.10.4",
+      "series": "v2.10",
+      "major": false,
+      "date": "2026-12-28",
+      "commit": "075f951",
+      "commit_full": "075f951b734c35d54f4618011f396aa22a99f531",
+      "title": "Soberano v2.10.5 — Bare-metal GTK4 cold-start, direct Rust keybinds & parallel theme-apply pipeline (-38.1%)",
+      "notes": [
+        "Adds shared `init_fast_gtk_env()` and `init_fast_gtk_env_preserving_glx()` in `soberano-theme-style` (`GSK_RENDERER=cairo`, `GDK_DISABLE=vulkan,gl,dmabuf`, `GTK_A11Y=none`, `RAYON_NUM_THREADS=2`) across all 12 on-demand GTK4 tools, keeping GPU/Vulkan environment intact for user apps and games launched from `soberano-files-rs` and `soberano-steam-rs`, while Hyprland keeps all window animations, blur and GLSL shaders on GPU.",
+        "Points 7 keybinds in `config/hypr/config/binds.lua` directly to `soberano-theme-rs`, `wallpaper-picker-rs` and `soberano-keybinds-rs` (zero bash wrapper subshells per keypress).",
+        "Parallelizes `soberano-theme-rs` and `wallpaper-picker-rs`: overlaps `awww` + `matugen`, batches `systemctl --user show` in `stop_hud_companions()` and `stop_live_units_and_procs()`, runs cursor sync and HUD teardown concurrently with Matugen, removes 3 redundant `hyprctl eval` calls before `hyprctl reload`, and runs `gsettings` + greeter cache sync alongside the single reload.",
+        "Measured A/B in clean Arch KVM (`-cpu Nehalem`, `SwapPss = 0`): theme switch `980.1 ms -> 606.7 ms` (-38.1%), `soberano-files-rs` `1212.4 ms / 172.8 MB -> 177.7 ms / 26.3 MB`, `soberano-dashboard-rs` `537.1 ms / 129.0 MB -> 187.4 ms / 25.6 MB`, all 5 audited GTK4 tools at `0` `llvmpipe`/`libLLVM` maps."
+      ],
+      "stats": {
+        "commits": 1,
+        "files": 30,
+        "insertions": 395,
+        "deletions": 200
+      },
+      "commits": [
+        {
+          "hash": "075f951",
+          "full": "075f951b734c35d54f4618011f396aa22a99f531",
+          "date": "2026-12-28",
+          "subject": "perf(suite): bare-metal GTK4 cold-start, direct keybinds and parallel theme-apply pipeline",
+          "details": [
+            "- soberano-theme-style: add shared init_fast_gtk_env() and",
+            "init_fast_gtk_env_preserving_glx() (GSK_RENDERER=cairo,",
+            "GDK_DISABLE=vulkan,gl,dmabuf, GTK_A11Y=none, RAYON_NUM_THREADS=2) and",
+            "enable across all 12 on-demand GTK4 tools; strip these vars when",
+            "soberano-files-rs and soberano-steam-rs spawn user apps, terminals or games",
+            "- config/hypr/config/binds.lua: invoke soberano-theme-rs, wallpaper-picker-rs",
+            "and soberano-keybinds-rs directly without bash wrapper subshells",
+            "- soberano-theme-rs & wallpaper-picker-rs: parallelize awww + matugen,",
+            "HUD teardown (single batched systemctl show), cursor pack, single",
+            "hyprctl reload (dropping 3 redundant hyprctl evals and duplicate bundle",
+            "shader refresh/toast), gsettings bundle and greeter cache sync",
+            "- A/B benchmark in clean Arch KVM (-cpu Nehalem, SwapPss=0): theme switch",
+            "980.1 ms -> 606.7 ms (-38.1%); cold map soberano-files-rs 1212.4 ms ->",
+            "177.7 ms (172.8 MB -> 26.3 MB PSS), soberano-dashboard-rs 537.1 ms ->",
+            "187.4 ms (129.0 MB -> 25.6 MB PSS), 0 llvmpipe/libLLVM maps",
+            "- rebuild 12 portable x86-64 binaries (0 unprotected AVX-512 instructions)"
+          ]
+        }
+      ]
+    },
     {
       "tag": "v2.10.4",
       "prev": "v2.10.3",

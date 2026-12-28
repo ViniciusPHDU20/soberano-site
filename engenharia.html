@@ -501,7 +501,7 @@
             <tr>
               <td>Gerenciador de Arquivos (<code>Super + E</code>)</td>
               <td><code>nemo</code> (<strong>5.61 MiB</strong> pacote + GTK3/Cinnamon/xapp/gvfs)</td>
-              <td><code>soberano-files-rs</code> (<strong>1.24 MiB</strong> · <strong>29.9 MB PSS</strong> ativo · 10 layouts)</td>
+              <td><code>soberano-files-rs</code> (<strong>1.25 MiB</strong> · <strong>26.3 MB PSS</strong> ativo · 10 layouts)</td>
               <td class="num" translate="no"><strong>-78% bin · 0 MB idle</strong></td>
             </tr>
             <tr>
@@ -515,11 +515,11 @@
       </div>
 
 
-      <h3 style="margin:1.6rem 0 .65rem;font-size:1.12rem">Auditoria 2026-12-27 · Zero-Swap (VM Arch limpa) + TotalPss imune a zram</h3>
+      <h3 style="margin:1.6rem 0 .65rem;font-size:1.12rem">Auditoria 2026-12-28 · Zero-Swap (VM Arch limpa) + TotalPss imune a zram</h3>
       <p class="sec-intro" style="margin-bottom:.85rem">
         O <code>bench/run.sh</code> agora mede <strong><code>TotalPss = Pss + SwapPss</code></strong> para que páginas
         compactadas em <code>zram</code> nunca mascarem o consumo real. Abaixo estão as medições exatas com
-        <code>swapoff -a</code> (<code>SwapPss = 0.0 MB</code>) na VM Arch limpa (<code>v2.10.4</code>,
+        <code>swapoff -a</code> (<code>SwapPss = 0.0 MB</code>) na VM Arch limpa (<code>v2.10.5</code>,
         <code>GSK_RENDERER=cairo</code> nos apps sob demanda) e conferência de descritores GPU/bibliotecas:
       </p>
       <div class="two-col" style="margin-bottom:1.4rem">
@@ -548,29 +548,60 @@
             <thead>
               <tr>
                 <th>App sob demanda (aberto · zero-swap)</th>
-                <th class="num" translate="no">Privado</th>
+                <th class="num" translate="no">LLVM / GPU</th>
                 <th class="num" translate="no">PSS ativo</th>
                 <th class="num" translate="no">Fechado</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td><code>soberano-files-rs</code> (Arquivos)</td><td class="num" translate="no">16.3 MB</td><td class="num" translate="no">29.9 MB</td><td class="num" translate="no"><strong>0.0 MB</strong></td></tr>
-              <tr><td><code>soberano-dashboard-rs</code></td><td class="num" translate="no">25.1 MB</td><td class="num" translate="no">35.4 MB</td><td class="num" translate="no"><strong>0.0 MB</strong></td></tr>
-              <tr><td><code>soberano-launcher-rs</code> (Menu · 20)</td><td class="num" translate="no">30.1 MB</td><td class="num" translate="no">40.9 MB</td><td class="num" translate="no"><strong>0.0 MB</strong></td></tr>
-              <tr><td><code>soberano-welcome-rs</code> (Tour · Cairo)</td><td class="num" translate="no">28.6 MB</td><td class="num" translate="no">44.5 MB</td><td class="num" translate="no"><strong>0.0 MB</strong></td></tr>
-              <tr><td><code>soberano-steam-rs</code> (0% CEF)</td><td class="num" translate="no">42.7 MB</td><td class="num" translate="no">54.6 MB</td><td class="num" translate="no"><strong>0.0 MB</strong></td></tr>
-              <tr><td><code>soberano-theme-rs</code> (Studio · 48)</td><td class="num" translate="no">46.8 MB</td><td class="num" translate="no">58.7 MB</td><td class="num" translate="no"><strong>0.0 MB</strong></td></tr>
-              <tr class="total"><td><strong>IPC <code>.socket.sock</code> (20 iterações)</strong></td><td colspan="3" class="num" translate="no"><strong>0.02 ms host (0.05 ms VM Nehalem)</strong></td></tr>
+              <tr><td><code>soberano-dashboard-rs</code> (Super)</td><td class="num" translate="no">0 mapas</td><td class="num" translate="no">25.6 MB</td><td class="num" translate="no"><strong>0.0 MB</strong></td></tr>
+              <tr><td><code>soberano-files-rs</code> (Arquivos)</td><td class="num" translate="no">0 mapas</td><td class="num" translate="no">26.3 MB</td><td class="num" translate="no"><strong>0.0 MB</strong></td></tr>
+              <tr><td><code>soberano-audiod-rs</code> (Mixer GTK4)</td><td class="num" translate="no">0 mapas</td><td class="num" translate="no">26.4 MB</td><td class="num" translate="no"><strong>0.0 MB</strong></td></tr>
+              <tr><td><code>soberano-launcher-rs</code> (Menu · 20)</td><td class="num" translate="no">0 mapas</td><td class="num" translate="no">40.9 MB</td><td class="num" translate="no"><strong>0.0 MB</strong></td></tr>
+              <tr><td><code>wallpaper-picker-rs</code> (Galeria)</td><td class="num" translate="no">0 mapas</td><td class="num" translate="no">43.2 MB</td><td class="num" translate="no"><strong>0.0 MB</strong></td></tr>
+              <tr><td><code>soberano-theme-rs</code> (Studio · 48)</td><td class="num" translate="no">0 mapas</td><td class="num" translate="no">43.7 MB</td><td class="num" translate="no"><strong>0.0 MB</strong></td></tr>
+              <tr><td><code>soberano-welcome-rs</code> (Tour · Cairo)</td><td class="num" translate="no">0 mapas</td><td class="num" translate="no">44.5 MB</td><td class="num" translate="no"><strong>0.0 MB</strong></td></tr>
+              <tr><td><code>soberano-steam-rs</code> (0% CEF)</td><td class="num" translate="no">0 mapas</td><td class="num" translate="no">54.6 MB</td><td class="num" translate="no"><strong>0.0 MB</strong></td></tr>
+              <tr class="total"><td><strong>IPC <code>.socket.sock</code> (20 iterações)</strong></td><td colspan="3" class="num" translate="no"><strong>0.019 ms host (0.05 ms VM Nehalem)</strong></td></tr>
             </tbody>
           </table>
         </div>
+      </div>
+      <h3 style="margin:1.35rem 0 .55rem;font-size:1.06rem">Benchmark A/B <code>v2.10.4</code> → <code>v2.10.5</code> · Pipeline paralelo de tema e disparo a frio</h3>
+      <p class="sec-intro" style="margin-bottom:.75rem">
+        Medição direta na mesma VM Arch limpa (<code>-cpu Nehalem</code>, <code>SwapPss = 0.0 MB</code>, sem GPU 3D)
+        após paralelizar <code>awww</code> + <code>matugen</code> + <code>stop_hud_companions</code> em lote +
+        <code>cursors-gen</code> + <code>hyprctl reload</code> único, remover wrappers bash em <code>binds.lua</code> e
+        padronizar <code>GSK_RENDERER=cairo</code> + <code>GDK_DISABLE=vulkan,gl,dmabuf</code> + <code>GTK_A11Y=none</code> +
+        <code>RAYON_NUM_THREADS=2</code> nas 12 ferramentas GTK4 (preservando ambiente GPU intacto para apps/jogos filhos e
+        mantendo animações, blur e shaders 100% na GPU pelo Hyprland):
+      </p>
+      <div class="tbl-wrap" style="margin-bottom:1.1rem">
+        <table class="bench">
+          <thead>
+            <tr>
+              <th>Operação (VM Arch <code>-cpu Nehalem</code> · sem GPU 3D)</th>
+              <th class="num" translate="no">Antes (v2.10.4)</th>
+              <th class="num" translate="no">Depois (v2.10.5)</th>
+              <th class="num" translate="no">Ganho medido</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Troca completa de tema — média (<code>23 Biolum</code>, <code>18 Baphomet</code>, <code>2 Cyberpunk</code>)</td><td class="num" translate="no">980.1 ms</td><td class="num" translate="no"><strong>606.7 ms</strong></td><td class="num" translate="no"><strong>-38.1% (1.62×)</strong></td></tr>
+            <tr><td><code>soberano-files-rs</code> — 1º mapeamento + <code>TotalPss</code></td><td class="num" translate="no">1.212.4 ms · 172.8 MB</td><td class="num" translate="no"><strong>177.7 ms · 26.3 MB</strong></td><td class="num" translate="no"><strong>-85.3% · 0 LLVM</strong></td></tr>
+            <tr><td><code>soberano-dashboard-rs</code> — 1º mapeamento + <code>TotalPss</code></td><td class="num" translate="no">537.1 ms · 129.0 MB</td><td class="num" translate="no"><strong>187.4 ms · 25.6 MB</strong></td><td class="num" translate="no"><strong>-65.1% · 0 LLVM</strong></td></tr>
+            <tr><td><code>soberano-audiod-rs</code> — 1º mapeamento + <code>TotalPss</code></td><td class="num" translate="no">181.3 ms · 106.0 MB</td><td class="num" translate="no"><strong>152.7 ms · 26.4 MB</strong></td><td class="num" translate="no"><strong>-75.1% RAM · 0 LLVM</strong></td></tr>
+            <tr><td><code>soberano-theme-rs</code> — 1º mapeamento + <code>TotalPss</code></td><td class="num" translate="no">254.1 ms · 137.2 MB</td><td class="num" translate="no"><strong>238.3 ms · 43.7 MB</strong></td><td class="num" translate="no"><strong>-68.1% RAM · 0 LLVM</strong></td></tr>
+            <tr><td><code>wallpaper-picker-rs</code> — 1º mapeamento + <code>TotalPss</code></td><td class="num" translate="no">373.4 ms · 131.8 MB</td><td class="num" translate="no"><strong>348.3 ms · 43.2 MB</strong></td><td class="num" translate="no"><strong>-67.2% RAM · 0 LLVM</strong></td></tr>
+          </tbody>
+        </table>
       </div>
       <p class="note-box" style="margin:0 0 1.4rem">
         <strong>Nota de rigor metodológico:</strong> na VM sem GPU 3D o compositor <code>Hyprland</code> cai em
         <code>llvmpipe</code> (OpenGL por software, ~216 MB), e no host com uptime prolongado o <code>zram</code>
         move páginas frias do compositor para <code>SwapPss</code>. Por isso o total residente com GPU real permanece
         referenciado na medição bare-metal limpa (<code>149.8 MB PSS</code>, <code>-49.4%</code> vs. <code>v2.4.5</code>),
-        enquanto os daemons Rust puros (sem GPU) e os apps sob demanda acima foram auditados em <code>SwapPss = 0.0 MB</code>.
+        enquanto os daemons Rust puros (sem GPU) e os apps sob demanda acima foram auditados em <code>SwapPss = 0.0 MB</code>. No benchmark A/B acima, a VM sem GPU amplifica o tempo anterior de abertura GTK4 por causa do <code>llvmpipe</code>; em GPU dedicada, o ganho elimina o warm-up Vulkan/EGL a frio e mantém <code>0</code> descritores de GPU nos painéis.
       </p>
 
       <div class="two-col" style="margin-bottom:1.4rem">
@@ -620,12 +651,12 @@
               <tr><td><code>soberano-wallpaper-watcher-rs</code></td><td class="num" translate="no">512 KiB</td></tr>
               <tr><td><code>soberano-cockpit-bar-rs</code></td><td class="num" translate="no">522 KiB</td></tr>
               <tr><td><code>soberano-soundd-rs</code> (4 <code>.so</code> · 0.7 MB PSS)</td><td class="num" translate="no">527 KiB</td></tr>
-              <tr><td><code>soberano-keybinds-rs</code></td><td class="num" translate="no">535 KiB</td></tr>
+              <tr><td><code>soberano-keybinds-rs</code></td><td class="num" translate="no">538 KiB</td></tr>
               <tr><td><code>soberano-session-rs</code> (Sessão &amp; S4)</td><td class="num" translate="no">539 KiB</td></tr>
               <tr><td><code>soberano-power-rs</code></td><td class="num" translate="no">552 KiB</td></tr>
-              <tr><td><code>soberano-welcome-rs</code> (Tour Beastie · 9 págs)</td><td class="num" translate="no">579 KiB</td></tr>
+              <tr><td><code>soberano-welcome-rs</code> (Tour Beastie · 9 págs)</td><td class="num" translate="no">581 KiB</td></tr>
               <tr><td><code>soberano-cursors-gen-rs</code></td><td class="num" translate="no">595 KiB</td></tr>
-              <tr><td><code>soberano-hardware-menu-rs</code></td><td class="num" translate="no">604 KiB</td></tr>
+              <tr><td><code>soberano-hardware-menu-rs</code></td><td class="num" translate="no">606 KiB</td></tr>
               <tr><td><code>soberano-polkit-rs</code> (diálogo GTK4 efêmero)</td><td class="num" translate="no">634 KiB</td></tr>
               <tr><td><code>soberano-theme-hud-rs</code></td><td class="num" translate="no">712 KiB</td></tr>
             </tbody>
@@ -635,24 +666,24 @@
           <table class="bench">
             <thead>
               <tr>
-                <th data-i18n-html="eng.th_bin">Artefato Rust (<code>scripts/*</code> · total 39.16 MiB)</th>
+                <th data-i18n-html="eng.th_bin">Artefato Rust (<code>scripts/*</code> · total 39.23 MiB)</th>
                 <th class="num" data-i18n="eng.th_size">Tamanho real (2026-12-28 · LTO + strip)</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td><code>display-picker-rs</code></td><td class="num" translate="no">714 KiB</td></tr>
-              <tr><td><code>soberano-sysup-rs</code></td><td class="num" translate="no">791 KiB</td></tr>
+              <tr><td><code>display-picker-rs</code></td><td class="num" translate="no">718 KiB</td></tr>
+              <tr><td><code>soberano-sysup-rs</code></td><td class="num" translate="no">794 KiB</td></tr>
               <tr><td><code>soberano-shot-rs</code> (Captura + Editor + Lupa)</td><td class="num" translate="no">805 KiB</td></tr>
               <tr><td><code>soberano-launcher-rs</code> (20 Layouts + 11 Materiais)</td><td class="num" translate="no">883 KiB</td></tr>
-              <tr><td><code>soberano-overview-rs</code> (+ <code>--switcher</code> Alt+Tab)</td><td class="num" translate="no">898 KiB</td></tr>
-              <tr><td><code>soberano-dashboard-rs</code></td><td class="num" translate="no">899 KiB</td></tr>
-              <tr><td><code>soberano-files-rs</code> (Gerenciador · 10 layouts)</td><td class="num" translate="no">1.273 KiB</td></tr>
-              <tr><td><code>wallpaper-picker-rs</code> (+ Oficina Steam)</td><td class="num" translate="no">1.583 KiB</td></tr>
-              <tr><td><code>soberano-theme-rs</code> (Studio · 48 temas)</td><td class="num" translate="no">1.586 KiB</td></tr>
+              <tr><td><code>soberano-overview-rs</code> (+ <code>--switcher</code> Alt+Tab)</td><td class="num" translate="no">899 KiB</td></tr>
+              <tr><td><code>soberano-dashboard-rs</code></td><td class="num" translate="no">901 KiB</td></tr>
+              <tr><td><code>soberano-files-rs</code> (Gerenciador · 10 layouts)</td><td class="num" translate="no">1.285 KiB</td></tr>
+              <tr><td><code>wallpaper-picker-rs</code> (+ Oficina Steam)</td><td class="num" translate="no">1.593 KiB</td></tr>
+              <tr><td><code>soberano-theme-rs</code> (Studio · 48 temas)</td><td class="num" translate="no">1.605 KiB</td></tr>
               <tr><td><code>soberano-bar-rs</code> (Shell puro · 0 GTK4 · 0 GPU FDs)</td><td class="num" translate="no">1.744 KiB</td></tr>
               <tr><td data-i18n-html="eng.bin_audiod"><code>soberano-audiod</code> (daemon headless 2.9–4.0 MB)</td><td class="num" translate="no">3.512 KiB</td></tr>
-              <tr><td data-i18n-html="eng.bin_audiod_rs"><code>soberano-audiod-rs</code> (GUI GTK4 + CLI)</td><td class="num" translate="no">3.872 KiB</td></tr>
-              <tr><td><code>soberano-steam-rs</code> (Steam nativo · 0% CEF)</td><td class="num" translate="no">3.977 KiB</td></tr>
+              <tr><td data-i18n-html="eng.bin_audiod_rs"><code>soberano-audiod-rs</code> (GUI GTK4 + CLI)</td><td class="num" translate="no">3.876 KiB</td></tr>
+              <tr><td><code>soberano-steam-rs</code> (Steam nativo · 0% CEF)</td><td class="num" translate="no">3.989 KiB</td></tr>
               <tr><td><code>soberano-lock-rs</code> (+ <code>--greeter</code> wgpu 60 FPS)</td><td class="num" translate="no">9.499 KiB</td></tr>
             </tbody>
           </table>
@@ -691,7 +722,7 @@
           <span class="flow-diagram-hint" data-i18n="eng.diag_hint">arquitetura real de IPC, memória e ciclo de vida dos processos</span>
         </div>
         <div class="flow-diagram-scroll">
-          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama técnico da arquitetura do ecossistema Soberano v2.10.4 com 6 processos residentes em 149,8 MB PSS, shell soberano-bar-rs em Rust puro, motor visual de 48 temas, Menu 20 layouts e Soberano Steam 0% CEF, 21 ferramentas sob demanda em 0 MB idle e esteira de build, migração segura de DM e QA em KVM">
+          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama técnico da arquitetura do ecossistema Soberano v2.10.5 com 6 processos residentes em 149,8 MB PSS, shell soberano-bar-rs em Rust puro, motor visual de 48 temas, Menu 20 layouts e Soberano Steam 0% CEF, 21 ferramentas sob demanda em 0 MB idle e esteira de build, migração segura de DM e QA em KVM">
             <defs>
               <marker id="eng-flow-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                 <path class="fn-arrow-head" d="M 0 1.2 L 9 5 L 0 8.8 z"/>
@@ -775,7 +806,7 @@
 
               <rect class="fn-inner" x="32" y="310" width="246" height="84" rx="8"/>
               <text class="fn-title" x="44" y="331" translate="no">/install (COMMIT_PIN)</text>
-              <text class="fn-sub" x="44" y="351" data-i18n="flow.svg_s4_a1">Confere tag v2.10.4 no GitHub</text>
+              <text class="fn-sub" x="44" y="351" data-i18n="flow.svg_s4_a1">Confere tag v2.10.5 no GitHub</text>
               <text class="fn-sub" x="44" y="370" translate="no">install.sh (--binary | --source)</text>
 
               <line class="fn-edge-solid" x1="278" y1="352" x2="296" y2="352" marker-end="url(#eng-flow-arr)"/>
