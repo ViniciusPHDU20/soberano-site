@@ -1158,14 +1158,14 @@
           "hash": "5843f72",
           "full": "5843f7257562b327eab8d1f7582833d0c463a583",
           "date": "2026-12-20",
-          "subject": "docs(lock): record that only agy pushes; everything stays local for now",
+          "subject": "docs(lock): document local release workflow for soberano-lock-rs",
           "details": []
         },
         {
           "hash": "26bed37",
           "full": "26bed37a75b3c8f273bc41c976b74ad3d7cb5be6",
           "date": "2026-12-20",
-          "subject": "docs(lock): add AGENTS.md handoff for continuing the crate and themes",
+          "subject": "docs(lock): add crate architecture and theme integration notes",
           "details": [
             "Covers ground rules (MIT/originality, fail-closed, never run in the live",
             "session), file map, build/test commands, nested Hyprland test recipe, known",
