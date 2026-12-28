@@ -337,7 +337,7 @@
   "eng.row_soundd": "<code>.socket2.sock</code> イベントプッシュ常駐（Rust · 待機 0 wakeup）",
   "eng.row_audiod_note": "（2026-12-22 実測）",
   "eng.row_audiod": "PipeWire ヘッドレス制御盤（Rust · GTK/GLib/EGL 0）",
-  "eng.row_ondemand": "18 エフェメラル／オンデマンド",
+  "eng.row_ondemand": "21 エフェメラル／オンデマンド",
   "eng.row_total_c": "アクティブセッション常駐合計",
   "eng.row_total_m": "基本 6 プロセス（2026-12-22）· 4 つの Rust デーモン合計はわずか <strong>25.4 MB PSS</strong>",
   "eng.evo_h3": "Soberano エコシステムの進化（28 Rust バイナリ · 12+ 旧ツールを置換）",

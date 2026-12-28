@@ -337,7 +337,7 @@
   "eng.row_soundd": "Daemon event-push <code>.socket2.sock</code> (Rust · 0 wakeups idle)",
   "eng.row_audiod_note": "(medido 2026-12-22)",
   "eng.row_audiod": "Control plane PipeWire headless (Rust · 0 libs GTK/GLib/EGL)",
-  "eng.row_ondemand": "18 efêmeros / sob demanda",
+  "eng.row_ondemand": "21 efêmeros / sob demanda",
   "eng.row_total_c": "Total residente completo em sessão ativa",
   "eng.row_total_m": "6 processos base (2026-12-22) · todos os 4 daemons Rust somam apenas <strong>25,4 MB PSS</strong>",
   "eng.evo_h3": "Evolução do Ecossistema Soberano (28 Binários Rust · 12+ Legados Aposentados)",

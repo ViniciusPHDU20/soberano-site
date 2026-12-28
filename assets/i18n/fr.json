@@ -337,7 +337,7 @@
   "eng.row_soundd": "Démon event-push sur <code>.socket2.sock</code> (Rust · 0 réveil)",
   "eng.row_audiod_note": "(mesuré 2026-12-22)",
   "eng.row_audiod": "Plan de contrôle PipeWire headless (Rust · 0 lib GTK/GLib/EGL)",
-  "eng.row_ondemand": "18 éphémères / à la demande",
+  "eng.row_ondemand": "21 éphémères / à la demande",
   "eng.row_total_c": "Total résident complet en session active",
   "eng.row_total_m": "6 processus de base (2026-12-22) · les 4 démons Rust totalisent seulement <strong>25,4 Mo PSS</strong>",
   "eng.evo_h3": "Évolution de l'Écosystème Soberano (25 Binaires Rust · 12+ Outils Remplacés)",

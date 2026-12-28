@@ -337,7 +337,7 @@
   "eng.row_soundd": "<code>.socket2.sock</code> 事件推送守护进程（Rust · 空闲 0 唤醒）",
   "eng.row_audiod_note": "（2026-12-22 实测）",
   "eng.row_audiod": "PipeWire 无头控制面（Rust · 0 GTK/GLib/EGL 库）",
-  "eng.row_ondemand": "18 个按需/瞬时工具",
+  "eng.row_ondemand": "21 个按需/瞬时工具",
   "eng.row_total_c": "活跃会话完整常驻总计",
   "eng.row_total_m": "6 个基础进程（2026-12-22）· 4 个 Rust 守护进程合计仅 <strong>25.4 MB PSS</strong>",
   "eng.evo_h3": "Soberano 生态演进（28 个 Rust 二进制 · 取代 12+ 第三方包）",

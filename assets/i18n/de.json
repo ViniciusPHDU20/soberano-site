@@ -337,7 +337,7 @@
   "eng.row_soundd": "Event-Push-Daemon auf <code>.socket2.sock</code> (Rust · 0 Wakeups)",
   "eng.row_audiod_note": "(gemessen 2026-12-22)",
   "eng.row_audiod": "Headless PipeWire Control Plane (Rust · 0 GTK/GLib/EGL)",
-  "eng.row_ondemand": "18 flüchtig / bei Bedarf",
+  "eng.row_ondemand": "21 flüchtig / bei Bedarf",
   "eng.row_total_c": "Gesamt resident in aktiver Sitzung",
   "eng.row_total_m": "6 Basisprozesse (2026-12-22) · alle 4 Rust-Daemons zusammen nur <strong>25,4 MB PSS</strong>",
   "eng.evo_h3": "Evolution des Soberano-Ökosystems (28 Rust-Binaries · 12+ Alt-Tools ersetzt)",

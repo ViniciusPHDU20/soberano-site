@@ -337,7 +337,7 @@
   "eng.row_soundd": "Event-push демон на <code>.socket2.sock</code> (Rust · 0 пробуждений)",
   "eng.row_audiod_note": "(замер 2026-12-22)",
   "eng.row_audiod": "Headless control plane PipeWire (Rust · 0 GTK/GLib/EGL)",
-  "eng.row_ondemand": "18 эфемерных / по требованию",
+  "eng.row_ondemand": "21 эфемерных / по требованию",
   "eng.row_total_c": "Итого резидентно в активной сессии",
   "eng.row_total_m": "6 базовых процессов (2026-12-22) · все 4 демона Rust вместе — <strong>25,4 МБ PSS</strong>",
   "eng.evo_h3": "Эволюция экосистемы Soberano (28 бинарника Rust · 12+ заменённых пакетов)",
