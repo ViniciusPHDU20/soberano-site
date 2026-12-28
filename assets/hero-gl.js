@@ -1,6 +1,6 @@
 /* ==========================================================================
    Soberano — Hero WebGL2 (#version 300 es) Multi-Scene Engine + CSS 3D Stage
-   24 cenas procedurais (Desktop + 23 temas), compiladas sob demanda com cache.
+   49 cenas procedurais (Desktop + 23 nativos + 25 Loja), compiladas sob demanda com cache.
    Zero dependencias externas · pausado fora da viewport e em aba oculta.
    ========================================================================== */
 (function () {
@@ -175,7 +175,7 @@
     '  fragColor = vec4(min(s.rgb * mask, vec3(a)), a);\n' +
     '}\n';
 
-  // ------------------------------------------ 24 Bespoke Per-Theme 3D Scenes
+  // ------------------------------------------ 49 Bespoke Per-Theme 3D Scenes
   var SCENES = {
     // 00 · Desktop Padrao — Terreno CAD 3D arquitetonico com nos de precisao
     default: [
@@ -943,6 +943,549 @@
       '  float caust = pow(clamp(1.0 - abs(c1 - 0.5) * 4.2, 0.0, 1.0), 3.0) * 0.28;',
       '  premul += mix(uAccent, uGlow, c1) * caust;',
       '  outA = clamp(outA + caust, 0.0, 0.86);',
+      '  return vec4(premul, outA);',
+      '}'
+    ].join('\n'),
+
+    // 24 · Acrylic Studio Clean — Lajes de vidro acrilico fosco flutuando com reflexo especular
+    'acrylic-studio-clean': [
+      'float sdBox2(vec2 p, vec2 b, float r) {',
+      '  vec2 q = abs(p) - b + vec2(r);',
+      '  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;',
+      '}',
+      'vec4 renderScene(vec2 p, vec2 uv) {',
+      '  vec3 premul = vec3(0.0); float outA = 0.0;',
+      '  float frost = fbm(p * 5.2 + vec2(uTime * 0.06, -uTime * 0.04)) * 0.12;',
+      '  for (int i = 0; i < 4; i++) {',
+      '    float fi = float(i);',
+      '    vec2 c = vec2(-0.32 + fi * 0.30 + sin(uTime * 0.35 + fi * 1.4) * 0.06 + uMouse.x * (0.04 + fi * 0.02),',
+      '                  -0.14 + mod(fi, 2.0) * 0.28 + cos(uTime * 0.30 + fi * 1.7) * 0.05 + uMouse.y * 0.05);',
+      '    vec2 q = rot2(0.18 * sin(uTime * 0.22 + fi) + (fi - 1.5) * 0.08) * (p - c);',
+      '    float d = sdBox2(q, vec2(0.24 - fi * 0.015, 0.15), 0.035);',
+      '    float fill = smoothstep(0.012, -0.012, d) * (0.13 + frost);',
+      '    float rim = smoothstep(0.010, 0.001, abs(d)) * 0.56;',
+      '    float sheen = smoothstep(0.012, -0.012, d) * smoothstep(0.22, -0.18, q.x + q.y * 0.7 - sin(uTime * 0.5 + fi) * 0.18) * 0.14;',
+      '    float a = clamp(fill + rim + sheen, 0.0, 0.78);',
+      '    vec3 col = mix(uAccent, vec3(0.94, 0.99, 1.0), clamp(rim * 0.7 + sheen * 1.8, 0.0, 0.75));',
+      '    premul += col * a; outA = clamp(outA + a * 0.72, 0.0, 0.84);',
+      '  }',
+      '  return vec4(premul, outA);',
+      '}'
+    ].join('\n'),
+
+    // 25 · Aero Cockpit — Horizonte orbital planetario, arco de trajetoria e mira de voo
+    'aero-cockpit': [
+      'vec4 renderScene(vec2 p, vec2 uv) {',
+      '  vec3 premul = vec3(0.0); float outA = 0.0;',
+      '  vec2 planetC = vec2(0.18 + uMouse.x * 0.08, -1.58 + uMouse.y * 0.05);',
+      '  float pr = length(p - planetC) - 1.46;',
+      '  float limb = exp(-abs(pr) * 34.0) * 0.68 + exp(-max(pr, 0.0) * 11.0) * 0.26;',
+      '  premul += mix(uAccent, vec3(0.85, 0.98, 1.0), exp(-abs(pr) * 65.0) * 0.55) * limb;',
+      '  outA = clamp(outA + limb, 0.0, 0.82);',
+      '  vec2 oq = p - vec2(0.18 + uMouse.x * 0.08, -1.42);',
+      '  float od = abs(length(oq) - 1.60);',
+      '  float oa = atan(oq.y, oq.x);',
+      '  float dash = smoothstep(0.35, 0.65, sin(oa * 48.0 - uTime * 0.6));',
+      '  float orb = smoothstep(0.005, 0.001, od) * dash * 0.45;',
+      '  float satA = 1.57 + sin(uTime * 0.28) * 0.38;',
+      '  vec2 satP = vec2(cos(satA), sin(satA)) * 1.60;',
+      '  float sat = exp(-length(oq - satP) * 42.0) * 0.85;',
+      '  vec2 vp = p - vec2(0.18, 0.04) - uMouse * 0.06;',
+      '  float pitch = smoothstep(0.004, 0.001, abs(fract(vp.y * 6.0 + uTime * 0.12) - 0.5) * 0.166) * step(abs(vp.x), 0.18) * step(0.06, abs(vp.x)) * 0.28;',
+      '  float a = clamp(orb + sat + pitch, 0.0, 0.82);',
+      '  premul += mix(uAccent, vec3(1.0), sat * 0.7) * a;',
+      '  outA = clamp(outA + a, 0.0, 0.85);',
+      '  return vec4(premul, outA);',
+      '}'
+    ].join('\n'),
+
+    // 26 · Alpine Sunlit — Curvas de nivel topograficas alpinas + bussola de altitude
+    'alpine-sunlit': [
+      'vec4 renderScene(vec2 p, vec2 uv) {',
+      '  vec2 q = p * 2.1 + vec2(uTime * 0.035 + uMouse.x * 0.14, uMouse.y * 0.10);',
+      '  float elev = fbm(q) * 0.72 + fbm(q * 2.1 + 3.4) * 0.28;',
+      '  float rings = smoothstep(0.055, 0.012, abs(fract(elev * 9.0) - 0.5));',
+      '  float major = smoothstep(0.045, 0.008, abs(fract(elev * 3.0) - 0.5));',
+      '  vec2 cp = p - vec2(0.42 + uMouse.x * 0.05, 0.02 + uMouse.y * 0.05);',
+      '  float cr = length(cp);',
+      '  float ca = atan(cp.y, cp.x) + uTime * 0.08;',
+      '  float compass = smoothstep(0.005, 0.001, abs(cr - 0.30)) * 0.38',
+      '                + smoothstep(0.005, 0.001, abs(cr - 0.28)) * smoothstep(0.75, 0.92, cos(ca * 24.0)) * 0.45;',
+      '  float a = clamp(rings * 0.26 + major * 0.42 + compass, 0.0, 0.80);',
+      '  vec3 col = mix(uGlow, uAccent, clamp(elev * 1.15 + major * 0.35, 0.0, 1.0));',
+      '  return vec4(mix(col, vec3(1.0), compass * 0.35) * a, a);',
+      '}'
+    ].join('\n'),
+
+    // 27 · Amber VFD Rack — Analisador de espectro fluorescente a vacuo com segmentos de matriz
+    'amber-vfd-rack': [
+      'vec4 renderScene(vec2 p, vec2 uv) {',
+      '  vec2 q = vec2(p.x * 16.0, (p.y + 0.44) * 14.0);',
+      '  float colId = floor(q.x); float rowId = floor(q.y);',
+      '  vec2 f = fract(q) - 0.5;',
+      '  float cell = smoothstep(0.42, 0.34, abs(f.x)) * smoothstep(0.38, 0.28, abs(f.y));',
+      '  float wave = 0.5 + 0.5 * sin(colId * 0.42 + uTime * 2.4 + uMouse.x * 3.0);',
+      '  float wave2 = 0.5 + 0.5 * cos(colId * 0.85 - uTime * 3.6);',
+      '  float barH = 1.5 + (wave * 0.58 + wave2 * 0.42) * 8.2;',
+      '  float lit = step(0.0, rowId) * step(rowId, barH);',
+      '  float peakH = floor(barH + 1.4 + 0.4 * sin(colId + uTime * 1.5));',
+      '  float peak = step(abs(rowId - peakH), 0.1) * step(0.0, rowId);',
+      '  float ghost = step(0.0, rowId) * step(rowId, 11.0) * 0.07;',
+      '  float vfd = cell * (lit * 0.58 + peak * 0.85 + ghost);',
+      '  float scan = 0.90 + 0.10 * sin(gl_FragCoord.y * 2.5);',
+      '  float a = clamp(vfd * scan, 0.0, 0.84);',
+      '  vec3 col = mix(uAccent, vec3(1.0, 0.96, 0.85), clamp(peak * 0.7 + rowId * 0.05, 0.0, 0.7));',
+      '  return vec4(col * a, a);',
+      '}'
+    ].join('\n'),
+
+    // 28 · Aperture Overgrown — Diafragma mecanico de 8 laminas giratorias + esporos luminosos
+    'aperture-overgrown': [
+      'vec4 renderScene(vec2 p, vec2 uv) {',
+      '  vec2 c = p - vec2(0.24 + uMouse.x * 0.06, uMouse.y * 0.05);',
+      '  float r = length(c);',
+      '  float breath = 0.20 + 0.055 * sin(uTime * 0.85);',
+      '  vec3 premul = vec3(0.0); float outA = 0.0;',
+      '  for (int i = 0; i < 8; i++) {',
+      '    float th = float(i) * (TAU / 8.0) + uTime * 0.16 + sin(uTime * 0.85) * 0.14;',
+      '    vec2 n = vec2(cos(th), sin(th));',
+      '    vec2 t = vec2(-n.y, n.x);',
+      '    float lineD = abs(dot(c, n) - breath);',
+      '    float span = smoothstep(0.46, 0.42, r) * smoothstep(breath - 0.02, breath + 0.02, r) * step(-0.04, dot(c, t));',
+      '    float blade = smoothstep(0.007, 0.001, lineD) * span * 0.58;',
+      '    premul += mix(uAccent, vec3(0.95, 1.0, 0.92), 0.25) * blade;',
+      '    outA = clamp(outA + blade, 0.0, 0.82);',
+      '  }',
+      '  float outerRing = smoothstep(0.008, 0.001, abs(r - 0.45)) * 0.45 + smoothstep(0.006, 0.001, abs(r - breath)) * 0.35;',
+      '  vec2 sp = p * 5.0 - vec2(uTime * 0.06, uTime * 0.14);',
+      '  vec2 id = floor(sp); vec2 f = fract(sp) - 0.5;',
+      '  float rnd = hash21(id + 11.7);',
+      '  float spore = step(0.66, rnd) * exp(-length(f - (vec2(hash21(id), hash21(id + 4.1)) - 0.5) * 0.6) * 14.0) * (0.45 + 0.35 * sin(uTime * 2.2 + rnd * 9.0));',
+      '  float a = clamp(outerRing + spore, 0.0, 0.80);',
+      '  premul += mix(uGlow, uAccent, 0.65) * a;',
+      '  outA = clamp(outA + a, 0.0, 0.85);',
+      '  return vec4(premul, outA);',
+      '}'
+    ].join('\n'),
+
+    // 29 · Arctic Sonar — Cascata de hidrofone polar + ondas sismicas sob gelo
+    'arctic-sonar': [
+      'vec4 renderScene(vec2 p, vec2 uv) {',
+      '  vec3 premul = vec3(0.0); float outA = 0.0;',
+      '  for (int i = 0; i < 5; i++) {',
+      '    float fi = float(i);',
+      '    float y0 = -0.30 + fi * 0.15;',
+      '    float env = exp(-pow(p.x - 0.15 - uMouse.x * 0.2, 2.0) * 1.4);',
+      '    float sig = (sin(p.x * (12.0 + fi * 4.0) - uTime * (2.6 + fi * 0.4)) * 0.032',
+      '              + cos(p.x * 29.0 + uTime * 4.1 + fi * 2.0) * 0.014) * env;',
+      '    float d = abs(p.y - y0 - sig);',
+      '    float tr = exp(-d * 110.0) * 0.55 + exp(-d * 24.0) * 0.14;',
+      '    premul += mix(uGlow, uAccent, fi * 0.22) * tr;',
+      '    outA = clamp(outA + tr * 0.72, 0.0, 0.82);',
+      '  }',
+      '  vec2 sc = p - vec2(0.36 + uMouse.x * 0.08, uMouse.y * 0.06);',
+      '  float sr = length(sc);',
+      '  float ping = smoothstep(0.018, 0.002, abs(fract(sr * 2.2 - uTime * 0.38) - 0.5) * 0.45) * exp(-sr * 2.4) * 0.48;',
+      '  premul += mix(uAccent, vec3(0.88, 0.98, 1.0), 0.45) * ping;',
+      '  outA = clamp(outA + ping, 0.0, 0.85);',
+      '  return vec4(premul, outA);',
+      '}'
+    ].join('\n'),
+
+    // 30 · Black Mesa HEV — Espectrometro anti-massa rotativo + grade hexagonal de perigo
+    'black-mesa-hev': [
+      'vec4 renderScene(vec2 p, vec2 uv) {',
+      '  vec2 c = p - vec2(0.24 + uMouse.x * 0.07, uMouse.y * 0.05);',
+      '  float r = length(c);',
+      '  vec3 premul = vec3(0.0); float outA = 0.0;',
+      '  for (int i = 0; i < 3; i++) {',
+      '    float fi = float(i);',
+      '    vec2 q = rot2(uTime * (0.42 - fi * 0.14) + fi * 1.05) * c;',
+      '    q.y *= 2.35 - fi * 0.35;',
+      '    float rd = abs(length(q) - (0.24 + fi * 0.09));',
+      '    float ring = exp(-rd * 95.0) * 0.62 + exp(-rd * 22.0) * 0.16;',
+      '    premul += mix(uAccent, vec3(1.0, 0.92, 0.72), 0.30) * ring;',
+      '    outA = clamp(outA + ring * 0.75, 0.0, 0.84);',
+      '  }',
+      '  float core = exp(-r * 16.0) * (0.65 + 0.25 * sin(uTime * 5.0));',
+      '  float beam = exp(-abs(c.x) * 44.0) * (0.24 + 0.12 * sin(c.y * 18.0 - uTime * 6.0));',
+      '  vec2 hp = p * 7.5;',
+      '  float hex = smoothstep(0.05, 0.01, abs(sin(hp.x * 1.732 + hp.y) * sin(hp.x * 1.732 - hp.y) * sin(hp.y * 2.0))) * 0.14;',
+      '  float a = clamp(core + beam + hex, 0.0, 0.82);',
+      '  premul += mix(uAccent, vec3(1.0, 0.95, 0.8), core * 0.6) * a;',
+      '  outA = clamp(outA + a, 0.0, 0.86);',
+      '  return vec4(premul, outA);',
+      '}'
+    ].join('\n'),
+
+    // 31 · Cassette 80s — Carreteis analogicos duplos giratorios + fita magnetica em movimento
+    'cassette-80s': [
+      'float spool(vec2 q, float rot) {',
+      '  float r = length(q);',
+      '  float a = atan(q.y, q.x) + rot;',
+      '  float outer = smoothstep(0.008, 0.002, abs(r - 0.21)) * 0.65;',
+      '  float inner = smoothstep(0.007, 0.002, abs(r - 0.085)) * 0.55;',
+      '  float teeth = smoothstep(0.55, 0.88, cos(a * 6.0)) * smoothstep(0.08, 0.095, r) * smoothstep(0.14, 0.125, r) * 0.50;',
+      '  float tape = smoothstep(0.006, 0.001, abs(fract(r * 28.0) - 0.5) * 0.035) * smoothstep(0.11, 0.12, r) * smoothstep(0.20, 0.19, r) * 0.26;',
+      '  return outer + inner + teeth + tape;',
+      '}',
+      'vec4 renderScene(vec2 p, vec2 uv) {',
+      '  vec2 off = uMouse * 0.05;',
+      '  vec2 c1 = vec2(-0.08, 0.04) + off; vec2 c2 = vec2(0.44, 0.04) + off;',
+      '  float s1 = spool(p - c1, -uTime * 1.35);',
+      '  float s2 = spool(p - c2, -uTime * 1.35 + 0.52);',
+      '  float bridge = smoothstep(0.006, 0.001, sdSeg(p, c1 + vec2(0.0, -0.21), c2 + vec2(0.0, -0.21))) * 0.55;',
+      '  float tick = smoothstep(0.008, 0.002, abs(p.y - (c1.y - 0.21))) * step(c1.x, p.x) * step(p.x, c2.x) * smoothstep(0.6, 0.95, sin(p.x * 42.0 - uTime * 9.0)) * 0.45;',
+      '  float a = clamp(s1 + s2 + bridge + tick, 0.0, 0.84);',
+      '  vec3 col = mix(uAccent, uGlow, smoothstep(-0.3, 0.6, p.x));',
+      '  return vec4(mix(col, vec3(1.0), tick * 0.5) * a, a);',
+      '}'
+    ].join('\n'),
+
+    // 32 · Celadon Porcelain — Veios craquelados de porcelana jade + luz de forno deslizante
+    'celadon-porcelain': [
+      'vec4 renderScene(vec2 p, vec2 uv) {',
+      '  vec2 q = p * 4.2 + uMouse * 0.12;',
+      '  vec2 n = floor(q); vec2 f = fract(q);',
+      '  float d1 = 8.0, d2 = 8.0;',
+      '  for (int y = -1; y <= 1; y++) {',
+      '    for (int x = -1; x <= 1; x++) {',
+      '      vec2 g = vec2(float(x), float(y));',
+      '      vec2 o = vec2(hash21(n + g + 1.3), hash21(n + g + 7.9));',
+      '      o = 0.5 + 0.38 * sin(uTime * 0.28 + TAU * o);',
+      '      float d = length(g + o - f);',
+      '      if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) { d2 = d; }',
+      '    }',
+      '  }',
+      '  float crack = smoothstep(0.065, 0.008, d2 - d1);',
+      '  float sheen = exp(-pow(p.x * 0.85 + p.y * 0.45 - sin(uTime * 0.36) * 0.55, 2.0) * 3.8);',
+      '  float a = clamp(crack * (0.28 + sheen * 0.52) + sheen * 0.12, 0.0, 0.82);',
+      '  vec3 col = mix(uGlow, uAccent, 0.45 + sheen * 0.55);',
+      '  return vec4(mix(col, vec3(1.0, 0.98, 0.95), crack * sheen * 0.45) * a, a);',
+      '}'
+    ].join('\n'),
+
+    // 33 · City 17 Combine — Monolito brutalista da Cidadela + holofotes volumetricos + chuva
+    'city17-combine': [
+      'vec4 renderScene(vec2 p, vec2 uv) {',
+      '  vec2 cp = p - vec2(0.28 + uMouse.x * 0.04, 0.0);',
+      '  float spireW = mix(0.15, 0.045, clamp((cp.y + 0.5) * 0.95, 0.0, 1.0));',
+      '  float edgeL = smoothstep(0.007, 0.001, abs(cp.x + spireW)) * 0.52;',
+      '  float edgeR = smoothstep(0.007, 0.001, abs(cp.x - spireW)) * 0.52;',
+      '  float ribs = smoothstep(0.05, 0.01, abs(fract(cp.y * 12.0) - 0.5)) * step(abs(cp.x), spireW) * 0.24;',
+      '  vec2 b1 = p - vec2(-0.18, -0.52); float a1 = atan(b1.y, b1.x) - (1.28 + 0.26 * sin(uTime * 0.48));',
+      '  float beam1 = exp(-a1 * a1 * 55.0) * smoothstep(-0.52, 0.45, p.y) * 0.28;',
+      '  vec2 b2 = p - vec2(0.68, -0.52); float a2 = atan(b2.y, b2.x) - (1.92 + 0.24 * cos(uTime * 0.37));',
+      '  float beam2 = exp(-a2 * a2 * 55.0) * smoothstep(-0.52, 0.45, p.y) * 0.26;',
+      '  vec2 rp = vec2(p.x * 38.0 + p.y * 6.0, p.y * 5.0 + uTime * 3.8);',
+      '  float rain = step(0.86, hash21(floor(rp))) * smoothstep(0.18, 0.02, abs(fract(rp.x) - 0.5)) * 0.22;',
+      '  float a = clamp(edgeL + edgeR + ribs + beam1 + beam2 + rain, 0.0, 0.84);',
+      '  vec3 col = mix(uAccent, vec3(0.88, 0.93, 0.98), clamp(beam1 + beam2, 0.0, 0.6));',
+      '  return vec4(col * a, a);',
+      '}'
+    ].join('\n'),
+
+    // 34 · Copper Astrolabe — Quadrante de latao gravado com aneis excentricos e graus siderais
+    'copper-astrolabe': [
+      'vec4 renderScene(vec2 p, vec2 uv) {',
+      '  vec2 c = p - vec2(0.24 + uMouse.x * 0.06, uMouse.y * 0.05);',
+      '  float r = length(c); float ang = atan(c.y, c.x);',
+      '  float dial = smoothstep(0.006, 0.001, abs(r - 0.44)) * 0.58 + smoothstep(0.005, 0.001, abs(r - 0.35)) * 0.36;',
+      '  float ticks = smoothstep(0.75, 0.94, cos((ang + uTime * 0.05) * 36.0)) * smoothstep(0.36, 0.37, r) * smoothstep(0.43, 0.42, r) * 0.48;',
+      '  vec2 e1 = rot2(uTime * 0.24) * c - vec2(0.08, 0.0);',
+      '  vec2 e2 = rot2(-uTime * 0.18) * c - vec2(-0.07, 0.05);',
+      '  float rete = smoothstep(0.006, 0.001, abs(length(e1) - 0.24)) * 0.52',
+      '             + smoothstep(0.005, 0.001, abs(length(e2) - 0.17)) * 0.46;',
+      '  float rule = smoothstep(0.005, 0.001, abs(dot(c, vec2(cos(uTime * 0.32), sin(uTime * 0.32))))) * step(r, 0.44) * 0.34;',
+      '  float a = clamp(dial + ticks + rete + rule, 0.0, 0.84);',
+      '  vec3 col = mix(uAccent, vec3(0.98, 0.90, 0.78), clamp(rete * 0.6 + rule, 0.0, 0.65));',
+      '  return vec4(col * a, a);',
+      '}'
+    ].join('\n'),
+
+    // 35 · Counter-Strike Tactical — Radar tatico Mirage com setor de varredura e alvos A/B
+    'counter-strike-tactical': [
+      'vec4 renderScene(vec2 p, vec2 uv) {',
+      '  vec2 c = p - vec2(0.24 + uMouse.x * 0.05, uMouse.y * 0.04);',
+      '  float r = length(c); float ang = atan(c.y, c.x);',
+      '  float grid = aaGrid(p * 4.5) * 0.14;',
+      '  float rings = (smoothstep(0.006, 0.001, abs(r - 0.16)) + smoothstep(0.006, 0.001, abs(r - 0.32)) + smoothstep(0.007, 0.001, abs(r - 0.46))) * 0.42;',
+      '  float sweep = mod(ang - uTime * 1.15 + PI, TAU);',
+      '  float cone = smoothstep(0.75, 0.0, sweep) * step(r, 0.46) * 0.28 + smoothstep(0.015, 0.0, sweep) * step(r, 0.46) * 0.65;',
+      '  float crossL = (smoothstep(0.004, 0.001, abs(c.x)) + smoothstep(0.004, 0.001, abs(c.y))) * step(0.04, r) * step(r, 0.46) * 0.24;',
+      '  float b1 = exp(-length(c - vec2(-0.18, 0.14)) * 36.0) * (0.55 + 0.45 * sin(uTime * 4.0));',
+      '  float b2 = exp(-length(c - vec2(0.22, -0.11)) * 36.0) * (0.55 + 0.45 * cos(uTime * 3.4));',
+      '  float b3 = exp(-length(c - vec2(0.04, 0.24)) * 36.0) * (0.55 + 0.45 * sin(uTime * 5.2 + 1.1));',
+      '  float a = clamp(grid + rings + cone + crossL + (b1 + b2 + b3) * 0.85, 0.0, 0.84);',
+      '  vec3 col = mix(uAccent, vec3(1.0, 0.94, 0.86), clamp((b1 + b2 + b3) * 0.8, 0.0, 0.8));',
+      '  return vec4(col * a, a);',
+      '}'
+    ].join('\n'),
+
+    // 36 · Cyanotype CAD Pro — Octaedro 3D ortografico rotativo sobre prancha de cianotipia
+    'cyanotype-cad-pro': [
+      'vec4 renderScene(vec2 p, vec2 uv) {',
+      '  float minor = aaGrid(p * 10.0) * 0.12;',
+      '  float major = aaGrid(p * 2.5) * 0.28;',
+      '  vec2 c = p - vec2(0.24, 0.0);',
+      '  float ax = uTime * 0.48 + uMouse.x * 0.8; float ay = uTime * 0.34 + uMouse.y * 0.6;',
+      '  vec3 pts[6];',
+      '  pts[0] = vec3( 0.36, 0.0, 0.0); pts[1] = vec3(-0.36, 0.0, 0.0);',
+      '  pts[2] = vec3( 0.0, 0.36, 0.0); pts[3] = vec3( 0.0,-0.36, 0.0);',
+      '  pts[4] = vec3( 0.0, 0.0, 0.36); pts[5] = vec3( 0.0, 0.0,-0.36);',
+      '  vec2 q2[6];',
+      '  for (int i = 0; i < 6; i++) {',
+      '    vec3 v = pts[i];',
+      '    v.xz = rot2(ax) * v.xz; v.yz = rot2(ay) * v.yz;',
+      '    q2[i] = proj3(v, 2.2, 1.85);',
+      '  }',
+      '  float wire = 0.0;',
+      '  for (int i = 0; i < 2; i++) {',
+      '    for (int j = 2; j < 6; j++) { wire = max(wire, smoothstep(0.007, 0.0015, sdSeg(c, q2[i], q2[j]))); }',
+      '  }',
+      '  wire = max(wire, smoothstep(0.007, 0.0015, sdSeg(c, q2[2], q2[4])));',
+      '  wire = max(wire, smoothstep(0.007, 0.0015, sdSeg(c, q2[4], q2[3])));',
+      '  wire = max(wire, smoothstep(0.007, 0.0015, sdSeg(c, q2[3], q2[5])));',
+      '  wire = max(wire, smoothstep(0.007, 0.0015, sdSeg(c, q2[5], q2[2])));',
+      '  float a = clamp(minor + major + wire * 0.72, 0.0, 0.84);',
+      '  return vec4(mix(uAccent, vec3(0.92, 0.97, 1.0), wire * 0.55) * a, a);',
+      '}'
+    ].join('\n'),
+
+    // 37 · Dota Ancients — Rio luminoso dividindo Radiant/Dire + orbes de energia orbitais
+    'dota-ancients': [
+      'vec4 renderScene(vec2 p, vec2 uv) {',
+      '  float riverD = abs(p.y + p.x * 0.58 - 0.04 - 0.06 * sin(p.x * 4.2 + uTime * 0.85));',
+      '  float river = exp(-riverD * 18.0) * 0.36 + exp(-riverD * 64.0) * 0.40;',
+      '  float flow = fbm(vec2(p.x * 5.0 - uTime * 0.7, p.y * 5.0 + uTime * 0.4)) * exp(-riverD * 14.0) * 0.34;',
+      '  vec2 o1 = vec2(-0.14, 0.22) + vec2(cos(uTime * 0.75), sin(uTime * 0.75)) * 0.05 + uMouse * 0.04;',
+      '  vec2 o2 = vec2(0.46, -0.18) + vec2(cos(-uTime * 0.75), sin(-uTime * 0.75)) * 0.05 - uMouse * 0.04;',
+      '  float orb1 = exp(-length(p - o1) * 14.0) * 0.75 + smoothstep(0.007, 0.001, abs(length(p - o1) - 0.11)) * 0.42;',
+      '  float orb2 = exp(-length(p - o2) * 14.0) * 0.75 + smoothstep(0.007, 0.001, abs(length(p - o2) - 0.11)) * 0.42;',
+      '  vec3 c1 = mix(uAccent, vec3(1.0, 0.94, 0.72), 0.35);',
+      '  vec3 c2 = mix(uGlow, vec3(1.0, 0.55, 0.38), 0.42);',
+      '  vec3 premul = mix(uAccent, uGlow, 0.5) * (river + flow) + c1 * orb1 + c2 * orb2;',
+      '  float outA = clamp(river + flow + orb1 + orb2, 0.0, 0.86);',
+      '  return vec4(min(premul, vec3(outA)), outA);',
+      '}'
+    ].join('\n'),
+
+    // 38 · E-Ink Broadsheet — Ondas cineticas de meio-tom tipografico + colunas editoriais
+    'eink-broadsheet': [
+      'vec4 renderScene(vec2 p, vec2 uv) {',
+      '  vec2 g = p * 22.0;',
+      '  vec2 id = floor(g); vec2 f = fract(g) - 0.5;',
+      '  float w = 0.5 + 0.5 * sin(id.x * 0.28 - uTime * 1.15 + cos(id.y * 0.24 + uTime * 0.72) * 1.4 + uMouse.x * 2.0);',
+      '  float dotR = mix(0.06, 0.34, pow(w, 1.6));',
+      '  float dots = smoothstep(dotR + 0.05, dotR - 0.03, length(f)) * 0.38;',
+      '  float cols = smoothstep(0.004, 0.001, abs(fract(p.x * 2.5) - 0.5) * 0.4) * 0.18;',
+      '  float rule = smoothstep(0.005, 0.001, abs(p.y - 0.34)) * 0.32 + smoothstep(0.005, 0.001, abs(p.y + 0.34)) * 0.32;',
+      '  float a = clamp(dots + cols + rule, 0.0, 0.78);',
+      '  return vec4(uAccent * a, a);',
+      '}'
+    ].join('\n'),
+
+    // 39 · Kyoto Mirror — Lago espelhado noturno com gotas de chuva concentricas e reflexos
+    'kyoto-mirror': [
+      'vec4 renderScene(vec2 p, vec2 uv) {',
+      '  vec3 premul = vec3(0.0); float outA = 0.0;',
+      '  vec2 q = vec2(p.x, p.y * 1.75);',
+      '  for (int i = 0; i < 5; i++) {',
+      '    float fi = float(i);',
+      '    float cyc = fract(uTime * 0.24 + fi * 0.21);',
+      '    float seed = floor(uTime * 0.24 + fi * 0.21) * 7.3 + fi * 13.1;',
+      '    vec2 drop = vec2((hash21(vec2(seed, 1.1)) - 0.35) * 1.15, (hash21(vec2(seed, 4.7)) - 0.5) * 0.85) + uMouse * 0.06;',
+      '    float d = length(q - drop);',
+      '    float rad = cyc * 0.62;',
+      '    float ring = (exp(-abs(d - rad) * 58.0) + exp(-abs(d - rad * 0.72) * 70.0) * 0.55) * (1.0 - cyc) * smoothstep(0.0, 0.08, cyc);',
+      '    premul += mix(uAccent, vec3(0.90, 0.98, 1.0), 0.35) * (ring * 0.62);',
+      '    outA = clamp(outA + ring * 0.62, 0.0, 0.82);',
+      '  }',
+      '  float refl = exp(-abs(p.x - 0.32 - uMouse.x * 0.05) * 9.0) * (0.14 + 0.07 * sin(p.y * 32.0 - uTime * 2.4));',
+      '  premul += uGlow * refl; outA = clamp(outA + refl, 0.0, 0.84);',
+      '  return vec4(premul, outA);',
+      '}'
+    ].join('\n'),
+
+    // 40 · Mann Co. TF2 — Engrenagens industriais rebitadas em movimento + ondas de calor
+    'mannco-tf2': [
+      'float gear(vec2 q, float r0, float teeth, float rot) {',
+      '  float r = length(q); float a = atan(q.y, q.x) + rot;',
+      '  float cog = r0 + 0.028 * smoothstep(-0.3, 0.3, sin(a * teeth));',
+      '  float rim = smoothstep(0.008, 0.001, abs(r - cog)) * 0.65;',
+      '  float hub = smoothstep(0.007, 0.001, abs(r - r0 * 0.42)) * 0.50;',
+      '  float spokes = smoothstep(0.012, 0.003, abs(sin(a * 3.0)) * r) * step(r0 * 0.42, r) * step(r, r0 * 0.92) * 0.38;',
+      '  return rim + hub + spokes;',
+      '}',
+      'vec4 renderScene(vec2 p, vec2 uv) {',
+      '  vec2 off = uMouse * 0.04;',
+      '  float g1 = gear(p - vec2(0.10, -0.06) - off, 0.25, 14.0, uTime * 0.45);',
+      '  float g2 = gear(p - vec2(0.49,  0.14) - off, 0.17, 10.0, -uTime * 0.63 + 0.32);',
+      '  float g3 = gear(p - vec2(-0.26, 0.22) - off, 0.14,  8.0, -uTime * 0.78 + 0.15);',
+      '  float haze = sin(p.y * 14.0 - uTime * 1.8 + fbm(p * 3.0) * 3.0) * 0.5 + 0.5;',
+      '  float a = clamp(g1 + g2 + g3 + haze * 0.12, 0.0, 0.84);',
+      '  vec3 col = mix(uAccent, vec3(1.0, 0.88, 0.72), clamp((g1 + g2) * 0.45, 0.0, 0.55));',
+      '  return vec4(col * a, a);',
+      '}'
+    ].join('\n'),
+
+    // 41 · Neon Gridline — Tunel retangular infinito em perspectiva com pacotes laser
+    'neon-gridline': [
+      'vec4 renderScene(vec2 p, vec2 uv) {',
+      '  vec2 c = p - vec2(0.10 + uMouse.x * 0.12, uMouse.y * 0.08);',
+      '  float box = max(abs(c.x) * 0.72, abs(c.y));',
+      '  float invZ = 1.0 / max(box, 0.04);',
+      '  float rings = smoothstep(0.06, 0.012, abs(fract(invZ * 0.55 - uTime * 0.65) - 0.5));',
+      '  float diag1 = smoothstep(0.008, 0.001, abs(abs(c.x) * 0.72 - abs(c.y)));',
+      '  float pulse = smoothstep(0.72, 0.98, sin(invZ * 1.4 - uTime * 4.5));',
+      '  float fade = smoothstep(0.04, 0.18, box);',
+      '  float a = clamp((rings * 0.52 + diag1 * (0.34 + pulse * 0.42)) * fade, 0.0, 0.85);',
+      '  vec3 col = mix(uAccent, vec3(0.90, 1.0, 0.94), clamp(pulse * diag1 * 0.7, 0.0, 0.7));',
+      '  return vec4(col * a, a);',
+      '}'
+    ].join('\n'),
+
+    // 42 · Obsidian Pillars — Colunas verticais de basalto + feixes crepusculares diagonais
+    'obsidian-pillars': [
+      'vec4 renderScene(vec2 p, vec2 uv) {',
+      '  float colX = p.x * 7.5 + uMouse.x * 0.25;',
+      '  float id = floor(colX); float fx = fract(colX);',
+      '  float h = -0.10 + hash21(vec2(id, 3.7)) * 0.52 + 0.03 * sin(uTime * 0.5 + id * 1.3);',
+      '  float inside = step(p.y, h);',
+      '  float edgeV = smoothstep(0.07, 0.01, min(fx, 1.0 - fx)) * inside * 0.42;',
+      '  float capH = smoothstep(0.010, 0.002, abs(p.y - h)) * 0.62;',
+      '  float shaftCoord = p.x * 0.82 - p.y * 0.58 + uTime * 0.035;',
+      '  float shafts = pow(0.5 + 0.5 * sin(shaftCoord * 11.0), 4.0) * smoothstep(-0.45, 0.45, p.y) * (0.34 - inside * 0.18);',
+      '  float a = clamp(edgeV + capH + shafts, 0.0, 0.82);',
+      '  return vec4(uAccent * a, a);',
+      '}'
+    ].join('\n'),
+
+    // 43 · Phosphor Matrix — Chuva digital de colunas de fosforo verde + varredura CRT
+    'phosphor-matrix': [
+      'vec4 renderScene(vec2 p, vec2 uv) {',
+      '  vec2 g = vec2(p.x * 26.0, p.y * 18.0);',
+      '  float col = floor(g.x); float row = floor(g.y);',
+      '  vec2 f = fract(g) - 0.5;',
+      '  float speed = 2.4 + hash21(vec2(col, 2.3)) * 3.8;',
+      '  float head = fract(-uTime * speed * 0.08 + hash21(vec2(col, 9.1))) * 24.0 - 12.0;',
+      '  float dist = mod(row - head, 24.0);',
+      '  float trail = exp(-dist * 0.34) * step(dist, 12.0);',
+      '  float glyph = step(0.32, hash21(vec2(col, row + floor(uTime * 5.0 * hash21(vec2(col, 5.5))))));',
+      '  float px = smoothstep(0.42, 0.28, abs(f.x)) * smoothstep(0.42, 0.28, abs(f.y));',
+      '  float lead = exp(-dist * 2.2) * 0.75;',
+      '  float scan = 0.86 + 0.14 * sin(gl_FragCoord.y * 2.2);',
+      '  float a = clamp((trail * glyph * 0.62 + lead) * px * scan, 0.0, 0.85);',
+      '  vec3 colRgb = mix(uAccent, vec3(0.88, 1.0, 0.92), clamp(lead, 0.0, 0.75));',
+      '  return vec4(colRgb * a, a);',
+      '}'
+    ].join('\n'),
+
+    // 44 · Ruled Looseleaf — Folha pautada com margem vertical e curvas harmonicas de Lissajous
+    'ruled-looseleaf': [
+      'vec4 renderScene(vec2 p, vec2 uv) {',
+      '  float rules = smoothstep(0.035, 0.008, abs(fract(p.y * 11.0) - 0.5)) * 0.18;',
+      '  float margin = smoothstep(0.005, 0.001, abs(p.x + 0.56)) * 0.38;',
+      '  vec2 c = p - vec2(0.24 + uMouse.x * 0.05, uMouse.y * 0.04);',
+      '  float minD = 9.0;',
+      '  for (int i = 0; i < 36; i++) {',
+      '    float t0 = float(i) * (TAU / 36.0);',
+      '    float t1 = float(i + 1) * (TAU / 36.0);',
+      '    vec2 a0 = vec2(sin(3.0 * t0 + uTime * 0.45), cos(2.0 * t0 - uTime * 0.32)) * vec2(0.36, 0.26);',
+      '    vec2 a1 = vec2(sin(3.0 * t1 + uTime * 0.45), cos(2.0 * t1 - uTime * 0.32)) * vec2(0.36, 0.26);',
+      '    minD = min(minD, sdSeg(c, a0, a1));',
+      '  }',
+      '  float curve = exp(-minD * 95.0) * 0.68 + exp(-minD * 22.0) * 0.18;',
+      '  float a = clamp(rules + margin + curve, 0.0, 0.82);',
+      '  return vec4(mix(uAccent, vec3(0.95, 0.98, 1.0), curve * 0.45) * a, a);',
+      '}'
+    ].join('\n'),
+
+    // 45 · Solaris Frame — Eclipse solar total com corona de plasma e reflexo no horizonte
+    'solaris-frame': [
+      'vec4 renderScene(vec2 p, vec2 uv) {',
+      '  vec2 c = p - vec2(0.22 + uMouse.x * 0.06, 0.06 + uMouse.y * 0.05);',
+      '  float r = length(c); float ang = atan(c.y, c.x);',
+      '  float rays = 0.72 + 0.28 * fbm(vec2(ang * 3.5 + uTime * 0.25, r * 4.0 - uTime * 0.42));',
+      '  float corona = exp(-abs(r - 0.22) * 22.0) * rays * 0.72 + exp(-max(r - 0.22, 0.0) * 7.5) * rays * 0.30;',
+      '  float occ = smoothstep(0.205, 0.225, r);',
+      '  float flare = exp(-length(c - vec2(-0.155, 0.155)) * 28.0) * (0.65 + 0.35 * sin(uTime * 1.9));',
+      '  float sea = smoothstep(-0.18, -0.45, p.y) * exp(-abs(c.x) * 6.5) * (0.24 + 0.10 * sin(p.y * 44.0 - uTime * 3.0));',
+      '  float a = clamp(corona * occ + flare + sea, 0.0, 0.85);',
+      '  vec3 col = mix(uAccent, vec3(1.0, 0.97, 0.90), clamp(flare * 0.85 + exp(-abs(r - 0.22) * 55.0) * 0.5, 0.0, 0.85));',
+      '  return vec4(col * a, a);',
+      '}'
+    ].join('\n'),
+
+    // 46 · Teenage Field — 4 encoders rotativos minimalistas + osciloscopio FM dual-trace
+    'teenage-field': [
+      'vec4 renderScene(vec2 p, vec2 uv) {',
+      '  vec3 premul = vec3(0.0); float outA = 0.0;',
+      '  for (int i = 0; i < 4; i++) {',
+      '    float fi = float(i);',
+      '    vec2 kc = vec2(-0.14 + fi * 0.24 + uMouse.x * 0.04, 0.16 + uMouse.y * 0.03);',
+      '    vec2 q = p - kc; float r = length(q);',
+      '    float ring = smoothstep(0.006, 0.001, abs(r - 0.075)) * 0.58;',
+      '    float th = uTime * (0.65 + fi * 0.32) + fi * 1.4;',
+      '    float ptr = smoothstep(0.006, 0.001, sdSeg(q, vec2(0.0), vec2(cos(th), sin(th)) * 0.068)) * 0.72;',
+      '    float ka = ring + ptr;',
+      '    premul += mix(uAccent, vec3(1.0), ptr * 0.5) * ka;',
+      '    outA = clamp(outA + ka, 0.0, 0.84);',
+      '  }',
+      '  float fm1 = sin(p.x * 11.0 + uTime * 2.2 + sin(p.x * 4.0 - uTime * 1.4) * 1.8) * 0.075;',
+      '  float fm2 = cos(p.x * 8.5 - uTime * 1.7) * 0.045;',
+      '  float w1 = exp(-abs(p.y + 0.18 - fm1) * 95.0) * 0.68;',
+      '  float w2 = exp(-abs(p.y + 0.18 - fm2) * 85.0) * 0.38;',
+      '  premul += uAccent * w1 + uGlow * w2;',
+      '  outA = clamp(outA + w1 + w2, 0.0, 0.85);',
+      '  return vec4(premul, outA);',
+      '}'
+    ].join('\n'),
+
+    // 47 · Terracotta Clay — Arcos arquitetonicos mediterraneos com varredura quente de sombra solar
+    'terracotta-clay': [
+      'vec4 renderScene(vec2 p, vec2 uv) {',
+      '  vec3 premul = vec3(0.0); float outA = 0.0;',
+      '  float sunShift = sin(uTime * 0.32) * 0.12 + uMouse.x * 0.06;',
+      '  for (int i = 0; i < 3; i++) {',
+      '    float fi = float(i);',
+      '    vec2 c = p - vec2(-0.08 + fi * 0.34 + sunShift * (0.4 + fi * 0.25), -0.06 - fi * 0.03);',
+      '    float archR = 0.15 - fi * 0.015;',
+      '    float topD = abs(length(vec2(c.x, max(c.y - 0.06, 0.0))) - archR);',
+      '    float legD = min(abs(c.x - archR), abs(c.x + archR));',
+      '    float d = c.y > 0.06 ? topD : legD;',
+      '    float span = step(-0.46, c.y);',
+      '    float line = smoothstep(0.009, 0.002, d) * span * (0.58 - fi * 0.12);',
+      '    float warm = smoothstep(archR, -archR, c.x - sunShift) * step(abs(c.x), archR) * step(c.y, 0.06 + sqrt(max(archR * archR - c.x * c.x, 0.0))) * 0.12;',
+      '    float a = line + warm;',
+      '    premul += mix(uAccent, vec3(1.0, 0.88, 0.76), 0.25) * a;',
+      '    outA = clamp(outA + a * 0.75, 0.0, 0.84);',
+      '  }',
+      '  return vec4(premul, outA);',
+      '}'
+    ].join('\n'),
+
+    // 48 · Yamanote Shinjuku — Mapa de linhas metropolitanas de Toquio com trens luminosos em transito
+    'yamanote-shinjuku': [
+      'vec4 renderScene(vec2 p, vec2 uv) {',
+      '  vec3 premul = vec3(0.0); float outA = 0.0;',
+      '  for (int i = 0; i < 4; i++) {',
+      '    float fi = float(i);',
+      '    float yBase = -0.26 + fi * 0.17 + uMouse.y * 0.04;',
+      '    float bend = smoothstep(-0.15, 0.25, p.x - (fi - 1.5) * 0.14) * 0.14;',
+      '    float yLine = yBase + bend;',
+      '    float d = abs(p.y - yLine);',
+      '    float track = smoothstep(0.006, 0.0015, d) * 0.42;',
+      '    float dir = mod(fi, 2.0) < 0.5 ? 1.0 : -1.0;',
+      '    float trainX = fract(uTime * (0.18 + fi * 0.04) * dir + fi * 0.31) * 1.9 - 0.95;',
+      '    float train = exp(-abs(p.x - trainX) * 14.0) * exp(-d * 75.0) * 0.88;',
+      '    float stX = abs(fract(p.x * 2.2 + fi * 0.25) - 0.5) * 0.45;',
+      '    float station = smoothstep(0.022, 0.010, length(vec2(stX, d))) * 0.55;',
+      '    float a = clamp(track + train + station, 0.0, 0.82);',
+      '    vec3 c = mix(uAccent, uGlow, fi * 0.25);',
+      '    premul += mix(c, vec3(1.0), clamp(train * 0.7 + station * 0.4, 0.0, 0.75)) * a;',
+      '    outA = clamp(outA + a * 0.72, 0.0, 0.85);',
+      '  }',
       '  return vec4(premul, outA);',
       '}'
     ].join('\n')
