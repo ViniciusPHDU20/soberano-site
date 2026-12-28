@@ -516,7 +516,7 @@
           <div class="kpi-sub" data-i18n="cl.kpi2_sub">Cada mudança rastreável por hash</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-val" translate="no">9</div>
+          <div class="kpi-val" translate="no">10</div>
           <div class="kpi-lbl" data-i18n="cl.kpi3_lbl">Gerações arquiteturais</div>
           <div class="kpi-sub" data-i18n="cl.kpi3_sub">De 15 temas até 28 ferramentas Rust</div>
         </div>
@@ -532,11 +532,16 @@
   <section class="cl-sec" id="geracoes">
     <div class="wrap">
       <p class="eyebrow" data-i18n="cl.gen_eye">01 · Linha Evolutiva por Geração</p>
-      <h2 data-i18n="cl.gen_h2">Os 9 grandes saltos do ecossistema Soberano</h2>
+      <h2 data-i18n="cl.gen_h2">Os 10 grandes saltos do ecossistema Soberano</h2>
       <p class="sec-intro" data-i18n="cl.gen_intro">
         Clique em qualquer geração abaixo para filtrar instantaneamente a linha do tempo detalhada de releases e commits.
       </p>
       <div class="gen-grid" id="gen-grid">
+        <button class="gen-card" type="button" data-series="v2.10">
+          <div class="gen-top"><span class="gen-ver" translate="no">v2.10</span><span class="gen-cnt" data-series-count="v2.10">7 releases</span></div>
+          <h3 data-i18n="cl.g210_t">Soberano Files Pro (.svault / AES-256), 120 Layouts, Welcome &amp; Cold-Start -38,1%</h3>
+          <p data-i18n="cl.g210_d">Soberano Files completo aposentando o Nemo (Cofre Soberano .svault em Rust puro Argon2id+XChaCha20 em /dev/shm, Compactação Pro AES-256/volumes, Lixeira Real, Shred, Reflink CoW, Renomeação em Lote Regex, Análise de Disco, Busca de Conteúdo, Comparar Pastas A↔B, Servidor Remoto e 17 sub-janelas), 120 layouts nas ferramentas, 23 telas de bloqueio WGSL únicas, Soberano Welcome com Beastie e disparo a frio GTK4 até 6,8× mais rápido (-38,1% na troca de tema).</p>
+        </button>
         <button class="gen-card" type="button" data-series="v2.9">
           <div class="gen-top"><span class="gen-ver" translate="no">v2.9</span><span class="gen-cnt" data-series-count="v2.9">3 releases</span></div>
           <h3 data-i18n="cl.g29_t">Soberano Steam Nativo (0% CEF), Loja, CDN 16x &amp; 8 Materiais</h3>
@@ -598,6 +603,7 @@
         <div class="cl-filters" id="cl-filters" role="group" aria-label="Filtros de versão">
           <button class="cl-pill active" type="button" data-filter="all" data-i18n="cl.f_all">Todas</button>
           <button class="cl-pill" type="button" data-filter="major" data-i18n="cl.f_major">Marcos principais</button>
+          <button class="cl-pill" type="button" data-filter="v2.10" translate="no">v2.10</button>
           <button class="cl-pill" type="button" data-filter="v2.9" translate="no">v2.9</button>
           <button class="cl-pill" type="button" data-filter="v2.8" translate="no">v2.8</button>
           <button class="cl-pill" type="button" data-filter="v2.7" translate="no">v2.7</button>
@@ -625,7 +631,7 @@
       </div>
 
       <div class="cl-timeline" id="cl-timeline">
-        <div class="cl-empty" data-i18n="cl.loading">Carregando 73 releases e 330 commits...</div>
+        <div class="cl-empty" data-i18n="cl.loading">Carregando 74 releases e 331 commits...</div>
       </div>
     </div>
   </section>
@@ -655,7 +661,7 @@
   </div>
 </footer>
 
-<script src="assets/i18n/i18n.js?v=2.7.0b" defer></script>
+<script src="assets/i18n/i18n.js?v=2.10.6" defer></script>
 <script>
 (function () {
   'use strict';
@@ -988,7 +994,7 @@
     });
   }
 
-  fetch('assets/changelog.json?v=2.6.2', { credentials: 'same-origin' })
+  fetch('assets/changelog.json?v=2.10.6', { credentials: 'same-origin' })
     .then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();

@@ -482,11 +482,11 @@
   "cl.kpi2_lbl": "Commits audités",
   "cl.kpi2_sub": "Chaque changement traçable par hash",
   "cl.kpi3_lbl": "Générations architecturales",
-  "cl.kpi3_sub": "De 15 thèmes à 26 outils Rust",
+  "cl.kpi3_sub": "From 15 themes to 28 native Rust tools",
   "cl.kpi4_lbl": "Version actuelle épinglée",
   "cl.kpi4_sub": "Commit épinglé + QA Arch & CachyOS",
   "cl.gen_eye": "01 · Évolution par génération",
-  "cl.gen_h2": "Les 9 grands sauts architecturaux de Soberano",
+  "cl.gen_h2": "The 10 major leaps of the Soberano ecosystem",
   "cl.gen_intro": "Cliquez sur une génération pour filtrer immédiatement la chronologie détaillée des versions et commits.",
   "cl.g25_t": "Shell en Rust pur & -49,4% de RAM de session",
   "cl.g25_d": "Shell soberano-bar-rs en Rust pur remplaçant wayle-bin (0 GTK4, 0 FD GPU, 13,8–22,4 Mo PSS vs 173,8 Mo), parité complète 48 thèmes & 26 presets de barre, notifications D-Bus et systray SNI+DBusMenu natifs, changement de thème en 328 ms, migration 0009, 25 outils Rust (32,32 MiB) et session de base à 149,8 Mo PSS (-49,4%) avec QA Arch 16/16 & CachyOS 18/18.",
@@ -511,7 +511,7 @@
   "cl.expand_all": "Tout déplier",
   "cl.collapse_all": "Tout replier",
   "cl.source_note": "Source : git tags + git log de ViniciusPHDU20/soberano",
-  "cl.loading": "Chargement de 73 versions et 330 commits...",
+  "cl.loading": "Loading 74 releases and 331 commits...",
   "cl.foot_tags": "Tags GitHub",
   "cl.releases_word": "versions",
   "cl.showing_tpl": "Affichage de {shown} sur {total} versions · {commits} commits",
@@ -655,5 +655,7 @@
   "eng.cli4_l1": "<code>soberano-theme</code> — opens Soberano Studio (<code>Super + Ctrl + B</code>) or switches themes, shaders and modes from the terminal.",
   "eng.cli4_l2": "<code>soberano-audio</code> / <code>soberano-audiod status</code> — opens the PipeWire audio control center (<code>Super + Alt + O</code>) or queries virtual sinks and TOML scenes via IPC.",
   "eng.cli4_l3": "<code>soberano-power-profile</code> / <code>soberano-hardware-menu</code> / <code>soberano-monitors</code> — switches <code>eco</code>/<code>balanced</code>/<code>compute</code> profiles, hardware telemetry and display layout.",
-  "eng.cli4_l4": "<code>soberano-shot</code> / <code>soberano-launcher</code> / <code>soberano-lock</code> / <code>soberano-welcome</code> / <code>soberano-livewallpaper</code> / <code>soberano-steam</code> — launches screenshot editor, launcher, lock screen, welcome tour, live wallpaper or native Steam client."
+  "eng.cli4_l4": "<code>soberano-shot</code> / <code>soberano-launcher</code> / <code>soberano-lock</code> / <code>soberano-welcome</code> / <code>soberano-livewallpaper</code> / <code>soberano-steam</code> — launches screenshot editor, launcher, lock screen, welcome tour, live wallpaper or native Steam client.",
+  "cl.g210_t": "Soberano Files Pro (.svault / AES-256), 120 Layouts, Welcome & -38.1% Cold-Start",
+  "cl.g210_d": "Full Soberano Files retiring Nemo (pure-Rust .svault Argon2id+XChaCha20 RAM vault, Pro AES-256 archives & split volumes, Real Trash, Shred, CoW Reflink, Regex Bulk Rename, Disk Usage Analyzer, Content Search, Dual-Pane Folder Compare, Remote Server mount & 17 Matugen modals), 120 tool layouts, 23 unique WGSL lock screens, Beastie Welcome tour and up to 6.8× faster GTK4 cold-start (-38.1% theme switch)."
 }

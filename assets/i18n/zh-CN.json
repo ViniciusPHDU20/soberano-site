@@ -482,11 +482,11 @@
   "cl.kpi2_lbl": "已审计提交",
   "cl.kpi2_sub": "每项变更均可按哈希追溯",
   "cl.kpi3_lbl": "架构代际",
-  "cl.kpi3_sub": "从 15 套主题到 26 款 Rust 工具",
+  "cl.kpi3_sub": "From 15 themes to 28 native Rust tools",
   "cl.kpi4_lbl": "当前锁定版本",
   "cl.kpi4_sub": "提交锁定 + Arch & CachyOS QA",
   "cl.gen_eye": "01 · 按代际查看演进",
-  "cl.gen_h2": "Soberano 生态系统的 9 次重大架构跃升",
+  "cl.gen_h2": "The 10 major leaps of the Soberano ecosystem",
   "cl.gen_intro": "点击下方任意代际卡片，即可立即筛选对应的版本与提交时间线。",
   "cl.g25_t": "纯 Rust 壳层与 -49.4% 会话内存",
   "cl.g25_d": "纯 Rust 壳层 soberano-bar-rs 取代 wayle-bin（0 GTK4、0 GPU FD、13.8–22.4 MB PSS vs 173.8 MB），完整兼容 48 套主题与 26 种状态栏预设，内置 D-Bus 通知与 SNI+DBusMenu 托盘，主题切换 328 ms，迁移 0009，25 个 Rust 工具（32.32 MiB），基础会话 149.8 MB PSS（-49.4%），通过 Arch 16/16 与 CachyOS 18/18 QA。",
@@ -511,7 +511,7 @@
   "cl.expand_all": "全部展开",
   "cl.collapse_all": "全部折叠",
   "cl.source_note": "数据来源：ViniciusPHDU20/soberano 的 git tags + git log",
-  "cl.loading": "正在加载 70 个版本与 330 次提交...",
+  "cl.loading": "Loading 74 releases and 331 commits...",
   "cl.foot_tags": "GitHub 标签",
   "cl.releases_word": "个版本",
   "cl.showing_tpl": "显示 {shown} / {total} 个版本 · {commits} 次提交",
@@ -655,5 +655,7 @@
   "eng.cli4_l1": "<code>soberano-theme</code> — opens Soberano Studio (<code>Super + Ctrl + B</code>) or switches themes, shaders and modes from the terminal.",
   "eng.cli4_l2": "<code>soberano-audio</code> / <code>soberano-audiod status</code> — opens the PipeWire audio control center (<code>Super + Alt + O</code>) or queries virtual sinks and TOML scenes via IPC.",
   "eng.cli4_l3": "<code>soberano-power-profile</code> / <code>soberano-hardware-menu</code> / <code>soberano-monitors</code> — switches <code>eco</code>/<code>balanced</code>/<code>compute</code> profiles, hardware telemetry and display layout.",
-  "eng.cli4_l4": "<code>soberano-shot</code> / <code>soberano-launcher</code> / <code>soberano-lock</code> / <code>soberano-welcome</code> / <code>soberano-livewallpaper</code> / <code>soberano-steam</code> — launches screenshot editor, launcher, lock screen, welcome tour, live wallpaper or native Steam client."
+  "eng.cli4_l4": "<code>soberano-shot</code> / <code>soberano-launcher</code> / <code>soberano-lock</code> / <code>soberano-welcome</code> / <code>soberano-livewallpaper</code> / <code>soberano-steam</code> — launches screenshot editor, launcher, lock screen, welcome tour, live wallpaper or native Steam client.",
+  "cl.g210_t": "Soberano Files Pro (.svault / AES-256), 120 Layouts, Welcome & -38.1% Cold-Start",
+  "cl.g210_d": "Full Soberano Files retiring Nemo (pure-Rust .svault Argon2id+XChaCha20 RAM vault, Pro AES-256 archives & split volumes, Real Trash, Shred, CoW Reflink, Regex Bulk Rename, Disk Usage Analyzer, Content Search, Dual-Pane Folder Compare, Remote Server mount & 17 Matugen modals), 120 tool layouts, 23 unique WGSL lock screens, Beastie Welcome tour and up to 6.8× faster GTK4 cold-start (-38.1% theme switch)."
 }
