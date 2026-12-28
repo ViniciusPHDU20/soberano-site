@@ -1,9 +1,9 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.10.3",
+  "latest": "v2.10.4",
   "first": "v1.0.0",
-  "total_releases": 71,
-  "total_commits": 324,
+  "total_releases": 72,
+  "total_commits": 329,
   "series_order": [
     "v2.10",
     "v2.9",
@@ -19,6 +19,78 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.10.4",
+      "prev": "v2.10.3",
+      "series": "v2.10",
+      "major": false,
+      "date": "2026-12-28",
+      "commit": "35e2b98",
+      "commit_full": "35e2b980eba4a04e192e97c7ef236eeaebdfa28b",
+      "title": "Soberano v2.10.4 — Distinct Audio & Files layouts, Welcome Cairo renderer, Steam bridge reaper tracking & zero-swap TotalPss telemetry",
+      "notes": [
+        "Upgrades all 10 `soberano-audiod-rs` layouts (`console` vertical faders with level meters, `rack` 19-inch faceplates, `patchbay` modular routing bays, `streamer` on-air broadcast deck, `grid` hero tiles, `split` twin panels, `compact` single-line strips, `minimal` zen view and `sidebar` left control rail) using 100% Matugen tokens with zero hardcoded colors.",
+        "Upgrades all 10 `soberano-files-rs` layouts (`commander` dual-pane with pane headers and clickable F-key action deck, `studio` auto-selected inspector preview, `cyber` tactical HUD framing, `gallery` large cards, `focus` centered reading sheet, `clean`/`compact` density presets, `bottom-bar` elevated deck and `right-sidebar` rail).",
+        "Defaults `GSK_RENDERER=cairo` inside `soberano-welcome-rs` when unset, cutting active PSS on headless/no-GPU KVM sessions from `186.4 MB` to `44.5 MB` (-76.1%, 0 Mesa `llvmpipe` maps).",
+        "Fixes `soberano-steam-rs` bridge auto-shutdown (`setsid --watch-bridge` spawned at game launch, matches Valve `reaper SteamLaunch AppId=<id>` for Proton/EAC titles and retries `steam -shutdown`).",
+        "Upgrades `bench/run.sh` to report `TotalPss = Pss + SwapPss` (zram-immune) with safe >15-char cmdline matching across all 28 binaries + 1 shim, and refreshes all 25 Store theme packages with bespoke launcher layouts (20/20) and materials (10/10)."
+      ],
+      "stats": {
+        "commits": 5,
+        "files": 21,
+        "insertions": 1904,
+        "deletions": 637
+      },
+      "commits": [
+        {
+          "hash": "35e2b98",
+          "full": "35e2b980eba4a04e192e97c7ef236eeaebdfa28b",
+          "date": "2026-12-28",
+          "subject": "feat(tools): distinct layouts for audio and files plus cairo default on welcome",
+          "details": [
+            "- soberano-audiod-rs: give all 10 layouts distinct GTK4/Matugen chrome",
+            "(vertical console faders with level meters, 19-inch rack units, modular",
+            "patchbay routing bays, broadcast streamer deck, 2-column hero tiles,",
+            "twin split panels, single-line compact strip, minimal zen view, sidebar rail)",
+            "- soberano-files-rs: differentiate all 10 layouts structurally (Commander",
+            "dual-pane with pane headers and F-key action bar, Studio auto-selected",
+            "inspector preview, Cyber tactical HUD frame, Gallery cards, Focus sheet,",
+            "Clean/Compact spacing, BottomBar deck, RightSidebar rail)",
+            "- soberano-welcome-rs: default GSK_RENDERER=cairo when unset to avoid",
+            "software Mesa llvmpipe memory spikes on headless or no-GPU sessions",
+            "- rebuild portable x86-64 binaries (0 AVX-512 instructions)"
+          ]
+        },
+        {
+          "hash": "b2d8ff7",
+          "full": "b2d8ff7f40a07b268294bdeea478ca46d8446e65",
+          "date": "2026-12-27",
+          "subject": "fix(steam): spawn detached setsid --watch-bridge on launch, match Valve reaper AppId and retry steam -shutdown",
+          "details": []
+        },
+        {
+          "hash": "07938ee",
+          "full": "07938ee961189aca1027c0daa918e96ffa554c84",
+          "date": "2026-12-27",
+          "subject": "bench: report SwapPss/TotalPss, match cmdline >15 chars, add resident total and all 28 binaries + 1 shim",
+          "details": []
+        },
+        {
+          "hash": "c502975",
+          "full": "c5029754e23cce602090cb11eea61e07eb547a16",
+          "date": "2026-12-27",
+          "subject": "docs: unify theme layer terminology and clean up legacy crate notes",
+          "details": []
+        },
+        {
+          "hash": "7b3bb42",
+          "full": "7b3bb421b17142b8681059ca265562385a6cc24c",
+          "date": "2026-12-27",
+          "subject": "tools: add reusable capture-theme-gallery.sh for 48 dark themes x 17 tools + 120 tool layouts",
+          "details": []
+        }
+      ]
+    },
     {
       "tag": "v2.10.3",
       "prev": "v2.10.2",

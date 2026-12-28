@@ -20,7 +20,7 @@
 <meta property="og:image" content="https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp">
 <link rel="icon" type="image/webp" href="assets/beastie.webp">
 <link rel="apple-touch-icon" href="assets/beastie.webp">
-<link rel="stylesheet" href="assets/app.css?v=2.7.0">
+<link rel="stylesheet" href="assets/app.css?v=2.10.4">
 <script>(function(){try{var t=localStorage.getItem('soberano-theme');if(t&&/^[a-z0-9-]+$/.test(t)&&t!=='default'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}try{var q=new URLSearchParams(location.search).get('lang'),s=q||localStorage.getItem('soberano-lang')||(navigator.languages&&navigator.languages[0])||navigator.language||'en',m=String(s).toLowerCase().replace(/_/g,'-'),l=/^pt(-|$)/.test(m)?'pt-BR':/^en(-|$)/.test(m)?'en':/^es(-|$)/.test(m)?'es':/^ru(-|$)/.test(m)?'ru':/^zh(-|$)/.test(m)?'zh-CN':/^ja(-|$)/.test(m)?'ja':/^de(-|$)/.test(m)?'de':/^fr(-|$)/.test(m)?'fr':'en';document.documentElement.lang=l;document.documentElement.setAttribute('data-lang',l);if(l!=='pt-BR')document.documentElement.setAttribute('data-i18n-pending','1');}catch(e){}})();</script>
 <style>
   .eng-hero {
@@ -501,7 +501,7 @@
             <tr>
               <td>Gerenciador de Arquivos (<code>Super + E</code>)</td>
               <td><code>nemo</code> (<strong>5.61 MiB</strong> pacote + GTK3/Cinnamon/xapp/gvfs)</td>
-              <td><code>soberano-files-rs</code> (<strong>1.23 MiB</strong> · <strong>29.9 MB PSS</strong> ativo · 10 layouts)</td>
+              <td><code>soberano-files-rs</code> (<strong>1.24 MiB</strong> · <strong>29.9 MB PSS</strong> ativo · 10 layouts)</td>
               <td class="num" translate="no"><strong>-78% bin · 0 MB idle</strong></td>
             </tr>
             <tr>
@@ -519,7 +519,7 @@
       <p class="sec-intro" style="margin-bottom:.85rem">
         O <code>bench/run.sh</code> agora mede <strong><code>TotalPss = Pss + SwapPss</code></strong> para que páginas
         compactadas em <code>zram</code> nunca mascarem o consumo real. Abaixo estão as medições exatas com
-        <code>swapoff -a</code> (<code>SwapPss = 0.0 MB</code>) na VM Arch limpa (<code>v2.10.3</code>,
+        <code>swapoff -a</code> (<code>SwapPss = 0.0 MB</code>) na VM Arch limpa (<code>v2.10.4</code>,
         <code>GSK_RENDERER=cairo</code> nos apps sob demanda) e conferência de descritores GPU/bibliotecas:
       </p>
       <div class="two-col" style="margin-bottom:1.4rem">
@@ -557,6 +557,7 @@
               <tr><td><code>soberano-files-rs</code> (Arquivos)</td><td class="num" translate="no">16.3 MB</td><td class="num" translate="no">29.9 MB</td><td class="num" translate="no"><strong>0.0 MB</strong></td></tr>
               <tr><td><code>soberano-dashboard-rs</code></td><td class="num" translate="no">25.1 MB</td><td class="num" translate="no">35.4 MB</td><td class="num" translate="no"><strong>0.0 MB</strong></td></tr>
               <tr><td><code>soberano-launcher-rs</code> (Menu · 20)</td><td class="num" translate="no">30.1 MB</td><td class="num" translate="no">40.9 MB</td><td class="num" translate="no"><strong>0.0 MB</strong></td></tr>
+              <tr><td><code>soberano-welcome-rs</code> (Tour · Cairo)</td><td class="num" translate="no">28.6 MB</td><td class="num" translate="no">44.5 MB</td><td class="num" translate="no"><strong>0.0 MB</strong></td></tr>
               <tr><td><code>soberano-steam-rs</code> (0% CEF)</td><td class="num" translate="no">42.7 MB</td><td class="num" translate="no">54.6 MB</td><td class="num" translate="no"><strong>0.0 MB</strong></td></tr>
               <tr><td><code>soberano-theme-rs</code> (Studio · 48)</td><td class="num" translate="no">46.8 MB</td><td class="num" translate="no">58.7 MB</td><td class="num" translate="no"><strong>0.0 MB</strong></td></tr>
               <tr class="total"><td><strong>IPC <code>.socket.sock</code> (20 iterações)</strong></td><td colspan="3" class="num" translate="no"><strong>0.02 ms host (0.05 ms VM Nehalem)</strong></td></tr>
@@ -608,7 +609,7 @@
             <thead>
               <tr>
                 <th data-i18n-html="eng.th_bin">Artefato Rust (<code>scripts/*</code> · 28 bins + 1 shim)</th>
-                <th class="num" data-i18n="eng.th_size">Tamanho real (2026-12-27 · LTO + strip)</th>
+                <th class="num" data-i18n="eng.th_size">Tamanho real (2026-12-28 · LTO + strip)</th>
               </tr>
             </thead>
             <tbody>
@@ -622,7 +623,7 @@
               <tr><td><code>soberano-keybinds-rs</code></td><td class="num" translate="no">535 KiB</td></tr>
               <tr><td><code>soberano-session-rs</code> (Sessão &amp; S4)</td><td class="num" translate="no">539 KiB</td></tr>
               <tr><td><code>soberano-power-rs</code></td><td class="num" translate="no">552 KiB</td></tr>
-              <tr><td><code>soberano-welcome-rs</code> (Tour Beastie · 9 págs)</td><td class="num" translate="no">578 KiB</td></tr>
+              <tr><td><code>soberano-welcome-rs</code> (Tour Beastie · 9 págs)</td><td class="num" translate="no">579 KiB</td></tr>
               <tr><td><code>soberano-cursors-gen-rs</code></td><td class="num" translate="no">595 KiB</td></tr>
               <tr><td><code>soberano-hardware-menu-rs</code></td><td class="num" translate="no">604 KiB</td></tr>
               <tr><td><code>soberano-polkit-rs</code> (diálogo GTK4 efêmero)</td><td class="num" translate="no">634 KiB</td></tr>
@@ -634,8 +635,8 @@
           <table class="bench">
             <thead>
               <tr>
-                <th data-i18n-html="eng.th_bin">Artefato Rust (<code>scripts/*</code> · total 39.13 MiB)</th>
-                <th class="num" data-i18n="eng.th_size">Tamanho real (2026-12-27 · LTO + strip)</th>
+                <th data-i18n-html="eng.th_bin">Artefato Rust (<code>scripts/*</code> · total 39.16 MiB)</th>
+                <th class="num" data-i18n="eng.th_size">Tamanho real (2026-12-28 · LTO + strip)</th>
               </tr>
             </thead>
             <tbody>
@@ -645,12 +646,12 @@
               <tr><td><code>soberano-launcher-rs</code> (20 Layouts + 11 Materiais)</td><td class="num" translate="no">883 KiB</td></tr>
               <tr><td><code>soberano-overview-rs</code> (+ <code>--switcher</code> Alt+Tab)</td><td class="num" translate="no">898 KiB</td></tr>
               <tr><td><code>soberano-dashboard-rs</code></td><td class="num" translate="no">899 KiB</td></tr>
-              <tr><td><code>soberano-files-rs</code> (Gerenciador · 10 layouts)</td><td class="num" translate="no">1.263 KiB</td></tr>
+              <tr><td><code>soberano-files-rs</code> (Gerenciador · 10 layouts)</td><td class="num" translate="no">1.273 KiB</td></tr>
               <tr><td><code>wallpaper-picker-rs</code> (+ Oficina Steam)</td><td class="num" translate="no">1.583 KiB</td></tr>
               <tr><td><code>soberano-theme-rs</code> (Studio · 48 temas)</td><td class="num" translate="no">1.586 KiB</td></tr>
               <tr><td><code>soberano-bar-rs</code> (Shell puro · 0 GTK4 · 0 GPU FDs)</td><td class="num" translate="no">1.744 KiB</td></tr>
               <tr><td data-i18n-html="eng.bin_audiod"><code>soberano-audiod</code> (daemon headless 2.9–4.0 MB)</td><td class="num" translate="no">3.512 KiB</td></tr>
-              <tr><td data-i18n-html="eng.bin_audiod_rs"><code>soberano-audiod-rs</code> (GUI GTK4 + CLI)</td><td class="num" translate="no">3.858 KiB</td></tr>
+              <tr><td data-i18n-html="eng.bin_audiod_rs"><code>soberano-audiod-rs</code> (GUI GTK4 + CLI)</td><td class="num" translate="no">3.872 KiB</td></tr>
               <tr><td><code>soberano-steam-rs</code> (Steam nativo · 0% CEF)</td><td class="num" translate="no">3.977 KiB</td></tr>
               <tr><td><code>soberano-lock-rs</code> (+ <code>--greeter</code> wgpu 60 FPS)</td><td class="num" translate="no">9.499 KiB</td></tr>
             </tbody>
@@ -690,7 +691,7 @@
           <span class="flow-diagram-hint" data-i18n="eng.diag_hint">arquitetura real de IPC, memória e ciclo de vida dos processos</span>
         </div>
         <div class="flow-diagram-scroll">
-          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama técnico da arquitetura do ecossistema Soberano v2.10.3 com 6 processos residentes em 149,8 MB PSS, shell soberano-bar-rs em Rust puro, motor visual de 48 temas, Menu 20 layouts e Soberano Steam 0% CEF, 21 ferramentas sob demanda em 0 MB idle e esteira de build, migração segura de DM e QA em KVM">
+          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama técnico da arquitetura do ecossistema Soberano v2.10.4 com 6 processos residentes em 149,8 MB PSS, shell soberano-bar-rs em Rust puro, motor visual de 48 temas, Menu 20 layouts e Soberano Steam 0% CEF, 21 ferramentas sob demanda em 0 MB idle e esteira de build, migração segura de DM e QA em KVM">
             <defs>
               <marker id="eng-flow-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                 <path class="fn-arrow-head" d="M 0 1.2 L 9 5 L 0 8.8 z"/>
@@ -774,7 +775,7 @@
 
               <rect class="fn-inner" x="32" y="310" width="246" height="84" rx="8"/>
               <text class="fn-title" x="44" y="331" translate="no">/install (COMMIT_PIN)</text>
-              <text class="fn-sub" x="44" y="351" data-i18n="flow.svg_s4_a1">Confere tag v2.10.3 no GitHub</text>
+              <text class="fn-sub" x="44" y="351" data-i18n="flow.svg_s4_a1">Confere tag v2.10.4 no GitHub</text>
               <text class="fn-sub" x="44" y="370" translate="no">install.sh (--binary | --source)</text>
 
               <line class="fn-edge-solid" x1="278" y1="352" x2="296" y2="352" marker-end="url(#eng-flow-arr)"/>
