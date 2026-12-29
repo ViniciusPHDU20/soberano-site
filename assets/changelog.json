@@ -1,9 +1,9 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.10.7",
+  "latest": "v2.10.8",
   "first": "v1.0.0",
-  "total_releases": 75,
-  "total_commits": 332,
+  "total_releases": 76,
+  "total_commits": 333,
   "series_order": [
     "v2.10",
     "v2.9",
@@ -19,6 +19,44 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.10.8",
+      "prev": "v2.10.7",
+      "series": "v2.10",
+      "major": false,
+      "date": "2026-12-29",
+      "commit": "df749c8",
+      "commit_full": "df749c85d176cf5e118b1862771cb5c3136e4a01",
+      "title": "Soberano v2.10.8 — Suporte nativo ao Polkit 127/128 socket, Greeter em Hyprland Lua e estabilidade de sessão",
+      "notes": [
+        "Adds native systemd socket-activated helper support (`/run/polkit/agent-helper.socket`) in `soberano-polkit-rs` for Polkit 127/128+ (Arch Linux & CachyOS), keeping automatic setuid `polkit-agent-helper-1` fallback for older systems and preventing input-clear retry loops when a backend helper fails before submission.",
+        "Migrates Soberano Greeter compositor setup in `soberano-setup-greeter.sh` to native Hyprland Lua (`/etc/greetd/soberano-greeter-hyprland.lua`) with headless `Hyprland --verify-config` preflight validation, `disable_watchdog_warning = true` / `disable_xdg_env_checks = true` (eliminating the startup warning banner) and Lua `hl.dsp.exit()` handoff.",
+        "Updates `soberano-update.sh` and `soberano-doctor.sh` to automatically detect and migrate existing Soberano Greeter installations from legacy `.conf` to `.lua` without breaking active display managers.",
+        "Fixes `autostart.lua` relogin reliability (prevents `pkill -f` self-termination so `soberano-bar.service` and `soberano-polkit.service` always restart cleanly) and guards `awww-daemon.service` with `ExecCondition` + `Restart=on-failure` to stop logout crash loops.",
+        "Upgrades remaining legacy `hyprctl dispatch` calls to Hyprland Lua-first (`hl.dsp.exit()` / `hl.dsp.window.close()` / `hl.dsp.focus()`) with legacy fallback across `soberano-session-rs`, `soberano-bar-rs`, `soberano-power-rs`, `soberano-launcher-rs` and `soberano-steam-rs` — verified with 56/56 Rust tests, 13/13 static portability gates and 19/19 clean Nehalem Arch KVM QA gates."
+      ],
+      "stats": {
+        "commits": 1,
+        "files": 19,
+        "insertions": 397,
+        "deletions": 107
+      },
+      "commits": [
+        {
+          "hash": "df749c8",
+          "full": "df749c85d176cf5e118b1862771cb5c3136e4a01",
+          "date": "2026-12-29",
+          "subject": "fix(core): suporte nativo ao Polkit 127/128 socket, greeter Hyprland Lua e estabilidade de sessao",
+          "details": [
+            "- Adds native /run/polkit/agent-helper.socket support + setuid fallback + early-failure loop guard in soberano-polkit-rs",
+            "- Migrates Soberano Greeter compositor config to /etc/greetd/soberano-greeter-hyprland.lua with headless Hyprland --verify-config and watchdog warning suppressed",
+            "- Adds automatic legacy .conf -> .lua greeter migration checks in soberano-update.sh and soberano-doctor.sh",
+            "- Fixes autostart.lua pkill -f self-termination on relogin and adds Hyprland ExecCondition guard to awww-daemon.service",
+            "- Upgrades session/bar/power/launcher/steam Hyprland IPC calls to Lua-first hl.dsp with legacy fallback and rebuilds portable x86-64 binaries"
+          ]
+        }
+      ]
+    },
     {
       "tag": "v2.10.7",
       "prev": "v2.10.6",
