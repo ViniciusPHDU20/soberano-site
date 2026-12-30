@@ -1,9 +1,9 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.12.2",
+  "latest": "v2.12.3",
   "first": "v1.0.0",
-  "total_releases": 80,
-  "total_commits": 337,
+  "total_releases": 81,
+  "total_commits": 338,
   "series_order": [
     "v2.12",
     "v2.11",
@@ -21,6 +21,42 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.12.3",
+      "prev": "v2.12.2",
+      "series": "v2.12",
+      "major": false,
+      "date": "2026-12-30",
+      "commit": "1341f4e",
+      "commit_full": "1341f4eda45dc6e9f11ec7553d1ba46e5e932248",
+      "title": "Soberano v2.12.3 — Integridade Root de Estado EAC, Proveniência SHA-256 de Binários, Bind Estrito de Socket e Migration 0002",
+      "notes": [
+        "Adds strict root-ownership (`uid == 0`), non-symlink, and no-group/world-write verification (`load_trusted_state` / `ensure_trusted_state_dir`) before trusting `/var/lib/soberano-eac-sandbox/state.toml` in `soberano-eac-helper`; checkpoints `state.toml` immediately after editing `/etc/fstab`.",
+        "Adds zero-dependency FIPS 180-4 SHA-256 binary provenance tracking (`installed_bin_hashes`) for helper-installed `/usr/local/bin/soberano-*` companions: pre-existing binaries are never tagged for removal, and rollback only removes binaries whose current on-disk SHA-256 still matches the helper-installed artifact.",
+        "Wires `prepare_socket_dir()` directly into `soberano-audiod-rs` `ipc::bind_socket()` (with `symlink_metadata` check before removing stale sockets), restricts automatic `chmod 0700` exclusively to newly created dirs or `/tmp/soberano-audiod-<uid>` (never mutating pre-existing user directories), and removes the last bare `/tmp` fallback in `cli.rs`.",
+        "Updates `migrations/0002-quickshell-cache.sh` to report and fail on actual `rm -rf` errors instead of masking failures with `|| true`.",
+        "Verified end-to-end: 373/373 Rust unit & integration tests across all 30 Cargo crates (including 30/30 `daemon_fake` tests with live `prepare_socket_dir`), ShellCheck `-S error` clean, 13/13 static portability gates (`0` unprotected AVX-512), live Nehalem VM root tests proving tampered `state.toml` rejection and SHA-256 binary provenance preservation, and dual-distro clean KVM QA (`Arch Linux Nehalem` 20/20 PASS + `CachyOS Haswell` 22/22 PASS)."
+      ],
+      "stats": {
+        "commits": 1,
+        "files": 11,
+        "insertions": 281,
+        "deletions": 48
+      },
+      "commits": [
+        {
+          "hash": "1341f4e",
+          "full": "1341f4eda45dc6e9f11ec7553d1ba46e5e932248",
+          "date": "2026-12-30",
+          "subject": "fix(v2.12.3): integridade de state.toml root, proveniência SHA-256 de binários EAC, socket audiod e erro real na migration 0002",
+          "details": [
+            "- soberano-eac-helper: valida dono root (uid=0), ausência de symlink e bits sem escrita de grupo/outros em STATE_DIR/STATE_FILE antes de confiar em state.toml; faz checkpoint imediato de state.toml após mutar /etc/fstab; rastreia apenas binários /usr/local/bin/soberano-* recém-criados com SHA-256 (preservando binários preexistentes ou substituídos no rollback)",
+            "- soberano-audiod-rs: liga prepare_socket_dir() diretamente em ipc::bind_socket(), aplica chmod 0700 apenas no subdiretório fallback privado /tmp/soberano-audiod-<uid> sem mutar pastas preexistentes do usuário, e remove fallback /tmp restante em cli.rs",
+            "- migrations/0002-quickshell-cache.sh: trata erro real do rm -rf em vez de mascarar com || true"
+          ]
+        }
+      ]
+    },
     {
       "tag": "v2.12.2",
       "prev": "v2.12.1",
