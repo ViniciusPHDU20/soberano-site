@@ -1,9 +1,9 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.13.3",
+  "latest": "v2.13.4",
   "first": "v1.0.0",
-  "total_releases": 85,
-  "total_commits": 342,
+  "total_releases": 86,
+  "total_commits": 343,
   "series_order": [
     "v2.13",
     "v2.12",
@@ -22,6 +22,34 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.13.4",
+      "prev": "v2.13.3",
+      "series": "v2.13",
+      "major": false,
+      "date": "2026-12-30",
+      "commit": "5005000",
+      "commit_full": "50050005c8e6d9e498d36f7de01b02067b11e7c3",
+      "title": "Soberano v2.13.4 — Soberano Welcome atualizado com Big Picture, Alternador do Console, AppImages, Greeter e EAC",
+      "notes": [
+        "Atualiza todas as páginas técnicas (1–7 e 9) do tour interativo `soberano-welcome-rs` para refletir o ecossistema `v2.13`: Soberano Big Picture (`Super + Shift + B`), Alternador do Console 10-foot (`Guide+LB / F4 / Super+Tab`) e Focus Guard Wayland, Steam headless + QR Code + Gestor de Armazenamento (`F3`), Soberano Greeter unificado (`Tab` nos 23 temas WGSL), Gestor Nativo de AppImages (`Ctrl+2` no Update e clique direito no Files), trilha opt-in EAC Sandbox (`0700`) e contagem real de 30 crates / 31 binários.",
+        "Adiciona botões de ação direta para abrir o Soberano Big Picture (`OpenBigPicture`) e o Gestor de AppImages (`OpenAppImages` → `soberano-sysup-rs --appimages`) e substitui o glifo `󰖯` por `❖` garantindo renderização limpa sem quadradinhos em GTK4.",
+        "Binário portátil `soberano-welcome-rs` recompilado (`583 KiB`, `-C target-cpu=x86-64`, `0` `%zmm`, `0` caminhos pessoais) com 6/6 testes unitários, 13/13 no QA estático e validação visual em VM KVM com as ilustrações reais do Beastie (`0 bytes` de erro no log)."
+      ],
+      "stats": {
+        "commits": 1,
+        "files": 3,
+        "insertions": 120,
+        "deletions": 86
+      },
+      "commits": [
+        {
+          "hash": "5005000",
+          "date": "2026-12-30",
+          "subject": "feat(welcome): atualiza as 9 páginas do Soberano Welcome para v2.13 (Big Picture, Alternador do Console, AppImages, Greeter e EAC)"
+        }
+      ]
+    },
     {
       "tag": "v2.13.3",
       "prev": "v2.13.2",
