@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ia-soberano-games.com.br/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -190,22 +190,26 @@
       <image:loc>https://ia-soberano-games.com.br/assets/shots/steam-customize-light.webp</image:loc>
       <image:title>Soberano Steam — aba Personalizar em Origami Paper claro com auto-shutdown da Steam silenciosa</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://ia-soberano-games.com.br/assets/shots/ferramenta-bigpicture-switcher.webp</image:loc>
+      <image:title>Soberano Big Picture — Alternador do Console 10-foot (Apps, Jogos e Espaços) com Focus Guard Wayland</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ia-soberano-games.com.br/engenharia.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ia-soberano-games.com.br/changelog.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ia-soberano-games.com.br/arquitetura-temas.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <priority>0.85</priority>
   </url>
 </urlset>

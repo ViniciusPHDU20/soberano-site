@@ -1,9 +1,9 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.13.2",
+  "latest": "v2.13.3",
   "first": "v1.0.0",
-  "total_releases": 84,
-  "total_commits": 341,
+  "total_releases": 85,
+  "total_commits": 342,
   "series_order": [
     "v2.13",
     "v2.12",
@@ -22,6 +22,35 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.13.3",
+      "prev": "v2.13.2",
+      "series": "v2.13",
+      "major": false,
+      "date": "2026-12-30",
+      "commit": "74e00aa",
+      "commit_full": "74e00aa692b893120b4197d716dd4868d78c97fc",
+      "title": "Soberano v2.13.3 — Alternador do Console 10-foot (PS5/SteamOS) e Focus Guard Wayland no Gamepad",
+      "notes": [
+        "Corrige o vazamento de entrada do controle evdev no Big Picture adicionando um Wayland Focus Guard rígido (`st.window.is_active()`) em `dispatch_pad_action` e no loop de controle do HUD `--keys`: enquanto um jogo ou janela externa está em foco, todos os botões/combos do controle são descartados imediatamente (mantendo a drenagem do canal a cada 24 ms para não disparar cliques acumulados ao fechar o jogo).",
+        "Adiciona o novo Alternador do Console 10-foot (`switcher.rs` + `ui.rs` + `style.rs`, 100% Matugen com 0 hex fixo) pensado para videogame em vez de workspaces de desktop: comunica via socket UNIX direto do Hyprland (Lua v2 `hl.dsp.*` + fallback clássico com sanitizador hex anti-injeção), ordena jogos ativos no topo com selo `EM JOGO` e foco imediato em `▶ Retomar Jogo` (1 clique `A`), filtra espaços ocupados por `LB`/`RB`, move janelas para o espaço atual (`↳ Trazer Aqui`), encerra apps travados com `X` e inclui barra de `Acesso Rápido` (Áudio, Discord, Arquivos, Updates, Terminal).",
+        "Integra acionamento universal do Alternador: combo `Guide + LB / RB` no controle, tecla `F4`, botão `❖ Ativos` na barra superior, socket UNIX local `$XDG_RUNTIME_DIR/soberano-bigpicture.sock` (`soberano-bigpicture-rs --switcher`) e atalhos `Super + Tab` / `Alt + Tab` + `Super + 1..4` na sessão dedicada 0% desktop (`soberano-bigpicture-session`).",
+        "Validado com 22/22 testes unitários, 13/13 no QA estático, binário portátil (`1,8 MiB`, `-C target-cpu=x86-64`, `0` `%zmm`, `0` caminhos pessoais) e 6/6 testes E2E em VM KVM com gamepad virtual `/dev/uinput` e 0 bytes de erros no log."
+      ],
+      "stats": {
+        "commits": 1,
+        "files": 7,
+        "insertions": 1287,
+        "deletions": 7
+      },
+      "commits": [
+        {
+          "hash": "74e00aa",
+          "date": "2026-12-30",
+          "subject": "feat(bigpicture): Alternador do Console 10-foot (Apps & Espaços), Focus Guard Wayland no gamepad e socket --switcher"
+        }
+      ]
+    },
     {
       "tag": "v2.13.2",
       "prev": "v2.13.1",
