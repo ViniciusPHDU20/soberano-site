@@ -1,9 +1,9 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.13.1",
+  "latest": "v2.13.2",
   "first": "v1.0.0",
-  "total_releases": 83,
-  "total_commits": 340,
+  "total_releases": 84,
+  "total_commits": 341,
   "series_order": [
     "v2.13",
     "v2.12",
@@ -22,6 +22,35 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.13.2",
+      "prev": "v2.13.1",
+      "series": "v2.13",
+      "major": false,
+      "date": "2026-12-30",
+      "commit": "022d3cd",
+      "commit_full": "022d3cdd18a36c6793864041559f09a9e17e7f18",
+      "title": "Soberano v2.13.2 — Gestor Nativo de AppImages integrado ao Soberano Update e Soberano Files",
+      "notes": [
+        "Adiciona o módulo 100% user-space `appimage.rs` em `soberano-sysup-rs` (recusa `euid == 0` para manter o helper root isolado) com parser ELF64/32 puro, leitura de `.upd_info`, extração segura sem execução via `unsquashfs`/`7z` com confinamento canônico contra symlink escape, registro TOML (`~/.config/soberano/appimages.toml`), geração de `.desktop` + ícones `hicolor`, updater GitHub Releases com troca atômica + rollback `.prev` e scanner de AppImages soltos.",
+        "Adiciona a aba tematizada `AppImages` (`Ctrl+1`/`Ctrl+2`) em `soberano-sysup-rs` (0 hex fixo, 100% adaptável via `soberano-theme-style`) e subcomandos CLI completos (`--appimages`, `--integrate-appimage`, `--appimages-list/check/update/rollback/remove`), corrigindo argv GTK4 com `app.run_with_args(&[])`.",
+        "Integra ações diretas para arquivos `.AppImage` no menu de contexto e no modal de execução do `soberano-files-rs` (*Integrar AppImage no Soberano*, *Manter Aqui* e *Gerenciar AppImages...*).",
+        "Binários portáteis reconstruídos (`soberano-sysup-rs` 1,1 MiB e `soberano-files-rs` 3,6 MiB; `-C target-cpu=x86-64`, `0` `%zmm`, `0` caminhos pessoais) com 25/25 testes em `sysup`, 46/46 em `files` e 13/13 no QA estático."
+      ],
+      "stats": {
+        "commits": 1,
+        "files": 7,
+        "insertions": 3706,
+        "deletions": 21
+      },
+      "commits": [
+        {
+          "hash": "022d3cd",
+          "date": "2026-12-30",
+          "subject": "feat(sysup,files): gestor nativo de AppImages integrado em soberano-sysup-rs e soberano-files-rs"
+        }
+      ]
+    },
     {
       "tag": "v2.13.1",
       "prev": "v2.13.0",
