@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp">
 <link rel="icon" type="image/webp" href="assets/beastie.webp">
 <link rel="apple-touch-icon" href="assets/beastie.webp">
-<link rel="stylesheet" href="assets/app.css?v=2.13.0">
+<link rel="stylesheet" href="assets/app.css?v=2.13.1">
 <script>(function(){try{var t=localStorage.getItem('soberano-theme');if(t&&/^[a-z0-9-]+$/.test(t)&&t!=='default'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}try{var q=new URLSearchParams(location.search).get('lang'),s=q||localStorage.getItem('soberano-lang')||(navigator.languages&&navigator.languages[0])||navigator.language||'en',m=String(s).toLowerCase().replace(/_/g,'-'),l=/^pt(-|$)/.test(m)?'pt-BR':/^en(-|$)/.test(m)?'en':/^es(-|$)/.test(m)?'es':/^ru(-|$)/.test(m)?'ru':/^zh(-|$)/.test(m)?'zh-CN':/^ja(-|$)/.test(m)?'ja':/^de(-|$)/.test(m)?'de':/^fr(-|$)/.test(m)?'fr':'en';document.documentElement.lang=l;document.documentElement.setAttribute('data-lang',l);if(l!=='pt-BR')document.documentElement.setAttribute('data-i18n-pending','1');}catch(e){}})();</script>
 <style>
   .eng-hero {
@@ -618,12 +618,12 @@
             <g class="an-node" data-node="c-steam" tabindex="0" transform="translate(952, 508)">
               <rect class="an-box" width="212" height="126" rx="10"/>
               <rect class="an-head" x="10" y="10" width="192" height="20" rx="5"/>
-              <text class="an-kicker" x="18" y="24">CAMADA 2 + 3 · OPCIONAL</text>
-              <text class="an-title" x="12" y="49">Soberano Steam</text>
-              <text class="an-sub" x="12" y="67">soberano-steam-rs</text>
-              <text class="an-sub" x="12" y="82">CLI &gt; steam_{layout,mat}.txt</text>
-              <text class="an-sub" x="12" y="97">steam_{scale,opacity}.txt</text>
-              <text class="an-sub" x="12" y="112">4 layouts · 8 materiais</text>
+              <text class="an-kicker" x="18" y="24">CONSOLE &amp; STEAM · SEPARADO</text>
+              <text class="an-title" x="12" y="49">Big Picture &amp; Steam</text>
+              <text class="an-sub" x="12" y="67">bigpicture: visual próprio (F2/Sel)</text>
+              <text class="an-sub" x="12" y="82">4 layouts · 12 materiais (fora Studio)</text>
+              <text class="an-sub" x="12" y="97">steam-rs: 4 layouts · 8 materiais</text>
+              <text class="an-sub" x="12" y="112">ambos herdam colors.css (Matugen)</text>
             </g>
           </svg>
         </div>
@@ -1092,7 +1092,7 @@ steam.style   = cli("--layout/--material") ?? cache(STEAM_{LAYOUT,MATERIAL,SCALE
   </div>
 </footer>
 
-<script src="assets/i18n/i18n.js?v=2.13.0" defer></script>
+<script src="assets/i18n/i18n.js?v=2.13.1" defer></script>
 <script>
 (function () {
   'use strict';
@@ -1222,12 +1222,12 @@ steam.style   = cli("--layout/--material") ?? cache(STEAM_{LAYOUT,MATERIAL,SCALE
       fallback: 'Fail-closed: qualquer erro de parse ou chave desconhecida inicia theme::minimal() e ainda bloqueia a tela.'
     },
     'c-steam': {
-      tag: 'CONSUMIDOR · CAMADA 2 + 3 (OPCIONAL)',
-      title: 'Soberano Steam (soberano-steam-rs)',
-      desc: 'Cliente nativo opcional (0% CEF) com 4 layouts (classic, showcase, compact, shelf), 8 materiais Matugen, escala e opacidade próprias — respeitando sempre a paleta ativa de colors.css.',
-      crate: 'tools/soberano-steam-rs/src/main.rs',
-      files: 'soberano_steam_{layout,material,scale,opacity}.txt · gtk-4.0/colors.css',
-      fallback: 'Sem overrides gravados, segue o tema do sistema ativo (SteamMaterial::Auto).'
+      tag: 'CONSUMIDOR · CONSOLE SEPARADO & STEAM OPCIONAL',
+      title: 'Soberano Big Picture & Soberano Steam',
+      desc: 'Dois mundos distintos ligados à paleta Matugen (colors.css): o Soberano Big Picture é um console 10-foot independente (não entra no Studio desktop — seus 4 layouts e 12 materiais táteis vivem na gaveta Visual própria acessível por controle em Select / F2, e herda a cor do sistema ao vivo); já o Soberano Steam (0% CEF, opcional) tem 4 layouts e 8 materiais próprios e também atua como motor headless para o Big Picture.',
+      crate: 'tools/soberano-bigpicture-rs/src/style.rs · tools/soberano-steam-rs/src/main.rs',
+      files: '~/.config/soberano/bigpicture/config.toml · soberano_steam_*.txt · gtk-4.0/colors.css',
+      fallback: 'Em material "auto", ambos seguem integralmente o tema-mãe e o modo claro/escuro do sistema.'
     }
   };
 

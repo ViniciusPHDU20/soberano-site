@@ -20,7 +20,7 @@
 <meta property="og:image" content="https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp">
 <link rel="icon" type="image/webp" href="assets/beastie.webp">
 <link rel="apple-touch-icon" href="assets/beastie.webp">
-<link rel="stylesheet" href="assets/app.css?v=2.13.0">
+<link rel="stylesheet" href="assets/app.css?v=2.13.1">
 <script>(function(){try{var t=localStorage.getItem('soberano-theme');if(t&&/^[a-z0-9-]+$/.test(t)&&t!=='default'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}try{var q=new URLSearchParams(location.search).get('lang'),s=q||localStorage.getItem('soberano-lang')||(navigator.languages&&navigator.languages[0])||navigator.language||'en',m=String(s).toLowerCase().replace(/_/g,'-'),l=/^pt(-|$)/.test(m)?'pt-BR':/^en(-|$)/.test(m)?'en':/^es(-|$)/.test(m)?'es':/^ru(-|$)/.test(m)?'ru':/^zh(-|$)/.test(m)?'zh-CN':/^ja(-|$)/.test(m)?'ja':/^de(-|$)/.test(m)?'de':/^fr(-|$)/.test(m)?'fr':'en';document.documentElement.lang=l;document.documentElement.setAttribute('data-lang',l);if(l!=='pt-BR')document.documentElement.setAttribute('data-i18n-pending','1');}catch(e){}})();</script>
 <style>
   .eng-hero {
@@ -514,7 +514,7 @@
             <tr>
               <td>Modo Console 10-foot (<code>Super + Shift + B</code> / <code>F3</code> discos)</td>
               <td>Steam Big Picture CEF + desktop residente completo em 2º plano</td>
-              <td><code>soberano-bigpicture-rs</code> (<strong>1.63 MiB</strong> · <strong>77.8 MB RSS</strong> · biblioteca/download Steam headless + sessão 0% desktop em <strong>645 MB</strong> totais na VM)</td>
+              <td><code>soberano-bigpicture-rs</code> (<strong>1.65 MiB</strong> · <strong>77.8 MB RSS</strong> · biblioteca/download Steam headless + sessão 0% desktop em <strong>645 MB</strong> totais na VM)</td>
               <td class="num" translate="no"><strong>0% desktop · 0 MB idle</strong></td>
             </tr>
           </tbody>
@@ -732,7 +732,7 @@
           <span class="flow-diagram-hint" data-i18n="eng.diag_hint">arquitetura real de IPC, memória e ciclo de vida dos processos</span>
         </div>
         <div class="flow-diagram-scroll">
-          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama técnico da arquitetura do ecossistema Soberano v2.13.0 com 6 processos residentes em 149,8 MB PSS, shell soberano-bar-rs em Rust puro, Greeter unificado nos 23 temas, motor visual de 49 temas, Menu 20 layouts, Soberano Big Picture 0% desktop, Soberano Steam 0% CEF e EAC Sandbox opt-in, 24 ferramentas sob demanda em 0 MB idle e esteira de build, migração segura de DM e QA em KVM">
+          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama técnico da arquitetura do ecossistema Soberano v2.13.1 com 6 processos residentes em 149,8 MB PSS, shell soberano-bar-rs em Rust puro, Greeter unificado nos 23 temas, motor visual de 49 temas, Menu 20 layouts, Soberano Big Picture 0% desktop, Soberano Steam 0% CEF e EAC Sandbox opt-in, 24 ferramentas sob demanda em 0 MB idle e esteira de build, migração segura de DM e QA em KVM">
             <defs>
               <marker id="eng-flow-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                 <path class="fn-arrow-head" d="M 0 1.2 L 9 5 L 0 8.8 z"/>
@@ -816,7 +816,7 @@
 
               <rect class="fn-inner" x="32" y="310" width="246" height="84" rx="8"/>
               <text class="fn-title" x="44" y="331" translate="no">/install (COMMIT_PIN)</text>
-              <text class="fn-sub" x="44" y="351" data-i18n="flow.svg_s4_a1">Confere tag v2.13.0 no GitHub</text>
+              <text class="fn-sub" x="44" y="351" data-i18n="flow.svg_s4_a1">Confere tag v2.13.1 no GitHub</text>
               <text class="fn-sub" x="44" y="370" translate="no">install.sh (--binary | --source)</text>
 
               <line class="fn-edge-solid" x1="278" y1="352" x2="296" y2="352" marker-end="url(#eng-flow-arr)"/>
@@ -839,6 +839,128 @@
               <text class="fn-title" x="854" y="331" translate="no">doctor + cleanup + qa-vm</text>
               <text class="fn-sub" x="854" y="351" data-i18n="flow.svg_s4_d1">31 binários · 0 AVX-512 · 0 Python</text>
               <text class="fn-sub" x="854" y="370" translate="no">QA KVM Arch + CachyOS + S4</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="flow-diagram-card" style="margin-top:1.4rem">
+        <div class="flow-diagram-bar">
+          <strong data-i18n="console_diag.title">Diagrama do Modo Console 10-Foot &amp; Stack Gaming (Big Picture + Steam Headless + Controle evdev + EAC)</strong>
+          <span class="flow-diagram-hint" data-i18n="console_diag.hint">papel console separado do Studio desktop · 100% navegável por controle · 0% Steam CEF</span>
+        </div>
+        <div class="flow-diagram-scroll">
+          <svg class="flow-svg" viewBox="0 0 1120 444" role="img" aria-label="Diagrama técnico do Modo Console 10-Foot e Stack Gaming do Soberano v2.13.1 com Soberano Greeter, Soberano Big Picture com controle Linux evdev completo e 4 layouts / 12 materiais próprios fora do Studio desktop, motor headless soberano-steam-rs via JSON/NDJSON e trilha isolada EAC Sandbox">
+            <defs>
+              <marker id="eng-console-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path class="fn-arrow-head" d="M 0 1.2 L 9 5 L 0 8.8 z"/>
+              </marker>
+            </defs>
+
+            <path class="fn-edge fn-edge-solid" d="M 272 112 L 318 112" marker-end="url(#eng-console-arr)"/>
+            <text class="fn-edge-lbl" x="295" y="101" text-anchor="middle" translate="no">0% desk</text>
+
+            <path class="fn-edge fn-edge-solid" d="M 800 112 L 846 112" marker-end="url(#eng-console-arr)"/>
+            <text class="fn-edge-lbl" x="823" y="101" text-anchor="middle" translate="no">NDJSON</text>
+
+            <path class="fn-edge" d="M 144 222 L 144 264" marker-end="url(#eng-console-arr)"/>
+            <text class="fn-edge-lbl" x="192" y="248" text-anchor="middle" translate="no">conta isolada</text>
+
+            <g class="fn-node">
+              <rect class="fn-box" x="16" y="20" width="256" height="202" rx="12"/>
+              <rect class="fn-badge" x="28" y="34" width="168" height="20" rx="6"/>
+              <text class="fn-kicker" x="36" y="48" data-i18n="console_diag.s1_k">01 · GREETER &amp; MODOS</text>
+              <text class="fn-metric" x="260" y="48" text-anchor="end" translate="no">Tab / clique</text>
+
+              <rect class="fn-inner" x="28" y="64" width="232" height="44" rx="8"/>
+              <text class="fn-title" x="38" y="82" translate="no">soberano-greeter (23 temas)</text>
+              <text class="fn-sub" x="38" y="98" data-i18n="console_diag.s1_sub1">Seletor visual unificado WGSL</text>
+
+              <rect class="fn-inner" x="28" y="116" width="232" height="94" rx="8"/>
+              <text class="fn-sub" x="38" y="136">• Desktop (Hyprland + bar-rs)</text>
+              <text class="fn-sub" x="38" y="156">• Console 0% Desktop (Big Picture)</text>
+              <text class="fn-sub" x="38" y="176">• EAC Sandbox (conta 0700 opt-in)</text>
+              <text class="fn-sub" x="38" y="196" translate="no">↳ Super+Shift+B (ao vivo no desk)</text>
+            </g>
+
+            <g class="fn-node">
+              <rect class="fn-box" x="322" y="20" width="478" height="202" rx="12"/>
+              <rect class="fn-badge" x="336" y="34" width="286" height="20" rx="6"/>
+              <text class="fn-kicker" x="344" y="48" data-i18n="console_diag.s2_k">02 · BIG PICTURE (PAPEL CONSOLE)</text>
+              <text class="fn-metric" x="786" y="48" text-anchor="end" translate="no">1.65 MiB · 0% CEF</text>
+
+              <rect class="fn-inner" x="336" y="64" width="222" height="92" rx="8"/>
+              <text class="fn-title" x="346" y="83" translate="no">soberano-bigpicture-rs</text>
+              <text class="fn-sub" x="346" y="102">Intro Beastie 60 FPS + Cairo</text>
+              <text class="fn-sub" x="346" y="120">Visual próprio (Select / F2):</text>
+              <text class="fn-sub" x="346" y="136">4 layouts · 12 materiais Matugen</text>
+              <text class="fn-sub" x="346" y="150" translate="no">(fora do Studio desktop · colors.css)</text>
+
+              <rect class="fn-inner" x="568" y="64" width="218" height="92" rx="8"/>
+              <text class="fn-title" x="578" y="83" data-i18n="console_diag.s2_pad_t">Controle Gamepad (evdev)</text>
+              <text class="fn-sub" x="578" y="102" translate="no">Xbox · DualSense · Switch · 8BitDo</text>
+              <text class="fn-sub" x="578" y="120" translate="no">A/B/X/Y · LB/RB · LT/RT · Start/Sel</text>
+              <text class="fn-sub" x="578" y="136" translate="no">L3 Discos · R3/Guide Atalhos (?)</text>
+              <text class="fn-sub" x="578" y="150" translate="no">Guide + ↑/↓ Vol · X Mudo · B Full</text>
+
+              <rect class="fn-inner" x="336" y="164" width="450" height="46" rx="8"/>
+              <text class="fn-sub" x="346" y="182" data-i18n="console_diag.s2_bot1">Foco 10-foot em todos os modais (Armazenamento, Detalhes, QR, Gavetas, HUD --keys)</text>
+              <text class="fn-sub" x="346" y="199" translate="no">soberano-bigpicture-session: 0% barra/HUD/wallpaper · auto-cura no logout</text>
+            </g>
+
+            <g class="fn-node">
+              <rect class="fn-box" x="850" y="20" width="254" height="202" rx="12"/>
+              <rect class="fn-badge" x="862" y="34" width="154" height="20" rx="6"/>
+              <text class="fn-kicker" x="870" y="48" data-i18n="console_diag.s3_k">03 · MOTOR STEAM</text>
+              <text class="fn-metric" x="1092" y="48" text-anchor="end" translate="no">headless CLI</text>
+
+              <rect class="fn-inner" x="862" y="64" width="230" height="72" rx="8"/>
+              <text class="fn-title" x="872" y="83" translate="no">soberano-steam-rs</text>
+              <text class="fn-sub" x="872" y="101" translate="no">--auth-qr-json · --library-json</text>
+              <text class="fn-sub" x="872" y="118" translate="no">--install (CDN 16x · 32-FD · SHA-1)</text>
+              <text class="fn-sub" x="872" y="132" translate="no">0% launcher oficial na tela</text>
+
+              <rect class="fn-inner" x="862" y="144" width="230" height="66" rx="8"/>
+              <text class="fn-title" x="872" y="163" data-i18n="console_diag.s3_st_t">Armazenamento (F3 / L3)</text>
+              <text class="fn-sub" x="872" y="181" translate="no">storage.rs · udisksctl · Mover</text>
+              <text class="fn-sub" x="872" y="198" translate="no">libraryfolders.vdf · Proton direto</text>
+            </g>
+
+            <g class="fn-node">
+              <rect class="fn-box" x="16" y="268" width="1088" height="154" rx="12"/>
+              <rect class="fn-badge" x="32" y="282" width="388" height="20" rx="6"/>
+              <text class="fn-kicker" x="40" y="296" data-i18n="console_diag.s4_k">04 · TRILHA SEPARADA · EAC SANDBOX OPT-IN (EPIC / FORTNITE)</text>
+              <text class="fn-metric" x="1088" y="296" text-anchor="end" translate="no">0 sudo · 0700 · DX12 · Auto-Exit</text>
+
+              <rect class="fn-inner" x="32" y="312" width="246" height="94" rx="8"/>
+              <text class="fn-title" x="44" y="333" data-i18n="console_diag.s4_a_t">Isolamento UNIX (0700)</text>
+              <text class="fn-sub" x="44" y="353">Conta dedicada sem grupo wheel</text>
+              <text class="fn-sub" x="44" y="371">Bloqueia /home e discos NTFS</text>
+              <text class="fn-sub" x="44" y="389" translate="no">soberano-eac-helper (SHA-256)</text>
+
+              <line class="fn-edge-solid" x1="278" y1="359" x2="296" y2="359" marker-end="url(#eng-console-arr)"/>
+
+              <rect class="fn-inner" x="302" y="312" width="246" height="94" rx="8"/>
+              <text class="fn-title" x="314" y="333" translate="no">Kernel EAC + NVIDIA DX12</text>
+              <text class="fn-sub" x="314" y="353" translate="no">linux-cachyos-eac (eac-setup)</text>
+              <text class="fn-sub" x="314" y="371" translate="no">no_upload_hvv · cache 4 GiB</text>
+              <text class="fn-sub" x="314" y="389">Anti-hang Xid 109 · dica DX12</text>
+
+              <line class="fn-edge-solid" x1="548" y1="359" x2="566" y2="359" marker-end="url(#eng-console-arr)"/>
+
+              <rect class="fn-inner" x="572" y="312" width="246" height="94" rx="8"/>
+              <text class="fn-title" x="584" y="333" data-i18n="console_diag.s4_c_t">Áudio Determinístico</text>
+              <text class="fn-sub" x="584" y="353" translate="no">init-audio.sh + audiod.service</text>
+              <text class="fn-sub" x="584" y="371">Herda monitor HDMI/mic do host</text>
+              <text class="fn-sub" x="584" y="389" translate="no">PipeWire 48 kHz · Super+=/−/M</text>
+
+              <line class="fn-edge-solid" x1="818" y1="359" x2="836" y2="359" marker-end="url(#eng-console-arr)"/>
+
+              <rect class="fn-inner" x="842" y="312" width="246" height="94" rx="8"/>
+              <text class="fn-title" x="854" y="333" translate="no">HUD Super+K &amp; Auto-Exit</text>
+              <text class="fn-sub" x="854" y="353" translate="no">soberano-eac-sandbox --hud-keys</text>
+              <text class="fn-sub" x="854" y="371">Botão Áudio Monitor + Discord</text>
+              <text class="fn-sub" x="854" y="389">Volta ao Greeter ao fechar (~3s)</text>
             </g>
           </svg>
         </div>
@@ -1148,7 +1270,7 @@
   </div>
 </footer>
 
-<script src="assets/i18n/i18n.js?v=2.13.0" defer></script>
+<script src="assets/i18n/i18n.js?v=2.13.1" defer></script>
 <script>
 (function () {
   'use strict';

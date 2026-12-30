@@ -1,9 +1,9 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.13.0",
+  "latest": "v2.13.1",
   "first": "v1.0.0",
-  "total_releases": 82,
-  "total_commits": 339,
+  "total_releases": 83,
+  "total_commits": 340,
   "series_order": [
     "v2.13",
     "v2.12",
@@ -22,6 +22,41 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.13.1",
+      "prev": "v2.13.0",
+      "series": "v2.13",
+      "major": false,
+      "date": "2026-12-30",
+      "commit": "2f51c19",
+      "commit_full": "2f51c198c98af4e15d3f5a245f7d581ba3ba8c61",
+      "title": "Soberano v2.13.1 — Controle Gamepad evdev 100% Nativo no Big Picture (Atalhos, Combos & Foco 10-Foot em Todos os Modais)",
+      "notes": [
+        "Upgrades `soberano-bigpicture-rs/src/gamepad.rs` for full keyboard-free console operation across Xbox, DualSense, DualShock, Switch Pro, 8BitDo and generic Linux `evdev` controllers: adds `L3` (Storage Manager `F3`), `R3` / short-tap `Guide` / `Select + Start` chord (Shortcuts `?`), digital + analog `LT`/`RT` triggers with hysteresis (`ABS_Z`/`ABS_RZ`), Steam-Deck-style `Guide` chords (`Guide + Up/Down` or `LT/RT` volume ±5%, `Guide + X` mute, `Guide + Y` storage, `Guide + B` fullscreen, `Guide + Start/Select` drawers), aligns `Start`→Sistema / `Select`→Visual, and emits immediate status updates on unplug.",
+        "Adds a universal 10-foot GTK4 focus-navigation walker with auto-scrolling and Matugen `@accent_color` focus rings across every overlay in `ui.rs` and `style.rs`: Storage Manager (`LB`/`RB` drive tabs + full button navigation), Details modal, Drive Picker, QR Login, Sistema/Visual drawers (`Left`/`Right` adjusts focused PipeWire volume slider without leaking input to the background grid), Shortcuts modal, and the standalone `--keys` HUD (`Super+K`).",
+        "Updates `soberano-site` with a dedicated 10-Foot Console & Gaming Stack SVG diagram (`index.html` + `engenharia.html`, translated across all 8 i18n locales) and updates the Theme Architecture diagrams (`index.html` + `arquitetura-temas.html`) to clearly distinguish Big Picture's separate console visual drawer (`Select`/`F2`) from the desktop Studio.",
+        "Rebuilt portable `soberano-bigpicture-rs` (`1.65 MiB`, `-C target-cpu=x86-64 --remap-path-prefix`, `0` `%zmm`, `0` host build paths) with 19/19 unit tests passing."
+      ],
+      "stats": {
+        "commits": 1,
+        "files": 4,
+        "insertions": 797,
+        "deletions": 88
+      },
+      "commits": [
+        {
+          "hash": "2f51c19",
+          "full": "2f51c198c98af4e15d3f5a245f7d581ba3ba8c61",
+          "date": "2026-12-30",
+          "subject": "feat(v2.13.1): navegação 100% por controle evdev no Big Picture, atalhos/combos no controle e foco 10-foot em todos os modais",
+          "details": [
+            "- gamepad.rs: L3 (Discos F3), R3 / Guide toque curto / Select+Start (Atalhos ?), LT/RT analógicos/digitais com histerese, combos Guide+↑/↓/X/Y/B e alinhamento Start→Sistema / Select→Visual",
+            "- ui.rs & style.rs: navegação de foco 10-foot com auto-scroll e anel Matugen em Armazenamento, Detalhes, Seletor de Disco, QR, Gavetas, modal Atalhos e HUD --keys",
+            "- Binário portátil soberano-bigpicture-rs recompilado (0 AVX-512, 0 caminhos pessoais, 19/19 testes)"
+          ]
+        }
+      ]
+    },
     {
       "tag": "v2.13.0",
       "prev": "v2.12.3",
