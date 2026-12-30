@@ -1,10 +1,11 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.12.3",
+  "latest": "v2.13.0",
   "first": "v1.0.0",
-  "total_releases": 81,
-  "total_commits": 338,
+  "total_releases": 82,
+  "total_commits": 339,
   "series_order": [
+    "v2.13",
     "v2.12",
     "v2.11",
     "v2.10",
@@ -21,6 +22,43 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.13.0",
+      "prev": "v2.12.3",
+      "series": "v2.13",
+      "major": true,
+      "date": "2026-12-30",
+      "commit": "8ceabdc",
+      "commit_full": "8ceabdca6b953cc3b1bed859d9d9558bd8cacf2c",
+      "title": "Soberano v2.13.0 — Big Picture com Biblioteca & Download Steam Headless, Gestor de Armazenamento 10-Foot & Hardening NVIDIA/Áudio EAC",
+      "notes": [
+        "Integrates `soberano-bigpicture-rs` directly with the headless `soberano-steam-rs` Rust engine (0% Steam CEF/Launcher on screen): Steam Guard QR Code login rendered in Cairo (`--qr-login`), unified `Todos / Instalados / Nuvem / Recentes / Favoritos / Proton / Nativos` tabs with lazy Steam CDN cover/hero pop-in, inline download/update/SHA-1 verify/uninstall with a live 10-foot progress HUD (`%`, `MB/s`, `GiB`, `Cancelar`), and sibling binary auto-discovery.",
+        "Adds a complete 10-foot Steam Storage Manager (`F3` / `--storage` / Sistema drawer / Detalhes `Mover de Disco`) backed by `soberano-steam-rs/src/storage.rs`: Cairo segmented storage bar (Btrfs/sparse-file clamped), default install drive persistence, NTFS detection badges, safe cache cleanup (`downloading`/`temp`/`shadercache` only), atomic `libraryfolders.vdf` library add/remove, `udisksctl` partition mount, and atomic cross-drive game mover with rollback on cancel.",
+        "Fixes real-world Valve CM/PICS/SteamPipe CDN edge cases in `soberano-steam-rs`: `ClientLogOnResponse` (`EMsg 751`) `NO_JOB` handling, NUL-terminated Valve PICS VDF buffers, Windows/Proton vs Linux depot selection skipping unowned DLC/shared depots, multi-host CDN fallback, and a bounded 32-FD write pool eliminating `EMFILE` during large depot installs (validated live at 50–100 MB/s on real Steam account).",
+        "Hardens `soberano-eac-sandbox` for NVIDIA DX12 and deterministic sandbox audio: disables `VK_NV_low_latency2`, sets `VKD3D_CONFIG=no_upload_hvv` + 4 GiB shader cache + DX12 hint in UI/HUD, adds `init-audio.sh` + user `soberano-audiod.service` + WirePlumber rules inheriting host default output/mic (waking `off` HDMI/DP profiles, 100%+ initial volume, migrating active streams, clearing stale cached routes on re-apply) + PipeWire 48 kHz profile, 60%-keyboard volume binds (`Super+=/−/M/Shift+M/Shift+O`) + `Áudio Monitor` HUD action, and defaults `enable_gamemode = false` on unprivileged sandbox accounts.",
+        "Rebuilt all 4 updated portable binaries (`soberano-bigpicture-rs`, `soberano-steam-rs`, `soberano-eac-sandbox`, `soberano-eac-helper`) with `-C target-cpu=x86-64 --remap-path-prefix` (`0` host build paths, `0` unprotected AVX-512), 59/59 crate unit tests passing, and verified in Arch Linux Nehalem KVM (20/20 PASS + 5 E2E Big Picture/Storage visual shots) and live on CachyOS EAC hardware."
+      ],
+      "stats": {
+        "commits": 1,
+        "files": 22,
+        "insertions": 7411,
+        "deletions": 399
+      },
+      "commits": [
+        {
+          "hash": "8ceabdc",
+          "full": "8ceabdca6b953cc3b1bed859d9d9558bd8cacf2c",
+          "date": "2026-12-30",
+          "subject": "feat(v2.13.0): Big Picture com biblioteca/download Steam headless, Gestor de Armazenamento 10-foot e hardening NVIDIA/áudio na EAC Sandbox",
+          "details": [
+            "- soberano-steam-rs: novo modo CLI headless (headless.rs + storage.rs) com auth QR, sync biblioteca, download/verify/uninstall e gestão de discos; correções reais de protocolo CM/PICS/CDN e pool 32-FD",
+            "- soberano-bigpicture-rs: biblioteca Steam completa (instalados + nuvem) com QR Code em Cairo, download inline com HUD ao vivo e Gestor de Armazenamento 10-foot (F3 / Mover de Disco / barra segmentada Cairo)",
+            "- soberano-eac-sandbox: mitigação NVIDIA DX12 (no_upload_hvv, sem VK_NV_low_latency2, cache 4 GiB, dica DX12), init-audio.sh determinístico com herança WirePlumber + soberano-audiod.service + PipeWire 48 kHz, atalhos 60% e GameMode opt-in",
+            "- Binários portáteis recompilados com -C target-cpu=x86-64 e --remap-path-prefix (0 caminhos pessoais, 0 AVX-512 desprotegido)"
+          ]
+        }
+      ]
+    },
     {
       "tag": "v2.12.3",
       "prev": "v2.12.2",
