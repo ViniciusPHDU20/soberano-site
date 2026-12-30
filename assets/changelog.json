@@ -1,9 +1,9 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.12.1",
+  "latest": "v2.12.2",
   "first": "v1.0.0",
-  "total_releases": 79,
-  "total_commits": 336,
+  "total_releases": 80,
+  "total_commits": 337,
   "series_order": [
     "v2.12",
     "v2.11",
@@ -21,6 +21,45 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.12.2",
+      "prev": "v2.12.1",
+      "series": "v2.12",
+      "major": false,
+      "date": "2026-12-30",
+      "commit": "5e4100e",
+      "commit_full": "5e4100e769848014929b4a310b7b42e4b4ab8061",
+      "title": "Soberano v2.12.2 — Endurecimento de Segurança e Integridade (EAC Helper, Cofre/Files, Audio IPC, Big Picture, CI e Bench)",
+      "notes": [
+        "Hardens `soberano-eac-helper` and `soberano-eac-sandbox`: verifies invoking `PKEXEC_UID`/`SUDO_UID` against `admin_user`, enforces canonical non-symlink real directories and rejects system paths (`/`, `/etc`, `/usr`, `/var`, `/boot`, `/home`) for all DAC targets, confines `rollback --purge-data` strictly to persisted `state.toml` managed directories (refusing mismatched `--user`, symlinks, mountpoints, and system UIDs < 1000), persists rollback state BEFORE the first system mutation, switches `/etc/fstab` rollback to surgical `fmask=0077`/`dmask=0077` removal preserving subsequent edits with atomic remount, adopts single-FD `O_NOFOLLOW` ELF64 `x86_64` AppImage copy (zero TOCTOU), creates GUI temp configs with `create_new(true)` + `0600` + RAII cleanup in `$XDG_RUNTIME_DIR`, confirms `Permission denied` on stderr during isolation audits and clarifies local sysfs/ACPI heuristics.",
+        "Hardens `soberano-files-rs` against accidental data loss: `create_vault` publishes exclusively via atomic `hard_link(2)` + parent dir `fsync` (refusing overwrite of existing `.svault` files), lowers untrusted Argon2id memory ceiling to `1 GiB`, mandates independent on-disk `verify_vault_integrity()` (header + size + XChaCha20-Poly1305 AEAD + `SVAR0001` check) before shredding originals, prevents `compress_advanced` from silently overwriting existing archives, blocks `chmod` on symlinks via `symlink_metadata`, and cleans up partial destinations on copy or `EXDEV` trash-restore errors.",
+        "Hardens `soberano-audiod-rs`: replaces unbounded `read_line` with strict incremental `read_line_bounded(..., MAX_LINE_BYTES)` across both server and client RPC/subscription paths, propagates JSON serialization errors in `write_line`, preserves corrupt `state.json` backups (`.corrupt.<ts>`) with warnings, and fixes missing-`XDG_RUNTIME_DIR` fallback to use a verified private `0700` `/tmp/soberano-audiod-<uid>/` directory.",
+        "Hardens `soberano-bigpicture-rs`: eliminates shell interpolation in `verify_steam_game_in_terminal` via positional arguments (`$1`/`$2`), replaces broad `pkill -f` in `terminate_background_app` with validated per-PID `kill(pid, SIGTERM)` re-checking `/proc/<pid>/status` UID and `/proc/<pid>/comm`, and tracks individual D-pad buttons in `gamepad.rs` so releasing one direction preserves auto-repeat on other held directions.",
+        "Adds canonical cache path validation to `migrations/0002-quickshell-cache.sh`, adds `shellcheck -S error` and dynamic crate counting to `.github/workflows/ci.yml`, updates `tools/README.md` inventory, and upgrades `bench/run.sh` to sum all active PIDs per component and display `N/A` whenever `smaps_rollup` is unreadable.",
+        "Verified end-to-end: 372/372 Rust unit & integration tests across all 30 Cargo crates, ShellCheck `-S error` clean on all 48 shell scripts, 13/13 static portability gates (`0` unprotected AVX-512), dual-distro clean KVM QA (`Arch Linux Nehalem` 20/20 PASS + `CachyOS Haswell` 22/22 PASS), and 7/7 live root security tests on `soberano-eac-helper` inside a disposable Nehalem VM."
+      ],
+      "stats": {
+        "commits": 1,
+        "files": 24,
+        "insertions": 1684,
+        "deletions": 384
+      },
+      "commits": [
+        {
+          "hash": "5e4100e",
+          "full": "5e4100e769848014929b4a310b7b42e4b4ab8061",
+          "date": "2026-12-30",
+          "subject": "fix(v2.12.2): endurecimento de segurança e integridade (EAC helper, Cofre/Files, audiod IPC, Big Picture, CI e bench)",
+          "details": [
+            "- soberano-eac-sandbox/helper: confinamento estrito de caminhos/symlinks/mountpoints, checagem PKEXEC_UID, --purge-data vinculado ao state.toml persistido (gravado antes da 1ª mutação), reversão cirúrgica do /etc/fstab com remount seguro, cópia single-FD sem TOCTOU (ELF64 x86_64), config temporária 0600 com create_new+RAII, auditoria com validação real de stderr e heurísticas explícitas",
+            "- soberano-files-rs: create_vault com publicação exclusiva sem sobrescrita, fsync do diretório pai, verify_vault_integrity() obrigatório antes de triturar originais, teto Argon2 reduzido para 1 GiB, compress_advanced sem sobrescrita silenciosa, chmod recusando symlinks e limpeza de destino parcial em erro de cópia/EXDEV",
+            "- soberano-audiod-rs: leitura IPC estritamente limitada (read_line_bounded) no servidor e clientes, propagação de erro em write_line, preservação de state.json corrompido (.corrupt.<ts>) e fallback de socket em /tmp/soberano-audiod-<uid> (0700 validado)",
+            "- soberano-bigpicture-rs: verificador Steam sem interpolação de shell (parâmetros posicionais), encerramento de apps de fundo por PID/UID/comm validados via kill(SIGTERM) em vez de pkill -f, e rastreamento individual de teclas D-pad no auto-repeat",
+            "- migrations/0002-quickshell-cache.sh, ci.yml, tools/README.md e bench/run.sh: validação canônica de cache, ShellCheck no CI, contagem dinâmica de crates e bench somando múltiplos PIDs com N/A quando smaps_rollup não é legível"
+          ]
+        }
+      ]
+    },
     {
       "tag": "v2.12.1",
       "prev": "v2.12.0",
