@@ -6,7 +6,7 @@
 <title>Notas de Atualização (Changelog) — Soberano (Desktop Wayland em Rust)</title>
 <link rel="canonical" href="https://ia-soberano-games.com.br/changelog.html">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="description" content="Histórico completo e auditável de todas as 77 releases (v1.0.0 a v2.11.0) e 334 commits do ecossistema Soberano — Desktop Wayland em Rust para Arch Linux e CachyOS.">
+<meta name="description" content="Histórico completo e auditável de todas as 78 releases (v1.0.0 a v2.12.0) e 335 commits do ecossistema Soberano — Desktop Wayland em Rust para Arch Linux e CachyOS.">
 <meta name="theme-color" content="#090a0d">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
@@ -16,11 +16,11 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://ia-soberano-games.com.br/changelog.html">
 <meta property="og:title" content="Notas de Atualização (Changelog) — Soberano (Desktop Wayland em Rust)">
-<meta property="og:description" content="Linha do tempo completa das 77 releases (v1.0.0 → v2.11.0) e 334 commits do ecossistema Soberano com filtros por geração, busca instantânea e links diretos para tags e diffs no GitHub.">
+<meta property="og:description" content="Linha do tempo completa das 78 releases (v1.0.0 → v2.12.0) e 335 commits do ecossistema Soberano com filtros por geração, busca instantânea e links diretos para tags e diffs no GitHub.">
 <meta property="og:image" content="https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp">
 <link rel="icon" type="image/webp" href="assets/beastie.webp">
 <link rel="apple-touch-icon" href="assets/beastie.webp">
-<link rel="stylesheet" href="assets/app.css?v=2.11.0">
+<link rel="stylesheet" href="assets/app.css?v=2.12.0">
 <script>(function(){try{var t=localStorage.getItem('soberano-theme');if(t&&/^[a-z0-9-]+$/.test(t)&&t!=='default'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}try{var q=new URLSearchParams(location.search).get('lang'),s=q||localStorage.getItem('soberano-lang')||(navigator.languages&&navigator.languages[0])||navigator.language||'en',m=String(s).toLowerCase().replace(/_/g,'-'),l=/^pt(-|$)/.test(m)?'pt-BR':/^en(-|$)/.test(m)?'en':/^es(-|$)/.test(m)?'es':/^ru(-|$)/.test(m)?'ru':/^zh(-|$)/.test(m)?'zh-CN':/^ja(-|$)/.test(m)?'ja':/^de(-|$)/.test(m)?'de':/^fr(-|$)/.test(m)?'fr':'en';document.documentElement.lang=l;document.documentElement.setAttribute('data-lang',l);if(l!=='pt-BR')document.documentElement.setAttribute('data-i18n-pending','1');}catch(e){}})();</script>
 <style>
   .cl-hero {
@@ -502,26 +502,26 @@
       </p>
       <h1 data-i18n="cl.h1">Notas de Atualização &amp; Evolução</h1>
       <p class="lead" data-i18n="cl.lead">
-        Todas as releases públicas do Soberano extraídas diretamente das tags anotadas e commits do repositório, da v1.0.0 até a v2.11.0. Cada marco inclui contagem real de arquivos/linhas alteradas, detalhamento técnico dos commits e links diretos para a tag e o diff exato no GitHub.
+        Todas as releases públicas do Soberano extraídas diretamente das tags anotadas e commits do repositório, da v1.0.0 até a v2.12.0. Cada marco inclui contagem real de arquivos/linhas alteradas, detalhamento técnico dos commits e links diretos para a tag e o diff exato no GitHub.
       </p>
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="kpi-val" id="kpi-releases" translate="no">77</div>
+          <div class="kpi-val" id="kpi-releases" translate="no">78</div>
           <div class="kpi-lbl" data-i18n="cl.kpi1_lbl">Releases publicadas</div>
-          <div class="kpi-sub" id="kpi-range" translate="no">v1.0.0 → v2.11.0</div>
+          <div class="kpi-sub" id="kpi-range" translate="no">v1.0.0 → v2.12.0</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-val" id="kpi-commits" translate="no">334</div>
+          <div class="kpi-val" id="kpi-commits" translate="no">335</div>
           <div class="kpi-lbl" data-i18n="cl.kpi2_lbl">Commits auditados</div>
           <div class="kpi-sub" data-i18n="cl.kpi2_sub">Cada mudança rastreável por hash</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-val" translate="no">11</div>
+          <div class="kpi-val" translate="no">12</div>
           <div class="kpi-lbl" data-i18n="cl.kpi3_lbl">Gerações arquiteturais</div>
-          <div class="kpi-sub" data-i18n="cl.kpi3_sub">De 15 temas até 29 ferramentas Rust</div>
+          <div class="kpi-sub" data-i18n="cl.kpi3_sub">De 15 temas até 31 ferramentas Rust</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-val" id="kpi-latest" translate="no">v2.11.0</div>
+          <div class="kpi-val" id="kpi-latest" translate="no">v2.12.0</div>
           <div class="kpi-lbl" data-i18n="cl.kpi4_lbl">Versão atual fixada</div>
           <div class="kpi-sub" data-i18n="cl.kpi4_sub">Pin de commit + QA Arch &amp; CachyOS</div>
         </div>
@@ -532,11 +532,16 @@
   <section class="cl-sec" id="geracoes">
     <div class="wrap">
       <p class="eyebrow" data-i18n="cl.gen_eye">01 · Linha Evolutiva por Geração</p>
-      <h2 data-i18n="cl.gen_h2">Os 11 grandes saltos do ecossistema Soberano</h2>
+      <h2 data-i18n="cl.gen_h2">Os 12 grandes saltos do ecossistema Soberano</h2>
       <p class="sec-intro" data-i18n="cl.gen_intro">
         Clique em qualquer geração abaixo para filtrar instantaneamente a linha do tempo detalhada de releases e commits.
       </p>
       <div class="gen-grid" id="gen-grid">
+        <button class="gen-card" type="button" data-series="v2.12">
+          <div class="gen-top"><span class="gen-ver" translate="no">v2.12</span><span class="gen-cnt" data-series-count="v2.12">1 release</span></div>
+          <h3 data-i18n="cl.g212_t">Abertura Console Beastie, Greeter Unificado nos 23 Temas &amp; EAC Sandbox Opt-In</h3>
+          <p data-i18n="cl.g212_d">Abertura vetorial Beastie 60 FPS no Big Picture (~3,95s com scan Steam + telemetria PipeWire/GPU em 2º plano), modal ? Atalhos e HUD flutuante --keys (Super+K); faixa visual de modos/sessões no Soberano Greeter (DESKTOP · BIG PICTURE · SANDBOX) adaptada aos 23 layouts WGSL com Tab único + clique, filtro de hyprland-uwsm e trava automática de conta sandbox; e módulo soberano-eac-sandbox estritamente opt-in (desativado por padrão em features.conf, nunca pergunta novamente, smart auto-exit, HUD --hud-keys e migração 0013) validado em Arch (20/20) e CachyOS (22/22).</p>
+        </button>
         <button class="gen-card" type="button" data-series="v2.11">
           <div class="gen-top"><span class="gen-ver" translate="no">v2.11</span><span class="gen-cnt" data-series-count="v2.11">1 release</span></div>
           <h3 data-i18n="cl.g211_t">Soberano Big Picture 10-foot, Sessão 0% Desktop &amp; Greeter F2</h3>
@@ -608,6 +613,7 @@
         <div class="cl-filters" id="cl-filters" role="group" aria-label="Filtros de versão">
           <button class="cl-pill active" type="button" data-filter="all" data-i18n="cl.f_all">Todas</button>
           <button class="cl-pill" type="button" data-filter="major" data-i18n="cl.f_major">Marcos principais</button>
+          <button class="cl-pill" type="button" data-filter="v2.12" translate="no">v2.12</button>
           <button class="cl-pill" type="button" data-filter="v2.11" translate="no">v2.11</button>
           <button class="cl-pill" type="button" data-filter="v2.10" translate="no">v2.10</button>
           <button class="cl-pill" type="button" data-filter="v2.9" translate="no">v2.9</button>
@@ -637,11 +643,11 @@
       </div>
 
       <div class="cl-timeline" id="cl-timeline">
-        <div class="cl-empty" data-i18n="cl.loading">Carregando 77 releases e 334 commits...</div>
+        <div class="cl-empty" data-i18n="cl.loading">Carregando 78 releases e 335 commits...</div>
       </div>
 
       <div class="pager-bar hidden" id="cl-pager" aria-live="polite">
-        <p class="pager-status" id="cl-pager-status">Mostrando 15 de 77 releases</p>
+        <p class="pager-status" id="cl-pager-status">Mostrando 15 de 78 releases</p>
         <div class="pager-track" aria-hidden="true"><div class="pager-fill" id="cl-pager-fill"></div></div>
         <div class="pager-actions">
           <button type="button" class="pager-btn pager-btn-primary" id="cl-btn-more">Carregar mais (+15)</button>
@@ -676,7 +682,7 @@
   </div>
 </footer>
 
-<script src="assets/i18n/i18n.js?v=2.11.0" defer></script>
+<script src="assets/i18n/i18n.js?v=2.12.0" defer></script>
 <script>
 (function () {
   'use strict';
@@ -1070,7 +1076,7 @@
     });
   }
 
-  fetch('assets/changelog.json?v=2.11.0', { credentials: 'same-origin' })
+  fetch('assets/changelog.json?v=2.12.0', { credentials: 'same-origin' })
     .then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();

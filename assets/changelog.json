@@ -1,10 +1,11 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.11.0",
+  "latest": "v2.12.0",
   "first": "v1.0.0",
-  "total_releases": 77,
-  "total_commits": 334,
+  "total_releases": 78,
+  "total_commits": 335,
   "series_order": [
+    "v2.12",
     "v2.11",
     "v2.10",
     "v2.9",
@@ -20,6 +21,42 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.12.0",
+      "prev": "v2.11.0",
+      "series": "v2.12",
+      "major": true,
+      "date": "2026-12-30",
+      "commit": "c4af7e5",
+      "commit_full": "c4af7e5d8f1ce90d206009cf07cdf166e5ff0894",
+      "title": "Soberano v2.12.0 — Abertura Console Beastie, Greeter Unificado nos 23 Temas e EAC Sandbox Opt-In",
+      "notes": [
+        "Adds a 60 FPS minimalist vector Beastie console boot intro (`src/intro.rs`, ~3.95s clock anchored strictly at frame 0) to `soberano-bigpicture-rs` that asynchronously pre-warms the multi-drive Steam library scan, PipeWire audio state and GPU/CPU telemetry in the background with a live progress bar, real-time ready ticker and instant skip on any key or controller button; also introduces a built-in `? Atalhos` modal (`?` / `H` / footer / Sistema drawer) and a standalone floating `--keys` HUD bound to `Super + K` / `Super + H` inside `soberano-bigpicture-session`.",
+        "Redesigns `soberano-lock-rs` (`soberano-greeter`) with a unified visual login mode/session selector dock (`DESKTOP` | `BIG PICTURE` | isolated `SANDBOX` when configured) geometrically and materially adapted across all 23 WGSL 60 FPS themes (`compute_profile_dock` shared 1:1 with `wl_pointer` click/hover hit-testing), unified single `Tab` (`Shift+Tab` reverse, `F2` alias) + mouse click switching, automatic filtering of redundant `hyprland-uwsm.desktop`, automatic locking of isolated sandbox users to direct `start-hyprland`, normal boots always defaulting to `Desktop` and active `-cachyos-eac` kernel boots auto-preselecting the sandbox profile.",
+        "Incorporates `soberano-eac-sandbox` (`soberano-eac-sandbox` + `soberano-eac-helper`, strictly opt-in) for running Epic Games + Easy Anti-Cheat Linux v2 inside an isolated unprivileged Linux user with `0700` home isolation, smart auto-exit Epic session runner (`pgrep -u` + grace window + Lua `hl.dsp.exit()`), dedicated `--hud-keys` shortcut/action overlay (`Super+K`/`H`/`F1`) and Matugen fallback via `/var/cache/soberano-greeter`.",
+        "Enforces zero-surprise opt-in defaults via `scripts/soberano-eac-feature.sh` and silent rootless migration `0013-eac-sandbox-optin.sh`: `SOBERANO_EAC_SANDBOX=disabled` by default in automatic/update runs and never prompts again once answered (explicit opt-in via `--with-eac-sandbox` or `soberano-eac-feature --enable`).",
+        "Verified end-to-end across 46/46 Rust unit tests (12 Big Picture + 12 EAC Sandbox + 22 Greeter including 23-theme zero-collision geometry at 1080p/720p), 13/13 static portability gates (`0` unprotected AVX-512), real `v2.11.0 -> v2.12.0` `soberano-update.sh` upgrade preservation (4/4 checks), and dual-distro clean KVM QA: Arch Linux (`Nehalem`, 20/20 PASS) and CachyOS (`Haswell`, 22/22 PASS)."
+      ],
+      "stats": {
+        "commits": 1,
+        "files": 38,
+        "insertions": 9156,
+        "deletions": 125
+      },
+      "commits": [
+        {
+          "hash": "c4af7e5",
+          "full": "c4af7e5d8f1ce90d206009cf07cdf166e5ff0894",
+          "date": "2026-12-30",
+          "subject": "feat(v2.12.0): Big Picture intro assíncrona + atalhos, Greeter unificado nos 23 temas e EAC Sandbox opt-in",
+          "details": [
+            "- soberano-bigpicture-rs: abertura vetorial Beastie 60 FPS (~3,95s iniciada no frame 0) com scan Steam e telemetria assíncronos em 2º plano, modal ? Atalhos e HUD flutuante --keys (Super+K na sessão 0% desktop)",
+            "- soberano-lock-rs (Greeter): faixa visual de modos/sessões adaptada aos 23 layouts WGSL (clicável + Tab único), filtro de hyprland-uwsm redundante e trava automática da conta sandbox isolada",
+            "- soberano-eac-sandbox: módulo estritamente opt-in (features.conf padrão disabled, nunca pergunta novamente) com runner smart auto-exit (hl.dsp.exit()), HUD --hud-keys (Super+K), helper Polkit e migration 0013"
+          ]
+        }
+      ]
+    },
     {
       "tag": "v2.11.0",
       "prev": "v2.10.8",
