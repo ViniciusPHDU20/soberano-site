@@ -1,9 +1,9 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.12.0",
+  "latest": "v2.12.1",
   "first": "v1.0.0",
-  "total_releases": 78,
-  "total_commits": 335,
+  "total_releases": 79,
+  "total_commits": 336,
   "series_order": [
     "v2.12",
     "v2.11",
@@ -21,6 +21,46 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.12.1",
+      "prev": "v2.12.0",
+      "series": "v2.12",
+      "major": false,
+      "date": "2026-12-30",
+      "commit": "2419643",
+      "commit_full": "24196430bb05c06a1355568cabc75de722e398bb",
+      "title": "Soberano v2.12.1 — Pente-fino de Estabilidade (Hyprland 0.57+, Greeter 2 linhas, Doctor/Update/Build e UI)",
+      "notes": [
+        "Adds `disable_xdg_env_checks = true` across `config/hypr/config/misc.lua`, `scripts/soberano-bigpicture-session` and `tools/soberano-eac-sandbox/src/session_gen.rs`, eliminating the Hyprland 0.57+ red startup banner on both the desktop and dedicated console/sandbox sessions.",
+        "Fixes horizontal overflow of long multi-user profile pills inside narrow containers (such as `baphomet-altar` / `dota-ancients`) in `soberano-lock-rs` (`src/render.rs`) with automatic balanced 2-row grid wrapping (`compute_profile_dock`), multi-row dock backing and `fit_pill_label()` font-scaling/ellipsis protection — verified by 22/22 unit tests across all 23 WGSL themes at 1080p and 720p.",
+        "Hardens upgrade and self-healing flows: fixes `restore_runtime_backups()` in `scripts/soberano-update.sh` so updated `soberano-eac-sandbox` / `soberano-eac-helper` binaries are never overwritten by pre-pull backups and refreshes `/usr/local/bin/soberano-bigpicture-session` automatically when the Greeter is active; replaces the obsolete `soberano-hardware-probe.sh` reference in `scripts/soberano-doctor.sh --fix` with safe inline `hardware.lua` regeneration; eliminates the empty legacy-lockscreen prompt in `scripts/soberano-setup-greeter.sh`.",
+        "Fixes `tools/build.sh` to check companion `soberano-polkitd` in `crate_needs_build()` and keep `soberano-steam-rs` opt-in symlink guarded during portable builds; updates stale file paths and counters (`user_binds.lua`, `binds.lua`, 31 native Rust binaries, 49 themes, `Soberano Bar`, `Tab / clique`) across `soberano-welcome-rs`, `soberano-keybinds-rs`, `soberano-sysup-rs`, `soberano-bigpicture-rs` and `install.sh`.",
+        "Full verification: 360/360 Rust unit tests across all 30 Cargo crates (0 failures), 13/13 static portability gates (`0` unprotected AVX-512), dual-distro clean KVM QA (`Arch Linux Nehalem` 20/20 PASS + `CachyOS Haswell` 22/22 PASS), and real client upgrade chain (`v2.11.0 -> v2.12.0 -> v2.12.1`) preserving user configs with 0 Hyprland config errors."
+      ],
+      "stats": {
+        "commits": 1,
+        "files": 21,
+        "insertions": 268,
+        "deletions": 104
+      },
+      "commits": [
+        {
+          "hash": "2419643",
+          "full": "24196430bb05c06a1355568cabc75de722e398bb",
+          "date": "2026-12-30",
+          "subject": "fix(v2.12.1): pente-fino Hyprland Lua, Greeter multi-usuário, update/doctor e textos de UI",
+          "details": [
+            "- Adiciona disable_xdg_env_checks = true em config/hypr/config/misc.lua, soberano-bigpicture-session e soberano-eac-sandbox (elimina aviso vermelho no Hyprland 0.57+)",
+            "- Corrige overflow horizontal de pílulas longas em contêineres estreitos no soberano-lock-rs (render.rs) com quebra balanceada em 2 linhas e escala/truncamento seguro (22/22 testes nos 23 temas em 1080p/720p)",
+            "- Corrige restore_runtime_backups() no soberano-update.sh para preservar soberano-eac-sandbox/helper atualizados e sincroniza /usr/local/bin/soberano-bigpicture-session quando o Greeter está ativo",
+            "- Corrige prompt vazio de lockscreen legado no soberano-setup-greeter.sh e substitui referências antigas a F2 por Tab/clique",
+            "- Substitui caminho inexistente soberano-hardware-probe.sh no soberano-doctor --fix por regeneração segura inline de hardware.lua",
+            "- Protege symlinks opt-in de soberano-steam-rs e verifica binário soberano-polkitd em tools/build.sh",
+            "- Corrige referências desatualizadas (user_binds.lua, binds.lua, 31 binários Rust, 49 temas, Soberano Bar) em soberano-welcome-rs, soberano-keybinds-rs, soberano-sysup-rs, soberano-bigpicture-rs e install.sh"
+          ]
+        }
+      ]
+    },
     {
       "tag": "v2.12.0",
       "prev": "v2.11.0",
