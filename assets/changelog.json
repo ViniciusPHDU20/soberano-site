@@ -1,10 +1,11 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.10.8",
+  "latest": "v2.11.0",
   "first": "v1.0.0",
-  "total_releases": 76,
-  "total_commits": 333,
+  "total_releases": 77,
+  "total_commits": 334,
   "series_order": [
+    "v2.11",
     "v2.10",
     "v2.9",
     "v2.8",
@@ -19,6 +20,43 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.11.0",
+      "prev": "v2.10.8",
+      "series": "v2.11",
+      "major": true,
+      "date": "2026-12-29",
+      "commit": "d4a0b1f",
+      "commit_full": "d4a0b1fc24dfe805d590bec78ca24e0aaf129078",
+      "title": "Soberano v2.11.0 — Soberano Big Picture 10-foot, Sessão Dedicada 0% Desktop e seletor de sessão F2 no Soberano Greeter",
+      "notes": [
+        "Introduces `soberano-bigpicture-rs` (`Super + Shift + B`), a dedicated 100% native Rust + GTK4 + Cairo + Linux `evdev` 10-foot Steam Console Mode (`0% CEF`, hot-plug Xbox/DualSense/DualShock/Switch Pro/8BitDo controller engine, multi-drive VDF/ACF Steam library scanner with Proton/Native classification and alpha-cropped artwork/logos).",
+        "Delivers 4 console layouts (`Cinemático`, `Vitrine Hero`, `Grade Tática`, `Prateleiras Deck`), 12 tactile 100%-Matugen materials with live Cairo texture swatches, live CPU/RAM/GPU + Steam storage meters, interactive PipeWire volume slider and Sovereign Power profile bar.",
+        "Implements two-layer Console Pure Mode: on a normal desktop it pauses visual shell/HUD/wallpaper services and strips Hyprland blur/shadow/animations/shaders atomically (with crash-safe `~/.cache/soberano_bigpicture_restore.toml` recovery); as a dedicated login session (`soberano-bigpicture-session`, `/usr/share/wayland-sessions/soberano-bigpicture.desktop`) it boots bare-metal Hyprland (`vrr=1`, `allow_tearing=true`, `xwayland.force_zero_scaling=true`) with 0% desktop loaded (runtime-masking `hyprland-session.target` + `graphical-session.target` in `tmpfs /run/user`, dropping session footprint to 645 MiB with `BLOAT_TOTAL=0`), clean `hl.dsp.exit()` return on normal close or `SIGKILL`, and 1-click Polkit install/remove inside the app.",
+        "Upgrades `soberano-lock-rs` (`soberano-greeter`) with native `/usr/share/wayland-sessions/*.desktop` discovery (`TryExec` filtering, deduplication, default `Hyprland` always preserved at index 0) and `F2` session switching across all 23 WGSL 60 FPS themes.",
+        "Ensures zero-breakage upgrades for existing `v2.10.x` users via silent rootless migration `0012-bigpicture-console-mode.sh`, self-healing stale `/run/user` mask cleanup in `autostart.lua`, `soberano-doctor.sh` Greeter/Console sync audit, and full verification: 13/13 static portability gates (`0` unprotected AVX-512), 13/13 VT1 Nehalem KVM Console & `kill -9` recovery checks, 4/4 real `v2.10.8 -> v2.11.0` `soberano-update.sh` client upgrade checks, and 0-FAIL dual-distro clean Arch (`Nehalem`) + CachyOS (`Haswell-noTSX`) KVM QA."
+      ],
+      "stats": {
+        "commits": 1,
+        "files": 29,
+        "insertions": 7653,
+        "deletions": 18
+      },
+      "commits": [
+        {
+          "hash": "d4a0b1f",
+          "full": "d4a0b1fc24dfe805d590bec78ca24e0aaf129078",
+          "date": "2026-12-29",
+          "subject": "feat(console): Soberano Big Picture 10-foot, sessao 0% desktop e seletor F2 no Greeter",
+          "details": [
+            "- Adds soberano-bigpicture-rs (Rust + GTK4 + Cairo + Linux evdev) with 4 console layouts, 12 Matugen materials, multi-drive Steam scanner, telemetry/storage meters, PipeWire mixer, Power bar and Polkit dedicated-session installer",
+            "- Adds soberano-bigpicture-session & config/wayland-sessions/soberano-bigpicture.desktop (0% desktop bare-metal Hyprland with /run/user runtime target masking and hl.dsp.exit() crash-safe return to Greeter)",
+            "- Adds F2 Wayland session switcher (/usr/share/wayland-sessions) to soberano-lock-rs greeter preserving Hyprland default at index 0",
+            "- Adds zero-sudo migration 0012-bigpicture-console-mode.sh, autostart.lua self-healing unmask guard, Super+Shift+B keybind (binds.lua + soberano-keybinds-rs), install.sh/soberano-setup-greeter.sh/soberano-update.sh/soberano-doctor.sh integration and portable x86-64 binaries"
+          ]
+        }
+      ]
+    },
     {
       "tag": "v2.10.8",
       "prev": "v2.10.7",

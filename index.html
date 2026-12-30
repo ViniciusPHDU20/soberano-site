@@ -6,7 +6,7 @@
 <title>Soberano — Desktop Wayland em Rust para Arch Linux e CachyOS</title>
 <link rel="canonical" href="https://ia-soberano-games.com.br/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="description" content="Soberano: Ecossistema Desktop Wayland em Rust para Arch Linux e CachyOS — 28 binários próprios em Rust (+ 1 shim, 0% Python), shell soberano-bar-rs em Rust puro (0 GTK4, 0 GPU FDs), 49 temas (23 + 26 Loja), launcher com 20 layouts e 11 materiais, Soberano Steam nativo (0% CEF, Loja + CDN 16x + 8 materiais Matugen), captura vetorial + conta-gotas, login/lockscreen 60 FPS WGSL, Polkit headless (0,4–1,09 MB PSS, -95,7%), áudio PipeWire, Oficina Steam e stack residente em 149,8 MB PSS.">
+<meta name="description" content="Soberano: Ecossistema Desktop Wayland em Rust para Arch Linux e CachyOS — 29 binários próprios em Rust (+ 1 shim, 0% Python), shell soberano-bar-rs em Rust puro (0 GTK4, 0 GPU FDs), 49 temas (23 + 26 Loja), launcher com 20 layouts e 11 materiais, Soberano Big Picture 10-foot (sessão dedicada 0% desktop via F2 no Greeter), Soberano Steam nativo (0% CEF, Loja + CDN 16x), captura vetorial + conta-gotas, login/lockscreen 60 FPS WGSL, Polkit headless (0,4–1,09 MB PSS, -95,7%), áudio PipeWire, Oficina Steam e stack residente em 149,8 MB PSS.">
 <meta name="theme-color" content="#090a0d">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://ia-soberano-games.com.br/">
 <meta property="og:title" content="Soberano — Desktop Wayland em Rust para Arch Linux e CachyOS">
-<meta property="og:description" content="Ecossistema Desktop Wayland em Rust para Arch Linux e CachyOS: 28 binários nativos próprios (shell soberano-bar-rs, launcher 20 layouts, Soberano Steam 0% CEF, captura vetorial, greeter/lock 60 FPS, Polkit 0,4–1,09 MB, áudio PipeWire, central autônoma), 49 temas, 12+ legados aposentados e 149,8 MB PSS.">
+<meta property="og:description" content="Ecossistema Desktop Wayland em Rust para Arch Linux e CachyOS: 29 binários nativos próprios (shell soberano-bar-rs, launcher 20 layouts, Soberano Big Picture 0% desktop, Soberano Steam 0% CEF, captura vetorial, greeter/lock 60 FPS com seletor F2, Polkit 0,4–1,09 MB, áudio PipeWire, central autônoma), 49 temas, 13+ legados aposentados e 149,8 MB PSS.">
 <meta property="og:image" content="https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="900">
@@ -28,7 +28,7 @@
 <link rel="icon" type="image/webp" href="assets/beastie.webp">
 <link rel="apple-touch-icon" href="assets/beastie.webp">
 <link rel="preload" as="image" href="assets/gallery/themes/biolum-reef/desktop.webp?v=2.10.4" fetchpriority="high">
-<link rel="stylesheet" href="assets/app.css?v=2.10.8">
+<link rel="stylesheet" href="assets/app.css?v=2.11.0">
 <script>(function(){try{var t=localStorage.getItem('soberano-theme');if(t&&/^[a-z0-9-]+$/.test(t)&&t!=='default'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}try{var q=new URLSearchParams(location.search).get('lang'),s=q||localStorage.getItem('soberano-lang')||(navigator.languages&&navigator.languages[0])||navigator.language||'en',m=String(s).toLowerCase().replace(/_/g,'-'),l=/^pt(-|$)/.test(m)?'pt-BR':/^en(-|$)/.test(m)?'en':/^es(-|$)/.test(m)?'es':/^ru(-|$)/.test(m)?'ru':/^zh(-|$)/.test(m)?'zh-CN':/^ja(-|$)/.test(m)?'ja':/^de(-|$)/.test(m)?'de':/^fr(-|$)/.test(m)?'fr':'en';document.documentElement.lang=l;document.documentElement.setAttribute('data-lang',l);if(l!=='pt-BR')document.documentElement.setAttribute('data-i18n-pending','1');}catch(e){}})();</script>
 <script type="application/ld+json">
 {
@@ -39,7 +39,7 @@
       "name": "Soberano",
       "applicationCategory": "DesktopEnvironment",
       "operatingSystem": "Arch Linux, CachyOS, Linux (Wayland / Hyprland)",
-      "softwareVersion": "2.9.1",
+      "softwareVersion": "2.11.0",
       "license": "https://opensource.org/licenses/MIT",
       "url": "https://ia-soberano-games.com.br/",
       "downloadUrl": "https://ia-soberano-games.com.br/install",
@@ -52,7 +52,7 @@
       },
       "image": "https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp",
       "screenshot": "https://ia-soberano-games.com.br/assets/shots/soberano-desktop.webp",
-      "description": "Ecossistema Desktop Wayland em Rust para Arch Linux e CachyOS: Hyprland em Lua, shell soberano-bar-rs em Rust puro (0 GTK4, 0 GPU FDs, 13,8–22,4 MB PSS), 49 temas completos (23 nativos + 25 na Loja GitHub verificados por SHA-256) e 28 binários próprios em Rust (+ 1 shim, 0% Python): launcher com 20 layouts e 11 materiais, Soberano Steam nativo opcional (0% CEF, Loja completa, CDN paralelo 16x, 4 layouts, 8 materiais Matugen e ponte sob demanda com auto-shutdown), captura + editor vetorial + color picker, login e lockscreen 60 FPS WGSL, Polkit headless de 0,4–1,09 MB PSS (-95,7%), control plane PipeWire, menu de sessão/S4, Alt+Tab ao vivo, central de updates autônoma e Oficina Steam — 12+ pacotes legados aposentados e stack residente em 149,8 MB PSS.",
+      "description": "Ecossistema Desktop Wayland em Rust para Arch Linux e CachyOS: Hyprland em Lua, shell soberano-bar-rs em Rust puro (0 GTK4, 0 GPU FDs, 13,8–22,4 MB PSS), 49 temas completos (23 nativos + 26 na Loja GitHub verificados por SHA-256) e 29 binários próprios em Rust (+ 1 shim, 0% Python): Soberano Big Picture 10-foot (4 layouts, 12 materiais Matugen, controle evdev e sessão dedicada 0% desktop acessível via F2 no Greeter), launcher com 20 layouts e 11 materiais, Soberano Steam nativo opcional (0% CEF, Loja completa, CDN paralelo 16x), captura + editor vetorial + color picker, login e lockscreen 60 FPS WGSL, Polkit headless de 0,4–1,09 MB PSS (-95,7%), control plane PipeWire, menu de sessão/S4, Alt+Tab ao vivo, central de updates autônoma e Oficina Steam — 13+ pacotes legados aposentados e stack residente em 149,8 MB PSS.",
       "inLanguage": "pt-BR",
       "offers": {
         "@type": "Offer",
@@ -639,9 +639,9 @@
             Nada é baixado nem alterado.
           </p>
           <p class="note verify" data-i18n-html="install.s2_verify">
-            <strong>Versão fixada</strong> (<code>v2.10.8</code>) no commit
-            <a href="https://github.com/ViniciusPHDU20/soberano/commit/df749c85d176cf5e118b1862771cb5c3136e4a01" rel="noopener">df749c8</a>
-            · sha256 do instalador <code>5748d17fd9336642a339782eaa0fe5bb2f8c5a9184f7a592ebb5418210d61a6e</code>.
+            <strong>Versão fixada</strong> (<code>v2.11.0</code>) no commit
+            <a href="https://github.com/ViniciusPHDU20/soberano/commit/d4a0b1fc24dfe805d590bec78ca24e0aaf129078" rel="noopener">d4a0b1f</a>
+            · sha256 do instalador <code>5c4b7587990cb477caed5a064f1a1ef9ef8422cdfd587f9d830213c5b8af0e45</code>.
             Se a tag no GitHub não apontar para esse commit, o bootstrap recusa rodar.
           </p>
         </li>
@@ -1434,6 +1434,27 @@
         </figure>
 
         <figure class="shot" data-cat="ferramentas">
+          <button type="button" data-full="assets/shots/ferramenta-bigpicture.webp?v=2.11.0" data-title="Soberano Big Picture (soberano-bigpicture-rs) — Modo Console 10-foot Steam em Rust + GTK4 + Cairo + evdev na Sessão Dedicada 0% Desktop (4 layouts, 12 materiais Matugen, 0 processos de barra/wallpaper)" aria-label="Ampliar: Soberano Big Picture na Sessão Console Dedicada 0% Desktop">
+            <img src="assets/shots/ferramenta-bigpicture.webp?v=2.11.0" width="1600" height="900" loading="lazy" decoding="async" alt="Soberano Big Picture rodando em tela cheia na sessão Wayland dedicada 0% desktop exibindo Hero de Space Marine 2, selo Sessão Console, catálogo de jogos Steam Proton e telemetria no topo.">
+          </button>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-bigpicture.t">Soberano Big Picture (Modo Console)</strong><span data-i18n-html="tool.ferramenta-bigpicture.s"><kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd> · 0% Desktop · evdev</span><span class="shot-fixed-badge" data-i18n="gallery.badge_fixed">captura fixa</span></div></figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="ferramentas">
+          <button type="button" data-full="assets/shots/ferramenta-bigpicture-sistema.webp?v=2.11.0" data-title="Soberano Big Picture — Vitrine Hero 2×2 + Gaveta Sistema: Modo Console Puro, instalação/remoção da Sessão de Login via Polkit, telemetria CPU/RAM/GPU, discos Steam, perfis de energia e áudio PipeWire" aria-label="Ampliar: Soberano Big Picture com gaveta Sistema aberta">
+            <img src="assets/shots/ferramenta-bigpicture-sistema.webp?v=2.11.0" width="1600" height="900" loading="lazy" decoding="async" alt="Soberano Big Picture no layout Vitrine Hero com a gaveta lateral Sistema aberta mostrando Modo Console Puro, instalação da sessão dedicada 0% desktop, telemetria Cairo, discos Steam, energia e volume PipeWire.">
+          </button>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ferramenta-bigpicture-sistema.t">Big Picture — Gaveta Sistema &amp; Console Puro</strong><span data-i18n-html="tool.ferramenta-bigpicture-sistema.s">4 layouts · 12 materiais · Polkit 1 clique</span><span class="shot-fixed-badge" data-i18n="gallery.badge_fixed">captura fixa</span></div></figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="ferramentas">
+          <button type="button" data-full="assets/shots/ecossistema-greeter-f2.webp?v=2.11.0" data-title="Soberano Greeter (greetd) — seletor nativo de sessão Wayland com F2 alternando entre Hyprland (Desktop) e Soberano Big Picture (Sessão Console 0% Desktop) nos 23 temas WGSL 60 FPS" aria-label="Ampliar: Soberano Greeter com seletor de sessão F2">
+            <img src="assets/shots/ecossistema-greeter-f2.webp?v=2.11.0" width="1600" height="900" loading="lazy" decoding="async" alt="Soberano Greeter 60 FPS WGSL no tema Baphomet Sigil com o indicador Sessão: Soberano Big Picture [F2] selecionado abaixo do campo de senha.">
+          </button>
+          <figcaption><div class="shot-title"><strong data-i18n="tool.ecossistema-greeter-f2.t">Soberano Greeter — Seletor de Sessão (F2)</strong><span data-i18n-html="tool.ecossistema-greeter-f2.s"><kbd>F2</kbd> troca entre Desktop e Console 0% Desktop</span><span class="shot-fixed-badge" data-i18n="gallery.badge_fixed">captura fixa</span></div></figcaption>
+        </figure>
+
+        <figure class="shot" data-cat="ferramentas">
           <button type="button" data-full="assets/shots/ferramenta-steam.webp?v=2.9.0" data-title="Soberano Steam (soberano-steam-rs) — Cliente Steam Nativo em Rust + GTK4 (0% CEF, ~140 MB PSS) com Loja completa, CDN paralelo 16x, Proton e Ponte Steam Auto-Close" aria-label="Ampliar: Soberano Steam no layout Compacto Hacker + Cyber HUD">
             <img src="assets/shots/ferramenta-steam.webp?v=2.9.0" width="1600" height="900" loading="lazy" decoding="async" alt="Soberano Steam em Rust e GTK4 sem Chromium exibindo biblioteca multi-disco, selo Ponte Steam Auto-Close, Steamworks IPC, Proton, notícias e conquistas globais em material Cyber HUD.">
           </button>
@@ -1775,7 +1796,7 @@
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
           </span>
-          <h3 data-i18n="res.c9_h3">28 binários Rust &amp; consumo comprovado</h3>
+          <h3 data-i18n="res.c9_h3">29 binários Rust &amp; consumo comprovado</h3>
           <p data-i18n-html="res.c9_p">
             Stack residente base de 6 processos em <strong>149,8 MB PSS</strong> (-49,4% vs v2.4.5),
             shell <code>soberano-bar-rs</code> em Rust puro com <code>0 GPU FDs</code>, Polkit cortado em
@@ -1805,11 +1826,11 @@
 
       <div class="flow-diagram-card">
         <div class="flow-diagram-bar">
-          <strong data-i18n="flow.bar_title">Diagrama do ecossistema em execução (28 binários Rust)</strong>
+          <strong data-i18n="flow.bar_title">Diagrama do ecossistema em execução (29 binários Rust)</strong>
           <span class="flow-diagram-hint" data-i18n="flow.bar_hint">passe o mouse ou clique em um bloco para destacar a etapa</span>
         </div>
         <div class="flow-diagram-scroll">
-          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama de fluxo da arquitetura Soberano v2.10.8 conectando Boot e Sessão Residente com soberano-bar-rs, Motor de Temas e Live Wallpaper, Utilitários Sob Demanda com Soberano Steam 0% CEF e Instalação Fixada com Migração Segura e Modo Autônomo">
+          <svg class="flow-svg" viewBox="0 0 1120 430" role="img" aria-label="Diagrama de fluxo da arquitetura Soberano v2.11.0 conectando Boot e Sessão Residente com soberano-bar-rs, Motor de Temas e Live Wallpaper, Utilitários Sob Demanda com Soberano Big Picture 0% Desktop e Soberano Steam 0% CEF e Instalação Fixada com Migração Segura e Modo Autônomo">
             <defs>
               <marker id="flow-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                 <path class="fn-arrow-head" d="M 0 1.2 L 9 5 L 0 8.8 z"/>
@@ -1889,11 +1910,11 @@
               <rect class="fn-box" x="16" y="266" width="1088" height="146" rx="12"/>
               <rect class="fn-badge" x="32" y="280" width="260" height="20" rx="6"/>
               <text class="fn-kicker" x="40" y="294" data-i18n="flow.svg_s4_k">04 · INSTALAÇÃO, AUTÔNOMO &amp; QA</text>
-              <text class="fn-metric" x="1088" y="294" text-anchor="end" translate="no">28 binários + 1 shim · 120 layouts · Arch + CachyOS KVM</text>
+              <text class="fn-metric" x="1088" y="294" text-anchor="end" translate="no">29 binários + 1 shim · 120 layouts · Arch + CachyOS KVM</text>
 
               <rect class="fn-inner" x="32" y="310" width="246" height="84" rx="8"/>
               <text class="fn-title" x="44" y="331" translate="no">/install (COMMIT_PIN)</text>
-              <text class="fn-sub" x="44" y="351" data-i18n="flow.svg_s4_a1">Confere tag v2.10.8 no GitHub</text>
+              <text class="fn-sub" x="44" y="351" data-i18n="flow.svg_s4_a1">Confere tag v2.11.0 no GitHub</text>
               <text class="fn-sub" x="44" y="370" translate="no">install.sh (--binary | --source)</text>
 
               <line class="fn-edge-solid" x1="278" y1="352" x2="296" y2="352" marker-end="url(#flow-arr)"/>
@@ -1914,7 +1935,7 @@
 
               <rect class="fn-inner" x="842" y="310" width="246" height="84" rx="8"/>
               <text class="fn-title" x="854" y="331" translate="no">doctor + cleanup + greeter</text>
-              <text class="fn-sub" x="854" y="351" data-i18n="flow.svg_s4_d1">28 binários · 0 AVX-512 · 0 Python</text>
+              <text class="fn-sub" x="854" y="351" data-i18n="flow.svg_s4_d1">29 binários · 0 AVX-512 · 0 Python</text>
               <text class="fn-sub" x="854" y="370" translate="no">QA KVM Arch + CachyOS + S4</text>
             </g>
           </svg>
@@ -2019,6 +2040,7 @@
             <span>soberano-lock-rs</span>
             <span>soberano-audiod-rs</span>
             <span>soberano-overview-rs</span>
+            <span>soberano-bigpicture-rs</span>
             <span>soberano-power-rs</span>
           </div>
         </li>
@@ -2041,7 +2063,7 @@
             com builds portáteis x86-64 ou nativos para a CPU. O <code>soberano-sysup-rs</code> unifica perfis,
             updates autônomos opt-in, limpeza de legados (<code>soberano-cleanup-legacy.sh</code>) e migração segura
             e interativa de login/lockscreen (<code>soberano-setup-greeter.sh</code>); o <code>soberano-doctor</code>
-            audita todos os 28 binários, unidades systemd e o shim.
+            audita todos os 29 binários, unidades systemd e o shim.
           </p>
           <div class="flow-chips" aria-label="Componentes da etapa 4" translate="no">
             <span>soberano-sysup-rs</span>
@@ -2268,6 +2290,7 @@ lock_cfg = preset_layer &lt; external_theme_dir/<span class="ty">"lock.toml"</sp
         <div class="shortcut-item" role="listitem"><span class="keys" translate="no"><kbd>Super</kbd><span class="plus">+</span><kbd>Alt</kbd><span class="plus">+</span><kbd>O</kbd></span><span class="desc" data-i18n="kb.12">Gestor de áudio PipeWire</span></div>
         <div class="shortcut-item" role="listitem"><span class="keys" translate="no"><kbd>Super</kbd><span class="plus">+</span><kbd>Alt</kbd><span class="plus">+</span><kbd>U</kbd></span><span class="desc" data-i18n="kb.13">Central de updates &amp; Autônomo</span></div>
         <div class="shortcut-item" role="listitem"><span class="keys" translate="no"><kbd>Super</kbd><span class="plus">+</span><kbd>G</kbd></span><span class="desc" data-i18n="kb.14">GameMode competitivo</span></div>
+        <div class="shortcut-item" role="listitem"><span class="keys" translate="no"><kbd>Super</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>B</kbd></span><span class="desc" data-i18n="kb.21">Soberano Big Picture (Modo Console)</span></div>
         <div class="shortcut-item" role="listitem"><span class="keys" translate="no"><kbd>Super</kbd><span class="plus">+</span><kbd>L</kbd></span><span class="desc" data-i18n="kb.15">Bloquear sessão (Soberano Lock)</span></div>
         <div class="shortcut-item" role="listitem"><span class="keys" translate="no"><kbd>Super</kbd><span class="plus">+</span><kbd>C</kbd></span><span class="desc" data-i18n="kb.16">Calculadora científica (Launcher)</span></div>
         <div class="shortcut-item" role="listitem"><span class="keys" translate="no"><kbd>Super</kbd><span class="plus">+</span><kbd>P</kbd></span><span class="desc" data-i18n="kb.17">Conta-gotas 11×11 (Soberano Shot)</span></div>
@@ -2281,6 +2304,7 @@ lock_cfg = preset_layer &lt; external_theme_dir/<span class="ty">"lock.toml"</sp
           Tudo funciona pela interface, mas quando você quiser diagnosticar ou manter o sistema direto no terminal, os comandos principais já ficam prontos no seu <code>PATH</code>:
           <code>soberano-doctor</code> (auditoria em ~1s e <code>--fix</code>),
           <code>soberano-sysup</code> (central de updates),
+          <code>soberano-bigpicture</code> (modo console Steam 10-foot / sessão 0% desktop),
           <code>soberano-cleanup-legacy</code> (aposenta pacotes redundantes como o <code>nemo</code>) e
           <code>soberano-cleanup-orphans</code> (limpa órfãos preservando <code>optdepends</code>) —
           <a href="engenharia.html#comandos">ver referência completa de comandos CLI →</a>.
@@ -2491,7 +2515,7 @@ lock_cfg = preset_layer &lt; external_theme_dir/<span class="ty">"lock.toml"</sp
   </div>
 </dialog>
 
-<script src="assets/i18n/i18n.js?v=2.10.6b" defer></script>
+<script src="assets/i18n/i18n.js?v=2.11.0" defer></script>
 <script>
 (function () {
   'use strict';
@@ -2875,14 +2899,14 @@ lock_cfg = preset_layer &lt; external_theme_dir/<span class="ty">"lock.toml"</sp
   });
 })();
 </script>
-<script src="assets/hero-gl.js?v=2.10.8" defer></script>
+<script src="assets/hero-gl.js?v=2.11.0" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b4e4f2fe95a747fb9fda72266114916d"}'></script><!-- End Cloudflare Web Analytics -->
   <!-- SOBERANO-GAL-JS:START -->
   <script>
   (function () {
     var GAL = {"keyToSlug": {"nordic": "nordic-slate", "cyberpunk": "cyberpunk-glow", "velvet": "catppuccin-velvet", "zen": "japanese-minimalist", "everforest": "everforest-mist", "eclipse": "crimson-eclipse", "aurora": "aurora-soundstage", "sakura": "tokyo-sakura", "frost": "glassmorphism-frost", "rog": "rog-cyber-hud", "swiss": "swiss-editorial", "retro": "retro-terminal", "archipelago": "archipelago-float", "macos": "macos-dock", "stealth": "stealth-dark", "blueprint": "blueprint-cyanotype", "portal": "portal-c137", "baphomet": "baphomet-sigil", "chronos": "chronos-astrolabe", "sonar": "radar-sonar", "origami": "origami-paper", "tape": "synthwave-tape", "biolum": "biolum-reef", "default": "biolum-reef"}, "defaultSlug": "biolum-reef", "layouts": {"audio": ["auto", "compact", "console", "grid", "minimal", "patchbay", "rack", "sidebar", "split", "streamer"], "displays": ["auto", "compact", "dock-left", "dock-right", "focused", "list", "split", "split-right", "ultra", "wide"], "files": ["auto", "bottom-bar", "clean", "commander", "compact", "cyber", "focus", "gallery", "right-sidebar", "studio"], "hardware": ["auto", "bottom-cockpit", "bottom-right", "cockpit", "compact", "dashboard", "micro", "sidebar-right", "top-left", "wide-split"], "keybinds": ["auto", "compact", "dock-left", "dock-right", "mega-wall", "sheet", "sidebar", "sidebar-right", "single", "wall"], "overview": ["auto", "cinema", "compact", "dock-bottom", "dock-top", "focus", "panorama", "quad", "strip", "tower"], "polkit": ["auto", "banner", "bottom-banner", "compact", "corner", "split", "split-right", "terminal", "tower", "wide-card"], "session": ["auto", "bottom-dock", "dock", "hero-2x3", "medallions", "pills", "split-info", "terminal", "top-bar", "vertical"], "shot": ["auto", "bottom", "bottom-pill", "compact", "flipped-studio", "minimal", "rail", "rail-right", "studio-split", "wide-dock"], "studio": ["auto", "bottom-nav", "compact", "editorial", "minimal", "showcase", "sidebar", "sidebar-cinema", "sidebar-right", "wall"], "sysup": ["auto", "banner-top", "cards-row", "compact", "dock", "dock-left", "minimal", "split-flipped", "terminal", "wide"], "wallpaper": ["auto", "banner", "cinema", "compact", "gallery", "mirrored", "showcase", "strip", "wall", "wide-split"]}, "toolLabels": {"desktop": "Desktop", "dashboard": "Dashboard", "menu": "Soberano Menu", "files": "Soberano Files", "audio": "Soberano Audio", "wallpaper": "Wallpapers", "sysup": "Soberano Update", "displays": "Monitores", "overview": "Overview", "session": "Sessão", "keybinds": "Atalhos", "hardware": "Hardware", "polkit": "Polkit", "shot": "Captura & Editor", "studio": "Soberano Studio", "lock": "Lockscreen", "welcome": "Welcome"}, "storeNames": {"acrylic-studio-clean": "Acrylic Studio Clean", "aero-cockpit": "Aero Cockpit", "alpine-sunlit": "Alpine Sunlit", "amber-vfd-rack": "Amber VFD Rack", "aperture-overgrown": "Aperture Overgrown", "arctic-sonar": "Arctic Hydrophone", "black-mesa-hev": "Black Mesa HEV", "cassette-80s": "Cassette Deck 80s", "celadon-porcelain": "Celadon Porcelain", "city17-combine": "City 17 Citadel", "copper-astrolabe": "Copper Astrolabe", "counter-strike-tactical": "Counter-Strike Tactical", "cyanotype-cad-pro": "Cyanotype CAD Pro", "dota-ancients": "Dota Ancients", "eink-broadsheet": "E-Ink Broadsheet", "kyoto-mirror": "Kyoto Mirror", "mannco-tf2": "Mann Co. TF2", "neon-gridline": "Neon Gridline", "obsidian-pillars": "Obsidian Pillars", "phosphor-matrix": "Phosphor P39 Matrix", "ruled-looseleaf": "Ruled Looseleaf", "seraphim-ophanim": "Seraphim Ophanim", "solaris-frame": "Solaris Frame", "teenage-field": "Teenage Field", "terracotta-clay": "Terracotta Clay", "yamanote-shinjuku": "Yamanote Shinjuku"}};
     var FALLBACK = 'assets/gallery/themes/' + GAL.defaultSlug + '/';
-    var VER = '?v=2.10.8';
+    var VER = '?v=2.11.0';
     var storeToggle = document.getElementById('store-pills-toggle');
     var storeBar = document.getElementById('store-theme-bar');
     if (storeToggle && storeBar) {
