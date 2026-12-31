@@ -1,9 +1,9 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.13.6",
+  "latest": "v2.13.7",
   "first": "v1.0.0",
-  "total_releases": 88,
-  "total_commits": 345,
+  "total_releases": 89,
+  "total_commits": 346,
   "series_order": [
     "v2.13",
     "v2.12",
@@ -22,6 +22,36 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.13.7",
+      "prev": "v2.13.6",
+      "series": "v2.13",
+      "major": false,
+      "date": "2026-12-31",
+      "commit": "32eff34",
+      "commit_full": "32eff346db24c1e8051b95fe349270e0d57e9671",
+      "title": "Soberano v2.13.7 — Hardening Completo de Staging (O_NOFOLLOW), Streaming HTTP Limitado, SHA-1 Obrigatório e Redirects GitHub em AppImages",
+      "notes": [
+        "Blindagem de staging Steam (`soberano-steam-rs/src/depot.rs`): substitui `create_dir_all` por `ensure_confined_staging_dir` passo a passo bloqueando symlinks preexistentes em staging pausado e abre arquivos com `libc::O_NOFOLLOW` nas fases A, B e verificação final.",
+        "Limite real de memória e cancelamento imediato na leitura HTTP (`read_body_limited` + `ByteBudget`): lê manifests e chunks em stream com teto rígido de 64 MiB (manifest) e 36 MiB (chunk) mesmo sem `Content-Length` ou com cabeçalho adulterado, checando `cancel`/pausa a cada bloco TCP.",
+        "Integridade obrigatória (`validate_manifest_integrity` + `verify_staged_manifests`): rejeita manifests ou retomadas com SHA-1 ausente/malformado para arquivos não vazios e chunks (sem fallback silencioso por tamanho); `storage.rs` passa a validar bibliotecas aprovadas via `libraryfolders.vdf` diretamente dentro de `move_game_between_libraries`.",
+        "Blindagem de redirecionamentos e registro no Gestor de AppImages (`soberano-sysup-rs/src/appimage.rs`): remove `curl -L` e valida manualmente cada salto `Location` contra allowlist HTTPS oficial do GitHub (`github.com/<repo>/releases/download/` e `*.githubusercontent.com`); uniformiza `validate_install_dir` e `validate_registered_*` em `set_install_dir`, `integrate_appimage` e `update_app_settings`; exige `compute_sha256_checked` também na integração inicial e cria arquivos temporários exclusivamente com `create_new(true)` (`0600`) + nonce único.",
+        "Confiabilidade de descarte no Big Picture (`soberano-bigpicture-rs/src/ui.rs`): propaga o erro real caso `discard_paused_staging` falhe, mantendo o estado pausado e o banner visíveis. Validado com 81/81 testes unitários (28 Steam + 28 SysUp + 25 Big Picture), zero warnings no SysUp e 13/13 no QA estático."
+      ],
+      "stats": {
+        "commits": 1,
+        "files": 7,
+        "insertions": 645,
+        "deletions": 130
+      },
+      "commits": [
+        {
+          "hash": "32eff34",
+          "date": "2026-12-31",
+          "subject": "fix(security,integrity): hardening v2.13.7 (staging O_NOFOLLOW, limite HTTP em stream, SHA-1 obrigatório, redirects AppImage e erro de descarte)"
+        }
+      ]
+    },
     {
       "tag": "v2.13.6",
       "prev": "v2.13.5",
