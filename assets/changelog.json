@@ -1,9 +1,9 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.13.4",
+  "latest": "v2.13.5",
   "first": "v1.0.0",
-  "total_releases": 86,
-  "total_commits": 343,
+  "total_releases": 87,
+  "total_commits": 344,
   "series_order": [
     "v2.13",
     "v2.12",
@@ -22,6 +22,36 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.13.5",
+      "prev": "v2.13.4",
+      "series": "v2.13",
+      "major": false,
+      "date": "2026-12-31",
+      "commit": "2fd8abb",
+      "commit_full": "2fd8abbcbb07410dc6156a338adfed524201059a",
+      "title": "Soberano v2.13.5 — Hardening de Integridade e Segurança em Steam (Staging/Move), AppImages (SHA-256/Registro) e Big Picture (Gamepad/Exit Status)",
+      "notes": [
+        "Blindagem de instalação e movimentação Steam (`soberano-steam-rs`): `depot.rs` agora valida `installdir` como componente único seguro e confina symlinks de manifest dentro de `install_root`; baixa os arquivos em staging (`steamapps/downloading/.soberano-stage-<appid>-<pid>`) com guarda RAII que remove conteúdo parcial em qualquer erro ou cancelamento, verifica tamanho e SHA-1 completo antes da publicação atômica em `steamapps/common/` e faz rollback caso a gravação do `appmanifest` falhe.",
+        "`storage.rs` introduz `validate_move_destination` antes de criar qualquer diretório no destino, recusando destinos dentro da pasta de origem, contendo a origem, dentro de `steamapps/common` ou fora das bibliotecas Steam registradas/aprovadas.",
+        "Blindagem do Gestor de AppImages (`soberano-sysup-rs/src/appimage.rs`): restringe downloads aos domínios HTTPS oficiais de release do GitHub (`github.com/<repo>/releases/download/` e `objects/release-assets.githubusercontent.com`) com `curl --proto =https --tlsv1.2`, exige SHA-256 fail-closed (via `digest` da API ou arquivo `SHA256SUMS`/`.sha256` da mesma release — bloqueando updates sem hash verificável) e confina `exec_path`, `.desktop`, symlink em `~/.local/bin`, ícone e `.prev` antes de executar, atualizar, reverter ou remover.",
+        "Confiabilidade no Big Picture (`soberano-bigpicture-rs`): `gamepad.rs` trata `Ok(0)`/EOF, limpa `repeat_dir` na desconexão e detecta troca de `(ino, rdev)` para reconexão limpa no mesmo `/dev/input/eventX`; `steam.rs` captura `stderr` e valida `ExitStatus` em desinstalação, verificação SHA-1, operações de disco e streams JSON.",
+        "Validado com 78/78 testes unitários (27 Steam + 27 SysUp + 24 Big Picture), 13/13 QA estático, binários portáteis sem caminhos pessoais (`HOME_STRINGS=0`) e teste E2E ao vivo em VM KVM `Nehalem` com bloqueio de movimentação não aprovada e desconexão/reconexão real de controle `/dev/uinput`."
+      ],
+      "stats": {
+        "commits": 1,
+        "files": 8,
+        "insertions": 1404,
+        "deletions": 103
+      },
+      "commits": [
+        {
+          "hash": "2fd8abb",
+          "date": "2026-12-31",
+          "subject": "fix(security,reliability): hardening v2.13.5 em Steam staging/moves, AppImage SHA-256/caminhos e Big Picture gamepad/exit status"
+        }
+      ]
+    },
     {
       "tag": "v2.13.4",
       "prev": "v2.13.3",
