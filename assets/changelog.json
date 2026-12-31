@@ -1,9 +1,9 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.13.5",
+  "latest": "v2.13.6",
   "first": "v1.0.0",
-  "total_releases": 87,
-  "total_commits": 344,
+  "total_releases": 88,
+  "total_commits": 345,
   "series_order": [
     "v2.13",
     "v2.12",
@@ -22,6 +22,34 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.13.6",
+      "prev": "v2.13.5",
+      "series": "v2.13",
+      "major": false,
+      "date": "2026-12-31",
+      "commit": "31b8302",
+      "commit_full": "31b83027acea6963d5b64896903c61487da0d0ad",
+      "title": "Soberano v2.13.6 — Pausar/Retomar Downloads Steam (SHA-1 Resume no Staging) e Correção do Crash ao Cancelar",
+      "notes": [
+        "Corrige o crash (`RefCell already mutably borrowed` → `SIGABRT`) ao clicar em `✕ Cancelar` no `soberano-bigpicture-rs`: libera o `RefMut` de `active_download` antes de chamar `rebuild_library_view`, aplica o mesmo padrão defensivo em todos os `borrow_mut().take()`, suprime o falso toast de erro após cancelamento manual e amplia a janela graciosa de saída do backend para 5s.",
+        "Adiciona **Pausar / Retomar downloads com SHA-1 Resume** no `soberano-steam-rs` (`depot.rs` + `headless.rs`) e no `soberano-bigpicture-rs` (`steam.rs` + `ui.rs`): o staging agora usa `steamapps/downloading/<appid>/`, preservando chunks já gravados no comando `pause` (emitindo evento `paused`) para retomada instantânea via SHA-1 na velocidade do disco, enquanto `cancel` ou erro apaga 100% do staging via guarda RAII.",
+        "O banner de download do Big Picture ganha botão dedicado `⏸ Pausar` / `▶ Retomar` e `✕ Descartar` (com remoção confinada de staging pausado e estado `▶ RETOMAR XX%` no botão Hero acionável por `A`/Enter). Validado com 52/52 testes unitários (27 Steam + 25 Big Picture) e 13/13 no QA estático."
+      ],
+      "stats": {
+        "commits": 1,
+        "files": 6,
+        "insertions": 421,
+        "deletions": 42
+      },
+      "commits": [
+        {
+          "hash": "31b8302",
+          "date": "2026-12-31",
+          "subject": "feat(bigpicture,steam): Pausar/Retomar downloads com SHA-1 Resume no staging e correção do RefCell no Cancelar"
+        }
+      ]
+    },
     {
       "tag": "v2.13.5",
       "prev": "v2.13.4",
