@@ -1,9 +1,9 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.13.7",
+  "latest": "v2.13.8",
   "first": "v1.0.0",
-  "total_releases": 89,
-  "total_commits": 346,
+  "total_releases": 90,
+  "total_commits": 347,
   "series_order": [
     "v2.13",
     "v2.12",
@@ -22,6 +22,36 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.13.8",
+      "prev": "v2.13.7",
+      "series": "v2.13",
+      "major": false,
+      "date": "2027-01-01",
+      "commit": "d7bd315",
+      "commit_full": "d7bd3159e99a52b4d361fca8e0692cb90928364a",
+      "title": "Soberano v2.13.8 — Sessão Big Picture Independente do Greeter, Doctor Seguro com Live Wallpaper, Pausar/Trocar Disco no Steam e Ícones Portáveis",
+      "notes": [
+        "Sessão dedicada Big Picture desacoplada do Soberano Greeter (`soberano-setup-greeter --install-bigpicture-session`, `soberano-update.sh`, `soberano-doctor.sh`): instalações que mantêm `tuigreet`, SDDM ou GDM agora instalam, sincronizam e validam `/usr/share/wayland-sessions/soberano-bigpicture.desktop` e `/usr/local/bin/soberano-bigpicture-session` de forma independente, com aviso único por revisão quando falta `sudo`.",
+        "Proteção de Live Wallpaper no `soberano-doctor.sh`: quando `linux-wallpaperengine`, `mpvpaper` ou `soberano-livewallpaper.service` está ativo, `awww-daemon.service` inativo passa a ser reportado como `OK` e `soberano-doctor --fix` nunca mais religa o daemon estático por cima do wallpaper ao vivo.",
+        "Sincronização de `~/.local/state/soberano/last-good-rev` (`soberano-update.sh`): gravado em qualquer `post_pull` ou verificação up-to-date saudável (zero erros do Hyprland), eliminando estado defasado em updates sem mudanças em `config/hypr/`.",
+        "Soberano Steam & Big Picture (`soberano-steam-rs`, `soberano-bigpicture-rs`): corrige `SIGABRT` (`RefCell` reentrante em `btn_stop`), traz `⏸ Pausar`/`▶ Retomar`/`✕ Descartar Staging` + `⬇ Baixar no disco selecionado` ao cliente desktop, espera os workers drenarem antes de apagar staging ou trocar de disco, exibe progresso real durante a retomada SHA-1 (Fase A), alerta em vermelho quando o disco selecionado diverge do disco em gravação ativa e adiciona o botão `⇄ Disco` no banner pausado do Big Picture.",
+        "Portabilidade de ícones no Soberano Files (`soberano-files-rs`): substitui dois nomes fora do padrão Adwaita/Papirus (`view-list-compact-symbolic` e `media-mount-symbolic`) por equivalentes universais (`format-justify-fill-symbolic` e `drive-harddisk-symbolic`). Validado com 101/101 testes unitários (46 Files + 30 Steam + 25 Big Picture) e 13/13 no QA estático."
+      ],
+      "stats": {
+        "commits": 1,
+        "files": 11,
+        "insertions": 1145,
+        "deletions": 174
+      },
+      "commits": [
+        {
+          "hash": "d7bd315",
+          "date": "2027-01-01",
+          "subject": "fix(v2.13.8): decouple BigPicture session, guard live-wallpaper doctor, Steam pause/disk-switch & portable icons"
+        }
+      ]
+    },
     {
       "tag": "v2.13.7",
       "prev": "v2.13.6",
