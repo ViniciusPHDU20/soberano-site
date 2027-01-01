@@ -1,9 +1,9 @@
 {
   "repo": "ViniciusPHDU20/soberano",
-  "latest": "v2.13.8",
+  "latest": "v2.13.9",
   "first": "v1.0.0",
-  "total_releases": 90,
-  "total_commits": 347,
+  "total_releases": 91,
+  "total_commits": 350,
   "series_order": [
     "v2.13",
     "v2.12",
@@ -22,6 +22,65 @@
     "v1.x"
   ],
   "releases": [
+    {
+      "tag": "v2.13.9",
+      "prev": "v2.13.8",
+      "series": "v2.13",
+      "major": false,
+      "date": "2027-01-01",
+      "commit": "ed0a663",
+      "commit_full": "ed0a663d61c68168933268604c8f00c78f5ab1b5",
+      "title": "Soberano v2.13.9 — Driver NVIDIA 580xx (Xid 109), Dependências e Helpers root no Update, Botão Kernel EAC no Menu de Energia e UI NVIDIA só em GPU NVIDIA",
+      "notes": [
+        "Soberano EAC Sandbox — driver NVIDIA 580xx (`soberano-eac-sandbox`, `soberano-eac-helper`, `soberano-update.sh`): o preflight ganha o check `Driver NVIDIA (EAC)` (OK/AVISO/FALHA/INFO), o botão **Instalar driver NVIDIA 580xx (corrige Xid 109)** e o subcomando `nvidia-580xx`, que baixa o driver, remove os módulos 620/open conflitantes com `pacman -Rdd`, instala a linha 580.196.11 e faz rollout para os kernels padrão e EAC. Validado no host RTX 3060 Ti com 580.196.11, 24/24 testes unitários e 13/13 no QA estático.",
+        "UI NVIDIA condicional (`probe.rs`, `soberano-eac-sandbox`): o check `nvidia_driver` só entra no preflight quando `gpu_vendor == GpuVendor::Nvidia` e o botão do driver 580xx fica oculto (`set_visible(false)`) em GPUs AMD/Intel — clientes não-NVIDIA não veem nem o check nem o botão. `classify_nvidia_driver` mantém `CheckStatus::Info` para chamadas diretas.",
+        "Botão **Kernel EAC** no menu de energia (`soberano-session-rs`, Super+X / Ctrl+Alt+Delete): nova ação `BootEac` (tecla `K`, com confirmação) que executa `pkexec soberano-eac-helper boot-eac` → `/usr/bin/eac-setup boot`, agendando boot único no kernel CachyOS EAC Linux v2 (retorna ao kernel padrão no reinício seguinte). O cartão, a tecla e o hint só aparecem para quem ativou o opt-in `SOBERANO_EAC_SANDBOX=enabled` em `~/.config/soberano/features.conf` e tem `eac-setup` + helper; o 7º cartão foi integrado aos 10 layouts de sessão. Testes: 4/4 em `soberano-session-rs`.",
+        "Dependências e helpers root no update (`soberano-deps.sh`, `soberano-deps-list.sh`, `soberano-update.sh`): fonte única de dependências compartilhada com o `install.sh` (filtro de GPU provider-aware via `pacman -T`), novo `soberano-deps.sh` (`--check/--list/--ensure/--dry-run/--quiet`, perfis minimal/full, build source/partial, detecção de GPU, matugen repo/AUR, lock e migrações legadas), `ensure_system_dependencies` no updater (post_pull + up-to-date, notificação 1x por revisão, sem sudo em background) e `ensure_root_helpers` atualizando helpers root já ativos (GameMode/Energia e Modo Autônomo). `soberano-sysup-run.sh --project-only` exporta `SOBERANO_PROJECT_ONLY=1`.",
+        "Login automático e higiene do greeter (`soberano-update.sh`, `soberano-setup-greeter.sh`, `soberano-doctor.sh`): `ensure_greeter_login` ativa/atualiza o Soberano Greeter e a sessão Big Picture sem passo manual (via `sudo -n` ou TTY, respeitando opt-out explícito registrado em `~/.local/state/soberano/greeter-optout`, com notificação 1x por revisão quando falta elevação); o setup grava o hash do instalador e o opt-out no fluxo interativo; o doctor avisa quando outro gerenciador de login está ativo sem opt-out."
+      ],
+      "stats": {
+        "commits": 3,
+        "files": 15,
+        "insertions": 1483,
+        "deletions": 184
+      },
+      "commits": [
+        {
+          "hash": "ed0a663",
+          "full": "ed0a663d61c68168933268604c8f00c78f5ab1b5",
+          "date": "2027-01-01",
+          "subject": "feat(session,eac): botão Kernel EAC no menu de energia (opt-in Fortnite) e UI NVIDIA só em GPU NVIDIA",
+          "details": [
+            "- soberano-session-rs: nova ação Kernel EAC (tecla K, confirmação), visível só com SOBERANO_EAC_SANDBOX=enabled em features.conf + eac-setup; executa pkexec soberano-eac-helper boot-eac (boot único no kernel EAC); layouts adaptados para o 7º cartão",
+            "- soberano-eac-sandbox/probe.rs: check nvidia_driver só em GPUs NVIDIA e botão 580xx oculto para AMD/Intel",
+            "- binários portáteis (x86-64 baseline, 0 AVX-512) reconstruídos: scripts/soberano-session-rs e scripts/soberano-eac-sandbox"
+          ]
+        },
+        {
+          "hash": "003928f",
+          "full": "003928f3a352a675638dbe93befce18b16c13c1b",
+          "date": "2027-01-01",
+          "subject": "fix(update): garante dependências do projeto no upgrade e sincroniza helpers root",
+          "details": [
+            "- scripts/soberano-deps-list.sh: fonte única de dependências (install.sh sourceia as listas; filtro GPU provider-aware via pacman -T)",
+            "- scripts/soberano-deps.sh: --check/--list/--ensure/--dry-run/--quiet, perfis minimal/full, build source/partial, detecção de GPU, matugen repo/AUR, lock e migrações legadas",
+            "- soberano-update.sh: ensure_system_dependencies e ensure_root_helpers (helpers root GameMode/Energia e Modo Autônomo já ativos)",
+            "- soberano-sysup-run.sh: --project-only exporta SOBERANO_PROJECT_ONLY=1"
+          ]
+        },
+        {
+          "hash": "8489346",
+          "full": "8489346bfc9576c59174b5c821fe85267d0c883e",
+          "date": "2027-01-01",
+          "subject": "fix(eac,update): troca para driver NVIDIA 580xx (corrige Xid 109) e login automático no update",
+          "details": [
+            "- EAC Sandbox: check de driver NVIDIA no preflight + botão Instalar driver NVIDIA 580xx + helper nvidia-580xx (remove 620/open, instala 580.196.11, rollout normal+EAC)",
+            "- Updater: ensure_greeter_login ativa/atualiza Soberano Greeter e sessão Big Picture automaticamente, respeita opt-out e notifica 1x por revisão",
+            "- Doctor: avisa quando outro DM está ativo sem opt-out; binários portáteis soberano-eac-sandbox/soberano-eac-helper reconstruídos"
+          ]
+        }
+      ]
+    },
     {
       "tag": "v2.13.8",
       "prev": "v2.13.7",
